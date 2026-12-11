@@ -1,0 +1,746 @@
+{
+ "section": "maths",
+ "skill": "R3",
+ "name": "Equivalent exchange and substitution",
+ "kidName": "Fair swaps",
+ "lesson": {
+  "idea": "If two things are worth the same, you may swap one for the other anywhere. You can double or halve a swap rule and it stays fair. When a problem has several kinds of thing, change them ALL into one kind, then count or compare.",
+  "example": {
+   "stem": "At a swap market, 2 shells swap for 6 marbles, and 1 badge swaps for 4 marbles. Jo has 3 shells and 2 badges. How many marbles are they worth altogether?",
+   "figure": null,
+   "methods": [
+    {
+     "name": "Common unit",
+     "steps": [
+      "Turn everything into marbles. Halve the first swap: 1 shell = 3 marbles, so 3 shells = 9 marbles.",
+      "2 badges = 8 marbles. Total 9 + 8 = 17."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Item, number, marbles each, marbles: shells 3, 3, 9. Badges 2, 4, 8. Add the last column: 17."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw 3 shells with 3 dots under each, and 2 badges with 4 dots under each. Count the dots: 17."
+     ]
+    }
+   ],
+   "answer": "17 marbles"
+  },
+  "watchOut": "Never compare or add different kinds of thing. '4 big marbles' is not less than '9 small marbles' until both are written in the same unit.",
+  "practice": [
+   "R3-L1",
+   "R3-L2",
+   "R3-L3"
+  ]
+ },
+ "items": [
+  {
+   "id": "R3-L1",
+   "tier": "lesson",
+   "stem": "1 footy card can be swapped for 4 stickers. How many stickers can be swapped for 3 footy cards?",
+   "figure": null,
+   "options": [
+    "7",
+    "9",
+    "12",
+    "16",
+    "34"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Common unit",
+     "steps": [
+      "Turn each card into stickers: 4 + 4 + 4 = 12."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Cards 1, 2, 3. Stickers 4, 8, 12."
+     ]
+    }
+   ],
+   "trap": "A (7) adds 3 and 4. Each card is worth 4, so multiply.",
+   "targetSeconds": 30,
+   "needsSketch": false
+  },
+  {
+   "id": "R3-L2",
+   "tier": "lesson",
+   "stem": "2 pies cost the same as 6 sausage rolls. How many sausage rolls cost the same as 1 pie?",
+   "figure": null,
+   "options": [
+    "2",
+    "3",
+    "4",
+    "8",
+    "12"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Double and halve",
+     "steps": [
+      "Halve both sides of the swap: 1 pie = 3 sausage rolls."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw 2 pies and 6 rolls. Share the rolls equally between the pies: 3 each."
+     ]
+    }
+   ],
+   "trap": "E (12) doubles instead of halving. C (4) takes 2 away from 6.",
+   "targetSeconds": 35,
+   "needsSketch": false
+  },
+  {
+   "id": "R3-L3",
+   "tier": "lesson",
+   "stem": "In a game, 1 robot token is worth 5 stars, and 1 star is worth 2 dots. How many dots is 1 robot token worth?",
+   "figure": null,
+   "options": [
+    "3",
+    "7",
+    "10",
+    "12",
+    "25"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Common unit",
+     "steps": [
+      "Change the 5 stars into dots: 5 x 2 = 10 dots."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw 5 stars. Under each star draw 2 dots. Count the dots: 10."
+     ]
+    }
+   ],
+   "trap": "B (7) adds 5 and 2. In a chain of swaps you multiply.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "R3-W1",
+   "tier": "warm",
+   "stem": "On a balance scale, 1 block balances 3 marbles. How many marbles balance 5 blocks?",
+   "figure": null,
+   "options": [
+    "3",
+    "5",
+    "8",
+    "12",
+    "15"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Common unit",
+     "steps": [
+      "Each block is worth 3 marbles: 5 x 3 = 15."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Blocks 1, 2, 3, 4, 5. Marbles 3, 6, 9, 12, 15."
+     ]
+    }
+   ],
+   "trap": "C (8) adds 5 and 3.",
+   "targetSeconds": 30,
+   "needsSketch": false
+  },
+  {
+   "id": "R3-W2",
+   "tier": "warm",
+   "stem": "At the school fete, 4 gold stars can be swapped for 1 prize. Mia has 20 gold stars. How many prizes can she get?",
+   "figure": null,
+   "options": [
+    "5",
+    "6",
+    "16",
+    "80",
+    "100"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Common unit",
+     "steps": [
+      "Group the stars in fours: 20 / 4 = 5 groups, so 5 prizes."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Prizes 1, 2, 3, 4, 5. Stars 4, 8, 12, 16, 20."
+     ]
+    }
+   ],
+   "trap": "D (80) multiplies. Stars are the smaller thing, so it takes many stars for few prizes.",
+   "targetSeconds": 35,
+   "needsSketch": false
+  },
+  {
+   "id": "R3-W3",
+   "tier": "warm",
+   "stem": "10 shells can be swapped for 2 kites. How many shells are needed for 1 kite?",
+   "figure": null,
+   "options": [
+    "2",
+    "4",
+    "5",
+    "8",
+    "20"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Double and halve",
+     "steps": [
+      "Halve both sides: 5 shells for 1 kite."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "5 shells each: 2 kites need 10 shells. Correct."
+     ]
+    }
+   ],
+   "trap": "E (20) doubles instead of halving. D (8) takes 2 from 10.",
+   "targetSeconds": 30,
+   "needsSketch": false
+  },
+  {
+   "id": "R3-W4",
+   "tier": "warm",
+   "stem": "1 melon weighs the same as 2 pineapples. 1 pineapple weighs the same as 4 kiwi fruit. How many kiwi fruit weigh the same as 1 melon?",
+   "figure": null,
+   "options": [
+    "1",
+    "2",
+    "4",
+    "6",
+    "8"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Common unit",
+     "steps": [
+      "Swap each pineapple for 4 kiwi fruit: 4 + 4 = 8."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw the melon, then 2 pineapples under it, then 4 kiwi fruit under each pineapple. Count: 8."
+     ]
+    }
+   ],
+   "trap": "D (6) adds 2 and 4. Each of the 2 pineapples is worth 4.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "R3-W5",
+   "tier": "warm",
+   "stem": "A red rod is as long as 3 blue rods laid end to end. 12 blue rods are laid end to end. How many red rods make the same length?",
+   "figure": null,
+   "options": [
+    "4",
+    "9",
+    "15",
+    "36",
+    "48"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Common unit",
+     "steps": [
+      "Group the blue rods in threes: 12 / 3 = 4 groups. Each group is one red rod."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Red 1, 2, 3, 4. Blue 3, 6, 9, 12."
+     ]
+    }
+   ],
+   "trap": "D (36) multiplies. A red rod is LONGER, so you need fewer of them.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "R3-T1",
+   "tier": "test",
+   "stem": "3 pencils cost the same as 2 pens. How many pens cost the same as 12 pencils?",
+   "figure": null,
+   "options": [
+    "8",
+    "11",
+    "13",
+    "18",
+    "24"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Simpler case, then scale",
+     "steps": [
+      "12 pencils is 4 lots of 3 pencils.",
+      "Each lot swaps for 2 pens: 4 x 2 = 8."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Pencils 3, 6, 9, 12. Pens 2, 4, 6, 8."
+     ]
+    }
+   ],
+   "trap": "D (18) swaps the wrong way round (3 pens for every 2 pencils). B (11) just takes one off.",
+   "targetSeconds": 55,
+   "needsSketch": false
+  },
+  {
+   "id": "R3-T2",
+   "tier": "test",
+   "stem": "On a balance scale, 2 cubes balance 1 cone. 1 cone balances 6 marbles. How many marbles balance 3 cubes?",
+   "figure": null,
+   "options": [
+    "3",
+    "6",
+    "9",
+    "12",
+    "18"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Common unit",
+     "steps": [
+      "2 cubes = 1 cone = 6 marbles, so 1 cube = 3 marbles.",
+      "3 cubes = 9 marbles."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw 6 marbles shared between 2 cubes: 3 each. Three cubes: 3 + 3 + 3 = 9."
+     ]
+    }
+   ],
+   "trap": "E (18) says each cube is worth 6 marbles. It takes TWO cubes to match the cone.",
+   "targetSeconds": 60,
+   "needsSketch": false
+  },
+  {
+   "id": "R3-T3",
+   "tier": "test",
+   "stem": "In a card game, 1 dragon card is worth 3 knight cards, and 1 knight card is worth 4 coins. Mei has 2 dragon cards and 1 knight card. How many coins are her cards worth?",
+   "figure": null,
+   "options": [
+    "9",
+    "14",
+    "20",
+    "24",
+    "28"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Common unit",
+     "steps": [
+      "Turn everything into coins. A dragon is 3 knights = 12 coins.",
+      "2 dragons = 24 coins, plus 1 knight = 4 coins. Total 28."
+     ]
+    },
+    {
+     "name": "Step by step",
+     "steps": [
+      "Change dragons to knights first: 2 dragons = 6 knights, plus 1 = 7 knights.",
+      "7 x 4 = 28 coins."
+     ]
+    }
+   ],
+   "trap": "D (24) forgets the extra knight card. Turn EVERY card into coins before you add.",
+   "targetSeconds": 70,
+   "needsSketch": false
+  },
+  {
+   "id": "R3-T4",
+   "tier": "test",
+   "stem": "6 lamingtons cost the same as 9 scones. How many scones cost the same as 10 lamingtons?",
+   "figure": null,
+   "options": [
+    "7",
+    "13",
+    "15",
+    "18",
+    "20"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Double and halve",
+     "steps": [
+      "Divide both sides by 3: 2 lamingtons = 3 scones.",
+      "10 lamingtons is 5 lots of 2, so 5 x 3 = 15 scones."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Lamingtons 2, 4, 6, 8, 10. Scones 3, 6, 9, 12, 15."
+     ]
+    }
+   ],
+   "trap": "B (13) adds 3 because 9 is 3 more than 6. The swap is not 'add 3'; it is '3 for every 2'.",
+   "targetSeconds": 75,
+   "needsSketch": false
+  },
+  {
+   "id": "R3-T5",
+   "tier": "test",
+   "stem": "2 big marbles weigh the same as 5 small marbles. Bag X holds 4 big marbles. Bag Y holds 9 small marbles. How many small marbles must be added to bag Y so that the two bags weigh the same?",
+   "figure": null,
+   "options": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "13"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Common unit",
+     "steps": [
+      "Change bag X into small marbles: 4 big = 2 lots of 2 big = 10 small.",
+      "Bag Y has 9, so it needs 1 more."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Add 1: bag Y has 10 small = 4 big. Balanced."
+     ]
+    }
+   ],
+   "trap": "D (5) counts 9 - 4. You cannot compare 4 and 9 until both bags are in the same kind of marble.",
+   "targetSeconds": 80,
+   "needsSketch": false
+  },
+  {
+   "id": "R3-H1",
+   "tier": "hard",
+   "stem": "At a swap meet, 3 comics swap for 5 puzzles, and 2 puzzles swap for 8 pencils. How many pencils can be swapped for 6 comics?",
+   "figure": null,
+   "options": [
+    "16",
+    "20",
+    "30",
+    "40",
+    "80"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Step by step",
+     "steps": [
+      "6 comics is double 3 comics, so 10 puzzles.",
+      "1 puzzle = 4 pencils, so 10 puzzles = 40 pencils."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Comics 3 = puzzles 5 = pencils 20. Double the whole row: comics 6 = puzzles 10 = pencils 40."
+     ]
+    }
+   ],
+   "trap": "B (20) is the pencils for 3 comics. E (80) uses 8 pencils for every puzzle instead of every 2 puzzles.",
+   "targetSeconds": 100,
+   "needsSketch": false
+  },
+  {
+   "id": "R3-H2",
+   "tier": "hard",
+   "stem": "On a balance scale, 1 pineapple balances 2 mangoes and 1 lime together. 1 mango balances 3 limes. How many limes balance 2 pineapples?",
+   "figure": null,
+   "options": [
+    "6",
+    "7",
+    "8",
+    "12",
+    "14"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Common unit",
+     "steps": [
+      "Change the mangoes to limes: 2 mangoes = 6 limes. So 1 pineapple = 6 + 1 = 7 limes.",
+      "2 pineapples = 14 limes."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw a pineapple as M M L. Replace each M by L L L. Count the limes: 7. Two pineapples: 14."
+     ]
+    }
+   ],
+   "trap": "B (7) is for ONE pineapple. D (12) forgets the single lime that sits with the mangoes.",
+   "targetSeconds": 100,
+   "needsSketch": true
+  },
+  {
+   "id": "R3-H3",
+   "tier": "hard",
+   "stem": "4 scoops of rice weigh the same as 3 scoops of sand. Which of these weighs the most?",
+   "figure": null,
+   "options": [
+    "2 scoops of rice and 4 scoops of sand",
+    "7 scoops of rice",
+    "5 scoops of sand",
+    "5 scoops of rice and 1 scoop of sand",
+    "1 scoop of rice and 4 scoops of sand"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Common unit",
+     "steps": [
+      "Pretend a scoop of rice weighs 3 and a scoop of sand weighs 4 (then 4 x 3 = 3 x 4 = 12, as the swap says).",
+      "The five options weigh 22, 21, 20, 19 and 19. The first is heaviest."
+     ]
+    },
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "3 scoops of sand = 4 scoops of rice, so 1 scoop of sand = 1 1/3 scoops of rice.",
+      "Written in scoops of rice, the options are 7 1/3, 7, 6 2/3, 6 1/3 and 6 1/3. The first is the most."
+     ]
+    }
+   ],
+   "trap": "B looks biggest because it has the most scoops, but rice scoops are lighter than sand scoops.",
+   "targetSeconds": 120,
+   "needsSketch": true
+  },
+  {
+   "id": "R3-H4",
+   "tier": "hard",
+   "stem": "5 bottle tops can be swapped for 2 stickers. Swaps are only made with exactly 5 bottle tops. Zac has 23 bottle tops. What is the largest number of stickers he can get?",
+   "figure": null,
+   "options": [
+    "8",
+    "9",
+    "10",
+    "11",
+    "46"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Common unit",
+     "steps": [
+      "23 bottle tops make 4 full groups of 5, with 3 left over.",
+      "4 swaps x 2 stickers = 8."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Tops 5, 10, 15, 20, 25. Stickers 2, 4, 6, 8, 10. He cannot reach 25, so he stops at 8."
+     ]
+    }
+   ],
+   "trap": "B (9) gives a sticker for the 3 leftover tops, but a swap needs a full 5. C (10) rounds 23 up to 25.",
+   "targetSeconds": 90,
+   "needsSketch": false,
+   "secondary": "C2"
+  },
+  {
+   "id": "R3-S1",
+   "tier": "stretch",
+   "stem": "All the cats weigh the same and all the dogs weigh the same. On a seesaw, 3 cats balance 2 dogs. Also, 1 dog and 1 cat together balance 10 rabbits. All the rabbits weigh the same. How many rabbits balance 1 dog?",
+   "figure": null,
+   "options": [
+    "4",
+    "5",
+    "6",
+    "8",
+    "15"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try dog = 6 rabbits. Then the cat is 10 - 6 = 4 rabbits.",
+      "Check the first seesaw: 3 cats = 12 and 2 dogs = 12. It balances."
+     ]
+    },
+    {
+     "name": "Common unit",
+     "steps": [
+      "Pretend a cat weighs 2 and a dog weighs 3 (so 3 cats = 2 dogs = 6). Dog + cat = 5, and that equals 10 rabbits, so a rabbit weighs 1/2.",
+      "A dog (3) balances 6 rabbits."
+     ]
+    }
+   ],
+   "trap": "B (5) splits the 10 rabbits equally, but a dog is heavier than a cat. Check your answer on BOTH seesaws.",
+   "targetSeconds": 140,
+   "needsSketch": true,
+   "secondary": "S3"
+  },
+  {
+   "id": "R3-S2",
+   "tier": "stretch",
+   "stem": "At a fair, 2 ride tickets cost the same as 3 game tickets. 4 game tickets cost the same as 6 drinks. How many ride tickets cost the same as 18 drinks?",
+   "figure": null,
+   "options": [
+    "6",
+    "8",
+    "9",
+    "12",
+    "27"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Work backwards",
+     "steps": [
+      "Start from the drinks. 18 drinks is 3 lots of 6 drinks, so 3 x 4 = 12 game tickets.",
+      "12 game tickets is 4 lots of 3, so 4 x 2 = 8 ride tickets."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Find a number of game tickets that fits both swaps: 12. Then rides 8 = games 12 = drinks 18."
+     ]
+    }
+   ],
+   "trap": "D (12) stops at game tickets. E (27) goes the wrong way and makes rides cheaper than drinks.",
+   "targetSeconds": 130,
+   "needsSketch": true,
+   "secondary": "S2"
+  },
+  {
+   "id": "R3-S3",
+   "tier": "stretch",
+   "stem": "At a recycling stall, 3 empty bottles can be swapped for 1 full bottle of juice. Ben buys 9 full bottles. Each time he has enough empty bottles he swaps them. How many bottles of juice can he drink altogether?",
+   "figure": null,
+   "options": [
+    "6",
+    "9",
+    "11",
+    "12",
+    "13"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Make a table",
+     "steps": [
+      "Drink 9: now 9 empties. Swap for 3 full.",
+      "Drink 3: now 3 empties. Swap for 1 full.",
+      "Drink 1: now 1 empty, not enough to swap. Total 9 + 3 + 1 = 13."
+     ]
+    },
+    {
+     "name": "Step by step",
+     "steps": [
+      "Keep going until fewer than 3 empties are left. 9, then 3 more, then 1 more."
+     ]
+    }
+   ],
+   "trap": "D (12) stops after the first swap. The 3 new bottles become empties too and can be swapped again.",
+   "targetSeconds": 130,
+   "needsSketch": true
+  },
+  {
+   "id": "R3-B1",
+   "tier": "beyond",
+   "stem": "2 pies and 1 drink cost $11. 1 pie and 1 drink cost $7. How much does 1 pie cost?",
+   "figure": null,
+   "options": [
+    "$3",
+    "$4",
+    "$5",
+    "$6",
+    "$7"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Common unit",
+     "steps": [
+      "Compare the two orders. The first has exactly one extra pie, and costs 11 - 7 = $4 more.",
+      "So a pie is $4. (The drink is $3.)"
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try $4: the drink is 7 - 4 = $3. Then 2 pies + 1 drink = 8 + 3 = $11. Correct."
+     ]
+    }
+   ],
+   "trap": "A ($3) is the price of the drink.",
+   "targetSeconds": 100,
+   "needsSketch": false
+  },
+  {
+   "id": "R3-B2",
+   "tier": "beyond",
+   "stem": "A burger and a serve of chips cost $9 together. The burger costs $3 more than the chips. How much does the burger cost?",
+   "figure": null,
+   "options": [
+    "$3",
+    "$5",
+    "$6",
+    "$7",
+    "$12"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Sum and difference",
+     "steps": [
+      "Take the extra $3 off the total: $6. Share it equally: chips $3.",
+      "Burger: 3 + 3 = $6."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try $6: chips are $3. 6 + 3 = 9 and 6 - 3 = 3. Correct."
+     ]
+    }
+   ],
+   "trap": "A ($3) is the chips. E ($12) adds 3 to 9.",
+   "targetSeconds": 90,
+   "needsSketch": false
+  }
+ ]
+}

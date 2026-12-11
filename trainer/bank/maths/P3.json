@@ -1,0 +1,760 @@
+{
+ "section": "maths",
+ "skill": "P3",
+ "name": "Following and undoing a rule",
+ "kidName": "Number machines",
+ "lesson": {
+  "idea": "A number machine does the same steps to every number that goes in. To find what comes out, do the steps in order. To find what went IN, work backwards: start from the end, undo the last step first, and use the opposite operation each time (add undoes subtract, halve undoes double).",
+  "example": {
+   "stem": "A number machine multiplies by 3, then subtracts 4. The number 20 comes out. What number went in?",
+   "figure": null,
+   "methods": [
+    {
+     "name": "Work backwards",
+     "steps": [
+      "Undo 'subtract 4' first: 20 + 4 = 24.",
+      "Then undo 'multiply by 3': 24 / 3 = 8."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "If the options were 5, 8, 12, 28 and 56, try the middle one, 12: 36 - 4 = 32, too big. Try 8: 24 - 4 = 20. Yes."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw the flow chart: ?, 'x3', ?, '-4', 20. Fill the boxes from right to left: 24, then 8."
+     ]
+    }
+   ],
+   "answer": "8"
+  },
+  "watchOut": "Undo the steps in REVERSE order. Getting dressed is socks then shoes; undoing it is shoes off first, then socks.",
+  "practice": [
+   "P3-L1",
+   "P3-L2",
+   "P3-L3"
+  ]
+ },
+ "items": [
+  {
+   "id": "P3-L1",
+   "tier": "lesson",
+   "stem": "A number machine adds 5, then doubles the answer. The number 7 goes in. What number comes out?",
+   "figure": null,
+   "options": [
+    "17",
+    "19",
+    "24",
+    "26",
+    "70"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Step by step",
+     "steps": [
+      "7 + 5 = 12.",
+      "12 doubled is 24."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw a flow chart: 7, arrow '+5', 12, arrow 'x2', 24."
+     ]
+    }
+   ],
+   "trap": "B (19) doubles first and then adds 5. Do the steps in the order the machine does them.",
+   "targetSeconds": 30,
+   "needsSketch": false
+  },
+  {
+   "id": "P3-L2",
+   "tier": "lesson",
+   "stem": "A number machine doubles a number, then adds 3. The number 15 comes out. What number went in?",
+   "figure": null,
+   "options": [
+    "6",
+    "9",
+    "12",
+    "24",
+    "33"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Work backwards",
+     "steps": [
+      "Undo the last step first: 15 - 3 = 12.",
+      "Then undo the doubling: 12 / 2 = 6."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try 6: double is 12, add 3 is 15. Correct."
+     ]
+    }
+   ],
+   "trap": "E (33) runs the machine forwards on 15. B (9) adds the 3 instead of taking it away.",
+   "targetSeconds": 45,
+   "needsSketch": false
+  },
+  {
+   "id": "P3-L3",
+   "tier": "lesson",
+   "stem": "I think of a number. I subtract 6 from it and get 14. What number did I think of?",
+   "figure": null,
+   "options": [
+    "8",
+    "14",
+    "20",
+    "26",
+    "84"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Work backwards",
+     "steps": [
+      "The opposite of 'subtract 6' is 'add 6': 14 + 6 = 20."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "20 - 6 = 14. Correct."
+     ]
+    }
+   ],
+   "trap": "A (8) subtracts 6 again. To undo a subtraction you ADD.",
+   "targetSeconds": 30,
+   "needsSketch": false
+  },
+  {
+   "id": "P3-W1",
+   "tier": "warm",
+   "stem": "A number machine multiplies by 4, then subtracts 6. The number 5 goes in. What number comes out?",
+   "figure": null,
+   "options": [
+    "9",
+    "14",
+    "20",
+    "26",
+    "44"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Step by step",
+     "steps": [
+      "5 x 4 = 20.",
+      "20 - 6 = 14."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Flow chart: 5, 'x4', 20, '-6', 14."
+     ]
+    }
+   ],
+   "trap": "C (20) stops after the first step. D (26) adds 6 instead of subtracting.",
+   "targetSeconds": 30,
+   "needsSketch": false
+  },
+  {
+   "id": "P3-W2",
+   "tier": "warm",
+   "stem": "A pattern starts at 3. The rule is: double the last number, then subtract 1. What is the 4th number in the pattern?",
+   "figure": null,
+   "options": [
+    "9",
+    "11",
+    "15",
+    "17",
+    "33"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Step by step",
+     "steps": [
+      "3, then 6 - 1 = 5, then 10 - 1 = 9, then 18 - 1 = 17."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Position 1, 2, 3, 4. Number 3, 5, 9, 17."
+     ]
+    }
+   ],
+   "trap": "A (9) is the 3rd number: the starting number counts as the 1st. E (33) goes one step too far.",
+   "targetSeconds": 45,
+   "needsSketch": false,
+   "secondary": "P1"
+  },
+  {
+   "id": "P3-W3",
+   "tier": "warm",
+   "stem": "Ella had some stickers. Her aunt gave her 15 more. Now she has 42. How many stickers did Ella have at the start?",
+   "figure": null,
+   "options": [
+    "27",
+    "33",
+    "37",
+    "57",
+    "67"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Work backwards",
+     "steps": [
+      "Undo 'add 15': 42 - 15 = 27."
+     ]
+    },
+    {
+     "name": "Number line jumps",
+     "steps": [
+      "From 15 jump up to 42: +5 to 20, +20 to 40, +2 to 42. That is 27."
+     ]
+    }
+   ],
+   "trap": "D (57) adds 15 again. The 42 is the END of the story, so go backwards.",
+   "targetSeconds": 35,
+   "needsSketch": false
+  },
+  {
+   "id": "P3-W4",
+   "tier": "warm",
+   "stem": "A number machine halves a number, then adds 4. The number 10 comes out. What number went in?",
+   "figure": null,
+   "options": [
+    "3",
+    "9",
+    "12",
+    "14",
+    "28"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Work backwards",
+     "steps": [
+      "Undo 'add 4': 10 - 4 = 6.",
+      "Undo 'halve': 6 x 2 = 12."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try 12: half is 6, add 4 is 10. Correct."
+     ]
+    }
+   ],
+   "trap": "B (9) runs the machine forwards on 10. E (28) undoes the steps in the wrong order: (10 + 4) x 2.",
+   "targetSeconds": 45,
+   "needsSketch": false
+  },
+  {
+   "id": "P3-W5",
+   "tier": "warm",
+   "stem": "A robot follows this rule:\nIf the number is less than 10, double it.\nOtherwise, subtract 7.\nThe robot starts with 6 and uses the rule 4 times. What number does it finish with?",
+   "figure": null,
+   "options": [
+    "3",
+    "5",
+    "10",
+    "12",
+    "20"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Step by step",
+     "steps": [
+      "6 is less than 10: double to 12.",
+      "12 is not less than 10: subtract 7 to get 5.",
+      "5 doubles to 10. 10 is NOT less than 10: subtract 7 to get 3."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Turn 1, 2, 3, 4. Number 12, 5, 10, 3."
+     ]
+    }
+   ],
+   "trap": "E (20) doubles the 10. Ten is not LESS than 10, so it takes the 'otherwise' path. C (10) stops one turn early.",
+   "targetSeconds": 55,
+   "needsSketch": false
+  },
+  {
+   "id": "P3-T1",
+   "tier": "test",
+   "stem": "I think of a number. I multiply it by 2, add 6, then divide by 4. My answer is 5. What number did I think of?",
+   "figure": null,
+   "options": [
+    "4",
+    "7",
+    "11",
+    "13",
+    "16"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Work backwards",
+     "steps": [
+      "Undo 'divide by 4': 5 x 4 = 20.",
+      "Undo 'add 6': 20 - 6 = 14.",
+      "Undo 'multiply by 2': 14 / 2 = 7."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try 7: 14, then 20, then 5. Correct."
+     ]
+    }
+   ],
+   "trap": "E (16) runs 5 forwards through the first two steps. A (4) runs 5 forwards through all three.",
+   "targetSeconds": 70,
+   "needsSketch": false
+  },
+  {
+   "id": "P3-T2",
+   "tier": "test",
+   "stem": "On Monday morning a library shelf held some books. During Monday, 8 books were borrowed and 5 were returned to the shelf. On Tuesday, half of the books on the shelf were borrowed, and 10 books were left. How many books were on the shelf on Monday morning?",
+   "figure": null,
+   "options": [
+    "10",
+    "13",
+    "17",
+    "20",
+    "23"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Work backwards",
+     "steps": [
+      "Tuesday: 10 left after half went, so there were 20.",
+      "Undo 'returned 5': 20 - 5 = 15. Undo 'borrowed 8': 15 + 8 = 23."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try 23: 23 - 8 = 15, 15 + 5 = 20, half of 20 = 10. Correct."
+     ]
+    }
+   ],
+   "trap": "C (17) undoes Monday the wrong way: it subtracts the borrowed books and adds the returned ones again. D (20) stops at Tuesday morning.",
+   "targetSeconds": 85,
+   "needsSketch": true
+  },
+  {
+   "id": "P3-T3",
+   "tier": "test",
+   "stem": "A number machine always uses the same rule.\n| In | 2 | 5 | 7 |\n| Out | 7 | 16 | 22 |\nWhat number comes out when 10 goes in?",
+   "figure": null,
+   "options": [
+    "28",
+    "30",
+    "31",
+    "32",
+    "37"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Guess, check, improve",
+     "steps": [
+      "When In goes up by 3 (2 to 5), Out goes up by 9. So the machine multiplies by 3.",
+      "2 x 3 = 6, and Out is 7, so it then adds 1. Check: 7 x 3 + 1 = 22. Yes.",
+      "10 x 3 + 1 = 31."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "From In 7 to In 10 is 3 more. Each 1 more In gives 3 more Out, so Out goes up by 9: 22 + 9 = 31."
+     ]
+    }
+   ],
+   "trap": "B (30) multiplies by 3 and forgets the 'add 1'. Test your rule on ALL the pairs in the table.",
+   "targetSeconds": 85,
+   "needsSketch": false
+  },
+  {
+   "id": "P3-T4",
+   "tier": "test",
+   "stem": "Machine A adds 4. Machine B multiplies by 5. A number goes through machine A and then machine B, and 45 comes out. What comes out if the same number goes through machine B first and then machine A?",
+   "figure": null,
+   "options": [
+    "5",
+    "25",
+    "29",
+    "45",
+    "49"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Work backwards",
+     "steps": [
+      "Undo B: 45 / 5 = 9. Undo A: 9 - 4 = 5. The number is 5.",
+      "Now B then A: 5 x 5 = 25, then 25 + 4 = 29."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "The start number must give 45 through A then B. Try 5: 9, then 45. Yes. Then B, A gives 29."
+     ]
+    }
+   ],
+   "trap": "D (45) says the order does not matter. It does. A (5) is the starting number, not what comes out.",
+   "targetSeconds": 90,
+   "needsSketch": false
+  },
+  {
+   "id": "P3-T5",
+   "tier": "test",
+   "stem": "Start with 9. Double it. Subtract 4. Halve it. Then add the number you started with. How much greater is your answer than the number you started with?",
+   "figure": null,
+   "options": [
+    "7",
+    "9",
+    "16",
+    "25",
+    "34"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Step by step",
+     "steps": [
+      "9, 18, 14, 7, then 7 + 9 = 16.",
+      "16 - 9 = 7."
+     ]
+    },
+    {
+     "name": "Read the last line first",
+     "steps": [
+      "The last step adds the starting number, so the answer is 'the number before that step' more than the start. That number is 7."
+     ]
+    }
+   ],
+   "trap": "C (16) is the answer to the steps, but the question asks how much GREATER it is than 9.",
+   "targetSeconds": 70,
+   "needsSketch": false,
+   "secondary": "S1"
+  },
+  {
+   "id": "P3-H1",
+   "tier": "hard",
+   "stem": "A number machine subtracts 3, then multiplies by 4, then adds 2. Two different numbers are put in, one at a time. The numbers 30 and 46 come out. What is the difference between the two numbers that went in?",
+   "figure": null,
+   "options": [
+    "2",
+    "4",
+    "10",
+    "14",
+    "16"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Work backwards",
+     "steps": [
+      "For 30: 30 - 2 = 28, 28 / 4 = 7, 7 + 3 = 10.",
+      "For 46: 46 - 2 = 44, 44 / 4 = 11, 11 + 3 = 14.",
+      "14 - 10 = 4."
+     ]
+    },
+    {
+     "name": "Look for the total",
+     "steps": [
+      "Adding and subtracting do not change a difference; multiplying by 4 makes it 4 times bigger.",
+      "The outputs differ by 16, so the inputs differ by 16 / 4 = 4."
+     ]
+    }
+   ],
+   "trap": "E (16) is the difference between the numbers that came OUT. C and D are the two inputs themselves.",
+   "targetSeconds": 110,
+   "needsSketch": true
+  },
+  {
+   "id": "P3-H2",
+   "tier": "hard",
+   "stem": "A pattern uses the rule: add 1 to the last number, then double. The 4th number in the pattern is 30. What is the 1st number?",
+   "figure": null,
+   "options": [
+    "2",
+    "3",
+    "6",
+    "7",
+    "14"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Work backwards",
+     "steps": [
+      "To go back one step: halve, then subtract 1.",
+      "30 goes back to 14. 14 goes back to 6. 6 goes back to 2."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try 2: (2 + 1) x 2 = 6, (6 + 1) x 2 = 14, (14 + 1) x 2 = 30. Correct."
+     ]
+    }
+   ],
+   "trap": "C (6) and E (14) stop too soon: from the 4th number back to the 1st is THREE steps back.",
+   "targetSeconds": 110,
+   "needsSketch": true,
+   "secondary": "P1"
+  },
+  {
+   "id": "P3-H3",
+   "tier": "hard",
+   "stem": "A robot follows this rule:\nIf the number is even, halve it.\nIf the number is odd, add 5.\nThe robot uses the rule twice and finishes with 8. Which of these could be the number it started with?",
+   "figure": null,
+   "options": [
+    "4",
+    "6",
+    "10",
+    "13",
+    "16"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Test the options",
+     "steps": [
+      "4 goes to 2, then 1. No.",
+      "6 goes to 3, then 3 + 5 = 8. Yes.",
+      "10 goes to 5, then 10. 13 goes to 18, then 9. 16 goes to 8, then 4. All no."
+     ]
+    },
+    {
+     "name": "Work backwards",
+     "steps": [
+      "8 could come from 16 (halved) or 3 (plus 5). 3 could come from 6 (halved). 16 could come from 32 or 11. Of 6, 32 and 11, only 6 is an option."
+     ]
+    }
+   ],
+   "trap": "E (16) reaches 8 after ONE use of the rule, but the robot uses it twice.",
+   "targetSeconds": 120,
+   "needsSketch": true,
+   "secondary": "S3"
+  },
+  {
+   "id": "P3-H4",
+   "tier": "hard",
+   "stem": "Jas went shopping. She spent half of her money on a book. Then she spent $6 on lunch. Then she spent half of the money she had left on a toy. She went home with $7. How much money did she start with?",
+   "figure": null,
+   "options": [
+    "$20",
+    "$34",
+    "$40",
+    "$52",
+    "$62"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Work backwards",
+     "steps": [
+      "Before the toy: 7 x 2 = $14.",
+      "Before lunch: 14 + 6 = $20.",
+      "Before the book: 20 x 2 = $40."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try $40: book leaves 20, lunch leaves 14, toy leaves 7. Correct."
+     ]
+    }
+   ],
+   "trap": "B ($34) doubles twice and then adds the $6, undoing the steps in the wrong order. D ($52) adds the $6 first.",
+   "targetSeconds": 110,
+   "needsSketch": true,
+   "secondary": "S2"
+  },
+  {
+   "id": "P3-S1",
+   "tier": "stretch",
+   "stem": "A number machine multiplies by a secret number, then adds another secret number. It always uses the same two secret numbers.\n| In | 1 | 2 | 3 |\n| Out | 5 | 8 | 11 |\nWhich number must go IN for 32 to come out?",
+   "figure": null,
+   "options": [
+    "10",
+    "11",
+    "12",
+    "34",
+    "96"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Guess, check, improve",
+     "steps": [
+      "Out goes up by 3 each time In goes up by 1, so the machine multiplies by 3. 1 x 3 = 3 and Out is 5, so it adds 2.",
+      "Work backwards from 32: 32 - 2 = 30, 30 / 3 = 10."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Rule: times 3, add 2. Try 10: 30 + 2 = 32. Correct."
+     ]
+    }
+   ],
+   "trap": "D (34) adds 2 instead of undoing. Find the rule first, then run it BACKWARDS.",
+   "targetSeconds": 130,
+   "needsSketch": true,
+   "secondary": "S2"
+  },
+  {
+   "id": "P3-S2",
+   "tier": "stretch",
+   "stem": "A number machine multiplies by 3, then subtracts 8. Lucy puts a number in, and the SAME number comes out. What is the number?",
+   "figure": null,
+   "options": [
+    "2",
+    "3",
+    "4",
+    "6",
+    "8"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try 4: 4 x 3 = 12, 12 - 8 = 4. The same number comes out."
+     ]
+    },
+    {
+     "name": "Bar model",
+     "steps": [
+      "Three bars of the number, take away 8, leaves one bar. So the 8 must be two bars, and one bar is 4."
+     ]
+    }
+   ],
+   "trap": "Check every option: 8 gives 16 and 6 gives 10, so they do not come back the same. Only 4 gives itself back.",
+   "targetSeconds": 110,
+   "needsSketch": false,
+   "secondary": "S3"
+  },
+  {
+   "id": "P3-S3",
+   "tier": "stretch",
+   "stem": "A tank was full of water on Sunday night. On Monday, 1/3 of the water was used. On Tuesday, 10 litres were used. On Wednesday, half of the water that was left was used. Then 15 litres remained. How much water was in the full tank?",
+   "figure": null,
+   "options": [
+    "30 litres",
+    "40 litres",
+    "45 litres",
+    "50 litres",
+    "60 litres"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Work backwards",
+     "steps": [
+      "Before Wednesday: 15 x 2 = 30 litres.",
+      "Before Tuesday: 30 + 10 = 40 litres.",
+      "40 litres is what was left after 1/3 was used, so it is 2/3 of the tank. 1/3 is 20, and the full tank is 60."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try 60: Monday leaves 40, Tuesday leaves 30, Wednesday leaves 15. Correct."
+     ]
+    }
+   ],
+   "trap": "To undo 'used 1/3', do NOT add a third of 40. The 40 is two thirds of the tank, so halve it to find one third.",
+   "targetSeconds": 140,
+   "needsSketch": true,
+   "secondary": "F3"
+  },
+  {
+   "id": "P3-B1",
+   "tier": "beyond",
+   "stem": "A number machine multiplies by a secret number, then adds another secret number. When 3 goes in, 14 comes out. When 5 goes in, 22 comes out. What comes out when 10 goes in?",
+   "figure": null,
+   "options": [
+    "34",
+    "36",
+    "40",
+    "42",
+    "44"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Look for the total",
+     "steps": [
+      "In goes up by 2 (3 to 5) and Out goes up by 8, so each 1 more In adds 4: the machine multiplies by 4.",
+      "3 x 4 = 12 and Out is 14, so it adds 2. Then 10 x 4 + 2 = 42."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "In 3, 5, 7, 9, 10. Out 14, 22, 30, 38, then half a jump more: 42."
+     ]
+    }
+   ],
+   "trap": "E (44) doubles the output for 5 because 10 is double 5. That only works if the machine just multiplies; this one also adds.",
+   "targetSeconds": 130,
+   "needsSketch": true
+  },
+  {
+   "id": "P3-B2",
+   "tier": "beyond",
+   "stem": "A number machine increases a number by 50% and then subtracts 6. The number 30 comes out. What number went in?",
+   "figure": null,
+   "options": [
+    "24",
+    "27",
+    "36",
+    "54",
+    "72"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Work backwards",
+     "steps": [
+      "Undo 'subtract 6': 36.",
+      "36 is the number plus half of itself, which is 3 halves. One half is 12, so the number is 24."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try 24: half of 24 is 12, so it grows to 36. 36 - 6 = 30. Correct."
+     ]
+    }
+   ],
+   "trap": "C (36) stops after one step back. To undo 'add 50%' you do NOT take 50% off 36 (that gives 18).",
+   "targetSeconds": 120,
+   "needsSketch": false,
+   "secondary": "S2"
+  }
+ ]
+}

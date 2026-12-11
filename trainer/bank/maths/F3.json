@@ -1,0 +1,786 @@
+{
+ "section": "maths",
+ "skill": "F3",
+ "name": "Fraction word problems",
+ "kidName": "Fraction stories",
+ "lesson": {
+  "idea": "To find a fraction of an amount, divide by the bottom number to get one part, then multiply by the top number. Draw a bar and cut it into equal parts so you can see what is taken and what is left. Watch for the words 'of what is left': the whole has changed.",
+  "example": {
+   "stem": "Mia had 24 stickers. She gave 1/3 of them to Sam. Then she gave 1/2 of the stickers she had left to Jo. How many stickers does Mia have now?",
+   "figure": null,
+   "methods": [
+    {
+     "name": "Step by step",
+     "steps": [
+      "1/3 of 24 is 8. She has 24 - 8 = 16 left.",
+      "1/2 of 16 is 8. She has 16 - 8 = 8 left."
+     ]
+    },
+    {
+     "name": "Bar model",
+     "steps": [
+      "Draw a bar for 24 cut into 3 parts of 8. Cross out one part for Sam.",
+      "Two parts are left. Cross out half of them (one part) for Jo. One part is left: 8."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "If the options were 4, 6, 8, 12 and 16: Mia must have less than 16 (what she had after Sam), and half of 16 is 8."
+     ]
+    }
+   ],
+   "answer": "8 stickers"
+  },
+  "watchOut": "'Half of what was left' is NOT half of what she started with. After each step, write down the new amount before you take the next fraction.",
+  "practice": [
+   "F3-L1",
+   "F3-L2",
+   "F3-L3"
+  ]
+ },
+ "items": [
+  {
+   "id": "F3-L1",
+   "tier": "lesson",
+   "stem": "There are 20 children in a swimming class. 3/4 of them can swim a full lap. How many children can swim a full lap?",
+   "figure": null,
+   "options": [
+    "5",
+    "12",
+    "15",
+    "16",
+    "17"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "One quarter of 20 is 20 / 4 = 5.",
+      "Three quarters: 3 x 5 = 15."
+     ]
+    },
+    {
+     "name": "Bar model",
+     "steps": [
+      "Draw a bar for 20 and cut it into 4 equal parts of 5. Shade 3 parts: 15."
+     ]
+    }
+   ],
+   "trap": "A (5) is only one quarter. E (17) takes 3 away from 20.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "F3-L2",
+   "tier": "lesson",
+   "stem": "Ruby has $36. She spends 1/4 of it on a book. How much money does she have left?",
+   "figure": null,
+   "options": [
+    "$4",
+    "$9",
+    "$18",
+    "$24",
+    "$27"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Bar model",
+     "steps": [
+      "Cut a bar for $36 into 4 parts of $9. One part is spent, 3 parts are left: 3 x 9 = $27."
+     ]
+    },
+    {
+     "name": "Step by step",
+     "steps": [
+      "1/4 of 36 is 9. 36 - 9 = $27."
+     ]
+    }
+   ],
+   "trap": "B ($9) is what she SPENT. Read the last line: it asks what is left.",
+   "targetSeconds": 45,
+   "needsSketch": false
+  },
+  {
+   "id": "F3-L3",
+   "tier": "lesson",
+   "stem": "1/5 of the children in a class walk to school. That is 6 children. How many children are in the class?",
+   "figure": null,
+   "options": [
+    "3",
+    "5",
+    "11",
+    "24",
+    "30"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "One fifth is 6. The whole class is five fifths: 5 x 6 = 30."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try 30: 30 / 5 = 6. Correct."
+     ]
+    }
+   ],
+   "trap": "C (11) adds 5 and 6. D (24) is the children who do NOT walk.",
+   "targetSeconds": 45,
+   "needsSketch": false
+  },
+  {
+   "id": "F3-W1",
+   "tier": "warm",
+   "stem": "A bag holds 18 lollies. 1/3 of them are red and the rest are green. How many are green?",
+   "figure": null,
+   "options": [
+    "2",
+    "3",
+    "6",
+    "9",
+    "12"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Bar model",
+     "steps": [
+      "Cut a bar for 18 into 3 parts of 6. One part is red, two parts are green: 12."
+     ]
+    },
+    {
+     "name": "Step by step",
+     "steps": [
+      "Red: 18 / 3 = 6. Green: 18 - 6 = 12."
+     ]
+    }
+   ],
+   "trap": "C (6) is the red ones. Read the last line.",
+   "targetSeconds": 35,
+   "needsSketch": false
+  },
+  {
+   "id": "F3-W2",
+   "tier": "warm",
+   "stem": "28 children played at lunch. Half of them wore boots. A quarter of them wore joggers. The rest had bare feet. How many had bare feet?",
+   "figure": null,
+   "options": [
+    "4",
+    "7",
+    "14",
+    "21",
+    "24"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Bar model",
+     "steps": [
+      "Cut a bar into 4 quarters of 7. Boots take 2 quarters, joggers 1 quarter. One quarter is left: 7."
+     ]
+    },
+    {
+     "name": "Step by step",
+     "steps": [
+      "Boots: 14. Joggers: 7. 28 - 14 - 7 = 7."
+     ]
+    }
+   ],
+   "trap": "D (21) is the children wearing shoes. C (14) takes off only the boots.",
+   "targetSeconds": 45,
+   "needsSketch": false
+  },
+  {
+   "id": "F3-W3",
+   "tier": "warm",
+   "stem": "A bike track is 15 km long. Omar has ridden 2/3 of it. How far has he ridden?",
+   "figure": null,
+   "options": [
+    "5 km",
+    "8 km",
+    "10 km",
+    "12 km",
+    "13 km"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "One third of 15 is 5 km. Two thirds: 10 km."
+     ]
+    },
+    {
+     "name": "Bar model",
+     "steps": [
+      "Bar of 15 in 3 parts of 5. Shade 2 parts: 10."
+     ]
+    }
+   ],
+   "trap": "A (5 km) is one third, or how far he still has to go. E (13) takes 2 from 15.",
+   "targetSeconds": 35,
+   "needsSketch": false
+  },
+  {
+   "id": "F3-W4",
+   "tier": "warm",
+   "stem": "Eli read 3/10 of his book on Monday and 4/10 of it on Tuesday. What fraction of the book does he still have to read?",
+   "figure": null,
+   "options": [
+    "1/10",
+    "3/10",
+    "4/10",
+    "7/10",
+    "9/10"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Bar model",
+     "steps": [
+      "Draw a bar with 10 parts. Shade 3, then 4 more: 7 shaded. 3 parts are left: 3/10."
+     ]
+    },
+    {
+     "name": "Step by step",
+     "steps": [
+      "3 tenths + 4 tenths = 7 tenths read. The whole book is 10 tenths. 10 - 7 = 3 tenths."
+     ]
+    }
+   ],
+   "trap": "D (7/10) is what he HAS read.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "F3-W5",
+   "tier": "warm",
+   "stem": "A quarter of a number is 9. What is the number?",
+   "figure": null,
+   "options": [
+    "5",
+    "13",
+    "27",
+    "32",
+    "36"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "One quarter is 9, so four quarters are 4 x 9 = 36."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "36 / 4 = 9. Correct."
+     ]
+    }
+   ],
+   "trap": "B (13) adds 4. C (27) is three quarters of the number.",
+   "targetSeconds": 30,
+   "needsSketch": false
+  },
+  {
+   "id": "F3-T1",
+   "tier": "test",
+   "stem": "A baker made 40 cupcakes. She sold 1/4 of them in the morning. In the afternoon she sold 1/2 of the cupcakes that were left. How many cupcakes were still not sold?",
+   "figure": null,
+   "options": [
+    "5",
+    "10",
+    "15",
+    "20",
+    "30"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Step by step",
+     "steps": [
+      "Morning: 1/4 of 40 = 10 sold, 30 left.",
+      "Afternoon: 1/2 of 30 = 15 sold, 15 left."
+     ]
+    },
+    {
+     "name": "Bar model",
+     "steps": [
+      "Cut a bar for 40 into 4 parts of 10. Cross out 1 part. Of the 3 parts left (30), cross out half. 15 remain."
+     ]
+    }
+   ],
+   "trap": "B (10) takes half of the ORIGINAL 40 in the afternoon. It says half of the ones that were LEFT.",
+   "targetSeconds": 70,
+   "needsSketch": false
+  },
+  {
+   "id": "F3-T2",
+   "tier": "test",
+   "stem": "A pie is cut into 6 equal slices. Dad eats 1/3 of the pie. Ella eats 1/6 of the pie. How many slices are left?",
+   "figure": null,
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Equivalent fractions",
+     "steps": [
+      "1/3 of 6 slices is 2 slices. 1/6 is 1 slice.",
+      "6 - 2 - 1 = 3 slices."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw the pie in 6 slices. Cross out 2 for Dad and 1 for Ella. 3 are left."
+     ]
+    }
+   ],
+   "trap": "D (4) treats 1/3 as one slice. One third of the pie is TWO of the six slices.",
+   "targetSeconds": 60,
+   "needsSketch": false
+  },
+  {
+   "id": "F3-T3",
+   "tier": "test",
+   "stem": "Li spent 2/5 of her money at the fete. She had $18 left. How much money did she start with?",
+   "figure": null,
+   "options": [
+    "$24",
+    "$27",
+    "$30",
+    "$36",
+    "$45"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Bar model",
+     "steps": [
+      "Draw a bar in 5 parts. 2 parts are spent, so 3 parts are left and they equal $18.",
+      "One part is $6. All 5 parts: $30."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try $30: 2/5 of 30 is 12. 30 - 12 = 18. Correct."
+     ]
+    }
+   ],
+   "trap": "E ($45) says the $18 is the 2/5. The $18 is what is LEFT, which is 3/5.",
+   "targetSeconds": 80,
+   "needsSketch": true,
+   "secondary": "S2"
+  },
+  {
+   "id": "F3-T4",
+   "tier": "test",
+   "stem": "The Sharks won 3/4 of their 12 games. The Rays won 2/3 of their 15 games. How many more games did the Rays win than the Sharks?",
+   "figure": null,
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "Sharks: 12 / 4 = 3, times 3 = 9 wins.",
+      "Rays: 15 / 3 = 5, times 2 = 10 wins. 10 - 9 = 1."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Team, games, fraction, wins: Sharks 12, 3/4, 9. Rays 15, 2/3, 10. Difference 1."
+     ]
+    }
+   ],
+   "trap": "C (3) compares the numbers of games (15 and 12), not wins. Do not decide from the fractions alone: 3/4 is the bigger fraction but it is of fewer games.",
+   "targetSeconds": 80,
+   "needsSketch": false
+  },
+  {
+   "id": "F3-T5",
+   "tier": "test",
+   "stem": "A jar holds 30 marbles. 2/5 of them are blue. 1/2 of them are red. The rest are yellow. How many are yellow?",
+   "figure": null,
+   "options": [
+    "3",
+    "5",
+    "6",
+    "9",
+    "27"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Step by step",
+     "steps": [
+      "Blue: 30 / 5 = 6, times 2 = 12. Red: 15.",
+      "Yellow: 30 - 12 - 15 = 3."
+     ]
+    },
+    {
+     "name": "Equivalent fractions",
+     "steps": [
+      "In tenths: 2/5 = 4/10 and 1/2 = 5/10. That is 9/10, so 1/10 is yellow: 30 / 10 = 3."
+     ]
+    }
+   ],
+   "trap": "E (27) is the blue and red together. D (9) uses 6 blue (one fifth) instead of 12.",
+   "targetSeconds": 75,
+   "needsSketch": false
+  },
+  {
+   "id": "F3-T6",
+   "tier": "test",
+   "stem": "There are 24 children at a camp. 1/2 of them play soccer. 1/3 of them play netball. The rest go swimming. Each child does one activity.\n1. 12 children play soccer.\n2. More children play netball than go swimming.\n3. 1/4 of the children go swimming.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "1 only",
+    "1 and 2 only",
+    "1 and 3 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "Soccer: 12. Netball: 24 / 3 = 8. Swimming: 24 - 12 - 8 = 4.",
+      "1 true. 2: 8 is more than 4, true. 3: a quarter of 24 is 6, not 4, false.",
+      "1 and 2 only."
+     ]
+    },
+    {
+     "name": "Bar model",
+     "steps": [
+      "Cut a bar into 6 parts of 4. Soccer 3 parts, netball 2 parts, swimming 1 part. Swimming is 1/6."
+     ]
+    }
+   ],
+   "trap": "Statement 3 guesses 'a half, a third, so a quarter is next'. Work out the actual number.",
+   "targetSeconds": 90,
+   "needsSketch": false,
+   "secondary": "S5"
+  },
+  {
+   "id": "F3-H1",
+   "tier": "hard",
+   "stem": "A water tank is 1/2 full. Then 10 litres of water are added and the tank is 3/4 full. How many litres does the tank hold when it is completely full?",
+   "figure": null,
+   "options": [
+    "20",
+    "30",
+    "40",
+    "50",
+    "80"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Bar model",
+     "steps": [
+      "Draw the tank as a bar in 4 quarters. Going from 2 quarters to 3 quarters is one quarter, and that is 10 litres.",
+      "4 quarters: 40 litres."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try 40: half is 20, add 10 makes 30, and 30 is 3/4 of 40. Correct."
+     ]
+    }
+   ],
+   "trap": "A (20) says 10 litres is half the tank. The 10 litres only filled the gap between 1/2 and 3/4.",
+   "targetSeconds": 100,
+   "needsSketch": true
+  },
+  {
+   "id": "F3-H2",
+   "tier": "hard",
+   "stem": "Noah had some footy cards. He gave 1/2 of them to his sister. Then he gave 1/3 of the cards he had left to his cousin. Now he has 10 cards. How many cards did he start with?",
+   "figure": null,
+   "options": [
+    "30",
+    "40",
+    "45",
+    "60",
+    "90"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Work backwards",
+     "steps": [
+      "After giving 1/3 of what was left, he kept 2/3 of it. If 2/3 is 10, then 1/3 is 5 and the pile was 15.",
+      "15 was half of the start, so he started with 30."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try 30: half is 15. A third of 15 is 5. 15 - 5 = 10. Correct."
+     ]
+    },
+    {
+     "name": "Bar model",
+     "steps": [
+      "Cut the start bar in half. Cut the kept half into 3. Two of those small parts are 10, so each is 5; the whole bar is 6 small parts: 30."
+     ]
+    }
+   ],
+   "trap": "D (60) multiplies 10 by 2 and by 3. But he KEPT 2/3 the second time, not 1/3.",
+   "targetSeconds": 110,
+   "needsSketch": true,
+   "secondary": "S2"
+  },
+  {
+   "id": "F3-H3",
+   "tier": "hard",
+   "stem": "A pizza is cut into 12 equal slices. Ava eats 1/4 of the pizza. Ben eats 1/3 of what is left. Then Cal eats 1/2 of what is left after that. How many slices remain?",
+   "figure": null,
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "6"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Step by step",
+     "steps": [
+      "Ava: 1/4 of 12 = 3, leaving 9.",
+      "Ben: 1/3 of 9 = 3, leaving 6.",
+      "Cal: 1/2 of 6 = 3, leaving 3."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Before, eaten, after: 12, 3, 9. Then 9, 3, 6. Then 6, 3, 3."
+     ]
+    }
+   ],
+   "trap": "Taking every fraction of the full 12 (3, then 4, then 6) eats more pizza than there is. Each new fraction is of what is LEFT.",
+   "targetSeconds": 100,
+   "needsSketch": false
+  },
+  {
+   "id": "F3-H4",
+   "tier": "hard",
+   "stem": "A rope is cut into two pieces. The long piece is 2/3 of the rope. The long piece is 5 m longer than the short piece. How long was the whole rope?",
+   "figure": null,
+   "options": [
+    "8 m",
+    "10 m",
+    "15 m",
+    "20 m",
+    "30 m"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Bar model",
+     "steps": [
+      "Draw the rope in 3 equal parts. The long piece is 2 parts, the short piece is 1 part.",
+      "The difference is 1 part, so 1 part is 5 m. The rope is 3 parts: 15 m."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try 15: long piece 10, short piece 5, difference 5. Correct."
+     ]
+    }
+   ],
+   "trap": "B (10 m) is the long piece, not the whole rope.",
+   "targetSeconds": 100,
+   "needsSketch": true
+  },
+  {
+   "id": "F3-S1",
+   "tier": "stretch",
+   "stem": "Sam had a bag of grapes. In the morning he ate 1/3 of them. At lunch he ate 6 more. Then he noticed that exactly half of the grapes he started with were left. How many grapes did he start with?",
+   "figure": null,
+   "options": [
+    "12",
+    "18",
+    "24",
+    "30",
+    "36"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Bar model",
+     "steps": [
+      "Cut the bar into 6 equal parts. The morning takes 2 parts (1/3). Half left means 3 parts are left.",
+      "So lunch took 1 part, and that is 6 grapes. Whole bar: 6 x 6 = 36."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try 36: a third is 12, leaving 24. Eat 6: 18 left. Half of 36 is 18. Correct."
+     ]
+    }
+   ],
+   "trap": "B (18) is the number LEFT. Check your answer against every sentence in the story.",
+   "targetSeconds": 130,
+   "needsSketch": true,
+   "secondary": "S3"
+  },
+  {
+   "id": "F3-S2",
+   "tier": "stretch",
+   "stem": "Class 4A has 24 students and 3/4 of them are going on the excursion. Class 4B has 30 students and 2/3 of them are going. Each minibus has 12 seats for students. What is the smallest number of minibuses needed?",
+   "figure": null,
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Step by step",
+     "steps": [
+      "4A: 24 / 4 x 3 = 18. 4B: 30 / 3 x 2 = 20. Total 38 students.",
+      "3 buses seat 36, which is not enough. 4 buses are needed."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Class, students, going: 4A 24, 18. 4B 30, 20. Total going 38. Buses: 12, 24, 36, 48: the fourth bus is needed."
+     ]
+    }
+   ],
+   "trap": "B (3) rounds down: 2 students would be left behind. D (5) uses all 54 students instead of only those going.",
+   "targetSeconds": 120,
+   "needsSketch": false,
+   "secondary": "C2"
+  },
+  {
+   "id": "F3-S3",
+   "tier": "stretch",
+   "stem": "A water bottle is 3/4 full. Ivy drinks 1/3 of the water that is in the bottle. What fraction of the bottle is full now?",
+   "figure": null,
+   "options": [
+    "1/6",
+    "1/4",
+    "1/3",
+    "5/12",
+    "1/2"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Bar model",
+     "steps": [
+      "Draw the bottle in 4 quarters with 3 shaded. She drinks 1/3 of the shaded part, which is 1 of the 3 quarters.",
+      "2 quarters are left: 1/2."
+     ]
+    },
+    {
+     "name": "Simpler case, then scale",
+     "steps": [
+      "Pretend the bottle holds 12 cups. It has 9 cups in it. She drinks 1/3 of 9 = 3 cups. 6 cups left out of 12 is 1/2."
+     ]
+    }
+   ],
+   "trap": "D (5/12) takes 1/3 of the WHOLE bottle away from 3/4. She drank a third of the water that was there.",
+   "targetSeconds": 120,
+   "needsSketch": true
+  },
+  {
+   "id": "F3-B1",
+   "tier": "beyond",
+   "stem": "A jumper costs $40. In a sale it is 25% off. What is the sale price?",
+   "figure": null,
+   "options": [
+    "$5",
+    "$10",
+    "$15",
+    "$25",
+    "$30"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Equivalent fractions",
+     "steps": [
+      "25% is the same as 1/4. A quarter of $40 is $10 off.",
+      "$40 - $10 = $30."
+     ]
+    },
+    {
+     "name": "Bar model",
+     "steps": [
+      "Cut $40 into 4 parts of $10. One part comes off, 3 parts are paid: $30."
+     ]
+    }
+   ],
+   "trap": "B ($10) is the amount taken OFF, not the price. C ($15) takes off $25 instead of 25%.",
+   "targetSeconds": 60,
+   "needsSketch": false
+  },
+  {
+   "id": "F3-B2",
+   "tier": "beyond",
+   "stem": "Prize money of $120 is shared by three friends. Ana gets 1/2 of it, Bo gets 1/3 of it and Cy gets the rest. How much more does Ana get than Cy?",
+   "figure": null,
+   "options": [
+    "$20",
+    "$30",
+    "$40",
+    "$50",
+    "$60"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Step by step",
+     "steps": [
+      "Ana: $60. Bo: $40. Cy: 120 - 60 - 40 = $20.",
+      "Ana - Cy = $40."
+     ]
+    },
+    {
+     "name": "Bar model",
+     "steps": [
+      "Cut $120 into 6 parts of $20. Ana 3 parts, Bo 2 parts, Cy 1 part. Ana has 2 parts more than Cy: $40."
+     ]
+    }
+   ],
+   "trap": "A ($20) is Cy's share. E ($60) is Ana's share. The question asks for the difference.",
+   "targetSeconds": 100,
+   "needsSketch": false
+  }
+ ]
+}

@@ -1,0 +1,459 @@
+{
+ "section": "reading",
+ "strand": "V",
+ "name": "Vocabulary in use (word-choice cloze)",
+ "kidName": "The right word",
+ "skills": [
+  "V2",
+  "V3",
+  "V4"
+ ],
+ "method": [
+  "Read the whole text once, ignoring the gaps, to get the gist.",
+  "For each gap, read the words on both sides. Check what comes straight after the gap.",
+  "Knock out options that do not fit the grammar (V4).",
+  "Say each remaining option in the phrase and listen for a known word partner (V2).",
+  "If more than one still fits, find the clue that shows the strength or feeling needed (V3)."
+ ],
+ "lessons": [
+  {
+   "skill": "V2",
+   "name": "Collocations and fixed phrases",
+   "kidName": "Word partners",
+   "lesson": {
+    "idea": "Some words are partners. We say 'make a mistake' and 'do your homework', never the other way round. There is no rule to work out, so clever thinking will not help here. You learn partners by reading a lot, and in the test you check by saying the whole phrase in your head.",
+    "example": {
+     "stem": "Choose the word that fits the gap.\n\nMia ____ a deep breath and walked onto the stage.",
+     "figure": null,
+     "options": [
+      "made",
+      "did",
+      "took",
+      "put"
+     ],
+     "methods": [
+      {
+       "name": "Say it and listen",
+       "steps": [
+        "Say each option with the words after the gap: 'made a deep breath', 'did a deep breath', 'took a deep breath', 'put a deep breath'.",
+        "Only 'took a deep breath' sounds like something you have heard or read before."
+       ]
+      },
+      {
+       "name": "Send the others home",
+       "steps": [
+        "Give each wrong word its real partner: you MAKE a mistake, you DO a favour, you PUT your hand up.",
+        "None of them is the partner of 'a breath', so they can all go.",
+        "'Take a breath' is the pair that is left."
+       ]
+      },
+      {
+       "name": "Find the partner word first",
+       "steps": [
+        "Ask: which word next to the gap is waiting for a partner? Here it is 'breath'.",
+        "Now ask what people do with a breath: they take one, hold one or catch one. Only 'took' is on the list."
+       ]
+      }
+     ],
+     "answer": "took"
+    },
+    "watchOut": "Do not choose a word just because its meaning is close. 'Did a mistake' means the same as 'made a mistake', but nobody says it.",
+    "practice": [
+     "V2-L1",
+     "V2-L2",
+     "V2-L3"
+    ]
+   }
+  },
+  {
+   "skill": "V3",
+   "name": "Near-synonym choice",
+   "kidName": "Shades of meaning",
+   "lesson": {
+    "idea": "Some words mean almost the same thing but differ in strength or feeling, like warm, hot and boiling. The sentence always holds a clue that tells you which shade is needed. Find the clue first, then choose the word whose strength and feeling match it.",
+    "example": {
+     "stem": "Choose the word that fits the gap.\n\nAfter six hours of walking, the exhausted hikers ____ up the final hill.",
+     "figure": null,
+     "options": [
+      "strolled",
+      "skipped",
+      "marched",
+      "trudged"
+     ],
+     "methods": [
+      {
+       "name": "Hunt for the clue",
+       "steps": [
+        "Underline the words that tell you how the walkers feel: 'six hours' and 'exhausted'.",
+        "So the walking must be slow, heavy and tired.",
+        "'Trudged' means walked slowly with heavy steps. It matches."
+       ]
+      },
+      {
+       "name": "Build a ladder",
+       "steps": [
+        "Put the four words in order from lightest to heaviest: skipped (bouncy and happy), strolled (slow but relaxed), marched (quick and firm), trudged (slow and worn out).",
+        "Exhausted people belong on the bottom rung: trudged."
+       ]
+      },
+      {
+       "name": "Picture it",
+       "steps": [
+        "Imagine tired hikers on a steep hill. Are they skipping? Strolling as if in a park? Marching like soldiers?",
+        "No. They are dragging their boots. That picture is 'trudged'."
+       ]
+      }
+     ],
+     "answer": "trudged"
+    },
+    "watchOut": "All four options usually fit the grammar. If you stop at the first one that 'works', you will often choose a word that is too weak, too strong or the wrong mood.",
+    "practice": [
+     "V3-L1",
+     "V3-L2",
+     "V3-L3"
+    ]
+   }
+  },
+  {
+   "skill": "V4",
+   "name": "Word plus grammar pattern",
+   "kidName": "Does it click in?",
+   "lesson": {
+    "idea": "Every word has its own shape, like a jigsaw piece. Some verbs must be followed by a certain small word: 'rely on', 'stare at', 'succeed in'. Some need a person or thing straight after them, and some cannot have one. Look at the words just after the gap: only one option will click into place, even if you are not sure what every option means.",
+    "example": {
+     "stem": "Choose the word that fits the gap.\n\nBen ____ on finishing the jigsaw without any help.",
+     "figure": null,
+     "options": [
+      "demanded",
+      "insisted",
+      "wanted",
+      "refused"
+     ],
+     "methods": [
+      {
+       "name": "Look to the right",
+       "steps": [
+        "The word straight after the gap is 'on'.",
+        "Ask which option can be followed by 'on'. We say 'insist on doing something'.",
+        "'Demanded on', 'wanted on' and 'refused on' are not English."
+       ]
+      },
+      {
+       "name": "Give each word its own sentence",
+       "steps": [
+        "Write the pattern each word really uses: demanded TO finish, wanted TO finish, refused TO finish, insisted ON finishing.",
+        "The sentence has 'on finishing', so only 'insisted' matches the pattern."
+       ]
+      }
+     ],
+     "answer": "insisted"
+    },
+    "watchOut": "Do not choose by meaning alone. 'Demanded' means nearly the same as 'insisted', but it cannot be followed by 'on'.",
+    "practice": [
+     "V4-L1",
+     "V4-L2",
+     "V4-L3"
+    ]
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": "V2-L1",
+   "tier": "lesson",
+   "skill": "V2",
+   "stem": "It rained all day, so we decided to ____ the most of it and built a huge cubby in the lounge room.",
+   "figure": null,
+   "options": [
+    "do",
+    "take",
+    "make",
+    "have"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Say it and listen",
+     "steps": [
+      "Try each word in the phrase '____ the most of it'.",
+      "'Make the most of it' is a set phrase. It means to enjoy something as much as you can, even if it is not perfect."
+     ]
+    },
+    {
+     "name": "Check the meaning in the story",
+     "steps": [
+      "The day was spoiled by rain, but the family still had fun.",
+      "That is exactly what 'make the most of' means, so the phrase fits the story as well as the sound."
+     ]
+    }
+   ],
+   "trap": "'Take' is tempting because we say 'take your time' and 'take a chance', but the partner of 'the most of' is 'make'.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "V2-L2",
+   "tier": "lesson",
+   "skill": "V2",
+   "stem": "When the fire alarm rang, our teacher told everyone to ____ calm and walk to the oval.",
+   "figure": null,
+   "options": [
+    "keep",
+    "hold",
+    "make",
+    "do"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Say it and listen",
+     "steps": [
+      "'Keep calm' is the phrase you see on posters and hear from teachers.",
+      "'Hold calm', 'make calm' and 'do calm' are never said."
+     ]
+    },
+    {
+     "name": "Send the others home",
+     "steps": [
+      "Give the wrong words their real partners: HOLD still, MAKE a noise, DO your best.",
+      "The partner of 'calm' is 'keep' (or 'stay', which is not offered)."
+     ]
+    }
+   ],
+   "trap": "'Hold' is tempting because 'hold still' means something similar, but 'hold' goes with 'still', not with 'calm'.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "V2-L3",
+   "tier": "lesson",
+   "skill": "V2",
+   "stem": "We lost our first two games, but our captain told us not to ____ heart.",
+   "figure": null,
+   "options": [
+    "drop",
+    "miss",
+    "break",
+    "lose"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Say it and listen",
+     "steps": [
+      "'Lose heart' is a set phrase. It means to stop believing you can succeed.",
+      "The captain is telling the team not to give up hope."
+     ]
+    },
+    {
+     "name": "Test the others",
+     "steps": [
+      "'Drop heart' and 'miss heart' are not phrases at all.",
+      "You can break someone's heart, but that needs a word such as 'my' or 'her' in front of 'heart', and it is about sadness, not giving up."
+     ]
+    }
+   ],
+   "trap": "'Break' is tempting because 'break my heart' is a real phrase, but there is no 'my' here and the meaning is wrong.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "V3-L1",
+   "tier": "lesson",
+   "skill": "V3",
+   "stem": "The baby was asleep at last, so Dad ____ 'Goodnight' and tiptoed out of the room.",
+   "figure": null,
+   "options": [
+    "muttered",
+    "whispered",
+    "shouted",
+    "announced"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Hunt for the clue",
+     "steps": [
+      "The clues are 'asleep at last' and 'tiptoed'. Dad wants to be as quiet as possible, and he is being gentle.",
+      "'Whispered' is quiet and gentle."
+     ]
+    },
+    {
+     "name": "Build a ladder",
+     "steps": [
+      "From quietest to loudest: whispered, muttered, announced, shouted.",
+      "The two loud ones would wake the baby. 'Muttered' is quiet, but it means speaking in a low, grumbling way, which is the wrong feeling for 'Goodnight'."
+     ]
+    }
+   ],
+   "trap": "'Muttered' is quiet too, but people mutter when they are annoyed. Check the feeling as well as the volume.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "V3-L2",
+   "tier": "lesson",
+   "skill": "V3",
+   "stem": "Zoe was not just pleased when her lost dog was found. She was ____.",
+   "figure": null,
+   "options": [
+    "glad",
+    "satisfied",
+    "delighted",
+    "content"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Hunt for the clue",
+     "steps": [
+      "'Not just pleased' tells you the missing word must be STRONGER than pleased.",
+      "'Delighted' means extremely pleased."
+     ]
+    },
+    {
+     "name": "Build a ladder",
+     "steps": [
+      "From weakest to strongest: content, satisfied, glad, pleased, delighted.",
+      "Only 'delighted' sits above 'pleased' on the ladder."
+     ]
+    }
+   ],
+   "trap": "'Glad' feels right for the story, but it is no stronger than 'pleased', so 'not just pleased ... glad' makes no sense.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "V3-L3",
+   "tier": "lesson",
+   "skill": "V3",
+   "stem": "I only ____ at the clock, but one quick look was enough to see that we were late.",
+   "figure": null,
+   "options": [
+    "glanced",
+    "stared",
+    "gazed",
+    "peered"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Hunt for the clue",
+     "steps": [
+      "The clues are 'only' and 'one quick look'.",
+      "'Glanced' means looked quickly."
+     ]
+    },
+    {
+     "name": "Sort the looking words",
+     "steps": [
+      "Stared: looked hard for a long time. Gazed: looked for a long time, often dreamily. Peered: looked carefully because something was hard to see. Glanced: looked for a moment.",
+      "Only 'glanced' is quick."
+     ]
+    }
+   ],
+   "trap": "All four words can be followed by 'at', so grammar will not help. The length of the look decides it.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "V4-L1",
+   "tier": "lesson",
+   "skill": "V4",
+   "stem": "The coach ____ us that training would start at seven o'clock sharp.",
+   "figure": null,
+   "options": [
+    "said",
+    "explained",
+    "spoke",
+    "told"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Look to the right",
+     "steps": [
+      "Straight after the gap is 'us', a person word, with no 'to' in front of it.",
+      "'Told' is followed directly by the person: told us, told him, told the team."
+     ]
+    },
+    {
+     "name": "Give each word its own sentence",
+     "steps": [
+      "said TO us that..., explained TO us that..., spoke TO us about...",
+      "All three wrong words need 'to' before 'us'. Only 'told us' works as it stands."
+     ]
+    }
+   ],
+   "trap": "'Said' has the right meaning, but you say something TO someone. You cannot 'say us'.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "V4-L2",
+   "tier": "lesson",
+   "skill": "V4",
+   "stem": "Nobody ____ to the knock at the door, so the postie left a card in the letterbox.",
+   "figure": null,
+   "options": [
+    "answered",
+    "replied",
+    "heard",
+    "opened"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Look to the right",
+     "steps": [
+      "The word after the gap is 'to'.",
+      "'Replied to' is correct: you reply TO a question, a letter or a knock."
+     ]
+    },
+    {
+     "name": "Give each word its own sentence",
+     "steps": [
+      "answered the knock, heard the knock, opened the door: these three take the thing straight after them, with no 'to'.",
+      "replied TO the knock: this is the only one that needs 'to'."
+     ]
+    }
+   ],
+   "trap": "'Answered' means the same as 'replied', but you answer a knock, you do not 'answer to' it.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "V4-L3",
+   "tier": "lesson",
+   "skill": "V4",
+   "stem": "After heavy rain, Grandma would not ____ us play near the creek.",
+   "figure": null,
+   "options": [
+    "let",
+    "allow",
+    "permit",
+    "want"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Look to the right",
+     "steps": [
+      "After the gap comes 'us play', with no 'to' before 'play'.",
+      "'Let' is followed by a person and then a plain verb: let us play, let him go."
+     ]
+    },
+    {
+     "name": "Give each word its own sentence",
+     "steps": [
+      "allow us TO play, permit us TO play, want us TO play.",
+      "All three need 'to'. Only 'let us play' matches the sentence."
+     ]
+    }
+   ],
+   "trap": "'Allow' and 'let' mean the same, so meaning cannot separate them. The missing 'to' decides it.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  }
+ ]
+}

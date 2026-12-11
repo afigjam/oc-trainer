@@ -1,0 +1,786 @@
+{
+ "section": "maths",
+ "skill": "R1",
+ "name": "Scaling and the unitary method",
+ "kidName": "Find one, then many",
+ "lesson": {
+  "idea": "When things come at a steady rate (same price each, same pace, same recipe), both amounts grow together by multiplying. If you know the amount for several, find the amount for ONE, then multiply to get as many as you need. Sometimes you can skip that and just double, halve, or take 3 lots.",
+  "example": {
+   "stem": "4 muffins need 200 g of flour. How much flour do 6 muffins need?",
+   "figure": null,
+   "methods": [
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "One muffin needs 200 / 4 = 50 g.",
+      "Six muffins need 6 x 50 = 300 g."
+     ]
+    },
+    {
+     "name": "Double and halve",
+     "steps": [
+      "4 muffins need 200 g, so 2 muffins need 100 g.",
+      "6 muffins = 4 muffins + 2 muffins: 200 + 100 = 300 g."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Muffins 4, 2, 6. Flour 200 g, 100 g, 300 g."
+     ]
+    }
+   ],
+   "answer": "300 g"
+  },
+  "watchOut": "Do not ADD the same number to both amounts ('2 more muffins, so 2 more grams'). Scaling multiplies.",
+  "practice": [
+   "R1-L1",
+   "R1-L2",
+   "R1-L3"
+  ]
+ },
+ "items": [
+  {
+   "id": "R1-L1",
+   "tier": "lesson",
+   "stem": "2 movie tickets cost $14. All tickets cost the same. How much do 5 tickets cost?",
+   "figure": null,
+   "options": [
+    "$17",
+    "$21",
+    "$28",
+    "$35",
+    "$70"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "One ticket: 14 / 2 = $7.",
+      "Five tickets: 5 x 7 = $35."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Tickets 2, 4, 1, 5. Cost $14, $28, $7, and 28 + 7 = $35."
+     ]
+    }
+   ],
+   "trap": "A ($17) adds $3 for 3 more tickets. E ($70) multiplies $14 by 5, as if $14 were the price of one.",
+   "targetSeconds": 45,
+   "needsSketch": false
+  },
+  {
+   "id": "R1-L2",
+   "tier": "lesson",
+   "stem": "A recipe for 4 people uses 6 eggs. How many eggs are needed for 8 people?",
+   "figure": null,
+   "options": [
+    "8",
+    "10",
+    "12",
+    "14",
+    "24"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Double and halve",
+     "steps": [
+      "8 people is double 4 people, so double the eggs: 12."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "People 4, 8. Eggs 6, 12. Both rows double."
+     ]
+    }
+   ],
+   "trap": "B (10) adds 4 eggs because there are 4 more people. Scaling multiplies; it does not add.",
+   "targetSeconds": 35,
+   "needsSketch": false
+  },
+  {
+   "id": "R1-L3",
+   "tier": "lesson",
+   "stem": "A tap fills 3 buckets in 6 minutes. It runs at a steady rate. How long does it take to fill 10 buckets?",
+   "figure": null,
+   "options": [
+    "9 minutes",
+    "13 minutes",
+    "16 minutes",
+    "18 minutes",
+    "20 minutes"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "One bucket takes 6 / 3 = 2 minutes.",
+      "Ten buckets: 20 minutes."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Buckets 3, 9, 1, 10. Minutes 6, 18, 2, and 18 + 2 = 20."
+     ]
+    }
+   ],
+   "trap": "B (13) adds 7 minutes for 7 more buckets. D (18) is for 9 buckets.",
+   "targetSeconds": 50,
+   "needsSketch": false
+  },
+  {
+   "id": "R1-W1",
+   "tier": "warm",
+   "stem": "4 boxes of muesli bars cost $12. Each box holds 6 bars. How much does one box cost?",
+   "figure": null,
+   "options": [
+    "$2",
+    "$3",
+    "$4",
+    "$8",
+    "$48"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "4 boxes cost $12, so one box costs 12 / 4 = $3."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "$3 a box: 4 x 3 = $12. Correct."
+     ]
+    }
+   ],
+   "trap": "A ($2) divides by the 6 bars. The 6 is extra information you do not need.",
+   "targetSeconds": 35,
+   "needsSketch": false
+  },
+  {
+   "id": "R1-W2",
+   "tier": "warm",
+   "stem": "A printer prints 20 pages in 2 minutes. It prints at a steady rate. How many pages does it print in 5 minutes?",
+   "figure": null,
+   "options": [
+    "22",
+    "23",
+    "25",
+    "40",
+    "50"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "In 1 minute: 20 / 2 = 10 pages.",
+      "In 5 minutes: 50 pages."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Minutes 2, 4, 1, 5. Pages 20, 40, 10, and 40 + 10 = 50."
+     ]
+    }
+   ],
+   "trap": "B (23) adds 3 pages for 3 more minutes. D (40) is for 4 minutes.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "R1-W3",
+   "tier": "warm",
+   "stem": "3 cups of juice need 12 oranges. How many oranges are needed for 5 cups of juice?",
+   "figure": null,
+   "options": [
+    "14",
+    "15",
+    "16",
+    "20",
+    "60"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "One cup needs 12 / 3 = 4 oranges.",
+      "Five cups: 20 oranges."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Cups 3, 1, 5. Oranges 12, 4, 20."
+     ]
+    }
+   ],
+   "trap": "A (14) adds 2 oranges for 2 more cups. E (60) is 12 x 5.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "R1-W4",
+   "tier": "warm",
+   "stem": "A recipe for 12 pancakes uses 300 mL of milk. How much milk is needed for 6 pancakes?",
+   "figure": null,
+   "options": [
+    "100 mL",
+    "150 mL",
+    "200 mL",
+    "294 mL",
+    "600 mL"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Double and halve",
+     "steps": [
+      "6 is half of 12, so use half the milk: 150 mL."
+     ]
+    },
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "One pancake: 300 / 12 = 25 mL. Six pancakes: 150 mL."
+     ]
+    }
+   ],
+   "trap": "E (600 mL) doubles instead of halving. D (294 mL) takes away 6.",
+   "targetSeconds": 35,
+   "needsSketch": false
+  },
+  {
+   "id": "R1-W5",
+   "tier": "warm",
+   "stem": "Jess walks 3 laps of the oval in 15 minutes. She keeps the same pace. How long does she take to walk 4 laps?",
+   "figure": null,
+   "options": [
+    "12 minutes",
+    "16 minutes",
+    "18 minutes",
+    "19 minutes",
+    "20 minutes"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "One lap: 15 / 3 = 5 minutes.",
+      "Four laps: 20 minutes."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Laps 3, 1, 4. Minutes 15, 5, 20."
+     ]
+    }
+   ],
+   "trap": "B (16) adds 1 minute for 1 more lap. One more lap takes a whole 5 minutes.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "R1-T1",
+   "tier": "test",
+   "stem": "5 lemons cost $4. How much do 15 lemons cost?",
+   "figure": null,
+   "options": [
+    "$10",
+    "$12",
+    "$14",
+    "$15",
+    "$20"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Simpler case, then scale",
+     "steps": [
+      "15 lemons is 3 lots of 5 lemons.",
+      "3 x $4 = $12. (No need to find the price of one.)"
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Lemons 5, 10, 15. Cost $4, $8, $12."
+     ]
+    }
+   ],
+   "trap": "C ($14) adds $10 for 10 more lemons. E ($20) treats $4 as the price of 3 lemons. It is $4 for every FIVE lemons.",
+   "targetSeconds": 55,
+   "needsSketch": false
+  },
+  {
+   "id": "R1-T2",
+   "tier": "test",
+   "stem": "To make cordial, Kim mixes 2 capfuls of syrup with every 5 cups of water. She uses 20 cups of water. How many capfuls of syrup does she need?",
+   "figure": null,
+   "options": [
+    "8",
+    "10",
+    "17",
+    "50",
+    "100"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Simpler case, then scale",
+     "steps": [
+      "20 cups is 4 lots of 5 cups.",
+      "So she needs 4 lots of 2 capfuls: 8."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Water 5, 10, 15, 20. Syrup 2, 4, 6, 8."
+     ]
+    }
+   ],
+   "trap": "D (50) scales the wrong way: 20 capfuls would need 50 cups. C (17) adds 15 to the capfuls.",
+   "targetSeconds": 60,
+   "needsSketch": false
+  },
+  {
+   "id": "R1-T3",
+   "tier": "test",
+   "stem": "A machine makes 40 badges every 10 minutes. How long does it take to make 100 badges?",
+   "figure": null,
+   "options": [
+    "15 minutes",
+    "20 minutes",
+    "25 minutes",
+    "30 minutes",
+    "40 minutes"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "In 1 minute it makes 40 / 10 = 4 badges.",
+      "100 / 4 = 25 minutes."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Badges 40, 80, 20, 100. Minutes 10, 20, 5, and 20 + 5 = 25."
+     ]
+    }
+   ],
+   "trap": "B (20 minutes) makes only 80 badges. D (30 minutes) rounds up to 120 badges.",
+   "targetSeconds": 70,
+   "needsSketch": false
+  },
+  {
+   "id": "R1-T4",
+   "tier": "test",
+   "stem": "6 identical bricks stacked on top of each other make a wall 48 cm tall. How many MORE bricks are needed to make the wall 80 cm tall?",
+   "figure": null,
+   "options": [
+    "4",
+    "6",
+    "8",
+    "10",
+    "32"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "One brick is 48 / 6 = 8 cm tall.",
+      "The wall needs 80 - 48 = 32 cm more. 32 / 8 = 4 bricks."
+     ]
+    },
+    {
+     "name": "Read the last line first",
+     "steps": [
+      "80 cm needs 80 / 8 = 10 bricks altogether. It asks how many MORE: 10 - 6 = 4."
+     ]
+    }
+   ],
+   "trap": "D (10) is the total number of bricks. E (32) is the extra height in centimetres.",
+   "targetSeconds": 75,
+   "needsSketch": false
+  },
+  {
+   "id": "R1-T5",
+   "tier": "test",
+   "stem": "At a party, every 3 children share 2 pizzas. There are 12 children. How many pizzas are needed?",
+   "figure": null,
+   "options": [
+    "8",
+    "9",
+    "11",
+    "18",
+    "24"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Simpler case, then scale",
+     "steps": [
+      "12 children make 4 groups of 3.",
+      "Each group has 2 pizzas: 4 x 2 = 8."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Children 3, 6, 9, 12. Pizzas 2, 4, 6, 8."
+     ]
+    }
+   ],
+   "trap": "D (18) scales the wrong way round (3 pizzas for every 2 children). C (11) adds 9 to the pizzas.",
+   "targetSeconds": 60,
+   "needsSketch": false
+  },
+  {
+   "id": "R1-T6",
+   "tier": "test",
+   "stem": "A 3 kg bag of oranges costs $6. Oranges are sold at the same price per kilogram in every size of bag.\n1. 1 kg of oranges costs $2.\n2. 9 kg of oranges cost $18.\n3. $10 buys 6 kg of oranges.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "1 only",
+    "1 and 2 only",
+    "1 and 3 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: 6 / 3 = $2. True.",
+      "2: 9 kg is 3 bags: 3 x 6 = $18. True.",
+      "3: $10 at $2 a kilogram buys 5 kg. False.",
+      "1 and 2 only."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Kilograms 1, 3, 5, 6, 9. Cost $2, $6, $10, $12, $18. Read each statement off the table."
+     ]
+    }
+   ],
+   "trap": "Statement 3 mixes up the numbers: 6 kg costs $12, not $10.",
+   "targetSeconds": 80,
+   "needsSketch": false,
+   "secondary": "S5"
+  },
+  {
+   "id": "R1-H1",
+   "tier": "hard",
+   "stem": "To make green paint, Kira mixes exactly 3 tins of blue with 2 tins of yellow. This makes 5 tins of green. She has 12 tins of blue and 10 tins of yellow. What is the largest number of tins of green she can make?",
+   "figure": null,
+   "options": [
+    "10",
+    "12",
+    "20",
+    "22",
+    "25"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Make a table",
+     "steps": [
+      "Batches 1, 2, 3, 4, 5. Blue used 3, 6, 9, 12, 15. Yellow used 2, 4, 6, 8, 10.",
+      "Blue runs out after 4 batches. 4 batches make 4 x 5 = 20 tins."
+     ]
+    },
+    {
+     "name": "Extreme cases",
+     "steps": [
+      "Blue allows 12 / 3 = 4 batches. Yellow allows 10 / 2 = 5 batches. She must stop at the smaller number: 4 batches = 20 tins."
+     ]
+    }
+   ],
+   "trap": "E (25) uses all the yellow but would need 15 tins of blue. D (22) just adds all the tins she owns.",
+   "targetSeconds": 110,
+   "needsSketch": true
+  },
+  {
+   "id": "R1-H2",
+   "tier": "hard",
+   "stem": "Identical bowls are stacked inside each other. One bowl alone is 6 cm tall. A stack of 5 bowls is 18 cm tall. How tall is a stack of 9 bowls?",
+   "figure": null,
+   "options": [
+    "21 cm",
+    "24 cm",
+    "27 cm",
+    "30 cm",
+    "54 cm"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "The first bowl gives 6 cm. The other 4 bowls add 18 - 6 = 12 cm, so each extra bowl adds 3 cm.",
+      "9 bowls: 6 + 8 x 3 = 30 cm."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Bowls 1, 5, 9. Height 6, 18, 30. Each 4 extra bowls add 12 cm."
+     ]
+    }
+   ],
+   "trap": "E (54 cm) is 9 x 6, as if the bowls did not sit inside each other. C (27 cm) is 9 x 3 and forgets the first bowl is a full 6 cm.",
+   "targetSeconds": 110,
+   "needsSketch": true,
+   "secondary": "P2"
+  },
+  {
+   "id": "R1-H3",
+   "tier": "hard",
+   "stem": "A hose pours 30 litres of water in 5 minutes. A paddling pool holds 150 litres. It already has 60 litres in it. How long does the hose take to fill the pool to the top?",
+   "figure": null,
+   "options": [
+    "6 minutes",
+    "9 minutes",
+    "10 minutes",
+    "15 minutes",
+    "25 minutes"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "The hose pours 30 / 5 = 6 litres a minute.",
+      "The pool needs 150 - 60 = 90 litres more. 90 / 6 = 15 minutes."
+     ]
+    },
+    {
+     "name": "Simpler case, then scale",
+     "steps": [
+      "90 litres is 3 lots of 30 litres. 3 lots of 5 minutes = 15 minutes."
+     ]
+    }
+   ],
+   "trap": "E (25 minutes) fills the whole 150 litres from empty. C (10 minutes) fills only the 60 litres that are already there.",
+   "targetSeconds": 100,
+   "needsSketch": false
+  },
+  {
+   "id": "R1-H4",
+   "tier": "hard",
+   "stem": "250 g of flour makes 10 biscuits. Tom has 1 kg of flour. He makes 30 biscuits. How much flour does he have left?",
+   "figure": null,
+   "options": [
+    "25 g",
+    "75 g",
+    "100 g",
+    "250 g",
+    "750 g"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Simpler case, then scale",
+     "steps": [
+      "30 biscuits is 3 lots of 10, so he uses 3 x 250 = 750 g.",
+      "1 kg is 1000 g. 1000 - 750 = 250 g."
+     ]
+    },
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "One biscuit uses 25 g. 30 biscuits use 750 g. 250 g is left."
+     ]
+    }
+   ],
+   "trap": "E (750 g) is the flour he USED. A (25 g) is the flour for one biscuit.",
+   "targetSeconds": 100,
+   "needsSketch": false,
+   "secondary": "U2"
+  },
+  {
+   "id": "R1-S1",
+   "tier": "stretch",
+   "stem": "Printer A prints 30 pages every 2 minutes. Printer B prints 40 pages every 4 minutes. Both printers run for 6 minutes. How many pages do they print altogether?",
+   "figure": null,
+   "options": [
+    "105",
+    "120",
+    "150",
+    "180",
+    "420"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "A prints 15 pages a minute; B prints 10 pages a minute. Together 25 a minute.",
+      "6 minutes: 6 x 25 = 150."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "A: 2, 4, 6 minutes gives 30, 60, 90 pages. B: 4 minutes gives 40, so 2 minutes gives 20 and 6 minutes gives 60.",
+      "90 + 60 = 150."
+     ]
+    }
+   ],
+   "trap": "E (420) is (30 + 40) x 6: it forgets that those pages took 2 and 4 minutes, not 1 minute.",
+   "targetSeconds": 120,
+   "needsSketch": false,
+   "secondary": "R4"
+  },
+  {
+   "id": "R1-S2",
+   "tier": "stretch",
+   "stem": "Dad takes 2 steps for every 3 steps that Joe takes. They walk across the oval together. Dad takes 40 steps. How many MORE steps than Dad does Joe take?",
+   "figure": null,
+   "options": [
+    "20",
+    "27",
+    "40",
+    "60",
+    "100"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Simpler case, then scale",
+     "steps": [
+      "40 steps is 20 lots of Dad's 2 steps. Joe takes 20 lots of 3 steps: 60.",
+      "60 - 40 = 20 more."
+     ]
+    },
+    {
+     "name": "Bar model",
+     "steps": [
+      "Dad's steps are 2 equal parts and Joe's are 3 parts. Two parts are 40, so one part is 20. Joe has one part more: 20."
+     ]
+    }
+   ],
+   "trap": "D (60) is Joe's steps, not how many MORE. B (27) scales the wrong way (about two thirds of 40).",
+   "targetSeconds": 110,
+   "needsSketch": false,
+   "secondary": "R2"
+  },
+  {
+   "id": "R1-S3",
+   "tier": "stretch",
+   "stem": "3 painters paint 3 fences in 3 hours. All painters work at the same steady rate, and all fences are the same. How many fences can 6 painters paint in 6 hours?",
+   "figure": null,
+   "options": [
+    "6",
+    "9",
+    "12",
+    "18",
+    "36"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "3 painters do 3 fences in 3 hours, so ONE painter does one fence in 3 hours.",
+      "In 6 hours one painter does 2 fences. Six painters do 6 x 2 = 12."
+     ]
+    },
+    {
+     "name": "Double and halve",
+     "steps": [
+      "Double the painters (same 3 hours): 6 fences. Then double the hours: 12 fences."
+     ]
+    }
+   ],
+   "trap": "A (6) follows the pattern '3, 3, 3 so 6, 6, 6'. Doubling the painters AND doubling the time doubles the work twice.",
+   "targetSeconds": 130,
+   "needsSketch": true,
+   "secondary": "R4"
+  },
+  {
+   "id": "R1-B1",
+   "tier": "beyond",
+   "stem": "Hana rides her bike at a steady speed. She rides 12 km in 40 minutes. How far does she ride in 1 hour?",
+   "figure": null,
+   "options": [
+    "15 km",
+    "16 km",
+    "18 km",
+    "20 km",
+    "24 km"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "In 20 minutes (half of 40) she rides 6 km.",
+      "1 hour is three lots of 20 minutes: 18 km."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Minutes 40, 20, 60. Kilometres 12, 6, 18."
+     ]
+    }
+   ],
+   "trap": "E (24 km) doubles, but double 40 minutes is 80 minutes, not an hour. D (20 km) adds 8 km for the extra 20 minutes, but 20 minutes is worth only 6 km.",
+   "targetSeconds": 90,
+   "needsSketch": false
+  },
+  {
+   "id": "R1-B2",
+   "tier": "beyond",
+   "stem": "Trail mix is made from nuts, sultanas and choc chips. For every 3 scoops of nuts there are 2 scoops of sultanas and 1 scoop of choc chips. All scoops weigh the same. A bag of trail mix weighs 600 g. What is the mass of the sultanas in the bag?",
+   "figure": null,
+   "options": [
+    "50 g",
+    "100 g",
+    "120 g",
+    "200 g",
+    "300 g"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Bar model",
+     "steps": [
+      "Draw 3 + 2 + 1 = 6 equal parts for the whole bag. One part is 600 / 6 = 100 g.",
+      "Sultanas are 2 parts: 200 g."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "If sultanas are 200 g, one scoop-part is 100 g: nuts 300 g, choc 100 g. Total 600 g. Correct."
+     ]
+    }
+   ],
+   "trap": "E (300 g) divides by 2 because there are 2 scoops of sultanas. B (100 g) is one part only.",
+   "targetSeconds": 110,
+   "needsSketch": true
+  }
+ ]
+}

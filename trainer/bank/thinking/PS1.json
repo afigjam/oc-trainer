@@ -1,0 +1,746 @@
+{
+ "section": "thinking",
+ "skill": "PS1",
+ "name": "Select and combine from lists and tables",
+ "kidName": "Find it in the list",
+ "lesson": {
+  "idea": "Some questions give you lists or a table and ask you to pick out the right entries. The thinking is easy. The danger is rushing. Use your finger or pencil: go through one list, one row or one rule at a time, and tick or cross as you go. Start with whatever is rarest or most fixed.",
+  "example": {
+   "stem": "Three friends say which sports they play.\n\nAsh: soccer, tennis, swimming, cricket\nBel: tennis, netball, swimming\nCal: cricket, swimming, soccer, netball\n\nWhich sports do both Ash and Cal play, but Bel does not?\nA soccer only\nB soccer and cricket\nC tennis and cricket\nD soccer and swimming",
+   "figure": null,
+   "methods": [
+    {
+     "name": "Cross off Ash's list",
+     "steps": [
+      "Go through Ash's sports. For each, ask: does Cal play it? Does Bel NOT play it?",
+      "Soccer: Cal yes, Bel no. Keep. Tennis: Cal no. Cross off. Swimming: Bel plays it. Cross off. Cricket: Cal yes, Bel no. Keep.",
+      "Soccer and cricket."
+     ]
+    },
+    {
+     "name": "Make a tick table",
+     "steps": [
+      "Write the sports down the side and A, B, C across the top. Tick who plays what.",
+      "Look for rows with ticks under A and C but not B: soccer and cricket."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Tennis: Cal does not play it, so C is out. Swimming: Bel plays it, so D is out.",
+      "Cricket: Ash yes, Cal yes, Bel no. It fits, so 'soccer only' is missing one. The answer is B."
+     ]
+    }
+   ],
+   "answer": "B"
+  },
+  "watchOut": "Read the small words: 'neither', 'both', 'all', 'only', 'at least', 'not'. They change which entries count.",
+  "practice": [
+   "PS1-L1",
+   "PS1-L2",
+   "PS1-L3"
+  ]
+ },
+ "items": [
+  {
+   "id": "PS1-L1",
+   "tier": "lesson",
+   "stem": "Ali, Bo and Cy open their lunch boxes.\n\nAli has: apple, cheese, crackers, grapes.\nBo has: grapes, sandwich, apple, yoghurt.\nCy has: crackers, apple, banana, yoghurt.\n\nWhich food does Ali have that neither Bo nor Cy has?",
+   "figure": null,
+   "options": [
+    "apple",
+    "cheese",
+    "crackers",
+    "grapes"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Cross off Ali's list",
+     "steps": [
+      "Go through Ali's foods one at a time.",
+      "Apple: Bo has it. Cross off. Cheese: not in Bo's or Cy's. Keep. Crackers: Cy has them. Cross off. Grapes: Bo has them. Cross off.",
+      "Cheese is left."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Apple is in all three boxes. Crackers are in Cy's. Grapes are in Bo's.",
+      "Only cheese is in Ali's box alone."
+     ]
+    }
+   ],
+   "trap": "C and D are each missing from ONE of the other boxes, but 'neither' means missing from both.",
+   "targetSeconds": 35,
+   "needsSketch": false,
+   "sub": "PS1a"
+  },
+  {
+   "id": "PS1-L2",
+   "tier": "lesson",
+   "stem": "A school runs clubs after school.\n\nMonday: chess, art, choir, coding\nWednesday: art, drama, coding, chess\nFriday: coding, choir, drama, art\n\nWhich two clubs run on all three days?",
+   "figure": null,
+   "options": [
+    "art and chess",
+    "choir and coding",
+    "chess and drama",
+    "art and coding"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Check Monday's clubs",
+     "steps": [
+      "Only a club that runs on Monday can run on all three days.",
+      "Chess: Monday, Wednesday, not Friday. Art: all three. Choir: Monday, Friday, not Wednesday. Coding: all three.",
+      "Art and coding."
+     ]
+    },
+    {
+     "name": "Find what is missing each day",
+     "steps": [
+      "Monday has no drama. Wednesday has no choir. Friday has no chess.",
+      "Cross out drama, choir and chess. Art and coding are left."
+     ]
+    }
+   ],
+   "trap": "A: chess is on two of the days. Check all three lists for each club.",
+   "targetSeconds": 40,
+   "needsSketch": false,
+   "sub": "PS1a"
+  },
+  {
+   "id": "PS1-L3",
+   "tier": "lesson",
+   "stem": "The table shows what is on at a holiday club.\n\nDay | Morning | Afternoon\nMonday | craft | tennis\nTuesday | tennis | cooking\nWednesday | cooking | craft\nThursday | tennis | craft\n\nRuby can only come in the mornings. On which days can she do tennis?",
+   "figure": null,
+   "options": [
+    "Tuesday and Thursday",
+    "Monday and Tuesday",
+    "Monday, Tuesday and Thursday",
+    "Thursday only"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Read down one column",
+     "steps": [
+      "Ruby only comes in the mornings, so read down the Morning column.",
+      "Tennis is there on Tuesday and Thursday."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Monday has tennis in the afternoon, which is no good for Ruby. That rules out B and C.",
+      "Tuesday morning is tennis, so D is missing a day."
+     ]
+    }
+   ],
+   "trap": "C lists every day with tennis somewhere. The question is only about mornings.",
+   "targetSeconds": 40,
+   "needsSketch": false,
+   "sub": "PS1b"
+  },
+  {
+   "id": "PS1-W1",
+   "tier": "warm",
+   "stem": "Three friends collect sea animal stickers.\n\nKai has: shark, turtle, crab, whale.\nLena has: crab, seal, shark, octopus.\nMo has: turtle, shark, seal, dolphin.\n\nWhich sticker do all three friends have?",
+   "figure": null,
+   "options": [
+    "crab",
+    "seal",
+    "shark",
+    "turtle"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Check Kai's list",
+     "steps": [
+      "Shark: Lena yes, Mo yes. That is the one.",
+      "(Turtle: Lena no. Crab: Mo no. Whale: Lena no.)"
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Crab: not in Mo's list. Seal: not in Kai's. Turtle: not in Lena's.",
+      "Shark is in all three."
+     ]
+    }
+   ],
+   "trap": "Crab, seal and turtle are each in two lists. 'All three' needs three.",
+   "targetSeconds": 30,
+   "needsSketch": false,
+   "sub": "PS1a"
+  },
+  {
+   "id": "PS1-W2",
+   "tier": "warm",
+   "stem": "Three children can play these instruments.\n\nAri: piano, drums, recorder\nBea: guitar, piano, violin, recorder\nCol: drums, violin, recorder, trumpet\n\nWhich instrument can Bea play that neither Ari nor Col can play?",
+   "figure": null,
+   "options": [
+    "guitar",
+    "piano",
+    "violin",
+    "trumpet"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Cross off Bea's list",
+     "steps": [
+      "Guitar: not in Ari's or Col's. Keep.",
+      "Piano: Ari plays it. Violin: Col plays it. Recorder: everyone plays it.",
+      "Guitar is left."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Piano is in Ari's list. Violin is in Col's list. Trumpet is not in Bea's list at all.",
+      "Guitar is the answer."
+     ]
+    }
+   ],
+   "trap": "D: only one child plays trumpet, but that child is Col, not Bea.",
+   "targetSeconds": 35,
+   "needsSketch": false,
+   "sub": "PS1a"
+  },
+  {
+   "id": "PS1-W3",
+   "tier": "warm",
+   "stem": "The table shows the hot food at the school canteen each day.\n\nDay | Hot food\nMonday | pie, pasta\nTuesday | noodles, pasta\nWednesday | pie, sushi\nThursday | noodles, sushi\nFriday | pasta, pie\n\nThe canteen is closed at weekends. Ella wants to have pasta one day and sushi the very next day. On which day could she have the pasta?",
+   "figure": null,
+   "options": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Friday"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Find the sushi days first",
+     "steps": [
+      "Sushi is on Wednesday and Thursday.",
+      "The day before must have pasta. Tuesday has pasta. Wednesday does not.",
+      "So pasta on Tuesday, sushi on Wednesday."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Monday: pasta, but Tuesday has no sushi.",
+      "Tuesday: pasta, and Wednesday has sushi. Yes.",
+      "Wednesday: no pasta.",
+      "Friday: pasta, but there is no canteen the next day."
+     ]
+    }
+   ],
+   "trap": "A and D are pasta days too, but the day after them has no sushi.",
+   "targetSeconds": 45,
+   "needsSketch": false,
+   "sub": "PS1b"
+  },
+  {
+   "id": "PS1-W4",
+   "tier": "warm",
+   "stem": "Here is class 4B's timetable.\n\nDay | Morning | Afternoon\nMonday | Maths | Art\nTuesday | PE | Science\nWednesday | Maths | PE\nThursday | Art | Music\nFriday | PE | Maths\n\nStudents need to wear a smock for every Art lesson and every Science lesson. How many lessons this week need a smock?",
+   "figure": null,
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Circle and count",
+     "steps": [
+      "Circle every Art and every Science: Monday afternoon (Art), Tuesday afternoon (Science), Thursday morning (Art).",
+      "That is 3."
+     ]
+    },
+    {
+     "name": "Count each subject",
+     "steps": [
+      "Art: 2 lessons. Science: 1 lesson. 2 + 1 = 3."
+     ]
+    }
+   ],
+   "trap": "A counts only Art. Read both things that need a smock.",
+   "targetSeconds": 35,
+   "needsSketch": false,
+   "sub": "PS1c"
+  },
+  {
+   "id": "PS1-W5",
+   "tier": "warm",
+   "stem": "At an ice-cream shop you get two scoops. You must choose one flavour from each list.\n\nList 1: vanilla, mango, lemon\nList 2: choc, mint, mango\n\nWhich pair of scoops can Tia not get?",
+   "figure": null,
+   "options": [
+    "vanilla and choc",
+    "mango and mint",
+    "lemon and mango",
+    "vanilla and lemon"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Test the options",
+     "steps": [
+      "Vanilla (list 1) and choc (list 2): fine.",
+      "Mango (list 1) and mint (list 2): fine.",
+      "Lemon (list 1) and mango (list 2): fine.",
+      "Vanilla and lemon are both only in list 1. She cannot take two from the same list."
+     ]
+    },
+    {
+     "name": "Look for two from one list",
+     "steps": [
+      "A pair is impossible when both flavours can only come from the same list.",
+      "Vanilla and lemon are both list 1 only."
+     ]
+    }
+   ],
+   "trap": "C looks wrong at first because mango is in list 1 with lemon. But mango is in list 2 as well.",
+   "targetSeconds": 45,
+   "needsSketch": false,
+   "sub": "PS1b"
+  },
+  {
+   "id": "PS1-T1",
+   "tier": "test",
+   "stem": "At camp, each child does one activity in each of the four sessions. They cannot do the same activity twice.\n\nSession 1: archery, canoeing, drama\nSession 2: archery, climbing, craft\nSession 3: climbing, cooking, drama\nSession 4: swimming, orienteering, cooking\n\nMia has decided to do archery, climbing and swimming. Which one of these can she not choose as her fourth activity?",
+   "figure": null,
+   "options": [
+    "canoeing",
+    "cooking",
+    "craft",
+    "orienteering"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Pin down what you can",
+     "steps": [
+      "Swimming is only in session 4. So session 4 is used up.",
+      "Orienteering is only in session 4. Mia cannot do it."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Canoeing: archery in session 2, climbing in session 3, canoeing in session 1. Works.",
+      "Cooking: archery 1, climbing 2, cooking 3. Works.",
+      "Craft: archery 1, craft 2, climbing 3. Works.",
+      "Orienteering: it needs session 4, but so does swimming. Does not work."
+     ]
+    }
+   ],
+   "trap": "B: cooking is in session 4 too, but it is also in session 3, so Mia can still fit it in.",
+   "targetSeconds": 70,
+   "needsSketch": true,
+   "sub": "PS1b"
+  },
+  {
+   "id": "PS1-T2",
+   "tier": "test",
+   "stem": "Here is a swim squad's timetable for one week.\n\nDay | Before school | After school\nMonday | swim | gym\nTuesday | rest | swim\nWednesday | swim | swim\nThursday | gym | rest\nFriday | swim | gym\n\nThis week the pool is closed all day Wednesday, and Friday's morning swim is changed to a gym session. How many swim sessions are left this week?",
+   "figure": null,
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Count, then take away",
+     "steps": [
+      "Swim sessions in the table: Monday morning, Tuesday afternoon, Wednesday morning, Wednesday afternoon, Friday morning. That is 5.",
+      "Take away 2 for Wednesday and 1 for Friday morning: 5 - 3 = 2."
+     ]
+    },
+    {
+     "name": "Cross out first",
+     "steps": [
+      "Cross out the Wednesday row and Friday's 'swim'.",
+      "Count the swims left: Monday morning and Tuesday afternoon. 2."
+     ]
+    }
+   ],
+   "trap": "B forgets that Wednesday has two swim sessions, or forgets Friday.",
+   "targetSeconds": 55,
+   "needsSketch": false,
+   "sub": "PS1c"
+  },
+  {
+   "id": "PS1-T3",
+   "tier": "test",
+   "stem": "Jo needs to buy glue, scissors, a ruler and tape. The table shows what four shops sell.\n\nShop | Sells\nCorner shop | glue, pens, ruler\nNewsagent | scissors, pens, tape\nCraft store | glue, scissors, paper\nSupermarket | tape, glue, paper\n\nJo wants to go to only two shops. Which two shops should she go to?",
+   "figure": null,
+   "options": [
+    "Corner shop and craft store",
+    "Newsagent and craft store",
+    "Corner shop and newsagent",
+    "Newsagent and supermarket"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Start with the rarest thing",
+     "steps": [
+      "Only the corner shop sells a ruler. So Jo must go there. She gets glue and a ruler.",
+      "She still needs scissors and tape. Only the newsagent sells both."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "A: no tape.",
+      "B: no ruler.",
+      "D: no ruler.",
+      "C: glue and ruler from the corner shop, scissors and tape from the newsagent."
+     ]
+    }
+   ],
+   "trap": "A gets three of the four things. Tick off all four before you choose.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "sub": "PS1a"
+  },
+  {
+   "id": "PS1-T4",
+   "tier": "test",
+   "stem": "A coach needs a goalkeeper for Saturday. The goalkeeper must be free on Saturday, be at least 10 years old, and have been to at least 3 training sessions this term.\n\nName | Age | Training sessions | Free on Saturday\nAli | 10 | 2 | yes\nBea | 9 | 5 | yes\nCam | 11 | 3 | no\nDot | 10 | 4 | yes\nEli | 11 | 3 | yes\n\nHow many of these children could be the goalkeeper?",
+   "figure": null,
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Cross out row by row",
+     "steps": [
+      "Ali: only 2 sessions. Out.",
+      "Bea: only 9 years old. Out.",
+      "Cam: not free. Out.",
+      "Dot and Eli pass all three tests. That is 2."
+     ]
+    },
+    {
+     "name": "One rule at a time",
+     "steps": [
+      "Free on Saturday: Ali, Bea, Dot, Eli.",
+      "Of those, at least 10: Ali, Dot, Eli.",
+      "Of those, at least 3 sessions: Dot, Eli. That is 2."
+     ]
+    }
+   ],
+   "trap": "'At least 3' includes exactly 3, so Eli counts. If you leave him out you get 1.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "sub": "PS1b"
+  },
+  {
+   "id": "PS1-T5",
+   "tier": "test",
+   "stem": "Mia needs cards 2, 5 and 8 to finish her set. She can buy exactly two packs, and she does not want to end up with two copies of any card.\n\nPack A: cards 1, 2, 3\nPack B: cards 2, 5, 6\nPack C: cards 4, 5, 8\nPack D: cards 1, 7, 9\n\nWhich two packs should she buy?",
+   "figure": null,
+   "options": [
+    "Packs A and C",
+    "Packs A and D",
+    "Packs B and C",
+    "Packs B and D"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Start with the rarest card",
+     "steps": [
+      "Card 8 is only in pack C. So she buys C and gets 5 and 8.",
+      "She still needs card 2: pack A or pack B. Pack B has another 5, which would be a double. So pack A."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "A and C: 1, 2, 3, 4, 5, 8. Has 2, 5, 8 and no doubles.",
+      "A and D: no 5 or 8, and two 1s.",
+      "B and C: has 2, 5, 8 but two 5s.",
+      "B and D: no 8."
+     ]
+    }
+   ],
+   "trap": "C has all three cards she needs, but it breaks the 'no doubles' rule.",
+   "targetSeconds": 65,
+   "needsSketch": false,
+   "sub": "PS1b"
+  },
+  {
+   "id": "PS1-H1",
+   "tier": "hard",
+   "stem": "Three friends want to meet on Saturday. Each is free at these times.\n\nAsha: 9 am to 11 am, and 1 pm to 4 pm\nBen: 10 am to 12 noon, and 2 pm to 5 pm\nChloe: 9 am to 10 am, and 11 am to 3 pm\n\nWhen can all three meet for a whole hour?",
+   "figure": null,
+   "options": [
+    "10 am to 11 am",
+    "1 pm to 2 pm",
+    "2 pm to 3 pm",
+    "3 pm to 4 pm"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Test the options",
+     "steps": [
+      "10 to 11 am: Asha yes, Ben yes, Chloe no (she is busy from 10 to 11).",
+      "1 to 2 pm: Ben is not free until 2.",
+      "2 to 3 pm: Asha yes, Ben yes, Chloe yes.",
+      "3 to 4 pm: Chloe finishes at 3."
+     ]
+    },
+    {
+     "name": "Draw a time line",
+     "steps": [
+      "Draw a line from 9 am to 5 pm and a bar under it for each person's free times.",
+      "Asha and Ben overlap from 10 to 11 and from 2 to 4.",
+      "Chloe's bars cover 2 to 3 but not 10 to 11. So 2 pm to 3 pm."
+     ]
+    }
+   ],
+   "trap": "A: two of the three are free from 10 to 11. Check the third person every time.",
+   "targetSeconds": 90,
+   "needsSketch": true,
+   "sub": "PS1b"
+  },
+  {
+   "id": "PS1-H2",
+   "tier": "hard",
+   "stem": "A class of 28 students is planning an excursion on a Thursday. It must cost no more than $15 for each student, and the bus trip must take no longer than 1 hour.\n\nPlace | Cost for each student | Bus trip | Closed on | Biggest group\nZoo | $18 | 40 minutes | never | 60\nMuseum | $12 | 30 minutes | Thursdays | 40\nAquarium | $15 | 50 minutes | Mondays | 25\nScience centre | $14 | 70 minutes | never | 50\nFarm | $10 | 55 minutes | Tuesdays | 30\n\nWhich place can the class go to?",
+   "figure": null,
+   "options": [
+    "Aquarium",
+    "Farm",
+    "Museum",
+    "Science centre"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Cross out row by row",
+     "steps": [
+      "Zoo: $18 is too much.",
+      "Museum: closed on Thursdays.",
+      "Aquarium: takes only 25, and there are 28 students.",
+      "Science centre: 70 minutes is longer than 1 hour.",
+      "Farm: $10, 55 minutes, open Thursday, takes 30. Fits."
+     ]
+    },
+    {
+     "name": "One rule at a time",
+     "steps": [
+      "Cost $15 or less: Museum, Aquarium, Science centre, Farm.",
+      "Bus 60 minutes or less: Museum, Aquarium, Farm.",
+      "Open Thursday: Aquarium, Farm.",
+      "Group of 28: Farm."
+     ]
+    }
+   ],
+   "trap": "Each wrong place fails only one test, so you have to check all four tests for each place.",
+   "targetSeconds": 85,
+   "needsSketch": false,
+   "sub": "PS1b"
+  },
+  {
+   "id": "PS1-H3",
+   "tier": "hard",
+   "stem": "Five parents will help at the canteen next week. Each parent helps on one day, and each day has one helper. The table shows the days each parent can come.\n\nParent | Days they can come\nAna | Monday, Tuesday, Friday\nRaj | Monday, Thursday\nKim | Tuesday, Wednesday\nSal | Thursday\nTom | Wednesday\n\nOn which day will Ana help?",
+   "figure": null,
+   "options": [
+    "Monday",
+    "Tuesday",
+    "Thursday",
+    "Friday"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Start with the parents who have one choice",
+     "steps": [
+      "Sal must take Thursday. Tom must take Wednesday.",
+      "Raj cannot have Thursday now, so Raj takes Monday. Kim cannot have Wednesday now, so Kim takes Tuesday.",
+      "Ana's Monday and Tuesday are gone. Ana takes Friday."
+     ]
+    },
+    {
+     "name": "Start with the days",
+     "steps": [
+      "Friday: only Ana can come on Friday. So Ana must take Friday, or Friday has no helper."
+     ]
+    }
+   ],
+   "trap": "A: Monday is first on Ana's list, but Raj needs it once Sal has taken Thursday.",
+   "targetSeconds": 95,
+   "needsSketch": true,
+   "sub": "PS1b"
+  },
+  {
+   "id": "PS1-H4",
+   "tier": "hard",
+   "stem": "Four friends are choosing two films for a movie night. Each friend lists the films they have not seen yet.\n\nAsha: Robot Racers, Reef Quest, Moon Dogs\nBo: Reef Quest, Dragon Pond, Moon Dogs\nCleo: Robot Racers, Dragon Pond, Moon Dogs, Sky Farm\nDan: Reef Quest, Sky Farm, Dragon Pond\n\nThey want every friend to see at least one film that is new to them. Which pair of films should they choose?",
+   "figure": null,
+   "options": [
+    "Reef Quest and Sky Farm",
+    "Robot Racers and Moon Dogs",
+    "Dragon Pond and Sky Farm",
+    "Robot Racers and Sky Farm"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Test the options",
+     "steps": [
+      "Reef Quest is new for Asha, Bo and Dan. Sky Farm is new for Cleo (and Dan). Everyone is covered.",
+      "Robot Racers and Moon Dogs: neither is on Dan's list.",
+      "Dragon Pond and Sky Farm: neither is on Asha's list.",
+      "Robot Racers and Sky Farm: neither is on Bo's list."
+     ]
+    },
+    {
+     "name": "Look for who is left out",
+     "steps": [
+      "For each pair, find a friend whose list has neither film.",
+      "B leaves out Dan, C leaves out Asha, D leaves out Bo. A leaves out nobody."
+     ]
+    }
+   ],
+   "trap": "B: Moon Dogs is on three lists, so it looks like a good pick, but the pair still leaves Dan out.",
+   "targetSeconds": 95,
+   "needsSketch": true,
+   "sub": "PS1a"
+  },
+  {
+   "id": "PS1-S1",
+   "tier": "stretch",
+   "stem": "A class is planning an excursion. It must cost no more than $15 for each student, and the bus trip must take no longer than 1 hour.\n\nPlace | Cost for each student | Bus trip | Closed on | Biggest group\nZoo | $18 | 40 minutes | never | 60\nMuseum | $12 | 30 minutes | Thursdays | 40\nAquarium | $15 | 50 minutes | Mondays | 25\nScience centre | $14 | 70 minutes | never | 50\n\nThe class has 28 students and planned to go on a Thursday, but no place fits. Then the trip is moved to Friday, and 3 students cannot come.\n\nWhich places can the class go to now?",
+   "figure": null,
+   "options": [
+    "Museum and Aquarium",
+    "Museum only",
+    "Aquarium only",
+    "Zoo, Museum and Aquarium"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Update the facts, then check each row",
+     "steps": [
+      "New facts: Friday, and 28 - 3 = 25 students.",
+      "Zoo: still $18. No.",
+      "Museum: open on Friday, $12, 30 minutes, takes 40. Yes.",
+      "Aquarium: open on Friday, $15, 50 minutes, takes 25, and there are exactly 25. Yes.",
+      "Science centre: still 70 minutes. No."
+     ]
+    },
+    {
+     "name": "Ask what each change fixes",
+     "steps": [
+      "Moving to Friday fixes the Museum's only problem (closed Thursdays).",
+      "Losing 3 students fixes the Aquarium's only problem (25 is now enough).",
+      "Nothing has changed about cost or bus time, so the Zoo and Science centre still fail."
+     ]
+    }
+   ],
+   "trap": "B: 'biggest group 25' includes a group of exactly 25, so the Aquarium now fits too.",
+   "targetSeconds": 110,
+   "needsSketch": false,
+   "sub": "PS1b"
+  },
+  {
+   "id": "PS1-S2",
+   "tier": "stretch",
+   "stem": "Leo wants a one-hour tennis lesson on Saturday, starting on the hour. He needs the coach, himself and a court all to be free for the whole hour.\n\nCourt 1 is free: 9 am to 10 am, 11 am to 12 noon, 2 pm to 3 pm\nCourt 2 is free: 10 am to 11 am, 2 pm to 4 pm\nThe coach is free: 9 am to 11 am, 2 pm to 3 pm\nLeo is free: 10 am to 12 noon, 1 pm to 3 pm\n\nHow many different starting times are possible for the lesson?",
+   "figure": null,
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "People first, then courts",
+     "steps": [
+      "Coach and Leo are both free from 10 to 11 am and from 2 to 3 pm.",
+      "10 am: Court 2 is free. Works.",
+      "2 pm: Court 1 and Court 2 are both free. Works.",
+      "Two starting times: 10 am and 2 pm."
+     ]
+    },
+    {
+     "name": "Check each hour",
+     "steps": [
+      "9 am: Leo is not free. 10 am: coach, Leo, Court 2. Yes. 11 am: coach is not free.",
+      "1 pm: coach is not free. 2 pm: coach, Leo, a court. Yes. 3 pm: coach and Leo are not free.",
+      "2 times."
+     ]
+    }
+   ],
+   "trap": "C counts 2 pm twice because two courts are free. The question asks for starting times, not courts.",
+   "targetSeconds": 115,
+   "needsSketch": true,
+   "sub": "PS1b"
+  },
+  {
+   "id": "PS1-S3",
+   "tier": "stretch",
+   "stem": "At a music day, each child does one workshop in each of the four sessions. They cannot do the same workshop twice.\n\nSession 1: drums, choir, ukulele\nSession 2: choir, dance, drums\nSession 3: dance, ukulele, beatbox\nSession 4: beatbox, choir, guitar\n\nZara will do drums, dance and beatbox. How many different workshops could be her fourth one?",
+   "figure": null,
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "List the ways to fit the three in",
+     "steps": [
+      "Drums is in session 1 or 2. Dance is in 2 or 3. Beatbox is in 3 or 4.",
+      "Drums 1, dance 2, beatbox 3: session 4 is free, giving choir or guitar.",
+      "Drums 1, dance 2, beatbox 4: session 3 is free, giving ukulele.",
+      "Drums 1, dance 3, beatbox 4: session 2 is free, giving choir.",
+      "Drums 2, dance 3, beatbox 4: session 1 is free, giving choir or ukulele.",
+      "Different fourth workshops: choir, guitar, ukulele. That is 3."
+     ]
+    },
+    {
+     "name": "Test each other workshop",
+     "steps": [
+      "The only other workshops are choir, ukulele and guitar.",
+      "Choir: drums 1, choir 2, dance 3, beatbox 4. Works.",
+      "Ukulele: ukulele 1, drums 2, dance 3, beatbox 4. Works.",
+      "Guitar: drums 1, dance 2, beatbox 3, guitar 4. Works.",
+      "All 3 are possible."
+     ]
+    }
+   ],
+   "trap": "D counts choir twice, or counts one of Zara's own three workshops again.",
+   "targetSeconds": 120,
+   "needsSketch": true,
+   "sub": "PS1b"
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // UIDs (Firebase console > Authentication > Users > "User UID") instead of email addresses: nothing personal to
+    // publish, no upper/lower-case trap, and nobody can gain access by self-registering a listed-but-unused email.
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function isKid() { return signedIn() && me() == 'bdzHzEab5FeJE8XUXJoAkN7g3wX2'; }
+    function isParent() { return signedIn() && me() in ['od2EkmHyBIUNAkgyCZuIlVdGPR33']; }
+    function isContact(u) { return exists(/databases/$(database)/documents/families/joe/contacts/$(u)); }
+    // Joe, or someone a parent has added to Joe's contacts
+    function member() { return isKid() || (signedIn() && isContact(me())); }
+
+    // Joe's progress. Only Joe's login and the parents' logins can read or write it.
+    match /families/joe/{app}/{docId} {
+      function allowed() {
+        return signedIn() && me() in ['bdzHzEab5FeJE8XUXJoAkN7g3wX2', 'od2EkmHyBIUNAkgyCZuIlVdGPR33'] && app in ['trainer', 'typing'];
+      }
+      allow read: if allowed();
+      allow create, update: if allowed()
+                   && request.resource.data.keys().hasOnly(['json', 'updatedAt'])
+                   && request.resource.data.json is string && request.resource.data.json.size() < 900000
+                   && request.resource.data.updatedAt is number
+                   // a late or queued write from another device can never replace newer progress
+                   && (resource == null || request.resource.data.updatedAt >= resource.data.updatedAt);
+    }
+
+    // Who Joe can call and be called by. Only a parent can change the list; Joe can't add anyone.
+    match /families/joe/contacts/{u} {
+      allow read: if member() || isParent();
+      allow write: if isParent()
+                   && (request.resource == null
+                       || (request.resource.data.keys().hasOnly(['name'])
+                           && request.resource.data.name is string && request.resource.data.name.size() <= 40));
+    }
+
+    // Calls: always between Joe and one of his contacts, never between two others.
+    match /families/joe/calls/{id} {
+      function party(d) { return d.from == me() || d.to == me(); }
+      allow read: if member() && party(resource.data);
+      allow create: if member()
+                    && request.resource.data.from == me()
+                    && request.resource.data.status == 'ringing'
+                    && request.resource.data.keys().hasOnly(['from', 'to', 'fromName', 'toName', 'status', 'at', 'offer'])
+                    && request.resource.data.fromName is string && request.resource.data.fromName.size() <= 40
+                    && request.resource.data.toName is string && request.resource.data.toName.size() <= 40
+                    && request.resource.data.at is number
+                    && ((isKid() && isContact(request.resource.data.to))
+                        || (!isKid() && request.resource.data.to == 'bdzHzEab5FeJE8XUXJoAkN7g3wX2'));
+      allow update: if member() && party(resource.data)
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'answer', 'endedAt'])
+                    && request.resource.data.status in ['answered', 'declined', 'busy', 'cancelled', 'missed', 'ended']
+                    // only the person being called can answer, and only once: a second device answering is refused
+                    && (request.resource.data.status != 'answered'
+                        || (me() == resource.data.to && resource.data.status == 'ringing'));
+      match /cand/{c} {
+        function call() { return get(/databases/$(database)/documents/families/joe/calls/$(id)).data; }
+        allow read: if member() && party(call());
+        allow create: if member() && party(call()) && request.resource.data.by == me()
+                      && request.resource.data.keys().hasOnly(['by', 'c']);
+      }
+    }
+
+    // Where each person's call alerts go. Only they can write their own; only the Cloud Function reads them.
+    match /families/joe/push/{u} {
+      allow create, update: if member() && u == me() && request.resource.data.keys().hasOnly(['subs']);
+      allow read, delete: if false;
+    }
+    // The alert key's public half, written by the Cloud Function.
+    match /families/joe/config/push {
+      allow read: if member();
+      allow write: if false;
+    }
+  }
+}

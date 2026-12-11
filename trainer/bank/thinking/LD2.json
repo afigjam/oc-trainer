@@ -1,0 +1,760 @@
+{
+ "section": "thinking",
+ "skill": "LD2",
+ "name": "Arrangement puzzles",
+ "kidName": "Seats and slots",
+ "lesson": {
+  "idea": "Arrangement puzzles tell you where things are: in a line, in a stack, around a table or on a map. Always draw it. Make a slot for every place, start with the clue that pins something down (an end, the middle, 'opposite'), and then fit the others around it. If a clue can go two ways, try both and see which one breaks.",
+  "example": {
+   "stem": "Four friends stand in a row: Asha, Bill, Cora and Dan. Asha is at the left end. Cora is next to Dan. Bill is not next to Asha.\n\nWho is at the right-hand end?\nA Bill\nB Cora\nC Dan\nD It is not possible to tell",
+   "figure": null,
+   "methods": [
+    {
+     "name": "Draw the slots",
+     "steps": [
+      "Four slots. Asha is in slot 1.",
+      "Bill is not next to Asha, so Bill is not in slot 2. Bill is in slot 3 or 4.",
+      "Cora and Dan must be together. If Bill were in slot 3, they would be in slots 2 and 4, which are apart. So Bill is in slot 4.",
+      "Bill is at the right-hand end. (Cora and Dan share slots 2 and 3. We cannot tell which way round, but the question does not ask.)"
+     ]
+    },
+    {
+     "name": "List the rows",
+     "steps": [
+      "Rows that start with Asha: ABCD, ABDC, ACBD, ACDB, ADBC, ADCB.",
+      "Cross out rows with Bill second: ABCD, ABDC. Cross out rows where Cora and Dan are apart: ACBD, ADBC.",
+      "Left: ACDB and ADCB. Both end with Bill."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "If Cora were at the right end, Dan would be third and Bill second, next to Asha. No.",
+      "If Dan were at the right end, Cora would be third and Bill second. No.",
+      "Bill at the right end works."
+     ]
+    }
+   ],
+   "answer": "A"
+  },
+  "watchOut": "'Next to' can mean either side. 'Left of' does not always mean 'straight next to on the left'. And always check your finished picture against every clue.",
+  "practice": [
+   "LD2-L1",
+   "LD2-L2",
+   "LD2-L3"
+  ]
+ },
+ "items": [
+  {
+   "id": "LD2-L1",
+   "tier": "lesson",
+   "stem": "Three lockers in a row belong to Ali, Ben and Cy. Ali's locker is somewhere to the left of Ben's. Cy's locker is not next to Ali's.\n\nWhose locker is in the middle?",
+   "figure": null,
+   "options": [
+    "Ali's",
+    "Ben's",
+    "Cy's",
+    "It is not possible to tell"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Draw the slots",
+     "steps": [
+      "Draw 3 boxes. In a row of three, the middle locker is next to both others.",
+      "Cy is not next to Ali, so neither of them is in the middle. Ben is in the middle.",
+      "Check: Ali, Ben, Cy has Ali left of Ben. Good."
+     ]
+    },
+    {
+     "name": "List the rows",
+     "steps": [
+      "Rows with Ali left of Ben: A B C, A C B, C A B.",
+      "Cross out rows where Cy is next to Ali: A C B and C A B.",
+      "Only A B C is left."
+     ]
+    }
+   ],
+   "trap": "D: one clue alone leaves three rows, but the two clues together leave one.",
+   "targetSeconds": 45,
+   "needsSketch": true,
+   "sub": "LD2a"
+  },
+  {
+   "id": "LD2-L2",
+   "tier": "lesson",
+   "stem": "Dad, Mum, Kim and Lee sit at a square table, one person on each side. Dad sits opposite Mum.\n\nWho sits opposite Kim?",
+   "figure": null,
+   "options": [
+    "Dad",
+    "Mum",
+    "Lee",
+    "It is not possible to tell"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Draw the table",
+     "steps": [
+      "Draw a square. Put Dad on one side and Mum on the side facing him.",
+      "Two sides are left, and they face each other. Kim and Lee take them."
+     ]
+    },
+    {
+     "name": "Pair them up",
+     "steps": [
+      "A square table has two pairs of opposite sides.",
+      "Dad and Mum are one pair. So Kim and Lee are the other pair."
+     ]
+    }
+   ],
+   "trap": "D: we cannot tell if Kim is on Dad's left or right, but the question only asks who is opposite, and that is fixed.",
+   "targetSeconds": 40,
+   "needsSketch": true,
+   "sub": "LD2b"
+  },
+  {
+   "id": "LD2-L3",
+   "tier": "lesson",
+   "stem": "The pool is 1 km directly north of the school. The park is 1 km directly east of the pool.\n\nIn which direction is the park from the school?",
+   "figure": null,
+   "options": [
+    "north-east",
+    "north-west",
+    "south-east",
+    "south-west"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Draw a map",
+     "steps": [
+      "Put north at the top. Mark the school. Go up 1 to the pool. Go right 1 to the park.",
+      "From the school, the park is up and to the right: north-east."
+     ]
+    },
+    {
+     "name": "Add the moves",
+     "steps": [
+      "School to park = north then east.",
+      "North plus east is north-east."
+     ]
+    }
+   ],
+   "trap": "D (south-west) is the direction from the park back to the school. Read which place you start from.",
+   "targetSeconds": 40,
+   "needsSketch": true,
+   "sub": "LD2c"
+  },
+  {
+   "id": "LD2-W1",
+   "tier": "warm",
+   "stem": "Four houses stand in a row. One is red, one blue, one green and one yellow.\n- The red house is at the left end.\n- The blue house is next to the red house.\n- The green house is not at an end.\n\nWhich house is at the right end?",
+   "figure": null,
+   "options": [
+    "blue",
+    "green",
+    "red",
+    "yellow"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Draw the slots",
+     "steps": [
+      "Slots 1 to 4. Red in slot 1. Blue is next to red: slot 2.",
+      "Green is not at an end, and slots 1 and 2 are taken, so green is in slot 3.",
+      "Yellow is in slot 4."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Red is at the left end, so not red.",
+      "Blue is next to red, so not blue.",
+      "Green is not at an end. Yellow is left."
+     ]
+    }
+   ],
+   "trap": "B: green is the last house you place, but it goes in slot 3, not at the end.",
+   "targetSeconds": 45,
+   "needsSketch": true,
+   "sub": "LD2a"
+  },
+  {
+   "id": "LD2-W2",
+   "tier": "warm",
+   "stem": "Four books are in a stack: a red one, a blue one, a green one and a yellow one.\n- The red book is at the bottom.\n- The green book is directly on top of the blue book.\n- The yellow book is not on top.\n\nWhich book is on top of the stack?",
+   "figure": null,
+   "options": [
+    "blue",
+    "green",
+    "red",
+    "yellow"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Draw the slots",
+     "steps": [
+      "Number the places 1 (bottom) to 4 (top). Red is in place 1.",
+      "Blue and green are together with green above: places 2-3 or 3-4.",
+      "If they take 2-3, yellow is on top. Not allowed. So blue is 3, green is 4, yellow is 2.",
+      "Green is on top."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Not red (bottom). Not yellow (clue 3). Not blue (green is on top of it).",
+      "Green is left."
+     ]
+    }
+   ],
+   "trap": "A: blue is high in the stack, but green sits on top of it.",
+   "targetSeconds": 50,
+   "needsSketch": true,
+   "sub": "LD2a"
+  },
+  {
+   "id": "LD2-W3",
+   "tier": "warm",
+   "stem": "Four desks are in two rows of two, all facing the board. Ana sits in the front row on the left. Ben sits directly behind Ana. Cat sits next to Ben.\n\nWhere does Dov sit?",
+   "figure": null,
+   "options": [
+    "front row, on the left",
+    "front row, on the right",
+    "back row, on the left",
+    "back row, on the right"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Draw the desks",
+     "steps": [
+      "Draw a 2 by 2 grid with the board at the top. Ana: front left.",
+      "Ben is behind Ana: back left. Cat is next to Ben: back right.",
+      "The empty desk is front right. That is Dov's."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Front left is Ana's. Back left is Ben's. Back right is Cat's.",
+      "Only front right is free."
+     ]
+    }
+   ],
+   "trap": "D: 'next to Ben' puts Cat in the back row, so the free desk is in the front.",
+   "targetSeconds": 45,
+   "needsSketch": true,
+   "sub": "LD2b"
+  },
+  {
+   "id": "LD2-W4",
+   "tier": "warm",
+   "stem": "The lake is 2 km directly south of the hill. The farm is 2 km directly west of the lake.\n\nIn which direction is the farm from the hill?",
+   "figure": null,
+   "options": [
+    "north-east",
+    "north-west",
+    "south-east",
+    "south-west"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Draw a map",
+     "steps": [
+      "North at the top. Mark the hill. Go down 2 to the lake. Go left 2 to the farm.",
+      "From the hill, the farm is down and to the left: south-west."
+     ]
+    },
+    {
+     "name": "Add the moves",
+     "steps": [
+      "Hill to farm = south then west = south-west."
+     ]
+    }
+   ],
+   "trap": "A (north-east) is the direction from the farm to the hill. West is left on a map, east is right.",
+   "targetSeconds": 45,
+   "needsSketch": true,
+   "sub": "LD2c"
+  },
+  {
+   "id": "LD2-W5",
+   "tier": "warm",
+   "stem": "Five children line up at the canteen: Ivy, Jon, Kai, Lea and Mia.\n- Ivy is first and Jon is last.\n- Kai is straight behind Ivy.\n- Lea is between Kai and Mia.\n\nWho is in the middle of the line?",
+   "figure": null,
+   "options": [
+    "Kai",
+    "Lea",
+    "Mia",
+    "Jon"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Draw the slots",
+     "steps": [
+      "Slots 1 to 5: Ivy 1, Jon 5, Kai 2.",
+      "Lea and Mia take slots 3 and 4. Lea is between Kai and Mia, so Lea is 3 and Mia is 4.",
+      "The middle slot is 3: Lea."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Kai is second. Jon is last.",
+      "If Mia were third, Lea would be fourth and would not be between Kai and Mia.",
+      "So Lea is third."
+     ]
+    }
+   ],
+   "trap": "C: Mia and Lea are easy to swap. 'Between Kai and Mia' means Lea is the one in the middle of those two.",
+   "targetSeconds": 50,
+   "needsSketch": true,
+   "sub": "LD2a"
+  },
+  {
+   "id": "LD2-T1",
+   "tier": "test",
+   "stem": "Five children stand in a row for a photo: Val, Wes, Xan, Yui and Zed.\n- Wes is at the left end and Zed is at the right end.\n- Xan is not next to Wes.\n- Yui is next to both Xan and Zed.\n\nWho is in the middle of the row?",
+   "figure": null,
+   "options": [
+    "Val",
+    "Xan",
+    "Yui",
+    "Zed"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Draw the slots",
+     "steps": [
+      "Wes in slot 1, Zed in slot 5.",
+      "Yui is next to Zed, so Yui is in slot 4. Yui is next to Xan, so Xan is in slot 3.",
+      "Val is in slot 2. Check: Xan (3) is not next to Wes (1). Good.",
+      "The middle is Xan."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Zed is at the end. Yui must touch Zed, so Yui is fourth, not third.",
+      "Val in the middle would put Xan in slot 2, next to Wes. Not allowed.",
+      "Xan is in the middle."
+     ]
+    }
+   ],
+   "trap": "A: Val is the 'spare' person, so it is tempting to drop Val in the middle.",
+   "targetSeconds": 60,
+   "needsSketch": true,
+   "sub": "LD2a"
+  },
+  {
+   "id": "LD2-T2",
+   "tier": "test",
+   "stem": "Six friends sit at a round table with six evenly spaced seats: Ann, Bob, Cal, Dee, Eli and Fay.\n- Ann sits opposite Bob.\n- Cal sits next to Ann.\n- Dee sits opposite Cal.\n- Eli sits next to Bob.\n\nWho are the two people sitting next to Fay?",
+   "figure": null,
+   "options": [
+    "Ann and Dee",
+    "Bob and Cal",
+    "Cal and Eli",
+    "Dee and Eli"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Draw the table",
+     "steps": [
+      "Draw a circle with 6 seats numbered 1 to 6. Seat 1 is opposite 4, 2 opposite 5, 3 opposite 6.",
+      "Ann 1, Bob 4. Cal next to Ann: put Cal in 2 (using seat 6 gives a mirror picture). Dee is opposite Cal: seat 5.",
+      "Bob's neighbours are seats 3 and 5. Seat 5 is Dee, so Eli is in seat 3.",
+      "Fay is in seat 6, between seat 5 (Dee) and seat 1 (Ann)."
+     ]
+    },
+    {
+     "name": "Use the pairs",
+     "steps": [
+      "Opposite pairs: Ann-Bob, Cal-Dee, so Eli-Fay.",
+      "Eli is next to Bob and Cal. Fay, opposite Eli, is next to the people opposite those two: Ann and Dee."
+     ]
+    }
+   ],
+   "trap": "If you put Cal on the other side of Ann you get a mirror image, but Fay's neighbours are the same.",
+   "targetSeconds": 75,
+   "needsSketch": true,
+   "sub": "LD2b"
+  },
+  {
+   "id": "LD2-T3",
+   "tier": "test",
+   "stem": "Four places are at the corners of a square with sides 1 km long. The school is directly north of the library. The pool is directly east of the library. The oval is directly north of the pool.\n\nIn which direction is the library from the oval?",
+   "figure": null,
+   "options": [
+    "north-east",
+    "north-west",
+    "south-east",
+    "south-west"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Draw a map",
+     "steps": [
+      "Library at bottom left. School above it. Pool to its right. Oval above the pool, at top right.",
+      "From the oval (top right) to the library (bottom left) is down and left: south-west."
+     ]
+    },
+    {
+     "name": "Add the moves",
+     "steps": [
+      "Oval to pool is south. Pool to library is west.",
+      "South plus west is south-west."
+     ]
+    }
+   ],
+   "trap": "A (north-east) is the direction from the library to the oval. The question starts at the oval.",
+   "targetSeconds": 60,
+   "needsSketch": true,
+   "sub": "LD2c"
+  },
+  {
+   "id": "LD2-T4",
+   "tier": "test",
+   "stem": "Five crates are stacked one on top of another. They are red, blue, green, yellow and white.\n- The green crate is at the bottom.\n- The red crate is exactly two places above the blue crate.\n- The white crate does not touch the red crate.\n- The yellow crate is not on top.\n\nWhich crate is in the middle of the stack?",
+   "figure": null,
+   "options": [
+    "blue",
+    "red",
+    "white",
+    "yellow"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Draw the slots",
+     "steps": [
+      "Places 1 (bottom) to 5 (top). Green is 1.",
+      "Blue and red are two apart: blue 2 and red 4, or blue 3 and red 5.",
+      "If blue 2, red 4: white and yellow take 3 and 5, but both 3 and 5 touch red, so white has nowhere to go. No.",
+      "So blue 3, red 5. White and yellow take 2 and 4. White must not touch red, so white is 2 and yellow is 4.",
+      "Middle (place 3) is blue."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Red in the middle would need blue in place 1, but green is there. No.",
+      "White in the middle (place 3): blue and red would have to be in places 2 and 4, and red in place 4 touches white. No.",
+      "Yellow in the middle: blue 2, red 4, white 5, touching red. No.",
+      "Blue in the middle works: green, white, blue, yellow, red."
+     ]
+    }
+   ],
+   "trap": "B: red is two above blue, so red ends up on top, not in the middle.",
+   "targetSeconds": 80,
+   "needsSketch": true,
+   "sub": "LD2a"
+  },
+  {
+   "id": "LD2-T5",
+   "tier": "test",
+   "stem": "Six desks are in two rows of three, all facing the board. Ana, Ben, Cho, Dev, Eli and Fay sit at them.\n- Ana and Ben are in the same row with one desk between them.\n- Cho sits directly behind Ana.\n- Dev sits next to Cho.\n- Eli is in the back row.\n- Ana is on the left-hand side of the room.\n\nWho sits directly in front of Dev?",
+   "figure": null,
+   "options": [
+    "Ana",
+    "Ben",
+    "Eli",
+    "Fay"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Draw the desks",
+     "steps": [
+      "Draw 2 rows of 3, board at the top. Cho is behind Ana, so Ana is in the front row, on the left: front left. Ben is front right.",
+      "Cho is back left. Dev is next to Cho: back middle.",
+      "Eli is in the back row: back right. Fay gets the last desk: front middle.",
+      "In front of Dev (back middle) is Fay (front middle)."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Ana is front left and Ben is front right. Dev is behind neither of them, because Cho is behind Ana and Dev is next to Cho, in the middle.",
+      "Eli is in the back row, so Eli is not in front of anyone.",
+      "Fay is left."
+     ]
+    }
+   ],
+   "trap": "B: if you put Dev at the back right, Ben would be in front. But 'next to Cho' means the middle desk.",
+   "targetSeconds": 80,
+   "needsSketch": true,
+   "sub": "LD2b"
+  },
+  {
+   "id": "LD2-H1",
+   "tier": "hard",
+   "stem": "Six children stand in a row for a photo: Ava, Ben, Cat, Dan, Eli and Fay.\n- There are exactly two children between Ava and Ben, and Ava is to the right of Ben.\n- Cat is next to Dan.\n- Eli is at one end, and is not next to Ava or Ben.\n- Fay is somewhere to the left of Cat.\n- Dan is next to Ava.\n\nWho is third from the left?",
+   "figure": null,
+   "options": [
+    "Ava",
+    "Ben",
+    "Cat",
+    "Fay"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Draw the slots",
+     "steps": [
+      "Ben and Ava are three slots apart: slots 1 and 4, 2 and 5, or 3 and 6.",
+      "1 and 4: Eli must be at the other end (6). Cat and Dan together: 2-3. Then Fay is 5, to the right of Cat. No.",
+      "2 and 5: Eli at an end (1 or 6) would be next to Ben or Ava. No.",
+      "3 and 6: Eli is in slot 1. Cat and Dan take 4-5 and Fay is 2. Dan is next to Ava (6), so Dan 5, Cat 4.",
+      "Row: Eli, Fay, Ben, Cat, Dan, Ava. Third is Ben."
+     ]
+    },
+    {
+     "name": "Start with Ava",
+     "steps": [
+      "Dan is next to Ava, Cat is next to Dan, and Ben is three slots to the left of Ava.",
+      "If Dan is on Ava's left, the slots just left of Ava are Dan, Cat, Ben: a block of four reading Ben, Cat, Dan, Ava.",
+      "Eli is at an end and must not touch Ben or Ava, so Fay sits between Eli and the block. Fay must be left of Cat, so the row is Eli, Fay, Ben, Cat, Dan, Ava.",
+      "If Dan were on Ava's right, the row would be Ben, ?, ?, Ava, Dan, Cat with both ends taken, so Eli could not be at an end. No."
+     ]
+    }
+   ],
+   "trap": "C: Cat is fourth. Count from the left end, where Eli is.",
+   "targetSeconds": 110,
+   "needsSketch": true,
+   "sub": "LD2a"
+  },
+  {
+   "id": "LD2-H2",
+   "tier": "hard",
+   "stem": "A minibus has three rows of seats, with one seat on the left and one on the right in each row. Six children sit in the seats: Gus, Hal, Ivy, Jay, Kim and Lou.\n- Either Gus or Hal is in the front row, but not both.\n- Ivy sits directly behind Gus.\n- Jay sits in the back row, on the left.\n- Kim sits in the same row as Hal.\n- Kim sits on the same side of the bus as Jay.\n\nWho sits in the same row as Gus?",
+   "figure": null,
+   "options": [
+    "Ivy",
+    "Jay",
+    "Kim",
+    "Lou"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Try both cases",
+     "steps": [
+      "Case 1: Gus in the front row. Ivy is behind him in the middle row. Hal and Kim need a whole row to themselves, but every row now has someone in it (Gus, Ivy, Jay). No.",
+      "Case 2: Hal in the front row, with Kim. Gus is not in the front and has Ivy behind him, so Gus is in the middle row and Ivy in the back row.",
+      "Jay is back left, so Ivy is back right and Gus is middle right. Lou gets middle left.",
+      "Lou is in Gus's row. (Kim is on the left like Jay, so Kim is front left and Hal front right.)"
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Ivy is behind Gus, so not in his row.",
+      "Kim sits in Hal's row. A row has only two seats, so Gus cannot be in that row too.",
+      "Jay is in the back row. If Gus were there too, Ivy could not sit behind him.",
+      "Lou is left."
+     ]
+    }
+   ],
+   "trap": "A: Ivy is directly behind Gus, which is a different row.",
+   "targetSeconds": 110,
+   "needsSketch": true,
+   "sub": "LD2b"
+  },
+  {
+   "id": "LD2-H3",
+   "tier": "hard",
+   "stem": "Six towns lie on flat land.\n- Brook is 10 km directly south of Alba.\n- Dune is 10 km directly east of Alba.\n- Cove is 10 km directly south of Dune.\n- Fern is 10 km directly north of Alba.\n- Elm is 10 km directly east of Cove.\n\nMaya starts at Elm and walks in a straight line to the north-west. Which town does she reach first?",
+   "figure": null,
+   "options": [
+    "Alba",
+    "Cove",
+    "Dune",
+    "Fern"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Draw a map",
+     "steps": [
+      "Use a grid with 10 km squares. Put Alba at a corner. Brook is 1 square below, Fern 1 above, Dune 1 to the right.",
+      "Cove is 1 below Dune. Elm is 1 to the right of Cove.",
+      "North-west from Elm is up 1 and left 1 each step: first step lands on Dune. (The next step would land on Fern.)"
+     ]
+    },
+    {
+     "name": "Use coordinates",
+     "steps": [
+      "Alba (0,0). Brook (0,-1). Dune (1,0). Cove (1,-1). Fern (0,1). Elm (2,-1).",
+      "Going north-west from (2,-1): (1,0) is Dune, then (0,1) is Fern.",
+      "Dune comes first."
+     ]
+    }
+   ],
+   "trap": "D: Fern is also north-west of Elm, but it is further along the same line. The question asks which is reached first.",
+   "targetSeconds": 105,
+   "needsSketch": true,
+   "sub": "LD2c"
+  },
+  {
+   "id": "LD2-H4",
+   "tier": "hard",
+   "stem": "Six children sit at a round table with six evenly spaced seats: Pat, Quin, Rae, Sol, Tao and Uma.\n- Pat sits opposite Quin.\n- Rae sits next to Pat.\n- Sol does not sit next to Rae.\n- Tao sits next to Sol.\n- Tao does not sit next to Pat.\n\nWho sits opposite Rae?",
+   "figure": null,
+   "options": [
+    "Quin",
+    "Sol",
+    "Tao",
+    "Uma"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Draw the table",
+     "steps": [
+      "Seats 1 to 6 in a circle. Pat 1, Quin 4. Put Rae in seat 2 (seat 6 gives a mirror picture).",
+      "Free seats: 3, 5, 6. Sol is not next to Rae, so not seat 3. Sol is in 5 or 6.",
+      "Tao is next to Sol, so Sol and Tao share seats 5 and 6. Tao is not next to Pat (seat 1), so Tao is in 5 and Sol in 6.",
+      "Opposite Rae (seat 2) is seat 5: Tao."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Quin is opposite Pat, so not Quin.",
+      "If Sol were opposite Rae (seat 5), Tao would be in seat 6, next to Pat. No.",
+      "If Uma were opposite Rae, Sol and Tao would be in seats 3 and 6, which are not next to each other. No.",
+      "Tao works."
+     ]
+    }
+   ],
+   "trap": "B: Sol and Tao both sit on the far side from Rae. The last clue decides which of them is opposite her.",
+   "targetSeconds": 100,
+   "needsSketch": true,
+   "sub": "LD2b"
+  },
+  {
+   "id": "LD2-S1",
+   "tier": "stretch",
+   "stem": "Seven children stand in a row: Abe, Bea, Cy, Dot, Eve, Flo and Gil.\n- Dot is in the middle of the row.\n- Cy is at one end, somewhere to the left of Dot.\n- Eve is somewhere to the right of Dot.\n- There are exactly four children between Abe and Gil.\n- Bea is next to Abe and somewhere to the left of Flo.\n- Flo is not next to Dot.\n- Eve is not next to Gil.\n\nWho is third from the left?",
+   "figure": null,
+   "options": [
+    "Abe",
+    "Bea",
+    "Eve",
+    "Flo"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Draw the slots",
+     "steps": [
+      "Seven slots. Dot is 4. Cy is at an end and left of Dot: slot 1.",
+      "Abe and Gil are five slots apart: 1 and 6, or 2 and 7. Slot 1 is Cy's, so they take 2 and 7.",
+      "Bea is next to Abe. If Abe were 7, Bea would be 6 and Flo could not be to her right. So Abe 2, Gil 7, Bea 3.",
+      "Eve and Flo take 5 and 6. Flo is not next to Dot, so Flo 6, Eve 5. Check: Eve (5) is not next to Gil (7). Good.",
+      "Row: Cy, Abe, Bea, Dot, Eve, Flo, Gil. Third is Bea."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Eve is right of Dot, so not third.",
+      "Abe third would need Gil in slot 8. No.",
+      "Flo third: Bea must be left of Flo and next to Abe, so Abe and Bea take 1 and 2, but Cy is in slot 1. No.",
+      "Bea third works."
+     ]
+    }
+   ],
+   "trap": "A: Abe is second. Count carefully from Cy's end.",
+   "targetSeconds": 120,
+   "needsSketch": true,
+   "sub": "LD2a"
+  },
+  {
+   "id": "LD2-S2",
+   "tier": "stretch",
+   "stem": "Four houses stand in a row. They are red, blue, green and white. A different pet lives in each: a cat, a dog, a fish and a bird.\n- The red house is at the left end.\n- The white house is not next to the red house.\n- The cat lives in the green house.\n- The dog lives in the house directly to the right of the blue house.\n- Neither the cat nor the fish lives in an end house.\n\nWhich pet lives in the red house?",
+   "figure": null,
+   "options": [
+    "bird",
+    "cat",
+    "dog",
+    "fish"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Draw two rows of slots",
+     "steps": [
+      "Top row colours, bottom row pets. Red is slot 1.",
+      "The cat is in the green house and not at an end, so green is slot 2 or 3. White is not slot 2. The dog is to the right of blue, so blue is not slot 4.",
+      "If green is 3, then slot 2 must be blue (not white), and the dog is in slot 3, which is the cat's house. No.",
+      "So green 2 (cat), blue 3, white 4 (dog). The fish is not at an end: slot 3. The bird is in slot 1, the red house."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Cat: lives in the green house, not red.",
+      "Fish: not in an end house, and red is at the end.",
+      "Dog: lives to the right of the blue house, so not in slot 1.",
+      "Bird is left."
+     ]
+    }
+   ],
+   "trap": "The quick way is to cross out pets for the red house. Building the whole row also works but takes longer.",
+   "targetSeconds": 110,
+   "needsSketch": true,
+   "sub": "LD2a"
+  },
+  {
+   "id": "LD2-S3",
+   "tier": "stretch",
+   "stem": "Four friends sit at a square picnic table, one on each side. The sides are the north, south, east and west sides, and everyone faces the middle of the table.\n- Ali sits on the north side.\n- The person sitting opposite Ben is facing west.\n- Cy is the next person around the table on Dee's left.\n\nWhich direction is Cy facing?",
+   "figure": null,
+   "options": [
+    "north",
+    "south",
+    "east",
+    "west"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Draw the table",
+     "steps": [
+      "Someone on the east side looks across the table to the west. So the person opposite Ben is on the east side, and Ben is on the west side.",
+      "Ali is north. Cy and Dee have the south and east sides.",
+      "If Dee is on the east side she faces west, and her left hand points south. Cy is on the south side. That fits.",
+      "If Dee were on the south side she would face north, and her left would be west, where Ben is. No.",
+      "Cy is on the south side, so Cy faces north."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Cy facing south would mean sitting on the north side. That is Ali's.",
+      "Cy facing east would mean sitting on the west side. That is Ben's.",
+      "Cy facing west would mean sitting on the east side, with Dee on the south side. Then Dee's left is Ben, not Cy.",
+      "So Cy faces north."
+     ]
+    }
+   ],
+   "trap": "You face the opposite way to the side you sit on. Someone on the south side faces north.",
+   "targetSeconds": 120,
+   "needsSketch": true,
+   "sub": "LD2b",
+   "secondary": "LD2c"
+  }
+ ]
+}

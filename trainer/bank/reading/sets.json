@@ -1,0 +1,1583 @@
+[
+ {
+  "id": "CLZ-1",
+  "part": "cloze",
+  "tier": "warm",
+  "title": "The Rock Pool",
+  "text": "On the last morning of the holidays, Grandpa took Ava to the rock platform at the southern end of the beach. The tide was on its way out, and it had left behind dozens of pools, each one like a tiny aquarium. Ava crouched beside the largest and [[1]] very still. At first she could see nothing but weed. Then, little by little, the pool came to [[2]]. A crab no bigger than a coin edged sideways out of a crack. Striped fish [[3]] between the rocks so quickly that she could hardly follow them.\n\n'Look, but don't touch,' said Grandpa. 'Everything in there is somebody's home.'\n\nAva nodded. She was about to stand up when something [[4]] her eye. One of the rocks was moving. It unfolded a thin arm, then another, and Ava [[5]] with surprise. It was a small octopus, and it had changed colour to [[6]] the sand beneath it perfectly.\n\nFor a moment the two of them simply [[7]] at each other. Then the octopus squeezed itself into a gap that looked far too narrow and [[8]] from sight.",
+  "items": [
+   {
+    "id": "CLZ-1-1",
+    "gap": 1,
+    "stem": "",
+    "options": [
+     "gave",
+     "kept",
+     "made",
+     "took"
+    ],
+    "answer": 1,
+    "skill": "V2",
+    "explain": "'Kept still' is a word partnership, like 'keep quiet' and 'keep calm'. You cannot 'make', 'take' or 'give' still.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-1-2",
+    "gap": 2,
+    "stem": "",
+    "options": [
+     "live",
+     "being",
+     "life",
+     "alive"
+    ],
+    "answer": 2,
+    "skill": "V2",
+    "explain": "'Came to life' is a set phrase meaning 'became full of movement', which is what happens next. 'Alive' has the right meaning, but it cannot follow 'came to', and 'live' is the wrong kind of word after 'to' here. 'Came into being' needs 'into'.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-1-3",
+    "gap": 3,
+    "stem": "",
+    "options": [
+     "crawled",
+     "wandered",
+     "drifted",
+     "darted"
+    ],
+    "answer": 3,
+    "skill": "V3",
+    "explain": "The clue is 'so quickly that she could hardly follow them'. 'Darted' means moved suddenly and fast. 'Drifted', 'wandered' and 'crawled' are all slow.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-1-4",
+    "gap": 4,
+    "stem": "",
+    "options": [
+     "caught",
+     "pulled",
+     "picked",
+     "reached"
+    ],
+    "answer": 0,
+    "skill": "V2",
+    "explain": "When you suddenly notice something, it 'catches your eye'. The other verbs are about grabbing too, but they are not the partner of 'her eye'.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-1-5",
+    "gap": 5,
+    "stem": "",
+    "options": [
+     "sighed",
+     "gasped",
+     "groaned",
+     "yawned"
+    ],
+    "answer": 1,
+    "skill": "V3",
+    "explain": "A gasp is the quick breath you take when you are surprised. A sigh shows sadness or relief, a yawn shows tiredness and a groan shows pain or annoyance.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-1-6",
+    "gap": 6,
+    "stem": "",
+    "options": [
+     "agree",
+     "belong",
+     "match",
+     "blend"
+    ],
+    "answer": 2,
+    "skill": "V4",
+    "explain": "'Match' can be followed straight away by a thing: 'match the sand'. The others need a small word first: 'blend WITH', 'belong TO', 'agree WITH'. 'Blend' has the right meaning, so it is the tempting one.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-1-7",
+    "gap": 7,
+    "stem": "",
+    "options": [
+     "stared",
+     "observed",
+     "noticed",
+     "watched"
+    ],
+    "answer": 0,
+    "skill": "V4",
+    "explain": "Look at the word after the gap: 'at'. Only 'stared' can be followed by 'at'. You watch, notice or observe something directly, with no 'at'.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-1-8",
+    "gap": 8,
+    "stem": "",
+    "options": [
+     "missed",
+     "finished",
+     "emptied",
+     "vanished"
+    ],
+    "answer": 3,
+    "skill": "V2",
+    "explain": "'Vanished from sight' is a common phrase meaning 'disappeared'. None of the other words can be followed by 'from sight'.",
+    "targetSeconds": 40
+   }
+  ],
+  "completeText": "On the last morning of the holidays, Grandpa took Ava to the rock platform at the southern end of the beach. The tide was on its way out, and it had left behind dozens of pools, each one like a tiny aquarium. Ava crouched beside the largest and kept very still. At first she could see nothing but weed. Then, little by little, the pool came to life. A crab no bigger than a coin edged sideways out of a crack. Striped fish darted between the rocks so quickly that she could hardly follow them.\n\n'Look, but don't touch,' said Grandpa. 'Everything in there is somebody's home.'\n\nAva nodded. She was about to stand up when something caught her eye. One of the rocks was moving. It unfolded a thin arm, then another, and Ava gasped with surprise. It was a small octopus, and it had changed colour to match the sand beneath it perfectly.\n\nFor a moment the two of them simply stared at each other. Then the octopus squeezed itself into a gap that looked far too narrow and vanished from sight.",
+  "wordCount": 184,
+  "typingOk": true
+ },
+ {
+  "id": "CLZ-2",
+  "part": "cloze",
+  "tier": "warm",
+  "title": "The Dancing Bee",
+  "text": "When a honeybee finds a patch of flowers full of nectar, she does not keep the good news to herself. She flies straight back to the hive to [[1]] the secret with her sisters. But bees cannot talk, and inside the hive it is completely dark. So how does she [[2]] them where to go?\n\nThe answer is that she dances. Scientists call it the waggle dance. The bee runs forward in a straight line, shaking her body from side to side, then circles back and does it again. The other bees crowd around her and pay close [[3]]. The direction of her run shows them which way to fly, compared with the position of the sun. The length of the waggle tells them how far away the flowers are: the longer she waggles, the [[4]] the distance.\n\nIt took one patient scientist many years of watching to [[5]] out what the dance meant. Many people found his idea hard to [[6]] at first. Later experiments [[7]] that he had been right all along, and today the waggle dance is one of the most [[8]] discoveries about animal behaviour.",
+  "items": [
+   {
+    "id": "CLZ-2-1",
+    "gap": 1,
+    "stem": "",
+    "options": [
+     "say",
+     "share",
+     "split",
+     "tell"
+    ],
+    "answer": 1,
+    "skill": "V2",
+    "explain": "You 'share a secret WITH' someone. 'Tell' is tempting, but you tell a secret TO someone, and the sentence has 'with'.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-2-2",
+    "gap": 2,
+    "stem": "",
+    "options": [
+     "speak",
+     "say",
+     "tell",
+     "explain"
+    ],
+    "answer": 2,
+    "skill": "V4",
+    "explain": "After the gap comes 'them', with no 'to'. 'Tell' is followed directly by a person: 'tell them'. The others need 'to': 'say to them', 'explain to them', 'speak to them'.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-2-3",
+    "gap": 3,
+    "stem": "",
+    "options": [
+     "care",
+     "attention",
+     "interest",
+     "notice"
+    ],
+    "answer": 1,
+    "skill": "V2",
+    "explain": "'Pay attention' is a word partnership. You TAKE notice, TAKE care and SHOW interest, but you PAY attention.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-2-4",
+    "gap": 4,
+    "stem": "",
+    "options": [
+     "greater",
+     "higher",
+     "heavier",
+     "taller"
+    ],
+    "answer": 0,
+    "skill": "V3",
+    "explain": "A distance is described as great or small. 'Taller' and 'higher' are for things that go upwards, and 'heavier' is for weight.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-2-5",
+    "gap": 5,
+    "stem": "",
+    "options": [
+     "give",
+     "look",
+     "work",
+     "turn"
+    ],
+    "answer": 2,
+    "skill": "V2",
+    "explain": "'Work out' means to solve something by thinking. 'Turn out', 'look out' and 'give out' are real phrases too, but they mean other things and do not fit 'what the dance meant'.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-2-6",
+    "gap": 6,
+    "stem": "",
+    "options": [
+     "rely",
+     "agree",
+     "depend",
+     "believe"
+    ],
+    "answer": 3,
+    "skill": "V4",
+    "explain": "You 'believe an idea' directly. The others need a small word that is not there: 'agree WITH', 'rely ON', 'depend ON'.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-2-7",
+    "gap": 7,
+    "stem": "",
+    "options": [
+     "proved",
+     "tested",
+     "searched",
+     "tried"
+    ],
+    "answer": 0,
+    "skill": "V3",
+    "explain": "'Proved that he had been right' means showed it was certainly true. Experiments 'test' or 'try' an idea, but 'tested that he had been right' does not make sense.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-2-8",
+    "gap": 8,
+    "stem": "",
+    "options": [
+     "proud",
+     "fame",
+     "favourite",
+     "famous"
+    ],
+    "answer": 3,
+    "skill": "V3",
+    "explain": "'One of the most famous discoveries' means one that very many people have heard of. 'Fame' is the naming word (a noun), so it cannot describe 'discoveries'. A discovery cannot be proud, and we do not say 'most favourite'.",
+    "targetSeconds": 40
+   }
+  ],
+  "completeText": "When a honeybee finds a patch of flowers full of nectar, she does not keep the good news to herself. She flies straight back to the hive to share the secret with her sisters. But bees cannot talk, and inside the hive it is completely dark. So how does she tell them where to go?\n\nThe answer is that she dances. Scientists call it the waggle dance. The bee runs forward in a straight line, shaking her body from side to side, then circles back and does it again. The other bees crowd around her and pay close attention. The direction of her run shows them which way to fly, compared with the position of the sun. The length of the waggle tells them how far away the flowers are: the longer she waggles, the greater the distance.\n\nIt took one patient scientist many years of watching to work out what the dance meant. Many people found his idea hard to believe at first. Later experiments proved that he had been right all along, and today the waggle dance is one of the most famous discoveries about animal behaviour.",
+  "wordCount": 189,
+  "typingOk": true
+ },
+ {
+  "id": "CLZ-3",
+  "part": "cloze",
+  "tier": "test",
+  "title": "Eight Arms and a Mind of Its Own",
+  "text": "Octopuses are among the strangest animals in the sea, and the more scientists learn about them, the stranger they turn out to be. An octopus has three hearts, blue blood and no bones at all, which [[1]] it to squeeze through any gap wider than its hard beak. Most surprising of all is its brain power. Around two-thirds of its nerve cells are found not in its head but in its eight arms, so each arm can, to some [[2]], think for itself.\n\nIn aquariums, octopuses have [[3]] a reputation as escape artists. Keepers tell stories of animals that unscrewed jar lids, climbed out of their tanks at night and [[4]] across the floor to help themselves to the fish next door. They also seem able to tell people [[5]]: an octopus may greet one keeper gently while squirting water at another it has taken a dislike to.\n\nIn the wild, some carry empty coconut shells across the sea floor and hide inside them when danger [[6]]. Using a tool in this way was once [[7]] to be something only humans and a few clever mammals could do. The octopus, it seems, is in a [[8]] of its own.",
+  "items": [
+   {
+    "id": "CLZ-3-1",
+    "gap": 1,
+    "stem": "",
+    "options": [
+     "makes",
+     "allows",
+     "lets",
+     "means"
+    ],
+    "answer": 1,
+    "skill": "V4",
+    "explain": "After the gap comes 'it to squeeze'. 'Allows it TO squeeze' is the right pattern. 'Lets' and 'makes' mean nearly the same but cannot have 'to' ('lets it squeeze'), and 'means' cannot be followed by 'it to'.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-3-2",
+    "gap": 2,
+    "stem": "",
+    "options": [
+     "amount",
+     "length",
+     "extent",
+     "size"
+    ],
+    "answer": 2,
+    "skill": "V2",
+    "explain": "'To some extent' is a fixed phrase meaning 'partly'. The other words are also about how much or how big, but none of them completes the phrase.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-3-3",
+    "gap": 3,
+    "stem": "",
+    "options": [
+     "reached",
+     "caught",
+     "fetched",
+     "earned"
+    ],
+    "answer": 3,
+    "skill": "V2",
+    "explain": "You 'earn a reputation' by what you do, just as you earn respect or earn a living. The other verbs are about getting something, but they are not used with 'reputation'.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-3-4",
+    "gap": 4,
+    "stem": "",
+    "options": [
+     "slithered",
+     "marched",
+     "strolled",
+     "galloped"
+    ],
+    "answer": 0,
+    "skill": "V3",
+    "explain": "An octopus has no bones or legs, so it slides smoothly along a surface: it slithers. 'Strolled', 'marched' and 'galloped' all describe animals or people moving on legs.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-3-5",
+    "gap": 5,
+    "stem": "",
+    "options": [
+     "between",
+     "apart",
+     "aside",
+     "away"
+    ],
+    "answer": 1,
+    "skill": "V2",
+    "explain": "'Tell people apart' means to see the difference between them, and the example of two keepers proves it. 'Aside' and 'away' are similar little words but do not go with 'tell'.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-3-6",
+    "gap": 6,
+    "stem": "",
+    "options": [
+     "threatens",
+     "frightens",
+     "alarms",
+     "warns"
+    ],
+    "answer": 0,
+    "skill": "V4",
+    "explain": "The sentence ends straight after the gap. 'Danger threatens' is complete on its own. 'Frightens', 'warns' and 'alarms' all need someone after them (frightens THEM).",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-3-7",
+    "gap": 7,
+    "stem": "",
+    "options": [
+     "hoped",
+     "guessed",
+     "wondered",
+     "thought"
+    ],
+    "answer": 3,
+    "skill": "V3",
+    "explain": "'Was once thought to be' means people believed it then, and we now know better. Nobody 'hoped' or 'wondered' it, and 'was guessed to be' is not how English says it.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-3-8",
+    "gap": 8,
+    "stem": "",
+    "options": [
+     "type",
+     "kind",
+     "class",
+     "sort"
+    ],
+    "answer": 2,
+    "skill": "V2",
+    "explain": "'In a class of its own' is a fixed phrase meaning 'so unusual that nothing else compares'. 'Kind', 'sort' and 'type' mean something similar but do not belong in the phrase.",
+    "targetSeconds": 40
+   }
+  ],
+  "completeText": "Octopuses are among the strangest animals in the sea, and the more scientists learn about them, the stranger they turn out to be. An octopus has three hearts, blue blood and no bones at all, which allows it to squeeze through any gap wider than its hard beak. Most surprising of all is its brain power. Around two-thirds of its nerve cells are found not in its head but in its eight arms, so each arm can, to some extent, think for itself.\n\nIn aquariums, octopuses have earned a reputation as escape artists. Keepers tell stories of animals that unscrewed jar lids, climbed out of their tanks at night and slithered across the floor to help themselves to the fish next door. They also seem able to tell people apart: an octopus may greet one keeper gently while squirting water at another it has taken a dislike to.\n\nIn the wild, some carry empty coconut shells across the sea floor and hide inside them when danger threatens. Using a tool in this way was once thought to be something only humans and a few clever mammals could do. The octopus, it seems, is in a class of its own.",
+  "wordCount": 199,
+  "typingOk": true
+ },
+ {
+  "id": "CLZ-4",
+  "part": "cloze",
+  "tier": "test",
+  "title": "The Penalty",
+  "text": "With two minutes left in the grand final, the referee blew her whistle and pointed to the penalty spot. My stomach [[1]]. Our coach had always said that whoever was fouled should take the kick, and this time it was me.\n\nAs I placed the ball, I tried to [[2]] out the noise from the sideline, where parents from both teams were shouting advice. The goalkeeper, a tall boy who had saved everything all afternoon, bounced on his toes and [[3]] at me without blinking. I knew he was trying to put me [[4]].\n\nI thought back to the hundreds of penalties I had practised against the garage door and [[5]] our coach's words: 'Pick your corner and don't change your mind.' I took a deep breath, [[6]] my eyes on the bottom left corner and ran in.\n\nI did not strike the ball cleanly. It [[7]] off the inside of the post, and for one terrible second I thought I had missed. Then the net rippled, and my teammates [[8]] towards me from every direction.",
+  "items": [
+   {
+    "id": "CLZ-4-1",
+    "gap": 1,
+    "stem": "",
+    "options": [
+     "slipped",
+     "lurched",
+     "toppled",
+     "stumbled"
+    ],
+    "answer": 1,
+    "skill": "V3",
+    "explain": "All four words describe a sudden unsteady movement, but only a stomach 'lurches'. It is the word for the sick, dropping feeling you get from a shock. People stumble, towers topple and feet slip.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-4-2",
+    "gap": 2,
+    "stem": "",
+    "options": [
+     "close",
+     "cross",
+     "block",
+     "lock"
+    ],
+    "answer": 2,
+    "skill": "V2",
+    "explain": "'Block out' a noise means to stop yourself hearing it. 'Lock out' is for people and 'cross out' is for writing.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-4-3",
+    "gap": 3,
+    "stem": "",
+    "options": [
+     "glared",
+     "watched",
+     "faced",
+     "eyed"
+    ],
+    "answer": 0,
+    "skill": "V4",
+    "explain": "The word after the gap is 'at'. Only 'glared' takes 'at'. You watch, face or eye someone directly. 'Glared' also has the right unfriendly feeling.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-4-4",
+    "gap": 4,
+    "stem": "",
+    "options": [
+     "away",
+     "out",
+     "down",
+     "off"
+    ],
+    "answer": 3,
+    "skill": "V2",
+    "explain": "To 'put someone off' is to spoil their concentration, which is what a goalkeeper wants. 'Put me out' means to cause me trouble, 'put me down' means to insult me, and 'put me away' means to lock me up.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-4-5",
+    "gap": 5,
+    "stem": "",
+    "options": [
+     "memorised",
+     "reminded",
+     "recalled",
+     "recognised"
+    ],
+    "answer": 2,
+    "skill": "V3",
+    "explain": "'Recalled' means brought back to mind. 'Reminded' needs a person after it (reminded ME). 'Memorised' means learned by heart, which takes time, and 'recognised' means knew something again on seeing or hearing it.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-4-6",
+    "gap": 6,
+    "stem": "",
+    "options": [
+     "fixed",
+     "tied",
+     "stuck",
+     "joined"
+    ],
+    "answer": 0,
+    "skill": "V2",
+    "explain": "'Fixed my eyes on' is a word partnership meaning 'looked steadily at'. The other verbs also mean to attach, but they are not used with 'eyes on'.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-4-7",
+    "gap": 7,
+    "stem": "",
+    "options": [
+     "glimpsed",
+     "glanced",
+     "gazed",
+     "peeped"
+    ],
+    "answer": 1,
+    "skill": "V2",
+    "explain": "All four are 'looking' words, but 'glance off' has a second meaning: to hit something at an angle and bounce away. That is what the ball does to the post. None of the others can be followed by 'off'.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-4-8",
+    "gap": 8,
+    "stem": "",
+    "options": [
+     "chased",
+     "approached",
+     "followed",
+     "charged"
+    ],
+    "answer": 3,
+    "skill": "V4",
+    "explain": "After the gap comes 'towards me'. 'Charged towards' works. 'Chased', 'followed' and 'approached' all take the person directly (chased ME), with no 'towards'.",
+    "targetSeconds": 40
+   }
+  ],
+  "completeText": "With two minutes left in the grand final, the referee blew her whistle and pointed to the penalty spot. My stomach lurched. Our coach had always said that whoever was fouled should take the kick, and this time it was me.\n\nAs I placed the ball, I tried to block out the noise from the sideline, where parents from both teams were shouting advice. The goalkeeper, a tall boy who had saved everything all afternoon, bounced on his toes and glared at me without blinking. I knew he was trying to put me off.\n\nI thought back to the hundreds of penalties I had practised against the garage door and recalled our coach's words: 'Pick your corner and don't change your mind.' I took a deep breath, fixed my eyes on the bottom left corner and ran in.\n\nI did not strike the ball cleanly. It glanced off the inside of the post, and for one terrible second I thought I had missed. Then the net rippled, and my teammates charged towards me from every direction.",
+  "wordCount": 176,
+  "typingOk": true
+ },
+ {
+  "id": "CLZ-5",
+  "part": "cloze",
+  "tier": "hard",
+  "title": "The Wire Across the Desert",
+  "text": "In the 1860s, Australia was one of the most isolated places on Earth. A letter from London spent months at sea, so by the time news arrived it was already badly out of [[1]]. Then an [[2]] plan was drawn up: a telegraph wire would be strung on poles across the centre of the continent, from Adelaide in the south to Darwin in the north, where it would join an undersea cable to Asia and Europe.\n\nThe task was enormous. The route ran for more than 3,000 kilometres through country that few of the builders had ever [[3]] foot in. Teams of workers [[4]] floods, fierce heat and shortages of food as they planted tens of thousands of poles. In the north, the wet season turned the ground to mud and brought work to a [[5]] for months.\n\n[[6]] these setbacks, the two ends of the line were joined in August 1872. Messages tapped out in Morse code could now pass between Australia and Britain in a [[7]] of hours rather than months. For the colonies, the line did more than carry news. It finally [[8]] an end to their long isolation.",
+  "items": [
+   {
+    "id": "CLZ-5-1",
+    "gap": 1,
+    "stem": "",
+    "options": [
+     "order",
+     "date",
+     "use",
+     "time"
+    ],
+    "answer": 1,
+    "skill": "V2",
+    "explain": "News that is old is 'out of date'. 'Out of time', 'out of use' and 'out of order' are all real phrases, which makes them tempting, but they mean 'with no time left', 'no longer used' and 'broken'.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-5-2",
+    "gap": 2,
+    "stem": "",
+    "options": [
+     "eager",
+     "keen",
+     "greedy",
+     "ambitious"
+    ],
+    "answer": 3,
+    "skill": "V3",
+    "explain": "An 'ambitious plan' is one that aims very high, which matches the 'enormous' task. 'Eager' and 'keen' describe people, not plans, and 'greedy' is a criticism that the text does not make.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-5-3",
+    "gap": 3,
+    "stem": "",
+    "options": [
+     "set",
+     "laid",
+     "put",
+     "placed"
+    ],
+    "answer": 0,
+    "skill": "V2",
+    "explain": "'Set foot in' a place is a fixed phrase meaning 'entered'. 'Put', 'laid' and 'placed' are all close in meaning to 'set', but the phrase only works with 'set'.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-5-4",
+    "gap": 4,
+    "stem": "",
+    "options": [
+     "struggled",
+     "coped",
+     "complained",
+     "endured"
+    ],
+    "answer": 3,
+    "skill": "V4",
+    "explain": "The gap is followed directly by the things they suffered: 'floods, fierce heat...'. 'Endured' takes them directly. The others need a small word first: 'struggled WITH', 'coped WITH', 'complained ABOUT'.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-5-5",
+    "gap": 5,
+    "stem": "",
+    "options": [
+     "wait",
+     "rest",
+     "standstill",
+     "break"
+    ],
+    "answer": 2,
+    "skill": "V2",
+    "explain": "'Brought work to a standstill' is the set phrase for stopping something completely. All four words are about stopping, so only the word partnership decides it. Things come 'to rest', and you 'take a break' or 'have a wait'.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-5-6",
+    "gap": 6,
+    "stem": "",
+    "options": [
+     "However",
+     "Despite",
+     "Even",
+     "Although"
+    ],
+    "answer": 1,
+    "skill": "V4",
+    "explain": "The gap is followed by a noun phrase, 'these setbacks', and then a comma. 'Despite' is followed by a noun. 'Although' needs a whole clause with a verb, 'However' needs a comma straight after it, and 'Even' would need 'with'.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-5-7",
+    "gap": 7,
+    "stem": "",
+    "options": [
+     "question",
+     "case",
+     "matter",
+     "point"
+    ],
+    "answer": 2,
+    "skill": "V2",
+    "explain": "'In a matter of hours' is a fixed phrase meaning 'in only a few hours'. 'A question of' and 'a case of' are real phrases, but they do not follow 'in' and do not go with an amount of time like this.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-5-8",
+    "gap": 8,
+    "stem": "",
+    "options": [
+     "put",
+     "gave",
+     "made",
+     "set"
+    ],
+    "answer": 0,
+    "skill": "V2",
+    "explain": "'Put an end to' something is the fixed phrase for stopping it for good. The other verbs are very close in meaning, but the phrase only works with 'put'.",
+    "targetSeconds": 40
+   }
+  ],
+  "completeText": "In the 1860s, Australia was one of the most isolated places on Earth. A letter from London spent months at sea, so by the time news arrived it was already badly out of date. Then an ambitious plan was drawn up: a telegraph wire would be strung on poles across the centre of the continent, from Adelaide in the south to Darwin in the north, where it would join an undersea cable to Asia and Europe.\n\nThe task was enormous. The route ran for more than 3,000 kilometres through country that few of the builders had ever set foot in. Teams of workers endured floods, fierce heat and shortages of food as they planted tens of thousands of poles. In the north, the wet season turned the ground to mud and brought work to a standstill for months.\n\nDespite these setbacks, the two ends of the line were joined in August 1872. Messages tapped out in Morse code could now pass between Australia and Britain in a matter of hours rather than months. For the colonies, the line did more than carry news. It finally put an end to their long isolation.",
+  "wordCount": 192,
+  "typingOk": true
+ },
+ {
+  "id": "CLZ-6",
+  "part": "cloze",
+  "tier": "stretch",
+  "title": "Alone on the Ice",
+  "text": "Late in 1912, the Australian explorer Douglas Mawson set out with two companions and a team of dogs to map an unknown stretch of the Antarctic coast. Five weeks into the journey, disaster [[1]]. One man, a sledge and most of the food vanished into a deep crack in the ice. In a single moment, the ice had [[2]] the party of a friend and nearly all its supplies. The second man later grew weak and died, and Mawson found himself alone, about 160 kilometres from his hut, with the odds [[3]] against him.\n\nHe was starving, the soles of his feet were coming away, and blizzards pinned him down for days on [[4]]. Once he fell through a lid of snow and hung in space at the end of his harness rope. It took every last [[5]] of his strength to haul himself back up, knot by knot.\n\nAfter a month alone he [[6]] sight of the hut, only to see his ship, a speck on the horizon, steaming away. He had missed it by a few hours and had to spend another winter on the ice. Mawson took the blow in his [[7]], and the story of his journey has [[8]] the test of time.",
+  "items": [
+   {
+    "id": "CLZ-6-1",
+    "gap": 1,
+    "stem": "",
+    "options": [
+     "beat",
+     "smacked",
+     "knocked",
+     "struck"
+    ],
+    "answer": 3,
+    "skill": "V2",
+    "explain": "All four words mean 'hit', but the set phrase is 'disaster struck'. Only the word partnership decides it.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-6-2",
+    "gap": 2,
+    "stem": "",
+    "options": [
+     "robbed",
+     "stolen",
+     "taken",
+     "removed"
+    ],
+    "answer": 0,
+    "skill": "V4",
+    "explain": "Look at the pattern after the gap: 'the party OF a friend'. You 'rob someone OF something'. With the other verbs the thing comes first: 'stolen a friend FROM the party', 'taken... from', 'removed... from'.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-6-3",
+    "gap": 3,
+    "stem": "",
+    "options": [
+     "piled",
+     "heaped",
+     "stacked",
+     "packed"
+    ],
+    "answer": 2,
+    "skill": "V2",
+    "explain": "'The odds were stacked against him' is a fixed phrase meaning he was very unlikely to succeed. 'Piled' and 'heaped' mean the same as 'stacked', but they are not used in the phrase.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-6-4",
+    "gap": 4,
+    "stem": "",
+    "options": [
+     "row",
+     "end",
+     "stretch",
+     "line"
+    ],
+    "answer": 1,
+    "skill": "V2",
+    "explain": "'For days on end' means for many days without a break. The other phrases need a different small word: 'days IN a row', 'days AT a stretch'. Here the word before the gap is 'on'.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-6-5",
+    "gap": 5,
+    "stem": "",
+    "options": [
+     "ounce",
+     "gram",
+     "crumb",
+     "pinch"
+    ],
+    "answer": 0,
+    "skill": "V2",
+    "explain": "'Every last ounce of strength' is a fixed phrase. An ounce is an old unit of weight, a little under 30 grams. 'Gram' is a small weight too, but nobody says 'every last gram of his strength'.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-6-6",
+    "gap": 6,
+    "stem": "",
+    "options": [
+     "seized",
+     "grabbed",
+     "caught",
+     "snatched"
+    ],
+    "answer": 2,
+    "skill": "V2",
+    "explain": "'Caught sight of' means suddenly saw. All four verbs mean to take hold of something, but only 'caught' is the partner of 'sight of'.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-6-7",
+    "gap": 7,
+    "stem": "",
+    "options": [
+     "march",
+     "pace",
+     "step",
+     "stride"
+    ],
+    "answer": 3,
+    "skill": "V2",
+    "explain": "To 'take something in your stride' is to deal with a difficulty calmly, without letting it stop you. All four words are about walking, so you have to know the phrase.",
+    "targetSeconds": 40
+   },
+   {
+    "id": "CLZ-6-8",
+    "gap": 8,
+    "stem": "",
+    "options": [
+     "stayed",
+     "stood",
+     "lasted",
+     "kept"
+    ],
+    "answer": 1,
+    "skill": "V2",
+    "explain": "Something that has 'stood the test of time' is still admired many years later. 'Lasted' has exactly the right meaning, which is why it tempts, but the phrase is always 'stood'.",
+    "targetSeconds": 40
+   }
+  ],
+  "completeText": "Late in 1912, the Australian explorer Douglas Mawson set out with two companions and a team of dogs to map an unknown stretch of the Antarctic coast. Five weeks into the journey, disaster struck. One man, a sledge and most of the food vanished into a deep crack in the ice. In a single moment, the ice had robbed the party of a friend and nearly all its supplies. The second man later grew weak and died, and Mawson found himself alone, about 160 kilometres from his hut, with the odds stacked against him.\n\nHe was starving, the soles of his feet were coming away, and blizzards pinned him down for days on end. Once he fell through a lid of snow and hung in space at the end of his harness rope. It took every last ounce of his strength to haul himself back up, knot by knot.\n\nAfter a month alone he caught sight of the hut, only to see his ship, a speck on the horizon, steaming away. He had missed it by a few hours and had to spend another winter on the ice. Mawson took the blow in his stride, and the story of his journey has stood the test of time.",
+  "wordCount": 207,
+  "typingOk": true
+ },
+ {
+  "id": "GAP-1",
+  "part": "gapmatch",
+  "tier": "warm",
+  "title": "The Mystery of the Cubes",
+  "text": "Wombats are famous for many things: their sturdy bodies, their powerful digging claws and their habit of bulldozing through anything in their way. But the oddest thing about a wombat is what it leaves behind. [[1]] No other animal in the world is known to do this.\n\nWhy would a cube be a useful shape? Wombats do not see well, so they rely on smell to find out who else is living nearby. [[2]] A wombat can leave as many as a hundred of these smelly signposts in a single night. It likes to place them on top of rocks and logs, where the scent carries further. [[3]] A cube, however, stays exactly where it is put.\n\nFor years, nobody could explain how a soft round tube like an intestine could produce a shape with flat sides and corners. [[4]] They discovered that the last part of a wombat's intestine is not the same all the way around. Some sections of the wall are stiff, while others are soft and stretchy. [[5]] By the time the droppings come out, they have flat faces and clear edges.\n\nSo the next time you are bushwalking and spot a neat little pile of cubes on a log, you will know exactly who has been there.",
+  "sentences": [
+   {
+    "label": "A",
+    "text": "A round dropping would simply roll off."
+   },
+   {
+    "label": "B",
+    "text": "As these different sections squeeze and relax, they slowly mould the soft material inside."
+   },
+   {
+    "label": "C",
+    "text": "Its droppings are shaped like little cubes."
+   },
+   {
+    "label": "D",
+    "text": "It usually comes out to feed just as the sun is going down."
+   },
+   {
+    "label": "E",
+    "text": "Each dropping is a message that tells other wombats, 'This is my patch.'"
+   },
+   {
+    "label": "F",
+    "text": "Then a team of scientists decided to take a closer look."
+   }
+  ],
+  "spare": "D",
+  "spareExplain": "This is true of wombats, but it does not fit any gap. Try it in gap 2 and 'these smelly signposts' has nothing to point at. Try it in gap 3 and 'however' has nothing to turn against.",
+  "items": [
+   {
+    "id": "GAP-1-1",
+    "gap": 1,
+    "answer": "C",
+    "skill": "S4",
+    "explain": "The sentence before talks about 'what it leaves behind', and this sentence tells you what that is. The sentence after says no other animal does 'this', which needs something unusual to point back to.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-1-2",
+    "gap": 2,
+    "answer": "E",
+    "skill": "S1",
+    "explain": "The sentence after the gap says 'these smelly signposts'. 'These' has to point back at something that works like a signpost: droppings that carry a message.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-1-3",
+    "gap": 3,
+    "answer": "A",
+    "skill": "S2",
+    "explain": "The sentence after the gap is 'A cube, however, stays exactly where it is put.' 'However' needs the opposite just before it: a shape that does NOT stay put.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-1-4",
+    "gap": 4,
+    "answer": "F",
+    "skill": "S1",
+    "explain": "The sentence after the gap begins 'They discovered'. 'They' needs some people, and until now the paragraph has only said 'nobody'.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-1-5",
+    "gap": 5,
+    "answer": "B",
+    "skill": "S1",
+    "explain": "'These different sections' points back at the stiff sections and the stretchy sections in the sentence before. The sentence after gives the result: flat faces and edges.",
+    "targetSeconds": 80
+   }
+  ],
+  "completeText": "Wombats are famous for many things: their sturdy bodies, their powerful digging claws and their habit of bulldozing through anything in their way. But the oddest thing about a wombat is what it leaves behind. Its droppings are shaped like little cubes. No other animal in the world is known to do this.\n\nWhy would a cube be a useful shape? Wombats do not see well, so they rely on smell to find out who else is living nearby. Each dropping is a message that tells other wombats, 'This is my patch.' A wombat can leave as many as a hundred of these smelly signposts in a single night. It likes to place them on top of rocks and logs, where the scent carries further. A round dropping would simply roll off. A cube, however, stays exactly where it is put.\n\nFor years, nobody could explain how a soft round tube like an intestine could produce a shape with flat sides and corners. Then a team of scientists decided to take a closer look. They discovered that the last part of a wombat's intestine is not the same all the way around. Some sections of the wall are stiff, while others are soft and stretchy. As these different sections squeeze and relax, they slowly mould the soft material inside. By the time the droppings come out, they have flat faces and clear edges.\n\nSo the next time you are bushwalking and spot a neat little pile of cubes on a log, you will know exactly who has been there.",
+  "wordCount": 207,
+  "wordCountComplete": 259,
+  "bankWordCount": 65,
+  "typingOk": true
+ },
+ {
+  "id": "GAP-2",
+  "part": "gapmatch",
+  "tier": "warm",
+  "title": "The First Marathon",
+  "text": "Every marathon runner today is following in the footsteps of a legend. According to an ancient Greek story, a messenger once ran all the way from a battlefield at a place called Marathon to the city of Athens. [[1]] Then, the story goes, he collapsed and died. The distance he had covered was roughly 40 kilometres.\n\nMore than two thousand years later, the organisers of the first modern Olympic Games, held in Athens in 1896, wanted an event that would honour Greece's past. [[2]] Nobody had ever held a race like it, and many people doubted that the runners would even finish.\n\nSeventeen men set off along a dusty road one April afternoon. [[3]] One by one, however, these early leaders ran out of strength and dropped back. Late in the race, a Greek water carrier named Spyridon Louis moved into the lead. [[4]] When he entered the stadium, the crowd leapt to its feet, and two Greek princes ran beside him to the finishing line.\n\nLouis became a national hero overnight. [[5]] He went back to his village and never raced again.\n\nAs for the marathon, it has grown a little since then. The distance was later fixed at 42.195 kilometres, and it has stayed that way ever since.",
+  "sentences": [
+   {
+    "label": "A",
+    "text": "News of this reached the stadium before he did, and the waiting spectators could hardly believe it."
+   },
+   {
+    "label": "B",
+    "text": "He carried the news that the Greek army had won."
+   },
+   {
+    "label": "C",
+    "text": "Some of them had never run so far in their lives."
+   },
+   {
+    "label": "D",
+    "text": "They decided to recreate the famous run as a race."
+   },
+   {
+    "label": "E",
+    "text": "Yet fame did not seem to interest him."
+   },
+   {
+    "label": "F",
+    "text": "At first, the visiting runners from other countries raced ahead."
+   }
+  ],
+  "spare": "C",
+  "spareExplain": "This is tempting for gap 3, just after 'Seventeen men set off'. But the next sentence says 'these early leaders', and this sentence does not mention anyone leading.",
+  "items": [
+   {
+    "id": "GAP-2-1",
+    "gap": 1,
+    "answer": "B",
+    "skill": "S1",
+    "explain": "'He' points back at the messenger, and a messenger needs a message. The next sentence, 'Then... he collapsed', carries on with what he did after delivering it.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-2-2",
+    "gap": 2,
+    "answer": "D",
+    "skill": "S1",
+    "explain": "'They' points back at the organisers. The sentence after the gap says 'a race like it', so the gap must be where a race is first mentioned.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-2-3",
+    "gap": 3,
+    "answer": "F",
+    "skill": "S2",
+    "explain": "'At first' sets up a change, and the next sentence delivers it with 'however'. That sentence also says 'these early leaders', which needs some leaders to point back at.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-2-4",
+    "gap": 4,
+    "answer": "A",
+    "skill": "S1",
+    "explain": "'This' points back at Louis taking the lead, and 'he' is Louis. The sentence after the gap then brings him into the stadium where the excited crowd is waiting.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-2-5",
+    "gap": 5,
+    "answer": "E",
+    "skill": "S2",
+    "explain": "'Yet' signals a surprise. He was a national hero (before the gap), but he went home and never raced again (after the gap). This sentence makes the turn between the two.",
+    "targetSeconds": 80
+   }
+  ],
+  "completeText": "Every marathon runner today is following in the footsteps of a legend. According to an ancient Greek story, a messenger once ran all the way from a battlefield at a place called Marathon to the city of Athens. He carried the news that the Greek army had won. Then, the story goes, he collapsed and died. The distance he had covered was roughly 40 kilometres.\n\nMore than two thousand years later, the organisers of the first modern Olympic Games, held in Athens in 1896, wanted an event that would honour Greece's past. They decided to recreate the famous run as a race. Nobody had ever held a race like it, and many people doubted that the runners would even finish.\n\nSeventeen men set off along a dusty road one April afternoon. At first, the visiting runners from other countries raced ahead. One by one, however, these early leaders ran out of strength and dropped back. Late in the race, a Greek water carrier named Spyridon Louis moved into the lead. News of this reached the stadium before he did, and the waiting spectators could hardly believe it. When he entered the stadium, the crowd leapt to its feet, and two Greek princes ran beside him to the finishing line.\n\nLouis became a national hero overnight. Yet fame did not seem to interest him. He went back to his village and never raced again.\n\nAs for the marathon, it has grown a little since then. The distance was later fixed at 42.195 kilometres, and it has stayed that way ever since.",
+  "wordCount": 205,
+  "wordCountComplete": 260,
+  "bankWordCount": 66,
+  "typingOk": true
+ },
+ {
+  "id": "GAP-3",
+  "part": "gapmatch",
+  "tier": "test",
+  "title": "Hooked: The Fastener That Came from a Walk",
+  "text": "One day in 1941, a Swiss engineer came home from a walk in the mountains with his dog. Both of them were covered in burrs, the prickly seed cases of a plant that grows wild on the hillsides. [[1]] Instead of throwing the last burr away, he put it under his microscope.\n\nWhat he saw fascinated him. Each spike on the burr ended in a tiny hook. [[2]] This was the plant's clever way of spreading its seeds: it simply hitched a ride on any creature that brushed past.\n\nThe engineer wondered whether he could copy the idea. He imagined a fastener made of two strips of cloth, one covered in thousands of tiny hooks and the other in thousands of tiny loops. Pressed together, the strips would grip firmly. Pulled apart, they would come away with a ripping sound, ready to be used again.\n\n[[3]] The cloth makers he approached thought the idea was a joke, and most refused to help. One weaver finally agreed to make a sample by hand out of cotton. It worked, but only briefly. [[4]] The engineer needed something much tougher.\n\nHe found it in nylon, a strong artificial thread that had recently been invented. Nylon hooks kept their shape however many times the strips were opened and closed. [[5]] It was not until the 1950s, well over ten years after that mountain walk, that the new fastener was finally ready to sell.\n\nEven then, people were slow to accept it. Clothing designers thought it looked cheap and ugly. [[6]] Astronauts floating inside a spacecraft needed a simple way to stop their pens, tools and food packets from drifting away, and strips of hooks and loops did the job perfectly. Once people had seen it used in space, the fastener no longer seemed ugly at all. Soon it was appearing on ski jackets, sports bags and, of course, children's shoes.",
+  "sentences": [
+   {
+    "label": "A",
+    "text": "Even so, working out how to make them cheaply by machine took several more years."
+   },
+   {
+    "label": "B",
+    "text": "Turning this simple idea into a real product proved far harder than he expected."
+   },
+   {
+    "label": "C",
+    "text": "It was space travel that changed their minds."
+   },
+   {
+    "label": "D",
+    "text": "It took him a long time to pick them all out of his trousers and the dog's fur."
+   },
+   {
+    "label": "E",
+    "text": "After being opened and closed a few times, the soft cotton hooks flattened out and lost their grip."
+   },
+   {
+    "label": "F",
+    "text": "The plant itself is common all over Europe."
+   },
+   {
+    "label": "G",
+    "text": "These caught on anything with a loop in it, such as a woollen thread or a curl of animal hair."
+   }
+  ],
+  "spare": "F",
+  "spareExplain": "This is tempting for gap 1, straight after 'a plant that grows wild on the hillsides'. But the next sentence says 'the last burr', which needs the sentence about picking the burrs out. Once that sentence is in gap 1, this one has no home.",
+  "items": [
+   {
+    "id": "GAP-3-1",
+    "gap": 1,
+    "answer": "D",
+    "skill": "S1",
+    "explain": "'Them' points back at the burrs. The sentence after the gap mentions 'the last burr', which only makes sense if he has just been removing them one by one.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-3-2",
+    "gap": 2,
+    "answer": "G",
+    "skill": "S1",
+    "explain": "'These' points back at the tiny hooks. The next sentence, 'This was the plant's clever way of spreading its seeds', needs the catching to have been explained first.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-3-3",
+    "gap": 3,
+    "answer": "B",
+    "skill": "S3",
+    "explain": "This is a big statement that opens the paragraph. Everything after it is the proof: cloth makers laughing, most refusing, a sample that failed.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-3-4",
+    "gap": 4,
+    "answer": "E",
+    "skill": "S4",
+    "explain": "The thread is cotton: a cotton sample (before), cotton hooks that flatten (gap), 'something much tougher' (after). The sentence also explains 'only briefly'.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-3-5",
+    "gap": 5,
+    "answer": "A",
+    "skill": "S2",
+    "explain": "'Even so' means 'in spite of that'. Nylon solved one problem (before), but there was still a delay, which is why the next sentence says 'It was not until the 1950s'.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-3-6",
+    "gap": 6,
+    "answer": "C",
+    "skill": "S3",
+    "explain": "This is a general statement, and the next sentence gives the detail: what astronauts needed and how the fastener helped. 'Their minds' points back at the people and designers who disliked it.",
+    "targetSeconds": 80
+   }
+  ],
+  "completeText": "One day in 1941, a Swiss engineer came home from a walk in the mountains with his dog. Both of them were covered in burrs, the prickly seed cases of a plant that grows wild on the hillsides. It took him a long time to pick them all out of his trousers and the dog's fur. Instead of throwing the last burr away, he put it under his microscope.\n\nWhat he saw fascinated him. Each spike on the burr ended in a tiny hook. These caught on anything with a loop in it, such as a woollen thread or a curl of animal hair. This was the plant's clever way of spreading its seeds: it simply hitched a ride on any creature that brushed past.\n\nThe engineer wondered whether he could copy the idea. He imagined a fastener made of two strips of cloth, one covered in thousands of tiny hooks and the other in thousands of tiny loops. Pressed together, the strips would grip firmly. Pulled apart, they would come away with a ripping sound, ready to be used again.\n\nTurning this simple idea into a real product proved far harder than he expected. The cloth makers he approached thought the idea was a joke, and most refused to help. One weaver finally agreed to make a sample by hand out of cotton. It worked, but only briefly. After being opened and closed a few times, the soft cotton hooks flattened out and lost their grip. The engineer needed something much tougher.\n\nHe found it in nylon, a strong artificial thread that had recently been invented. Nylon hooks kept their shape however many times the strips were opened and closed. Even so, working out how to make them cheaply by machine took several more years. It was not until the 1950s, well over ten years after that mountain walk, that the new fastener was finally ready to sell.\n\nEven then, people were slow to accept it. Clothing designers thought it looked cheap and ugly. It was space travel that changed their minds. Astronauts floating inside a spacecraft needed a simple way to stop their pens, tools and food packets from drifting away, and strips of hooks and loops did the job perfectly. Once people had seen it used in space, the fastener no longer seemed ugly at all. Soon it was appearing on ski jackets, sports bags and, of course, children's shoes.",
+  "wordCount": 310,
+  "wordCountComplete": 403,
+  "bankWordCount": 101,
+  "typingOk": true
+ },
+ {
+  "id": "GAP-4",
+  "part": "gapmatch",
+  "tier": "test",
+  "title": "The Bird Who Collects Blue",
+  "text": "If you are walking through a forest on the east coast of Australia and come across a neat pile of blue bottle tops, pegs and drinking straws, do not assume that a litterbug has been at work. [[1]]\n\nThe male satin bowerbird is a glossy blue-black bird about the size of a pigeon, with startling violet eyes. Each year he builds a structure called a bower on the forest floor. It is made of two walls of thin sticks pushed upright into the ground, with a narrow passage running between them. [[2]] Its only purpose is to impress a female.\n\nSticks alone are not enough. The male spreads a carpet of treasures in front of the bower, and nearly all of them are blue. [[3]] As people have moved closer to the forest, plastic has joined the collection too. He even paints the inside walls, using a paste of chewed plants mixed with his own saliva.\n\nCollecting takes time, and some males prefer a shortcut. [[4]] While he is there, he may also pull down a few sticks for good measure. An owner who leaves his bower unguarded for too long can return to find it wrecked and his best pieces gone.\n\nWhen a female arrives, she steps into the passage and inspects the display. The male then begins to dance. He puffs up his feathers, struts back and forth with a treasure held in his beak, and makes buzzing, whirring calls. [[5]] If she is not impressed, she simply flies off to look at the bower next door.\n\nBuilding a good bower is a skill that has to be learned. Young males are green and brown, like the females, and do not grow their dark feathers until they are about seven years old. [[6]] Their first attempts are clumsy, lopsided things, but year by year they improve.",
+  "sentences": [
+   {
+    "label": "A",
+    "text": "In the wild, these might be parrot feathers, flowers and berries."
+   },
+   {
+    "label": "B",
+    "text": "In the meantime, they spend those years watching older birds and practising."
+   },
+   {
+    "label": "C",
+    "text": "Although it looks a little like one, it is not a nest, and no eggs will ever be laid in it."
+   },
+   {
+    "label": "D",
+    "text": "The female watches all of this closely before making up her mind."
+   },
+   {
+    "label": "E",
+    "text": "The female builds her own nest high in a tree and raises the chicks alone."
+   },
+   {
+    "label": "F",
+    "text": "You may have stumbled on the work of one of the world's most unusual builders."
+   },
+   {
+    "label": "G",
+    "text": "A male will sneak into a neighbour's bower and help himself to its decorations."
+   }
+  ],
+  "spare": "E",
+  "spareExplain": "This is true, and it tempts at gap 2 because the paragraph is about building. But then 'Its only purpose is to impress a female' would be talking about the female's nest, which makes no sense.",
+  "items": [
+   {
+    "id": "GAP-4-1",
+    "gap": 1,
+    "answer": "F",
+    "skill": "S4",
+    "explain": "The opening tells you NOT to blame a litterbug 'at work'. This sentence finishes the thought by saying whose 'work' it really is, and 'builders' leads into the next paragraph, which names the bird and what he builds.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-4-2",
+    "gap": 2,
+    "answer": "C",
+    "skill": "S1",
+    "explain": "'It' points back at the bower just described. The next sentence starts 'Its only purpose', which follows on from being told what the bower is NOT for.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-4-3",
+    "gap": 3,
+    "answer": "A",
+    "skill": "S1",
+    "explain": "'These' points back at the blue treasures. 'In the wild' also pairs with the next sentence, where plastic 'has joined the collection too'.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-4-4",
+    "gap": 4,
+    "answer": "G",
+    "skill": "S3",
+    "explain": "The sentence before makes a general statement: some males take 'a shortcut'. This is the example. The next sentence, 'While he is there', only makes sense if he has gone somewhere.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-4-5",
+    "gap": 5,
+    "answer": "D",
+    "skill": "S1",
+    "explain": "'All of this' points back at the dance: the puffed feathers, the strutting and the calls. The next sentence gives one way her decision can go.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-4-6",
+    "gap": 6,
+    "answer": "B",
+    "skill": "S2",
+    "explain": "'In the meantime' is a time signpost for something that happens while they wait. 'Those years' points back at the years before they turn about seven, and 'practising' leads to 'Their first attempts'.",
+    "targetSeconds": 80
+   }
+  ],
+  "completeText": "If you are walking through a forest on the east coast of Australia and come across a neat pile of blue bottle tops, pegs and drinking straws, do not assume that a litterbug has been at work. You may have stumbled on the work of one of the world's most unusual builders.\n\nThe male satin bowerbird is a glossy blue-black bird about the size of a pigeon, with startling violet eyes. Each year he builds a structure called a bower on the forest floor. It is made of two walls of thin sticks pushed upright into the ground, with a narrow passage running between them. Although it looks a little like one, it is not a nest, and no eggs will ever be laid in it. Its only purpose is to impress a female.\n\nSticks alone are not enough. The male spreads a carpet of treasures in front of the bower, and nearly all of them are blue. In the wild, these might be parrot feathers, flowers and berries. As people have moved closer to the forest, plastic has joined the collection too. He even paints the inside walls, using a paste of chewed plants mixed with his own saliva.\n\nCollecting takes time, and some males prefer a shortcut. A male will sneak into a neighbour's bower and help himself to its decorations. While he is there, he may also pull down a few sticks for good measure. An owner who leaves his bower unguarded for too long can return to find it wrecked and his best pieces gone.\n\nWhen a female arrives, she steps into the passage and inspects the display. The male then begins to dance. He puffs up his feathers, struts back and forth with a treasure held in his beak, and makes buzzing, whirring calls. The female watches all of this closely before making up her mind. If she is not impressed, she simply flies off to look at the bower next door.\n\nBuilding a good bower is a skill that has to be learned. Young males are green and brown, like the females, and do not grow their dark feathers until they are about seven years old. In the meantime, they spend those years watching older birds and practising. Their first attempts are clumsy, lopsided things, but year by year they improve.",
+  "wordCount": 302,
+  "wordCountComplete": 387,
+  "bankWordCount": 100,
+  "typingOk": true
+ },
+ {
+  "id": "GAP-5",
+  "part": "gapmatch",
+  "tier": "hard",
+  "title": "Building the Coathanger",
+  "text": "Anyone who has crossed Sydney Harbour by train, car or ferry knows the great steel arch that locals call the Coathanger. It looks so solid that it is hard to imagine the harbour without it. [[1]] Before then, the only way to get from the city to the northern shore was by boat or by a long detour on the road.\n\nThe engineers faced an awkward problem. The usual way to build an arch is to prop it up from underneath until the last piece is in place, but the harbour was deep and busy with ships. [[2]] Each half was held back by more than a hundred thick steel cables, which ran into tunnels cut deep into the rock behind it. On top of each half sat a crane that crept forward as it worked, laying down steel in front of itself.\n\nBy August 1930 the two halves stood only a short distance apart, high above the water. [[3]] Late one winter night they finally met and were locked together. By morning the whole city knew.\n\nWith the arch complete, work began on the roadway. [[4]] It was hung beneath the arch on long steel rods, starting in the middle and working outwards towards each shore.\n\nThe steel pieces were joined with rivets, about six million of them. Every one was heated in a small furnace until it glowed, then tossed through the air to a man who caught it in a bucket and passed it on to be hammered home. [[5]] There were no safety harnesses, and sixteen men lost their lives during the project.\n\n[[6]] The test came in February 1932, when ninety-six steam locomotives were driven onto the bridge and parked end to end. The engineers measured how far the arch sagged under their weight, and it bent no more than they had calculated. A month later the bridge was opened, and huge crowds walked across.",
+  "sentences": [
+   {
+    "label": "A",
+    "text": "This does not rest on top of the arch, as you might expect."
+   },
+   {
+    "label": "B",
+    "text": "So the arch was built as two separate halves, reaching out towards each other from opposite shores."
+   },
+   {
+    "label": "C",
+    "text": "Before the public could be allowed across, the bridge had to prove its strength."
+   },
+   {
+    "label": "D",
+    "text": "The four stone towers at its ends look important, but they do not hold the arch up."
+   },
+   {
+    "label": "E",
+    "text": "Yet the bridge is younger than you might think: it opened in 1932."
+   },
+   {
+    "label": "F",
+    "text": "All of this took place on narrow beams far above the harbour."
+   },
+   {
+    "label": "G",
+    "text": "Slowly, the cables were let out a little at a time so that the two sides could lean towards each other."
+   }
+  ],
+  "spare": "D",
+  "spareExplain": "This is a true fact about the bridge and sounds as if it belongs. Try it in gap 3, though, and 'they finally met' would mean the towers. Try it in gap 4 and 'It was hung beneath the arch' no longer points at the roadway.",
+  "items": [
+   {
+    "id": "GAP-5-1",
+    "gap": 1,
+    "answer": "E",
+    "skill": "S1",
+    "explain": "The sentence after the gap begins 'Before then', so the gap must give a date for 'then' to point at. 'Yet' also fits: the bridge seems as if it has always been there, but it has not.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-5-2",
+    "gap": 2,
+    "answer": "B",
+    "skill": "S2",
+    "explain": "'So' gives the result of the problem just described: the arch could not be propped up from below. The next sentence says 'Each half', which needs the two halves to have been introduced.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-5-3",
+    "gap": 3,
+    "answer": "G",
+    "skill": "S4",
+    "explain": "The thread is the gap closing: a short distance apart (before), leaning towards each other (gap), 'they finally met' (after). 'The cables' are the ones from the paragraph above, and 'they' in the next sentence is the two sides.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-5-4",
+    "gap": 4,
+    "answer": "A",
+    "skill": "S1",
+    "explain": "'This' points back at the roadway. The next sentence then says where it really is: 'It was hung beneath the arch'.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-5-5",
+    "gap": 5,
+    "answer": "F",
+    "skill": "S1",
+    "explain": "'All of this' points back at the heating, throwing and catching of red-hot rivets. Doing it 'far above the harbour' leads straight to 'no safety harnesses'.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-5-6",
+    "gap": 6,
+    "answer": "C",
+    "skill": "S3",
+    "explain": "This is a general statement that opens the paragraph, and the next sentence begins 'The test came...'. 'The test' has to point back at the idea of proving its strength.",
+    "targetSeconds": 80
+   }
+  ],
+  "completeText": "Anyone who has crossed Sydney Harbour by train, car or ferry knows the great steel arch that locals call the Coathanger. It looks so solid that it is hard to imagine the harbour without it. Yet the bridge is younger than you might think: it opened in 1932. Before then, the only way to get from the city to the northern shore was by boat or by a long detour on the road.\n\nThe engineers faced an awkward problem. The usual way to build an arch is to prop it up from underneath until the last piece is in place, but the harbour was deep and busy with ships. So the arch was built as two separate halves, reaching out towards each other from opposite shores. Each half was held back by more than a hundred thick steel cables, which ran into tunnels cut deep into the rock behind it. On top of each half sat a crane that crept forward as it worked, laying down steel in front of itself.\n\nBy August 1930 the two halves stood only a short distance apart, high above the water. Slowly, the cables were let out a little at a time so that the two sides could lean towards each other. Late one winter night they finally met and were locked together. By morning the whole city knew.\n\nWith the arch complete, work began on the roadway. This does not rest on top of the arch, as you might expect. It was hung beneath the arch on long steel rods, starting in the middle and working outwards towards each shore.\n\nThe steel pieces were joined with rivets, about six million of them. Every one was heated in a small furnace until it glowed, then tossed through the air to a man who caught it in a bucket and passed it on to be hammered home. All of this took place on narrow beams far above the harbour. There were no safety harnesses, and sixteen men lost their lives during the project.\n\nBefore the public could be allowed across, the bridge had to prove its strength. The test came in February 1932, when ninety-six steam locomotives were driven onto the bridge and parked end to end. The engineers measured how far the arch sagged under their weight, and it bent no more than they had calculated. A month later the bridge was opened, and huge crowds walked across.",
+  "wordCount": 314,
+  "wordCountComplete": 404,
+  "bankWordCount": 107,
+  "typingOk": true
+ },
+ {
+  "id": "GAP-6",
+  "part": "gapmatch",
+  "tier": "stretch",
+  "title": "Eleven Days Without Landing",
+  "text": "Each September, on the muddy shores of Alaska, a brown, long-beaked bird about the size of a magpie lifts off, turns south and begins to flap. [[1]] When it finally lands, in New Zealand or eastern Australia, it will have crossed the whole Pacific Ocean in a single flight.\n\nThe bird is the bar-tailed godwit, and for a long time nobody believed it could do such a thing. Scientists assumed that godwits followed the coast of Asia, resting along the way. [[2]] The signals showed the birds heading straight out over open ocean, and the truth could no longer be doubted. One female flew more than 11,000 kilometres in eight days. A young bird later went further still, reaching Tasmania after a flight of about 13,500 kilometres.\n\nHow is this possible? The preparation begins weeks earlier, when the godwit eats until it has almost doubled its weight. [[3]] At the same time, parts of its body that it will not need in the air, such as its stomach, shrink to make room and save weight. In effect, the bird rebuilds itself as a flying fuel tank.\n\nEven so, there is none to waste. Godwits wait for the right weather before they leave, and then set off just behind a storm. [[4]] By the time that free ride fades, they are far out to sea.\n\nFrom then on, the birds have no way back and nowhere to stop. [[5]] A godwit that came down on the waves would soon be soaked and unable to take off again. So they fly on, day and night, until land appears.\n\nPerhaps the most astonishing travellers are the youngest. The adults leave Alaska first. [[6]] Somehow they find their way across an ocean they have never seen, to mudflats they have never visited, without a single older bird to follow.",
+  "sentences": [
+   {
+    "label": "A",
+    "text": "Nearly all of this is fat, which it will burn steadily throughout the journey."
+   },
+   {
+    "label": "B",
+    "text": "On the way home in spring, they break the journey to feed on the coast of China."
+   },
+   {
+    "label": "C",
+    "text": "It will not touch the ground again for more than a week."
+   },
+   {
+    "label": "D",
+    "text": "Their chicks, only a few months old, follow several weeks later."
+   },
+   {
+    "label": "E",
+    "text": "Its winds blow from behind and push them south for the first part of the journey."
+   },
+   {
+    "label": "F",
+    "text": "Then, in 2007, researchers fitted several of them with tiny transmitters that could be followed by satellite."
+   },
+   {
+    "label": "G",
+    "text": "Unlike gulls and albatrosses, they are not built to rest on water."
+   }
+  ],
+  "spare": "B",
+  "spareExplain": "This is true and very tempting for gap 2, right after 'resting along the way'. But the next sentence begins 'The signals', and this sentence gives no signals to point at. In gap 5 it would contradict 'nowhere to stop'.",
+  "items": [
+   {
+    "id": "GAP-6-1",
+    "gap": 1,
+    "answer": "C",
+    "skill": "S4",
+    "explain": "The thread is one bird's journey: it lifts off (before), does not touch the ground (gap), 'finally lands' (after). 'It' matches the single bird in this paragraph. In gap 5 the topic would fit, but the sentence before that gap says 'the birds', which is plural.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-6-2",
+    "gap": 2,
+    "answer": "F",
+    "skill": "S2",
+    "explain": "'Then' marks the moment the old belief changed. The next sentence begins 'The signals', which needs the transmitters to have been mentioned. 'Them' points back at godwits.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-6-3",
+    "gap": 3,
+    "answer": "A",
+    "skill": "S1",
+    "explain": "'This' points back at the extra weight and 'it' is the godwit. 'At the same time' in the next sentence adds a second change to the bird's body.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-6-4",
+    "gap": 4,
+    "answer": "E",
+    "skill": "S1",
+    "explain": "The only clue is the pronoun. 'Its winds' must belong to one thing that has winds: the storm. 'Them' is the godwits. The next sentence calls this help 'that free ride'.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-6-5",
+    "gap": 5,
+    "answer": "G",
+    "skill": "S3",
+    "explain": "This is a general statement, and the next sentence gives the detail: what would happen to a godwit that came down on the waves. 'They' needs a plural, 'the birds', so the sentence cannot go in gap 1, where there is one bird and 'it'.",
+    "targetSeconds": 80
+   },
+   {
+    "id": "GAP-6-6",
+    "gap": 6,
+    "answer": "D",
+    "skill": "S1",
+    "explain": "'Their' points back at the adults. In the next sentence 'they' must be the chicks, because only young birds have 'never seen' the ocean.",
+    "targetSeconds": 80
+   }
+  ],
+  "completeText": "Each September, on the muddy shores of Alaska, a brown, long-beaked bird about the size of a magpie lifts off, turns south and begins to flap. It will not touch the ground again for more than a week. When it finally lands, in New Zealand or eastern Australia, it will have crossed the whole Pacific Ocean in a single flight.\n\nThe bird is the bar-tailed godwit, and for a long time nobody believed it could do such a thing. Scientists assumed that godwits followed the coast of Asia, resting along the way. Then, in 2007, researchers fitted several of them with tiny transmitters that could be followed by satellite. The signals showed the birds heading straight out over open ocean, and the truth could no longer be doubted. One female flew more than 11,000 kilometres in eight days. A young bird later went further still, reaching Tasmania after a flight of about 13,500 kilometres.\n\nHow is this possible? The preparation begins weeks earlier, when the godwit eats until it has almost doubled its weight. Nearly all of this is fat, which it will burn steadily throughout the journey. At the same time, parts of its body that it will not need in the air, such as its stomach, shrink to make room and save weight. In effect, the bird rebuilds itself as a flying fuel tank.\n\nEven so, there is none to waste. Godwits wait for the right weather before they leave, and then set off just behind a storm. Its winds blow from behind and push them south for the first part of the journey. By the time that free ride fades, they are far out to sea.\n\nFrom then on, the birds have no way back and nowhere to stop. Unlike gulls and albatrosses, they are not built to rest on water. A godwit that came down on the waves would soon be soaked and unable to take off again. So they fly on, day and night, until land appears.\n\nPerhaps the most astonishing travellers are the youngest. The adults leave Alaska first. Their chicks, only a few months old, follow several weeks later. Somehow they find their way across an ocean they have never seen, to mudflats they have never visited, without a single older bird to follow.",
+  "wordCount": 299,
+  "wordCountComplete": 381,
+  "bankWordCount": 99,
+  "typingOk": true
+ },
+ {
+  "id": "EXT-1",
+  "part": "extracts",
+  "tier": "test",
+  "title": "Ice",
+  "intro": "Read the four extracts below on the theme of ice. For each statement, choose the extract (A, B, C or D) it matches. Each extract may be chosen more than once.",
+  "texts": [
+   {
+    "label": "A",
+    "title": "Wobbly on Wednesday (a blog post)",
+    "genre": "blog",
+    "text": "So, yesterday I finally went ice skating, and I have the bruises to prove it. Mum had been promising to take us to the winter rink for weeks, and I'd spent the whole time imagining myself gliding around like the skaters on TV. Ha. The second my blades touched the ice, my legs decided to go in two different directions. I spent the first twenty minutes hugging the barrier as if it were my long-lost best friend. My little sister, of course, was off in about five seconds, which did not help my mood one bit. But here's the thing. Somewhere around my tenth lap of shuffling, I let go without noticing. I only realised when I was halfway across the rink with nothing to hold on to! I didn't exactly glide, but I didn't fall either. We're going back on Saturday. Don't tell my sister, but I've been practising my balance in the hallway in my socks.",
+    "wordCount": 158
+   },
+   {
+    "label": "B",
+    "title": "Hidden Giants (a report)",
+    "genre": "report",
+    "text": "An iceberg is a block of freshwater ice that has broken away from a glacier or an ice shelf and floated out to sea. Because ice is only slightly lighter than seawater, roughly nine-tenths of every iceberg lies below the surface. What a ship's lookout sees is therefore a small fraction of the whole, and the hidden part may spread far wider than the visible peak. For this reason, vessels in polar waters keep well clear. Icebergs vary enormously in size. The smallest, known to sailors as growlers, are no bigger than a car and are in some ways the greatest menace, since they are so difficult to spot among the waves. The largest, which break from the ice shelves of Antarctica, can be bigger than a city and may drift for years before they finally melt away. As they do, the fresh water and minerals they release feed tiny sea creatures, so that even a dying iceberg supports life.",
+    "wordCount": 160
+   },
+   {
+    "label": "C",
+    "title": "'Frozen Cargo' at the Harbour Museum (a review)",
+    "genre": "review",
+    "text": "I'll admit I wasn't expecting much from an exhibition about ice. How interesting can frozen water be? As it turns out, very. 'Frozen Cargo' tells the story of the ice trade of the 1800s, when blocks cut from frozen lakes in North America were packed in sawdust and shipped to hot countries, some as far away as India and Australia. Amazingly, much of the ice survived months at sea. The displays are excellent: you can handle the enormous saws the cutters used, and a clever model shows how a ship's hold was packed. The highlight for my children was the 'ice house', a chilly room where you can feel how cold the cargo was kept. My only complaint is the written information, which is printed in small type and hung too high for younger visitors to read. That aside, this is a thoughtful, surprising show that will make you grateful for your freezer. Allow at least an hour.",
+    "wordCount": 158
+   },
+   {
+    "label": "D",
+    "title": "The Ice Man (a personal account)",
+    "genre": "personal account",
+    "text": "When I was a girl in the 1940s, we had no refrigerator. What we had was an ice chest, a wooden cupboard lined with metal, and it worked only as long as there was a block of ice in the top. Twice a week the ice man came down our street with his cart. We children could hear him long before we saw him, and we would race out to meet him. He carried each block on his shoulder with a sack underneath to keep his shirt dry, and he never seemed to feel the cold. If we were lucky, he would chip off a few slivers for us to suck, and no ice cream since has tasted as good. My mother's job was less pleasant. A tray under the chest caught the melted water, and if she forgot to empty it, the kitchen floor flooded. When our first refrigerator arrived, she said she would not miss the ice chest for a moment. I did, though. Nobody ever raced out to meet a refrigerator.",
+    "wordCount": 174
+   }
+  ],
+  "items": [
+   {
+    "id": "EXT-1-1",
+    "stem": "Which extract mentions a household task that caused trouble when it was forgotten?",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "answer": 3,
+    "skill": "X1",
+    "explain": "In D the mother had to empty the tray of melted water, and 'if she forgot to empty it, the kitchen floor flooded'. No other extract mentions a household job.",
+    "targetSeconds": 65
+   },
+   {
+    "id": "EXT-1-2",
+    "stem": "Which extract describes something that is more dangerous when it is small?",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "answer": 1,
+    "skill": "X2",
+    "explain": "In B the smallest icebergs, growlers, 'are in some ways the greatest menace' because they are hard to see. The statement says the same thing in different words ('menace' means danger).",
+    "targetSeconds": 65
+   },
+   {
+    "id": "EXT-1-3",
+    "stem": "Which extract is by a writer whose low expectations turned out to be wrong?",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "answer": 2,
+    "skill": "X2",
+    "explain": "C begins 'I wasn't expecting much' and then says the show was very interesting. A is the trap: that writer's expectations were also wrong, but they were HIGH (gliding like the skaters on TV), not low.",
+    "targetSeconds": 65
+   },
+   {
+    "id": "EXT-1-4",
+    "stem": "Which extract describes a person who is irritated by someone else's success?",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "answer": 0,
+    "skill": "X3",
+    "explain": "In A the little sister 'was off in about five seconds, which did not help my mood one bit'. The writer never says 'I was annoyed'; you have to work it out. The writer also hides the hallway practice from her.",
+    "targetSeconds": 65
+   },
+   {
+    "id": "EXT-1-5",
+    "stem": "Which extract explains why only part of something can be seen?",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "answer": 1,
+    "skill": "X1",
+    "explain": "B gives the reason directly: ice is only slightly lighter than seawater, so about nine-tenths of an iceberg lies below the surface.",
+    "targetSeconds": 65
+   },
+   {
+    "id": "EXT-1-6",
+    "stem": "Which extract suggests that a modern invention took away something enjoyable?",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "answer": 3,
+    "skill": "X3",
+    "explain": "D ends 'I did, though. Nobody ever raced out to meet a refrigerator.' The writer misses the excitement of the ice man's visits. C is the trap because it mentions a freezer, but there the writer is grateful for it.",
+    "targetSeconds": 65
+   },
+   {
+    "id": "EXT-1-7",
+    "stem": "Which extract points out a weakness in the way information is presented?",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "answer": 2,
+    "skill": "X1",
+    "explain": "C says 'My only complaint is the written information, which is printed in small type and hung too high for younger visitors to read.'",
+    "targetSeconds": 65
+   },
+   {
+    "id": "EXT-1-8",
+    "stem": "Which extract describes someone succeeding at something before realising they had done it?",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "answer": 0,
+    "skill": "X2",
+    "explain": "In A the writer 'let go without noticing' and 'only realised when I was halfway across the rink'.",
+    "targetSeconds": 65
+   }
+  ],
+  "wordCount": 650,
+  "typingOk": true
+ },
+ {
+  "id": "FIC-1",
+  "part": "fiction",
+  "tier": "test",
+  "title": "Saetta",
+  "intro": "Luca has spent the school holidays building a billycart with his grandfather, Nonno. Today is the Hargrave Street Derby.",
+  "text": "Luca had known there would be other carts. He had not known they would look like that.\n\nThey were lined up along the top of Hargrave Street, and every one of them gleamed. There was a red one with a number painted on its nose, and a silver one shaped like a rocket. Declan Marsh's cart was the best of all. It was black and low and smooth, with a real steering wheel and tyres that still had the little rubber hairs on them. Declan's father had ordered it as a kit, and a small crowd had gathered to admire it.\n\nLuca looked down at his own cart and felt his ears grow hot.\n\nThree weeks ago it had been the most wonderful thing he had ever seen. He and Nonno had built it in the shed out of a fence paling, a fruit crate and the wheels of the pram that Luca's mother had ridden in as a baby. The steering was a loop of clothesline. The brake was a wooden lever that scraped along the road, and Nonno had tested it himself, rolling down the driveway with his knees up around his ears while Nonna shouted from the verandah that he was seventy-one years old and ought to know better.\n\nThey had painted it with what was left in the tin from the laundry walls. Mint green. Then, on the last night, Nonno had taken a fine brush and written a name along the side in curly black letters: SAETTA.\n\n'It means lightning,' he had said, stepping back, very pleased.\n\nNow, among the rockets and the racing numbers, Saetta looked like something that had been left out for the council clean-up. Luca shuffled sideways until his legs were in front of the name.\n\n'Did you make that?' said Declan, strolling over. He did not say it unkindly. Somehow that was worse.\n\n'My grandfather did most of it,' Luca said, which was not true. Luca had sawn every piece of that paling himself, with Nonno's big hand resting on the end to keep it steady. He felt the lie sit in his stomach like a cold stone, and he did not look towards the footpath, where he knew Nonno was standing in his good hat.\n\n'Racers to the line!' called Mrs Okafor from number twelve, who ran the Derby every year and took it more seriously than anyone.\n\nSix carts rolled forward. Luca climbed into the fruit crate, took hold of the clothesline and stared down the hill. Hargrave Street had never looked so steep. Halfway down, it swung left around the big fig tree, and beyond that, out of sight, a line of chalk and a row of parents marked the finish.\n\n'Remember,' Nonno had told him at breakfast, tapping the table with one finger. 'Everybody is fast on the straight. The race is at the tree.'\n\nThe whistle blew.\n\nFor the first few seconds nothing seemed to happen. Then the road began to hum beneath him, and the hum became a rattle, and the rattle became a roar. The red cart pulled ahead. So did the rocket. Declan's black cart slid past without a sound, and Luca caught a glimpse of Declan's face, calm as a boy on a bus. The pram wheels shrieked. Every crack in the road came up through the paling and into Luca's teeth.\n\nFifth, he thought. I'm coming fifth out of six, in a laundry-coloured fruit box.\n\nThe fig tree rushed towards them.\n\nThe red cart reached the bend first and went into it far too quickly. Its driver hauled on the wheel, the back end skipped sideways, and the cart finished up against the kerb. The rocket swerved to miss it and ran wide onto the grass. Declan braked hard, so hard that his beautiful cart almost stopped.\n\nLuca did not have time to be frightened. He leaned on the wooden lever, just as he had practised on the driveway, once, twice, and felt it bite. He pulled the clothesline. Saetta dipped her nose, swung around the inside of the tree as neatly as a tram on its rails, and came out the other side with the whole road in front of her.\n\nThere was only one cart ahead of him now, a plain blue one driven by a girl from the top of the street, and he could not catch her. He did not much mind. He crossed the chalk line with his mouth wide open, and it was a moment before he understood that the noise he could hear was coming out of it.\n\nNonno was already there, which was a mystery, because Nonno did not run. His good hat was in his hand and his hair was standing up.\n\n'At the tree!' he shouted. 'What did I say? At the tree!'\n\nDeclan arrived a little later, towing the black cart behind him. He looked at Saetta for a long moment, at the scraped lever and the wobbling pram wheels.\n\n'How does your brake work?' he said. 'Mine just sort of grabs.'\n\n'It's only a bit of wood,' said Luca. Then he stopped. He looked at Nonno, who was pretending to examine his hat. 'We worked it out together. I cut it, and Nonno showed me where the bolt had to go. I can show you, if you like.'\n\nHe stepped aside so that Declan could see properly. In the afternoon sun, the black letters along the side were as clear as anything.\n\n'Saetta,' Declan read slowly. 'What's that?'\n\n'Lightning,' said Luca, and this time he did not mind who heard.",
+  "items": [
+   {
+    "id": "FIC-1-1",
+    "stem": "When Luca first sees the other carts, he feels",
+    "options": [
+     "worried that his own cart will be too slow.",
+     "embarrassed by how his own cart looks.",
+     "angry that some carts were bought as kits.",
+     "proud that his cart is the only home-made one."
+    ],
+    "answer": 1,
+    "skill": "B1",
+    "explain": "His 'ears grow hot' when he looks at his cart, and he thinks it looks like 'something that had been left out for the council clean-up'. That is embarrassment about its appearance. He does not think about speed until the race starts, and nothing shows anger or pride.",
+    "targetSeconds": 60
+   },
+   {
+    "id": "FIC-1-2",
+    "stem": "Which part of the cart came from something Luca's mother used as a baby?",
+    "options": [
+     "the seat",
+     "the steering",
+     "the brake",
+     "the wheels"
+    ],
+    "answer": 3,
+    "skill": "A1",
+    "explain": "The cart was built from 'the wheels of the pram that Luca's mother had ridden in as a baby'. The seat is a fruit crate, the steering is clothesline and the brake is a wooden lever.",
+    "targetSeconds": 60
+   },
+   {
+    "id": "FIC-1-3",
+    "stem": "Why does Luca tell Declan that his grandfather made most of the cart?",
+    "options": [
+     "He wants to separate himself from a cart he is ashamed of.",
+     "He wants Nonno to receive the praise for the work.",
+     "He has forgotten how much of the work he did himself.",
+     "He thinks Declan will be more impressed by an adult's work."
+    ],
+    "answer": 0,
+    "skill": "B2",
+    "explain": "Luca has just hidden the name with his legs, so we know he is ashamed. Saying Nonno made it pushes the cart away from himself. It is not a kind way of giving Nonno credit: the text calls it a lie that sits 'like a cold stone', and he cannot look at Nonno afterwards.",
+    "targetSeconds": 60
+   },
+   {
+    "id": "FIC-1-4",
+    "stem": "What does the comparison 'calm as a boy on a bus' help the reader to understand?",
+    "options": [
+     "how little Declan cares about the result of the race",
+     "how slowly the carts are moving at this point",
+     "how differently the two carts travel down the hill",
+     "how many times Declan has raced before"
+    ],
+    "answer": 2,
+    "skill": "C2",
+    "explain": "Declan's cart 'slid past without a sound' while Luca's wheels 'shrieked' and every crack shook his teeth. The comparison shows how smooth Declan's ride is next to Luca's rough one. The carts are going fast, and nothing is said about Declan's feelings or past races.",
+    "targetSeconds": 60
+   },
+   {
+    "id": "FIC-1-5",
+    "stem": "What allows Luca to pass three carts at the fig tree?",
+    "options": [
+     "His cart is lighter, so it rolls faster than the others.",
+     "He slows his cart just enough and steers it cleanly.",
+     "He takes a shorter path across the grass.",
+     "The other drivers stop to help the red cart."
+    ],
+    "answer": 1,
+    "skill": "B2",
+    "explain": "The other three go into the bend too fast, run wide or brake almost to a stop. Luca uses the lever 'just as he had practised', feels it 'bite' and swings round 'as neatly as a tram on its rails'. His cart was slower on the straight, it was the rocket that went onto the grass, and nobody stops to help.",
+    "targetSeconds": 60
+   },
+   {
+    "id": "FIC-1-6",
+    "stem": "What is the most important change in Luca by the end of the story?",
+    "options": [
+     "He has decided that winning matters less than taking part.",
+     "He has realised that home-made carts are better than bought ones.",
+     "He has learned that his grandfather's advice should be followed.",
+     "He is no longer ashamed of the cart or of his part in making it."
+    ],
+    "answer": 3,
+    "skill": "B3",
+    "explain": "At the start Luca hides the name and lies about who built the cart. At the end he tells the truth ('I cut it'), steps aside so the name can be seen and says 'Lightning'... 'and this time he did not mind who heard'. The other options are partly true: he does not mind coming second and Nonno's advice worked, but the story's last lines are about his shame turning into pride. Nothing says home-made carts are always better; a plain blue cart won.",
+    "targetSeconds": 60
+   }
+  ],
+  "wordCount": 932,
+  "typingOk": true
+ }
+]

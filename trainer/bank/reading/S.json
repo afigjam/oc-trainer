@@ -1,0 +1,610 @@
+{
+ "section": "reading",
+ "strand": "S",
+ "name": "Structure and cohesion (gap-match)",
+ "kidName": "Sentences that belong",
+ "skills": [
+  "S1",
+  "S2",
+  "S3",
+  "S4"
+ ],
+ "method": [
+  "Read the whole text first, gaps and all, then read the sentence bank.",
+  "In the bank, circle the pointing words (this, these, he, it, they, here) and the signposts (yet, however, so, in addition).",
+  "For every gap, read the sentence before AND the sentence after.",
+  "Fill the gaps you are sure of first. One sentence will be left over.",
+  "If two gaps want the same sentence, one of them is wrong. Check the pointing words again.",
+  "Finish by reading the completed text straight through."
+ ],
+ "lessons": [
+  {
+   "skill": "S1",
+   "name": "Reference words",
+   "kidName": "Pointing words",
+   "lesson": {
+    "idea": "Words like this, that, these, he, she, it, they, here and there are pointing words. They point back to something that has already been named. A sentence that says 'these birds' can only come after a sentence that mentions some birds. For every gap, ask what each pointing word is pointing at.",
+    "example": {
+     "stem": "Choose the sentence that fits the gap.\n\nEmus cannot fly, but they are superb runners. ____ At that speed, an emu could keep up with a car in a quiet street.",
+     "figure": null,
+     "options": [
+      "It lays large, dark green eggs.",
+      "Their feathers are soft and shaggy.",
+      "They can sprint at nearly fifty kilometres an hour.",
+      "Here they find seeds, fruit and insects."
+     ],
+     "methods": [
+      {
+       "name": "Look after the gap",
+       "steps": [
+        "The next sentence begins 'At that speed'. 'That' is pointing back at a speed.",
+        "So the missing sentence must give a speed.",
+        "Only 'They can sprint at nearly fifty kilometres an hour' does."
+       ]
+      },
+      {
+       "name": "Check every pointing word in the options",
+       "steps": [
+        "'It lays...' : 'It' needs ONE thing, but the text talks about emus, 'they'. No match.",
+        "'Here they find...' : 'Here' needs a place, and no place has been named.",
+        "'Their feathers...' : 'Their' could point to emus, but then 'that speed' in the next sentence points at nothing.",
+        "'They can sprint...' : 'They' points to emus, and it gives the speed the next sentence needs."
+       ]
+      }
+     ],
+     "answer": "They can sprint at nearly fifty kilometres an hour."
+    },
+    "watchOut": "Check both directions. Your sentence may point back, but the sentence AFTER the gap may also point back into your sentence.",
+    "practice": [
+     "S1-L1",
+     "S1-L2",
+     "S1-L3"
+    ]
+   }
+  },
+  {
+   "skill": "S2",
+   "name": "Connectives",
+   "kidName": "Signpost words",
+   "lesson": {
+    "idea": "Connectives are signposts that show which way the ideas are turning. 'However', 'yet' and 'even so' mean a change of direction. 'In addition' and 'as well as this' add more of the same. 'So' and 'as a result' give a result. 'For example' and 'for instance' bring an example. A sentence with a signpost must match the turn the text really takes.",
+    "example": {
+     "stem": "Choose the sentence that fits the gap.\n\nThe first aeroplanes were made of wood, wire and cloth. ____ Even so, daring pilots were soon flying them across the sea.",
+     "figure": null,
+     "options": [
+      "However, they were strong and safe in any weather.",
+      "As a result, they were flimsy and easily damaged by wind.",
+      "For example, modern jets carry hundreds of passengers.",
+      "Similarly, a submarine can stay under water for weeks."
+     ],
+     "methods": [
+      {
+       "name": "Name the turn",
+       "steps": [
+        "After the gap comes 'Even so', which means 'in spite of that'.",
+        "So the gap must hold a problem that the pilots ignored.",
+        "Only 'As a result, they were flimsy and easily damaged by wind' gives a problem."
+       ]
+      },
+      {
+       "name": "Test each signpost",
+       "steps": [
+        "'As a result' needs a cause before it. Wood, wire and cloth are the cause of being flimsy. It works.",
+        "'However' needs a surprise, but then 'Even so, daring pilots...' would make no sense: flying a safe plane is not daring.",
+        "'For example' needs to be an example of the sentence before, and a modern jet is not an example of a wooden plane.",
+        "'Similarly' needs something alike, and a submarine is not like a cloth aeroplane."
+       ]
+      }
+     ],
+     "answer": "As a result, they were flimsy and easily damaged by wind."
+    },
+    "watchOut": "A sentence can be on the right topic and still be wrong because its signpost points the wrong way. Test the signpost against the sentence before the gap AND the sentence after it.",
+    "practice": [
+     "S2-L1",
+     "S2-L2",
+     "S2-L3"
+    ]
+   }
+  },
+  {
+   "skill": "S3",
+   "name": "General to example",
+   "kidName": "Big idea, then example",
+   "lesson": {
+    "idea": "Writers often make a big, general statement and then prove it with an example or an explanation. 'Dogs have amazing noses' is a big idea. 'Some can follow a trail that is several days old' is its example. If the sentence after a gap is an example, the gap needs the big idea it belongs to. If the sentence before a gap is a big idea, the gap probably holds its example.",
+    "example": {
+     "stem": "Choose the sentence that fits the gap.\n\n____ Jars of it have been found in ancient Egyptian tombs, thousands of years old, and it was still safe to eat.",
+     "figure": null,
+     "options": [
+      "Bees visit thousands of flowers to fill a single jar of honey.",
+      "The Egyptians built enormous tombs for their kings.",
+      "Honey tastes different depending on which flowers grow nearby.",
+      "Honey is one of the few foods that never goes off."
+     ],
+     "methods": [
+      {
+       "name": "Ask 'an example of what?'",
+       "steps": [
+        "The sentence after the gap is a surprising fact: honey thousands of years old was still safe to eat.",
+        "What big idea does that prove? That honey does not go off.",
+        "So the gap is 'Honey is one of the few foods that never goes off.'"
+       ]
+      },
+      {
+       "name": "Add 'For example'",
+       "steps": [
+        "Put each option in the gap and start the next sentence with 'For example,'.",
+        "'Honey never goes off. For example, jars of it have been found...' makes sense.",
+        "'Honey tastes different depending on the flowers. For example, jars of it have been found in tombs...' does not. Neither do the other two."
+       ]
+      }
+     ],
+     "answer": "Honey is one of the few foods that never goes off."
+    },
+    "watchOut": "The tempting wrong answers share a word with the example (honey, Egyptian, tombs) but state a different idea. Match the idea, not just the word.",
+    "practice": [
+     "S3-L1",
+     "S3-L2",
+     "S3-L3"
+    ]
+   }
+  },
+  {
+   "skill": "S4",
+   "name": "Topic continuity",
+   "kidName": "Follow the thread",
+   "lesson": {
+    "idea": "A good paragraph is like a thread. Each sentence picks up an idea from the one before and carries it on, often by repeating a word or using a related one (storm, wind, gusts). When there are no pointing words or signposts to help, look for the thread. The right sentence joins on to the sentence before it AND the sentence after it.",
+    "example": {
+     "stem": "Choose the sentence that fits the gap.\n\nThe old lighthouse has not guided a ship for fifty years. ____ From the top, they can see whales passing on their way north.",
+     "figure": null,
+     "options": [
+      "Its lamp was switched off when ships began to find their way by satellite.",
+      "Ships once carried wool and wheat along this coast.",
+      "Instead, visitors climb its ninety-eight steps for the view.",
+      "The keeper's cottage still stands beside it."
+     ],
+     "methods": [
+      {
+       "name": "The bridge test",
+       "steps": [
+        "The missing sentence is a bridge. One end must rest on 'has not guided a ship for fifty years'. The other end must reach 'From the top, they can see whales'.",
+        "The far end needs some people ('they') and a way of getting to 'the top'.",
+        "'Instead, visitors climb its ninety-eight steps for the view' gives both."
+       ]
+      },
+      {
+       "name": "Underline the thread words",
+       "steps": [
+        "After the gap: 'the top', 'they', 'see'.",
+        "Look for related words in the options: 'climb', 'steps', 'view', 'visitors'. They are all in one sentence.",
+        "The lamp sentence continues the thread from BEFORE the gap, but it has nothing that leads to 'the top' or 'they'."
+       ]
+      }
+     ],
+     "answer": "Instead, visitors climb its ninety-eight steps for the view."
+    },
+    "watchOut": "A sentence can follow the sentence BEFORE the gap perfectly and still be wrong. It has to join on to the sentence after the gap as well.",
+    "practice": [
+     "S4-L1",
+     "S4-L2",
+     "S4-L3"
+    ]
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": "S1-L1",
+   "tier": "lesson",
+   "skill": "S1",
+   "stem": "Choose the sentence that fits the gap.\n\nBehind the school hall there is a narrow garden bed that nobody used to look after. ____ Now it is full of tomatoes, beans and sunflowers taller than the Year 6 students.",
+   "figure": null,
+   "options": [
+    "They grow best in a sunny spot with plenty of water.",
+    "These are picked every Friday and sold at the school gate.",
+    "Last year, a group of Year 4 students asked if they could take it over.",
+    "The hall is also used for assemblies and concerts."
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Check every pointing word",
+     "steps": [
+      "'They grow best...' : 'They' needs some plants, but no plants have been named yet.",
+      "'These are picked...' : 'These' needs something to pick, and nothing has been named yet.",
+      "'...take it over' : 'it' points to the garden bed. That works."
+     ]
+    },
+    {
+     "name": "Look after the gap",
+     "steps": [
+      "The next sentence starts 'Now it is full of tomatoes'. 'Now' tells us something has changed, and 'it' must be the garden bed.",
+      "If the hall sentence went in the gap, 'it' would mean the hall, and a hall is not full of tomatoes.",
+      "The Year 4 sentence explains the change."
+     ]
+    }
+   ],
+   "trap": "The two plant sentences are on the right topic, but they point at plants BEFORE any plants have been mentioned.",
+   "targetSeconds": 50,
+   "needsSketch": false
+  },
+  {
+   "id": "S1-L2",
+   "tier": "lesson",
+   "skill": "S1",
+   "stem": "Choose the sentence that fits the gap.\n\nSea otters sleep floating on their backs. To stop themselves drifting apart, a mother and her pup will sometimes hold paws. ____ Wrapped up like this, they stay in one place until morning.",
+   "figure": null,
+   "options": [
+    "Others wind long strands of seaweed around their bodies.",
+    "This keeps their thick fur clean.",
+    "They dive to the sea floor to find shellfish.",
+    "Here the water is cold all year round."
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Look after the gap",
+     "steps": [
+      "The next sentence begins 'Wrapped up like this'. 'This' points back at some kind of wrapping.",
+      "Only the seaweed sentence describes otters wrapping themselves in something."
+     ]
+    },
+    {
+     "name": "Check every pointing word",
+     "steps": [
+      "'This keeps their fur clean' : 'This' would have to mean holding paws, which does not clean fur.",
+      "'Here the water is cold' : no place has been named for 'Here' to point at.",
+      "'Others wind...' : 'Others' means other otters, different from the mother and pup. It fits."
+     ]
+    }
+   ],
+   "trap": "'This keeps their thick fur clean' looks neat because it starts with a pointing word, but ask what 'This' would be. Holding paws does not clean anything.",
+   "targetSeconds": 50,
+   "needsSketch": false
+  },
+  {
+   "id": "S1-L3",
+   "tier": "lesson",
+   "skill": "S1",
+   "stem": "Choose the sentence that fits the gap.\n\nOur neighbour, Mr Petrov, keeps two beehives at the bottom of his garden. ____ He says they are far less dangerous than people think, as long as you move slowly.",
+   "figure": null,
+   "options": [
+    "It makes enough honey for the whole street.",
+    "She showed us how smoke calms the bees.",
+    "These grow well because of all the flowers nearby.",
+    "Every weekend he puts on a white suit and a veil to check them."
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Match one or many, he or she",
+     "steps": [
+      "The text has ONE man (Mr Petrov, 'he') and TWO beehives ('they', 'them').",
+      "'It makes...' needs one thing, but there are two hives.",
+      "'She showed us...' needs a woman, and none has been mentioned.",
+      "'...he puts on a white suit... to check them' matches both: 'he' is Mr Petrov and 'them' is the hives."
+     ]
+    },
+    {
+     "name": "Look after the gap",
+     "steps": [
+      "The next sentence starts 'He says they are far less dangerous'.",
+      "It follows on naturally from a sentence about Mr Petrov getting close to the hives in a suit and veil."
+     ]
+    }
+   ],
+   "trap": "'These grow well' is tempting because of the flowers and garden, but beehives do not grow.",
+   "targetSeconds": 50,
+   "needsSketch": false
+  },
+  {
+   "id": "S2-L1",
+   "tier": "lesson",
+   "skill": "S2",
+   "stem": "Choose the sentence that fits the gap.\n\nKoalas sleep for up to twenty hours a day. ____ Gum leaves give them so little energy that they have to rest to save it.",
+   "figure": null,
+   "options": [
+    "For example, they have two thumbs on each front paw.",
+    "However, this is not because they are lazy.",
+    "As a result, they are excellent climbers.",
+    "In addition, a baby koala is called a joey."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Name the turn",
+     "steps": [
+      "Before the gap: koalas sleep a lot. After the gap: the real reason why.",
+      "So the gap should turn us away from the reason we might have guessed (laziness) towards the true one.",
+      "'However, this is not because they are lazy' does exactly that."
+     ]
+    },
+    {
+     "name": "Test each signpost",
+     "steps": [
+      "'For example' : two thumbs are not an example of sleeping.",
+      "'As a result' : sleeping all day does not make an animal a good climber.",
+      "'In addition' : it adds a fact, but the next sentence would then explain nothing."
+     ]
+    }
+   ],
+   "trap": "All four sentences are true facts about koalas. Only one has a signpost that matches what comes before and after.",
+   "targetSeconds": 50,
+   "needsSketch": false
+  },
+  {
+   "id": "S2-L2",
+   "tier": "lesson",
+   "skill": "S2",
+   "stem": "Choose the sentence that fits the gap.\n\nMaya trained for the cross-country every morning for a month. ____ She finished in the top ten for the first time.",
+   "figure": null,
+   "options": [
+    "Even so, her legs gave up halfway around the course.",
+    "For instance, her brother prefers swimming.",
+    "As a result, she felt strong all the way around the course.",
+    "Similarly, the weather had been wet all month."
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Name the turn",
+     "steps": [
+      "Training hard is a cause. Finishing in the top ten is a happy ending.",
+      "The gap needs a result of the training that leads to the happy ending.",
+      "'As a result, she felt strong all the way around' fits."
+     ]
+    },
+    {
+     "name": "Test each signpost",
+     "steps": [
+      "'Even so' means 'in spite of that'. If her legs gave up, she would not finish in the top ten.",
+      "'For instance' : her brother's swimming is not an example of Maya's training.",
+      "'Similarly' : wet weather is not similar to training."
+     ]
+    }
+   ],
+   "trap": "'Even so, her legs gave up' sounds dramatic and is about the race, but it points the opposite way from the ending.",
+   "targetSeconds": 50,
+   "needsSketch": false
+  },
+  {
+   "id": "S2-L3",
+   "tier": "lesson",
+   "skill": "S2",
+   "stem": "Choose the sentence that fits the gap.\n\nA cactus stores water in its thick stem. ____ With both of these tricks, it can survive for months without rain.",
+   "figure": null,
+   "options": [
+    "In addition, its waxy skin stops that water from escaping.",
+    "However, its flowers last for only a day or two.",
+    "For example, some cactuses grow taller than a house.",
+    "As a result, it is found mostly in deserts."
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Look after the gap",
+     "steps": [
+      "The next sentence says 'both of these tricks', so there must be TWO tricks.",
+      "The first trick is storing water. The gap must add a second one.",
+      "'In addition' is the adding signpost, and the waxy skin is the second trick."
+     ]
+    },
+    {
+     "name": "Test each signpost",
+     "steps": [
+      "'However' turns away to flowers, which are not a trick for surviving.",
+      "'For example' : being tall is not an example of storing water.",
+      "'As a result' gives a result, not a second trick, so 'both' would have only one thing to count."
+     ]
+    }
+   ],
+   "trap": "'As a result, it is found mostly in deserts' follows well from the first sentence. It fails only when you read on to 'both of these tricks'.",
+   "targetSeconds": 50,
+   "needsSketch": false
+  },
+  {
+   "id": "S3-L1",
+   "tier": "lesson",
+   "skill": "S3",
+   "stem": "Choose the sentence that fits the gap.\n\nHumans are not the only animals that use tools. ____",
+   "figure": null,
+   "options": [
+    "Most birds build a new nest every spring.",
+    "The first human tools were made from stone and bone.",
+    "Some animals sleep through the whole winter.",
+    "A crow will bend a piece of wire into a hook to pull food out of a tube."
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Ask 'what would prove it?'",
+     "steps": [
+      "The big idea is that animals other than humans use tools.",
+      "The example must show an animal, not a human, using a tool.",
+      "A crow bending wire into a hook is exactly that."
+     ]
+    },
+    {
+     "name": "Add 'For example'",
+     "steps": [
+      "'...use tools. For example, a crow will bend a piece of wire into a hook' makes sense.",
+      "'For example, the first human tools were made from stone' is about humans, so it cannot prove a point about other animals.",
+      "Nests and winter sleep are not tools."
+     ]
+    }
+   ],
+   "trap": "The stone-and-bone sentence repeats the word 'tools', but it is about humans. The big idea is about other animals.",
+   "targetSeconds": 45,
+   "needsSketch": false
+  },
+  {
+   "id": "S3-L2",
+   "tier": "lesson",
+   "skill": "S3",
+   "stem": "Choose the sentence that fits the gap.\n\n____ In one street the houses are painted pink, yellow and blue, and in the next every front door is a different shade of green.",
+   "figure": null,
+   "options": [
+    "The old part of town is famous for its food.",
+    "The old part of town is famous for its colour.",
+    "Most of the houses were built two hundred years ago.",
+    "Paint was once far too expensive for ordinary families."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Ask 'an example of what?'",
+     "steps": [
+      "The sentence after the gap lists colours: pink, yellow, blue, shades of green.",
+      "What big idea do those details prove? That the place is colourful.",
+      "So the gap is 'The old part of town is famous for its colour.'"
+     ]
+    },
+    {
+     "name": "Add 'For example'",
+     "steps": [
+      "'...famous for its colour. For example, in one street the houses are painted pink...' works.",
+      "'...famous for its food. For example, in one street the houses are painted pink...' does not."
+     ]
+    }
+   ],
+   "trap": "The sentence about old houses and the one about paint both share a word with the example. Neither states the idea the example proves.",
+   "targetSeconds": 45,
+   "needsSketch": false
+  },
+  {
+   "id": "S3-L3",
+   "tier": "lesson",
+   "skill": "S3",
+   "stem": "Choose the sentence that fits the gap.\n\nNot all deserts are hot. ____ Although almost no rain or snow falls there, the temperature hardly ever rises above freezing.",
+   "figure": null,
+   "options": [
+    "The Sahara stretches across northern Africa.",
+    "Camels can go for a week without drinking.",
+    "Antarctica is the largest desert on Earth.",
+    "Deserts are home to many kinds of lizard."
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Ask 'what would prove it?'",
+     "steps": [
+      "The big idea is that a desert can be cold.",
+      "The example must be a cold desert. Antarctica is one. The Sahara is a hot one."
+     ]
+    },
+    {
+     "name": "Look after the gap",
+     "steps": [
+      "The next sentence says 'there' and 'hardly ever rises above freezing'.",
+      "'There' needs a place, and it must be a freezing place. Only Antarctica fits."
+     ]
+    }
+   ],
+   "trap": "The Sahara is the desert most people think of first, but it is an example of the opposite idea.",
+   "targetSeconds": 45,
+   "needsSketch": false
+  },
+  {
+   "id": "S4-L1",
+   "tier": "lesson",
+   "skill": "S4",
+   "stem": "Choose the sentence that fits the gap.\n\nMaking damper is simple. First, mix flour, a pinch of salt and enough water to make a soft dough. ____ When the outside is golden and it sounds hollow when you tap it, it is ready to eat.",
+   "figure": null,
+   "options": [
+    "Then shape it into a round loaf and bake it in the hot coals.",
+    "Flour is made by grinding wheat.",
+    "Damper was the everyday bread of drovers.",
+    "Then spread it thickly with butter and golden syrup."
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "The bridge test",
+     "steps": [
+      "Before the gap we have raw dough. After the gap it is golden and sounds hollow, so it has been cooked.",
+      "The missing step must be the cooking: 'shape it into a round loaf and bake it'."
+     ]
+    },
+    {
+     "name": "Put the steps in order",
+     "steps": [
+      "A recipe runs in order: mix, shape, bake, test, eat.",
+      "Spreading butter comes after baking, so it cannot come before 'when the outside is golden... it is ready to eat'."
+     ]
+    }
+   ],
+   "trap": "The butter sentence starts with 'Then' and belongs in the recipe, but it is one step too late.",
+   "targetSeconds": 50,
+   "needsSketch": false
+  },
+  {
+   "id": "S4-L2",
+   "tier": "lesson",
+   "skill": "S4",
+   "stem": "Choose the sentence that fits the gap.\n\nThe storm reached the town just after midnight. ____ By morning, branches lay across every road and the power was out.",
+   "figure": null,
+   "options": [
+    "The town has a population of about four thousand.",
+    "Midnight is also when the bakery starts work.",
+    "A light breeze rustled the leaves and then died away.",
+    "For three hours, winds of over a hundred kilometres an hour tore through the streets."
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "The bridge test",
+     "steps": [
+      "Before the gap the storm arrives. After the gap there is damage everywhere.",
+      "The gap must show what the storm did to cause the damage.",
+      "Powerful winds for three hours explain the fallen branches."
+     ]
+    },
+    {
+     "name": "Underline the thread words",
+     "steps": [
+      "Thread: storm ... winds ... tore ... branches ... power out.",
+      "A 'light breeze' is about wind, but it would not bring down branches. The other two sentences leave the storm behind completely."
+     ]
+    }
+   ],
+   "trap": "The breeze sentence is about the weather, so it seems to belong, but it cannot lead to the damage in the next sentence.",
+   "targetSeconds": 50,
+   "needsSketch": false
+  },
+  {
+   "id": "S4-L3",
+   "tier": "lesson",
+   "skill": "S4",
+   "stem": "Choose the sentence that fits the gap.\n\nLucy's kite would not fly. She ran the length of the oval twice, but it only bumped along the grass behind her. ____ The moment the breeze returned, the kite leapt from her hands and climbed until it was a red dot in the sky.",
+   "figure": null,
+   "options": [
+    "She had made it herself from paper and bamboo.",
+    "Her brother told her to stand still, hold it high above her head and wait.",
+    "So she packed it away and went home.",
+    "The oval was used for cricket in summer."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "The bridge test",
+     "steps": [
+      "After the gap, the breeze 'returned' and the kite leapt 'from her hands'.",
+      "So in the gap she must be waiting for the wind with the kite in her hands.",
+      "'Stand still, hold it high above her head and wait' sets up both."
+     ]
+    },
+    {
+     "name": "Rule out the dead ends",
+     "steps": [
+      "If she packed it away and went home, the kite could not leap from her hands.",
+      "How the kite was made and what the oval is used for do not lead to the ending."
+     ]
+    }
+   ],
+   "trap": "The 'made it herself' sentence is about the kite and reads smoothly after the first two sentences. It fails because it does not put the kite in her hands, waiting.",
+   "targetSeconds": 50,
+   "needsSketch": false
+  }
+ ]
+}

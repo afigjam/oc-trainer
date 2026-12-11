@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joe's practice</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#eef0f3);--mute:light-dark(#5f6672,#a3a9b4);--card:light-dark(#f4f5f7,#1b1e23);--maths:#3a6fe0;--thinking:#14958c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}
+main{max-width:760px;margin:0 auto;padding:clamp(28px,6vw,72px) max(5vw,16px)}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 8px}
+p{color:var(--mute);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+a.card{display:block;background:var(--card);border-radius:18px;padding:24px;color:inherit;text-decoration:none;border-top:8px solid var(--c);min-height:150px}
+a.card:hover,a.card:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+a.card b{display:block;font-size:26px;margin-bottom:6px}
+.par{margin-top:28px;font-size:14px}.par a{color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Joe's practice</h1>
+  <p>Pick one to start.</p>
+  <div class="grid">
+    <a class="card" href="trainer/" style="--c:var(--maths)"><b>OC Trainer</b>Maths, thinking skills and reading for the OC test.</a>
+    <a class="card" href="typing/" style="--c:var(--thinking)"><b>Touch Typing</b>Lessons, speed tests and writing practice.</a>
+    <a class="card" href="call/" style="--c:#1f9d55"><b>Call</b>Video call the family.</a>
+  </div>
+  <p class="par">Parents: <a href="trainer/#parents">trainer progress</a> · <a href="typing/#parents">typing progress</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,746 @@
+{
+ "section": "maths",
+ "skill": "G2",
+ "name": "Transformations: flip, turn, fold and cut",
+ "kidName": "Flip it, turn it, fold it",
+ "lesson": {
+  "idea": "A mirror line flips a pattern: every square jumps straight across the line and lands the same distance away on the other side. A turn spins the whole picture: in a quarter turn clockwise, the top goes to the right. When folded paper is cut, the cut shows up once in every layer, mirrored across each fold.",
+  "example": {
+   "stem": "The dashed line is a mirror line. Squares A1, B3 and A4 are shaded. Columns have letters and rows have numbers. Which three squares must also be shaded so that the pattern is symmetrical?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 114 112\" width=\"114\" height=\"112\" font-family=\"sans-serif\" font-size=\"11\"><rect x=\"18\" y=\"72\" width=\"22\" height=\"22\" fill=\"#888\"/><rect x=\"18\" y=\"6\" width=\"22\" height=\"22\" fill=\"#888\"/><rect x=\"40\" y=\"28\" width=\"22\" height=\"22\" fill=\"#888\"/><line x1=\"18\" y1=\"6\" x2=\"18\" y2=\"94\" stroke=\"black\"/><line x1=\"40\" y1=\"6\" x2=\"40\" y2=\"94\" stroke=\"black\"/><line x1=\"62\" y1=\"6\" x2=\"62\" y2=\"94\" stroke=\"black\"/><line x1=\"84\" y1=\"6\" x2=\"84\" y2=\"94\" stroke=\"black\"/><line x1=\"106\" y1=\"6\" x2=\"106\" y2=\"94\" stroke=\"black\"/><line x1=\"18\" y1=\"6\" x2=\"106\" y2=\"6\" stroke=\"black\"/><line x1=\"18\" y1=\"28\" x2=\"106\" y2=\"28\" stroke=\"black\"/><line x1=\"18\" y1=\"50\" x2=\"106\" y2=\"50\" stroke=\"black\"/><line x1=\"18\" y1=\"72\" x2=\"106\" y2=\"72\" stroke=\"black\"/><line x1=\"18\" y1=\"94\" x2=\"106\" y2=\"94\" stroke=\"black\"/><text x=\"29.0\" y=\"106\" text-anchor=\"middle\">A</text><text x=\"51.0\" y=\"106\" text-anchor=\"middle\">B</text><text x=\"73.0\" y=\"106\" text-anchor=\"middle\">C</text><text x=\"95.0\" y=\"106\" text-anchor=\"middle\">D</text><text x=\"12\" y=\"87.0\" text-anchor=\"end\">1</text><text x=\"12\" y=\"65.0\" text-anchor=\"end\">2</text><text x=\"12\" y=\"43.0\" text-anchor=\"end\">3</text><text x=\"12\" y=\"21.0\" text-anchor=\"end\">4</text><line x1=\"62.0\" y1=\"1\" x2=\"62.0\" y2=\"99\" stroke=\"black\" stroke-width=\"2.5\" stroke-dasharray=\"5 3\"/></svg>",
+   "methods": [
+    {
+     "name": "Count to the mirror line",
+     "steps": [
+      "A1 is 1 square away from the line (B1 is between). Its partner is 1 square away on the other side, same row: D1.",
+      "B3 touches the line, so its partner touches the line too: C3. A4 pairs with D4."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Imagine folding the grid shut along the dashed line, like a book. Column A lands on column D, and column B lands on column C.",
+      "So A1, B3, A4 land on D1, C3, D4."
+     ]
+    }
+   ],
+   "answer": "D1, C3 and D4"
+  },
+  "watchOut": "A flip is not a turn. If a shape looks 'back to front', no amount of turning will fix it. And always check which way the mirror line runs before you count.",
+  "practice": [
+   "G2-L1",
+   "G2-L2",
+   "G2-L3"
+  ]
+ },
+ "items": [
+  {
+   "id": "G2-L1",
+   "tier": "lesson",
+   "stem": "The dashed line is a mirror line. One square, B2, is shaded. Columns have letters and rows have numbers, so square B3 is in column B and row 3. Which other square must be shaded so that the pattern is symmetrical?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 114 112\" width=\"114\" height=\"112\" font-family=\"sans-serif\" font-size=\"11\"><rect x=\"40\" y=\"50\" width=\"22\" height=\"22\" fill=\"#888\"/><line x1=\"18\" y1=\"6\" x2=\"18\" y2=\"94\" stroke=\"black\"/><line x1=\"40\" y1=\"6\" x2=\"40\" y2=\"94\" stroke=\"black\"/><line x1=\"62\" y1=\"6\" x2=\"62\" y2=\"94\" stroke=\"black\"/><line x1=\"84\" y1=\"6\" x2=\"84\" y2=\"94\" stroke=\"black\"/><line x1=\"106\" y1=\"6\" x2=\"106\" y2=\"94\" stroke=\"black\"/><line x1=\"18\" y1=\"6\" x2=\"106\" y2=\"6\" stroke=\"black\"/><line x1=\"18\" y1=\"28\" x2=\"106\" y2=\"28\" stroke=\"black\"/><line x1=\"18\" y1=\"50\" x2=\"106\" y2=\"50\" stroke=\"black\"/><line x1=\"18\" y1=\"72\" x2=\"106\" y2=\"72\" stroke=\"black\"/><line x1=\"18\" y1=\"94\" x2=\"106\" y2=\"94\" stroke=\"black\"/><text x=\"29.0\" y=\"106\" text-anchor=\"middle\">A</text><text x=\"51.0\" y=\"106\" text-anchor=\"middle\">B</text><text x=\"73.0\" y=\"106\" text-anchor=\"middle\">C</text><text x=\"95.0\" y=\"106\" text-anchor=\"middle\">D</text><text x=\"12\" y=\"87.0\" text-anchor=\"end\">1</text><text x=\"12\" y=\"65.0\" text-anchor=\"end\">2</text><text x=\"12\" y=\"43.0\" text-anchor=\"end\">3</text><text x=\"12\" y=\"21.0\" text-anchor=\"end\">4</text><line x1=\"62.0\" y1=\"1\" x2=\"62.0\" y2=\"99\" stroke=\"black\" stroke-width=\"2.5\" stroke-dasharray=\"5 3\"/></svg>",
+   "options": [
+    "A2",
+    "B3",
+    "C2",
+    "C3",
+    "D2"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Count to the mirror line",
+     "steps": [
+      "B2 touches the mirror line (0 squares between). Its partner touches the line on the other side, in the same row: C2."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Imagine folding the grid along the dashed line. B2 lands on C2."
+     ]
+    }
+   ],
+   "trap": "E (D2) slides the square across to the far column. A mirror partner is the same DISTANCE from the line, not at the opposite edge.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "G2-L2",
+   "tier": "lesson",
+   "stem": "The Start shape is given a quarter turn clockwise (the way clock hands move). Which picture shows it after the turn?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 70\" width=\"370\" height=\"70\" font-family=\"sans-serif\" font-size=\"11\"><rect x=\"6\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"6\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"6\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"20\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><line x1=\"6\" y1=\"6\" x2=\"6\" y2=\"48\" stroke=\"black\"/><line x1=\"20\" y1=\"6\" x2=\"20\" y2=\"48\" stroke=\"black\"/><line x1=\"34\" y1=\"6\" x2=\"34\" y2=\"48\" stroke=\"black\"/><line x1=\"48\" y1=\"6\" x2=\"48\" y2=\"48\" stroke=\"black\"/><line x1=\"6\" y1=\"6\" x2=\"48\" y2=\"6\" stroke=\"black\"/><line x1=\"6\" y1=\"20\" x2=\"48\" y2=\"20\" stroke=\"black\"/><line x1=\"6\" y1=\"34\" x2=\"48\" y2=\"34\" stroke=\"black\"/><line x1=\"6\" y1=\"48\" x2=\"48\" y2=\"48\" stroke=\"black\"/><text x=\"27.0\" y=\"62\" text-anchor=\"middle\">Start</text><rect x=\"80\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"94\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"108\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"108\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><line x1=\"80\" y1=\"6\" x2=\"80\" y2=\"48\" stroke=\"black\"/><line x1=\"94\" y1=\"6\" x2=\"94\" y2=\"48\" stroke=\"black\"/><line x1=\"108\" y1=\"6\" x2=\"108\" y2=\"48\" stroke=\"black\"/><line x1=\"122\" y1=\"6\" x2=\"122\" y2=\"48\" stroke=\"black\"/><line x1=\"80\" y1=\"6\" x2=\"122\" y2=\"6\" stroke=\"black\"/><line x1=\"80\" y1=\"20\" x2=\"122\" y2=\"20\" stroke=\"black\"/><line x1=\"80\" y1=\"34\" x2=\"122\" y2=\"34\" stroke=\"black\"/><line x1=\"80\" y1=\"48\" x2=\"122\" y2=\"48\" stroke=\"black\"/><text x=\"101.0\" y=\"62\" text-anchor=\"middle\">Picture 1</text><rect x=\"152\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"166\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"166\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"166\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><line x1=\"138\" y1=\"6\" x2=\"138\" y2=\"48\" stroke=\"black\"/><line x1=\"152\" y1=\"6\" x2=\"152\" y2=\"48\" stroke=\"black\"/><line x1=\"166\" y1=\"6\" x2=\"166\" y2=\"48\" stroke=\"black\"/><line x1=\"180\" y1=\"6\" x2=\"180\" y2=\"48\" stroke=\"black\"/><line x1=\"138\" y1=\"6\" x2=\"180\" y2=\"6\" stroke=\"black\"/><line x1=\"138\" y1=\"20\" x2=\"180\" y2=\"20\" stroke=\"black\"/><line x1=\"138\" y1=\"34\" x2=\"180\" y2=\"34\" stroke=\"black\"/><line x1=\"138\" y1=\"48\" x2=\"180\" y2=\"48\" stroke=\"black\"/><text x=\"159.0\" y=\"62\" text-anchor=\"middle\">Picture 2</text><rect x=\"196\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"196\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"210\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"224\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><line x1=\"196\" y1=\"6\" x2=\"196\" y2=\"48\" stroke=\"black\"/><line x1=\"210\" y1=\"6\" x2=\"210\" y2=\"48\" stroke=\"black\"/><line x1=\"224\" y1=\"6\" x2=\"224\" y2=\"48\" stroke=\"black\"/><line x1=\"238\" y1=\"6\" x2=\"238\" y2=\"48\" stroke=\"black\"/><line x1=\"196\" y1=\"6\" x2=\"238\" y2=\"6\" stroke=\"black\"/><line x1=\"196\" y1=\"20\" x2=\"238\" y2=\"20\" stroke=\"black\"/><line x1=\"196\" y1=\"34\" x2=\"238\" y2=\"34\" stroke=\"black\"/><line x1=\"196\" y1=\"48\" x2=\"238\" y2=\"48\" stroke=\"black\"/><text x=\"217.0\" y=\"62\" text-anchor=\"middle\">Picture 3</text><rect x=\"268\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"282\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"282\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"282\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><line x1=\"254\" y1=\"6\" x2=\"254\" y2=\"48\" stroke=\"black\"/><line x1=\"268\" y1=\"6\" x2=\"268\" y2=\"48\" stroke=\"black\"/><line x1=\"282\" y1=\"6\" x2=\"282\" y2=\"48\" stroke=\"black\"/><line x1=\"296\" y1=\"6\" x2=\"296\" y2=\"48\" stroke=\"black\"/><line x1=\"254\" y1=\"6\" x2=\"296\" y2=\"6\" stroke=\"black\"/><line x1=\"254\" y1=\"20\" x2=\"296\" y2=\"20\" stroke=\"black\"/><line x1=\"254\" y1=\"34\" x2=\"296\" y2=\"34\" stroke=\"black\"/><line x1=\"254\" y1=\"48\" x2=\"296\" y2=\"48\" stroke=\"black\"/><text x=\"275.0\" y=\"62\" text-anchor=\"middle\">Picture 4</text><rect x=\"312\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"312\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"312\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"326\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><line x1=\"312\" y1=\"6\" x2=\"312\" y2=\"48\" stroke=\"black\"/><line x1=\"326\" y1=\"6\" x2=\"326\" y2=\"48\" stroke=\"black\"/><line x1=\"340\" y1=\"6\" x2=\"340\" y2=\"48\" stroke=\"black\"/><line x1=\"354\" y1=\"6\" x2=\"354\" y2=\"48\" stroke=\"black\"/><line x1=\"312\" y1=\"6\" x2=\"354\" y2=\"6\" stroke=\"black\"/><line x1=\"312\" y1=\"20\" x2=\"354\" y2=\"20\" stroke=\"black\"/><line x1=\"312\" y1=\"34\" x2=\"354\" y2=\"34\" stroke=\"black\"/><line x1=\"312\" y1=\"48\" x2=\"354\" y2=\"48\" stroke=\"black\"/><text x=\"333.0\" y=\"62\" text-anchor=\"middle\">Picture 5</text></svg>",
+   "options": [
+    "Picture 1",
+    "Picture 2",
+    "Picture 3",
+    "Picture 4",
+    "Picture 5"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Turn the page",
+     "steps": [
+      "Sketch the Start shape on paper and turn the paper a quarter turn clockwise.",
+      "The tall bar lies flat along the top, and the short foot hangs down at the left: Picture 3."
+     ]
+    },
+    {
+     "name": "Track one corner",
+     "steps": [
+      "In a clockwise quarter turn, the top row becomes the right column, and the left column becomes the top row.",
+      "The Start shape fills the left column, so the new shape fills the top row. Its foot was at the bottom, next to the left column; now it is below the top row at the left. Picture 3."
+     ]
+    }
+   ],
+   "trap": "Picture 1 is the turn the OTHER way (anticlockwise). Pictures 2 and 5 are flips: a flipped shape can never be made by turning.",
+   "targetSeconds": 60,
+   "needsSketch": true
+  },
+  {
+   "id": "G2-L3",
+   "tier": "lesson",
+   "stem": "A sheet of paper is folded in half once. One hole is punched through both layers. The paper is unfolded. How many holes are in the sheet?",
+   "figure": null,
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "8"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Layers",
+     "steps": [
+      "One fold makes 2 layers. The punch goes through both: 2 holes."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Sketch the sheet with a fold line. Mark the hole on one side, then mark its mirror partner on the other side: 2."
+     ]
+    }
+   ],
+   "trap": "A (1) forgets the second layer.",
+   "targetSeconds": 30,
+   "needsSketch": false
+  },
+  {
+   "id": "G2-W1",
+   "tier": "warm",
+   "stem": "The dashed line is a mirror line. Squares A1 and C2 are shaded. Columns have letters and rows have numbers, so square B3 is in column B and row 3. Which two squares must also be shaded so that the pattern is symmetrical?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 114 112\" width=\"114\" height=\"112\" font-family=\"sans-serif\" font-size=\"11\"><rect x=\"18\" y=\"72\" width=\"22\" height=\"22\" fill=\"#888\"/><rect x=\"62\" y=\"50\" width=\"22\" height=\"22\" fill=\"#888\"/><line x1=\"18\" y1=\"6\" x2=\"18\" y2=\"94\" stroke=\"black\"/><line x1=\"40\" y1=\"6\" x2=\"40\" y2=\"94\" stroke=\"black\"/><line x1=\"62\" y1=\"6\" x2=\"62\" y2=\"94\" stroke=\"black\"/><line x1=\"84\" y1=\"6\" x2=\"84\" y2=\"94\" stroke=\"black\"/><line x1=\"106\" y1=\"6\" x2=\"106\" y2=\"94\" stroke=\"black\"/><line x1=\"18\" y1=\"6\" x2=\"106\" y2=\"6\" stroke=\"black\"/><line x1=\"18\" y1=\"28\" x2=\"106\" y2=\"28\" stroke=\"black\"/><line x1=\"18\" y1=\"50\" x2=\"106\" y2=\"50\" stroke=\"black\"/><line x1=\"18\" y1=\"72\" x2=\"106\" y2=\"72\" stroke=\"black\"/><line x1=\"18\" y1=\"94\" x2=\"106\" y2=\"94\" stroke=\"black\"/><text x=\"29.0\" y=\"106\" text-anchor=\"middle\">A</text><text x=\"51.0\" y=\"106\" text-anchor=\"middle\">B</text><text x=\"73.0\" y=\"106\" text-anchor=\"middle\">C</text><text x=\"95.0\" y=\"106\" text-anchor=\"middle\">D</text><text x=\"12\" y=\"87.0\" text-anchor=\"end\">1</text><text x=\"12\" y=\"65.0\" text-anchor=\"end\">2</text><text x=\"12\" y=\"43.0\" text-anchor=\"end\">3</text><text x=\"12\" y=\"21.0\" text-anchor=\"end\">4</text><line x1=\"13\" y1=\"50.0\" x2=\"111\" y2=\"50.0\" stroke=\"black\" stroke-width=\"2.5\" stroke-dasharray=\"5 3\"/></svg>",
+   "options": [
+    "A3 and C4",
+    "A4 and C3",
+    "A4 and C4",
+    "D1 and B2",
+    "D4 and B3"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Count to the mirror line",
+     "steps": [
+      "The line runs across the middle, so partners are straight above or below, in the same column.",
+      "A1 is 1 square away from the line (row 2 is between). Its partner is 1 square away on the other side: A4. C2 touches the line, so its partner is C3."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Fold the grid along the dashed line: the bottom half lands on the top half. Row 1 lands on row 4, and row 2 lands on row 3."
+     ]
+    }
+   ],
+   "trap": "D (D1 and B2) reflects left-to-right, as if the mirror line went up and down. Look at which way the line runs.",
+   "targetSeconds": 55,
+   "needsSketch": false
+  },
+  {
+   "id": "G2-W2",
+   "tier": "warm",
+   "stem": "How many lines of symmetry does a square have?",
+   "figure": null,
+   "options": [
+    "1",
+    "2",
+    "4",
+    "6",
+    "8"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw a square. It folds onto itself across the middle two ways (up-down and left-right) and corner to corner two ways.",
+      "2 + 2 = 4."
+     ]
+    },
+    {
+     "name": "Systematic listing",
+     "steps": [
+      "List fold lines by type: through the middles of opposite sides: 2. Through opposite corners: 2. No others work."
+     ]
+    }
+   ],
+   "trap": "B (2) forgets the two corner-to-corner folds. E (8) counts each line twice, once from each end.",
+   "targetSeconds": 35,
+   "needsSketch": false
+  },
+  {
+   "id": "G2-W3",
+   "tier": "warm",
+   "stem": "A 3 by 3 grid has one shaded square, at A1. Columns have letters and rows have numbers, so square B3 is in column B and row 3. The grid is given a half turn. Where is the shaded square now?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 92 90\" width=\"92\" height=\"90\" font-family=\"sans-serif\" font-size=\"11\"><rect x=\"18\" y=\"50\" width=\"22\" height=\"22\" fill=\"#888\"/><line x1=\"18\" y1=\"6\" x2=\"18\" y2=\"72\" stroke=\"black\"/><line x1=\"40\" y1=\"6\" x2=\"40\" y2=\"72\" stroke=\"black\"/><line x1=\"62\" y1=\"6\" x2=\"62\" y2=\"72\" stroke=\"black\"/><line x1=\"84\" y1=\"6\" x2=\"84\" y2=\"72\" stroke=\"black\"/><line x1=\"18\" y1=\"6\" x2=\"84\" y2=\"6\" stroke=\"black\"/><line x1=\"18\" y1=\"28\" x2=\"84\" y2=\"28\" stroke=\"black\"/><line x1=\"18\" y1=\"50\" x2=\"84\" y2=\"50\" stroke=\"black\"/><line x1=\"18\" y1=\"72\" x2=\"84\" y2=\"72\" stroke=\"black\"/><text x=\"29.0\" y=\"84\" text-anchor=\"middle\">A</text><text x=\"51.0\" y=\"84\" text-anchor=\"middle\">B</text><text x=\"73.0\" y=\"84\" text-anchor=\"middle\">C</text><text x=\"12\" y=\"65.0\" text-anchor=\"end\">1</text><text x=\"12\" y=\"43.0\" text-anchor=\"end\">2</text><text x=\"12\" y=\"21.0\" text-anchor=\"end\">3</text></svg>",
+   "options": [
+    "A1",
+    "A3",
+    "B2",
+    "C1",
+    "C3"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Track one corner",
+     "steps": [
+      "A1 is the bottom-left corner. A half turn sends bottom to top AND left to right.",
+      "Bottom-left becomes top-right: C3."
+     ]
+    },
+    {
+     "name": "Turn the page",
+     "steps": [
+      "Sketch the grid, turn the paper upside down, and read where the shaded square is."
+     ]
+    }
+   ],
+   "trap": "B (A3) and D (C1) are quarter turns. A half turn is two quarter turns.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "G2-W4",
+   "tier": "warm",
+   "stem": "A sheet of paper is folded in half, then folded in half again. One hole is punched through all the layers. The paper is unfolded. How many holes are in the sheet?",
+   "figure": null,
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Layers",
+     "steps": [
+      "Each fold doubles the layers: 2, then 4. One punch through 4 layers makes 4 holes."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Unfold one step: the hole gets a mirror partner (2 holes). Unfold again: both get partners (4 holes)."
+     ]
+    }
+   ],
+   "trap": "C (2) counts the folds instead of the layers.",
+   "targetSeconds": 35,
+   "needsSketch": false
+  },
+  {
+   "id": "G2-W5",
+   "tier": "warm",
+   "stem": "The Start shape is given a quarter turn anticlockwise (the opposite way to clock hands). Which picture shows it after the turn?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 70\" width=\"370\" height=\"70\" font-family=\"sans-serif\" font-size=\"11\"><rect x=\"6\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"6\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"6\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"20\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"20\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><line x1=\"6\" y1=\"6\" x2=\"6\" y2=\"48\" stroke=\"black\"/><line x1=\"20\" y1=\"6\" x2=\"20\" y2=\"48\" stroke=\"black\"/><line x1=\"34\" y1=\"6\" x2=\"34\" y2=\"48\" stroke=\"black\"/><line x1=\"48\" y1=\"6\" x2=\"48\" y2=\"48\" stroke=\"black\"/><line x1=\"6\" y1=\"6\" x2=\"48\" y2=\"6\" stroke=\"black\"/><line x1=\"6\" y1=\"20\" x2=\"48\" y2=\"20\" stroke=\"black\"/><line x1=\"6\" y1=\"34\" x2=\"48\" y2=\"34\" stroke=\"black\"/><line x1=\"6\" y1=\"48\" x2=\"48\" y2=\"48\" stroke=\"black\"/><text x=\"27.0\" y=\"62\" text-anchor=\"middle\">Start</text><rect x=\"94\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"94\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"108\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"108\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"108\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><line x1=\"80\" y1=\"6\" x2=\"80\" y2=\"48\" stroke=\"black\"/><line x1=\"94\" y1=\"6\" x2=\"94\" y2=\"48\" stroke=\"black\"/><line x1=\"108\" y1=\"6\" x2=\"108\" y2=\"48\" stroke=\"black\"/><line x1=\"122\" y1=\"6\" x2=\"122\" y2=\"48\" stroke=\"black\"/><line x1=\"80\" y1=\"6\" x2=\"122\" y2=\"6\" stroke=\"black\"/><line x1=\"80\" y1=\"20\" x2=\"122\" y2=\"20\" stroke=\"black\"/><line x1=\"80\" y1=\"34\" x2=\"122\" y2=\"34\" stroke=\"black\"/><line x1=\"80\" y1=\"48\" x2=\"122\" y2=\"48\" stroke=\"black\"/><text x=\"101.0\" y=\"62\" text-anchor=\"middle\">Picture 1</text><rect x=\"152\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"152\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"166\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"166\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"166\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><line x1=\"138\" y1=\"6\" x2=\"138\" y2=\"48\" stroke=\"black\"/><line x1=\"152\" y1=\"6\" x2=\"152\" y2=\"48\" stroke=\"black\"/><line x1=\"166\" y1=\"6\" x2=\"166\" y2=\"48\" stroke=\"black\"/><line x1=\"180\" y1=\"6\" x2=\"180\" y2=\"48\" stroke=\"black\"/><line x1=\"138\" y1=\"6\" x2=\"180\" y2=\"6\" stroke=\"black\"/><line x1=\"138\" y1=\"20\" x2=\"180\" y2=\"20\" stroke=\"black\"/><line x1=\"138\" y1=\"34\" x2=\"180\" y2=\"34\" stroke=\"black\"/><line x1=\"138\" y1=\"48\" x2=\"180\" y2=\"48\" stroke=\"black\"/><text x=\"159.0\" y=\"62\" text-anchor=\"middle\">Picture 2</text><rect x=\"196\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"210\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"210\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"224\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"224\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><line x1=\"196\" y1=\"6\" x2=\"196\" y2=\"48\" stroke=\"black\"/><line x1=\"210\" y1=\"6\" x2=\"210\" y2=\"48\" stroke=\"black\"/><line x1=\"224\" y1=\"6\" x2=\"224\" y2=\"48\" stroke=\"black\"/><line x1=\"238\" y1=\"6\" x2=\"238\" y2=\"48\" stroke=\"black\"/><line x1=\"196\" y1=\"6\" x2=\"238\" y2=\"6\" stroke=\"black\"/><line x1=\"196\" y1=\"20\" x2=\"238\" y2=\"20\" stroke=\"black\"/><line x1=\"196\" y1=\"34\" x2=\"238\" y2=\"34\" stroke=\"black\"/><line x1=\"196\" y1=\"48\" x2=\"238\" y2=\"48\" stroke=\"black\"/><text x=\"217.0\" y=\"62\" text-anchor=\"middle\">Picture 3</text><rect x=\"254\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"254\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"268\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"268\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"282\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><line x1=\"254\" y1=\"6\" x2=\"254\" y2=\"48\" stroke=\"black\"/><line x1=\"268\" y1=\"6\" x2=\"268\" y2=\"48\" stroke=\"black\"/><line x1=\"282\" y1=\"6\" x2=\"282\" y2=\"48\" stroke=\"black\"/><line x1=\"296\" y1=\"6\" x2=\"296\" y2=\"48\" stroke=\"black\"/><line x1=\"254\" y1=\"6\" x2=\"296\" y2=\"6\" stroke=\"black\"/><line x1=\"254\" y1=\"20\" x2=\"296\" y2=\"20\" stroke=\"black\"/><line x1=\"254\" y1=\"34\" x2=\"296\" y2=\"34\" stroke=\"black\"/><line x1=\"254\" y1=\"48\" x2=\"296\" y2=\"48\" stroke=\"black\"/><text x=\"275.0\" y=\"62\" text-anchor=\"middle\">Picture 4</text><rect x=\"312\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"312\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"312\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"326\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"326\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><line x1=\"312\" y1=\"6\" x2=\"312\" y2=\"48\" stroke=\"black\"/><line x1=\"326\" y1=\"6\" x2=\"326\" y2=\"48\" stroke=\"black\"/><line x1=\"340\" y1=\"6\" x2=\"340\" y2=\"48\" stroke=\"black\"/><line x1=\"354\" y1=\"6\" x2=\"354\" y2=\"48\" stroke=\"black\"/><line x1=\"312\" y1=\"6\" x2=\"354\" y2=\"6\" stroke=\"black\"/><line x1=\"312\" y1=\"20\" x2=\"354\" y2=\"20\" stroke=\"black\"/><line x1=\"312\" y1=\"34\" x2=\"354\" y2=\"34\" stroke=\"black\"/><line x1=\"312\" y1=\"48\" x2=\"354\" y2=\"48\" stroke=\"black\"/><text x=\"333.0\" y=\"62\" text-anchor=\"middle\">Picture 5</text></svg>",
+   "options": [
+    "Picture 1",
+    "Picture 2",
+    "Picture 3",
+    "Picture 4",
+    "Picture 5"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Turn the page",
+     "steps": [
+      "Sketch the Start shape and turn your paper a quarter turn anticlockwise. Match what you see."
+     ]
+    },
+    {
+     "name": "Track one corner",
+     "steps": [
+      "In an anticlockwise quarter turn, the top row becomes the LEFT column and the left column becomes the bottom row.",
+      "The Start shape fills the left column, so the new shape fills the bottom row. Only Picture 4 does that.",
+      "Check the bump: it was beside the TOP of the bar, so now it sits above the LEFT end of the bar. Picture 4."
+     ]
+    }
+   ],
+   "trap": "Picture 3 is the clockwise turn. Pictures 2 and 5 are flips: they look back to front, and no turn can make them.",
+   "targetSeconds": 60,
+   "needsSketch": true
+  },
+  {
+   "id": "G2-T1",
+   "tier": "test",
+   "stem": "The dashed line is a mirror line. Six squares are shaded. What is the smallest number of extra squares that must be shaded to make the pattern symmetrical?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 158 112\" width=\"158\" height=\"112\" font-family=\"sans-serif\" font-size=\"11\"><rect x=\"18\" y=\"72\" width=\"22\" height=\"22\" fill=\"#888\"/><rect x=\"40\" y=\"28\" width=\"22\" height=\"22\" fill=\"#888\"/><rect x=\"62\" y=\"6\" width=\"22\" height=\"22\" fill=\"#888\"/><rect x=\"84\" y=\"6\" width=\"22\" height=\"22\" fill=\"#888\"/><rect x=\"106\" y=\"50\" width=\"22\" height=\"22\" fill=\"#888\"/><rect x=\"128\" y=\"72\" width=\"22\" height=\"22\" fill=\"#888\"/><line x1=\"18\" y1=\"6\" x2=\"18\" y2=\"94\" stroke=\"black\"/><line x1=\"40\" y1=\"6\" x2=\"40\" y2=\"94\" stroke=\"black\"/><line x1=\"62\" y1=\"6\" x2=\"62\" y2=\"94\" stroke=\"black\"/><line x1=\"84\" y1=\"6\" x2=\"84\" y2=\"94\" stroke=\"black\"/><line x1=\"106\" y1=\"6\" x2=\"106\" y2=\"94\" stroke=\"black\"/><line x1=\"128\" y1=\"6\" x2=\"128\" y2=\"94\" stroke=\"black\"/><line x1=\"150\" y1=\"6\" x2=\"150\" y2=\"94\" stroke=\"black\"/><line x1=\"18\" y1=\"6\" x2=\"150\" y2=\"6\" stroke=\"black\"/><line x1=\"18\" y1=\"28\" x2=\"150\" y2=\"28\" stroke=\"black\"/><line x1=\"18\" y1=\"50\" x2=\"150\" y2=\"50\" stroke=\"black\"/><line x1=\"18\" y1=\"72\" x2=\"150\" y2=\"72\" stroke=\"black\"/><line x1=\"18\" y1=\"94\" x2=\"150\" y2=\"94\" stroke=\"black\"/><text x=\"29.0\" y=\"106\" text-anchor=\"middle\">A</text><text x=\"51.0\" y=\"106\" text-anchor=\"middle\">B</text><text x=\"73.0\" y=\"106\" text-anchor=\"middle\">C</text><text x=\"95.0\" y=\"106\" text-anchor=\"middle\">D</text><text x=\"117.0\" y=\"106\" text-anchor=\"middle\">E</text><text x=\"139.0\" y=\"106\" text-anchor=\"middle\">F</text><text x=\"12\" y=\"87.0\" text-anchor=\"end\">1</text><text x=\"12\" y=\"65.0\" text-anchor=\"end\">2</text><text x=\"12\" y=\"43.0\" text-anchor=\"end\">3</text><text x=\"12\" y=\"21.0\" text-anchor=\"end\">4</text><line x1=\"84.0\" y1=\"1\" x2=\"84.0\" y2=\"99\" stroke=\"black\" stroke-width=\"2.5\" stroke-dasharray=\"5 3\"/></svg>",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "6",
+    "8"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Count to the mirror line",
+     "steps": [
+      "Check each shaded square for a partner. A1 and F1 are partners. C4 and D4 are partners.",
+      "B3 needs E3, and E2 needs B2. Neither is shaded yet: 2 extra squares."
+     ]
+    },
+    {
+     "name": "Systematic listing",
+     "steps": [
+      "Go row by row. Row 1: A and F, matched. Row 2: only E, so shade B. Row 3: only B, so shade E. Row 4: C and D, matched. Total 2."
+     ]
+    }
+   ],
+   "trap": "D (6) gives every shaded square a new partner without noticing that some already have one.",
+   "targetSeconds": 75,
+   "needsSketch": false
+  },
+  {
+   "id": "G2-T2",
+   "tier": "test",
+   "stem": "A 4 by 4 grid has one shaded square, at B4. Columns have letters and rows have numbers, so square B3 is in column B and row 3. The grid is given a quarter turn clockwise. Where is the shaded square now?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 114 112\" width=\"114\" height=\"112\" font-family=\"sans-serif\" font-size=\"11\"><rect x=\"40\" y=\"6\" width=\"22\" height=\"22\" fill=\"#888\"/><line x1=\"18\" y1=\"6\" x2=\"18\" y2=\"94\" stroke=\"black\"/><line x1=\"40\" y1=\"6\" x2=\"40\" y2=\"94\" stroke=\"black\"/><line x1=\"62\" y1=\"6\" x2=\"62\" y2=\"94\" stroke=\"black\"/><line x1=\"84\" y1=\"6\" x2=\"84\" y2=\"94\" stroke=\"black\"/><line x1=\"106\" y1=\"6\" x2=\"106\" y2=\"94\" stroke=\"black\"/><line x1=\"18\" y1=\"6\" x2=\"106\" y2=\"6\" stroke=\"black\"/><line x1=\"18\" y1=\"28\" x2=\"106\" y2=\"28\" stroke=\"black\"/><line x1=\"18\" y1=\"50\" x2=\"106\" y2=\"50\" stroke=\"black\"/><line x1=\"18\" y1=\"72\" x2=\"106\" y2=\"72\" stroke=\"black\"/><line x1=\"18\" y1=\"94\" x2=\"106\" y2=\"94\" stroke=\"black\"/><text x=\"29.0\" y=\"106\" text-anchor=\"middle\">A</text><text x=\"51.0\" y=\"106\" text-anchor=\"middle\">B</text><text x=\"73.0\" y=\"106\" text-anchor=\"middle\">C</text><text x=\"95.0\" y=\"106\" text-anchor=\"middle\">D</text><text x=\"12\" y=\"87.0\" text-anchor=\"end\">1</text><text x=\"12\" y=\"65.0\" text-anchor=\"end\">2</text><text x=\"12\" y=\"43.0\" text-anchor=\"end\">3</text><text x=\"12\" y=\"21.0\" text-anchor=\"end\">4</text></svg>",
+   "options": [
+    "A2",
+    "C1",
+    "C4",
+    "D2",
+    "D3"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Track one corner",
+     "steps": [
+      "In a clockwise quarter turn the top row becomes the right-hand column, with its left end at the top.",
+      "B4 is the second square along the top row, so it becomes the second square down the right-hand column: D3."
+     ]
+    },
+    {
+     "name": "Turn the page",
+     "steps": [
+      "Sketch the grid with B4 shaded, turn the paper a quarter turn clockwise, then read the square's new place."
+     ]
+    }
+   ],
+   "trap": "A (A2) is the anticlockwise turn. C (C4) is a mirror flip, not a turn.",
+   "targetSeconds": 70,
+   "needsSketch": true
+  },
+  {
+   "id": "G2-T3",
+   "tier": "test",
+   "stem": "A sheet of paper is folded in half. A triangle with three equal sides is cut out through both layers, with one side of the triangle along the fold, as shown. The paper is unfolded. How many sides does the hole have?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 140\" width=\"150\" height=\"140\" font-family=\"sans-serif\" font-size=\"11\"><rect x=\"40\" y=\"10\" width=\"90\" height=\"120\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/><line x1=\"40\" y1=\"4\" x2=\"40\" y2=\"136\" stroke=\"black\" stroke-width=\"2.5\" stroke-dasharray=\"5 3\"/><polygon points=\"40,50 40,90 74.6,70\" fill=\"#888\" stroke=\"black\"/><text x=\"20\" y=\"74\" text-anchor=\"middle\">fold</text><text x=\"100\" y=\"74\" text-anchor=\"middle\">cut out</text></svg>",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "8",
+    "10"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Draw it",
+     "steps": [
+      "Unfolding adds a mirror copy of the triangle on the other side of the fold. The side on the fold disappears (it is inside the hole).",
+      "Two sloping sides on each half: a diamond with 4 sides."
+     ]
+    },
+    {
+     "name": "Count to the mirror line",
+     "steps": [
+      "The triangle has 3 sides. One lies on the fold, so 2 are real edges. The mirror copy gives 2 more: 4."
+     ]
+    }
+   ],
+   "trap": "C (6) counts 3 sides twice. The side along the fold is not an edge of the hole.",
+   "targetSeconds": 75,
+   "needsSketch": true
+  },
+  {
+   "id": "G2-T4",
+   "tier": "test",
+   "stem": "A square sheet of paper is folded in half, then in half again the other way, to make a smaller square. The corner of the small square that was the CENTRE of the sheet is cut off with one straight cut. The paper is unfolded. What does the sheet look like?",
+   "figure": null,
+   "options": [
+    "It has one hole in the middle",
+    "It has two holes",
+    "It has four holes",
+    "It has four corners missing",
+    "It has one corner missing"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Track one corner",
+     "steps": [
+      "The cut is at the centre of the sheet, and all four layers meet there.",
+      "So the four cut pieces are all around the same point: one hole in the middle (a diamond)."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw the sheet with its two fold lines crossing at the centre. Mark a small triangle at the centre in one quarter, then mirror it across each fold line. The four triangles join into one hole."
+     ]
+    }
+   ],
+   "trap": "C (four holes) counts the 4 layers. The layers all touch at the centre, so the 4 cuts join up. D would happen if the OTHER corner (the sheet's own corners) were cut.",
+   "targetSeconds": 85,
+   "needsSketch": true
+  },
+  {
+   "id": "G2-T5",
+   "tier": "test",
+   "stem": "The Start shape is given a half turn. Which picture shows it after the turn?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 70\" width=\"370\" height=\"70\" font-family=\"sans-serif\" font-size=\"11\"><rect x=\"6\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"20\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"20\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"20\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><line x1=\"6\" y1=\"6\" x2=\"6\" y2=\"48\" stroke=\"black\"/><line x1=\"20\" y1=\"6\" x2=\"20\" y2=\"48\" stroke=\"black\"/><line x1=\"34\" y1=\"6\" x2=\"34\" y2=\"48\" stroke=\"black\"/><line x1=\"48\" y1=\"6\" x2=\"48\" y2=\"48\" stroke=\"black\"/><line x1=\"6\" y1=\"6\" x2=\"48\" y2=\"6\" stroke=\"black\"/><line x1=\"6\" y1=\"20\" x2=\"48\" y2=\"20\" stroke=\"black\"/><line x1=\"6\" y1=\"34\" x2=\"48\" y2=\"34\" stroke=\"black\"/><line x1=\"6\" y1=\"48\" x2=\"48\" y2=\"48\" stroke=\"black\"/><text x=\"27.0\" y=\"62\" text-anchor=\"middle\">Start</text><rect x=\"94\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"94\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"94\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"108\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><line x1=\"80\" y1=\"6\" x2=\"80\" y2=\"48\" stroke=\"black\"/><line x1=\"94\" y1=\"6\" x2=\"94\" y2=\"48\" stroke=\"black\"/><line x1=\"108\" y1=\"6\" x2=\"108\" y2=\"48\" stroke=\"black\"/><line x1=\"122\" y1=\"6\" x2=\"122\" y2=\"48\" stroke=\"black\"/><line x1=\"80\" y1=\"6\" x2=\"122\" y2=\"6\" stroke=\"black\"/><line x1=\"80\" y1=\"20\" x2=\"122\" y2=\"20\" stroke=\"black\"/><line x1=\"80\" y1=\"34\" x2=\"122\" y2=\"34\" stroke=\"black\"/><line x1=\"80\" y1=\"48\" x2=\"122\" y2=\"48\" stroke=\"black\"/><text x=\"101.0\" y=\"62\" text-anchor=\"middle\">Picture 1</text><rect x=\"138\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"152\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"166\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"166\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><line x1=\"138\" y1=\"6\" x2=\"138\" y2=\"48\" stroke=\"black\"/><line x1=\"152\" y1=\"6\" x2=\"152\" y2=\"48\" stroke=\"black\"/><line x1=\"166\" y1=\"6\" x2=\"166\" y2=\"48\" stroke=\"black\"/><line x1=\"180\" y1=\"6\" x2=\"180\" y2=\"48\" stroke=\"black\"/><line x1=\"138\" y1=\"6\" x2=\"180\" y2=\"6\" stroke=\"black\"/><line x1=\"138\" y1=\"20\" x2=\"180\" y2=\"20\" stroke=\"black\"/><line x1=\"138\" y1=\"34\" x2=\"180\" y2=\"34\" stroke=\"black\"/><line x1=\"138\" y1=\"48\" x2=\"180\" y2=\"48\" stroke=\"black\"/><text x=\"159.0\" y=\"62\" text-anchor=\"middle\">Picture 2</text><rect x=\"196\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"210\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"210\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"210\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><line x1=\"196\" y1=\"6\" x2=\"196\" y2=\"48\" stroke=\"black\"/><line x1=\"210\" y1=\"6\" x2=\"210\" y2=\"48\" stroke=\"black\"/><line x1=\"224\" y1=\"6\" x2=\"224\" y2=\"48\" stroke=\"black\"/><line x1=\"238\" y1=\"6\" x2=\"238\" y2=\"48\" stroke=\"black\"/><line x1=\"196\" y1=\"6\" x2=\"238\" y2=\"6\" stroke=\"black\"/><line x1=\"196\" y1=\"20\" x2=\"238\" y2=\"20\" stroke=\"black\"/><line x1=\"196\" y1=\"34\" x2=\"238\" y2=\"34\" stroke=\"black\"/><line x1=\"196\" y1=\"48\" x2=\"238\" y2=\"48\" stroke=\"black\"/><text x=\"217.0\" y=\"62\" text-anchor=\"middle\">Picture 3</text><rect x=\"254\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"254\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"268\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"282\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><line x1=\"254\" y1=\"6\" x2=\"254\" y2=\"48\" stroke=\"black\"/><line x1=\"268\" y1=\"6\" x2=\"268\" y2=\"48\" stroke=\"black\"/><line x1=\"282\" y1=\"6\" x2=\"282\" y2=\"48\" stroke=\"black\"/><line x1=\"296\" y1=\"6\" x2=\"296\" y2=\"48\" stroke=\"black\"/><line x1=\"254\" y1=\"6\" x2=\"296\" y2=\"6\" stroke=\"black\"/><line x1=\"254\" y1=\"20\" x2=\"296\" y2=\"20\" stroke=\"black\"/><line x1=\"254\" y1=\"34\" x2=\"296\" y2=\"34\" stroke=\"black\"/><line x1=\"254\" y1=\"48\" x2=\"296\" y2=\"48\" stroke=\"black\"/><text x=\"275.0\" y=\"62\" text-anchor=\"middle\">Picture 4</text><rect x=\"326\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"326\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"326\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"340\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><line x1=\"312\" y1=\"6\" x2=\"312\" y2=\"48\" stroke=\"black\"/><line x1=\"326\" y1=\"6\" x2=\"326\" y2=\"48\" stroke=\"black\"/><line x1=\"340\" y1=\"6\" x2=\"340\" y2=\"48\" stroke=\"black\"/><line x1=\"354\" y1=\"6\" x2=\"354\" y2=\"48\" stroke=\"black\"/><line x1=\"312\" y1=\"6\" x2=\"354\" y2=\"6\" stroke=\"black\"/><line x1=\"312\" y1=\"20\" x2=\"354\" y2=\"20\" stroke=\"black\"/><line x1=\"312\" y1=\"34\" x2=\"354\" y2=\"34\" stroke=\"black\"/><line x1=\"312\" y1=\"48\" x2=\"354\" y2=\"48\" stroke=\"black\"/><text x=\"333.0\" y=\"62\" text-anchor=\"middle\">Picture 5</text></svg>",
+   "options": [
+    "Picture 1",
+    "Picture 2",
+    "Picture 3",
+    "Picture 4",
+    "Picture 5"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Turn the page",
+     "steps": [
+      "Sketch the Start shape, turn the paper upside down, and match."
+     ]
+    },
+    {
+     "name": "Track one corner",
+     "steps": [
+      "A half turn sends top to bottom AND left to right. The Start shape has its bar down the middle and a tab at the top-left.",
+      "After the turn the tab is at the bottom-right: Picture 1."
+     ]
+    }
+   ],
+   "trap": "Picture 3 is an upside-down mirror flip: its tab is at the bottom-LEFT. A half turn moves the tab to the opposite side as well.",
+   "targetSeconds": 70,
+   "needsSketch": true
+  },
+  {
+   "id": "G2-H1",
+   "tier": "hard",
+   "stem": "The grid has TWO mirror lines, shown dashed. Five squares are shaded. What is the smallest number of extra squares that must be shaded so the pattern is symmetrical about BOTH lines?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 134 132\" width=\"134\" height=\"132\" font-family=\"sans-serif\" font-size=\"11\"><rect x=\"18\" y=\"6\" width=\"18\" height=\"18\" fill=\"#888\"/><rect x=\"36\" y=\"24\" width=\"18\" height=\"18\" fill=\"#888\"/><rect x=\"54\" y=\"42\" width=\"18\" height=\"18\" fill=\"#888\"/><rect x=\"72\" y=\"60\" width=\"18\" height=\"18\" fill=\"#888\"/><rect x=\"90\" y=\"24\" width=\"18\" height=\"18\" fill=\"#888\"/><line x1=\"18\" y1=\"6\" x2=\"18\" y2=\"114\" stroke=\"black\"/><line x1=\"36\" y1=\"6\" x2=\"36\" y2=\"114\" stroke=\"black\"/><line x1=\"54\" y1=\"6\" x2=\"54\" y2=\"114\" stroke=\"black\"/><line x1=\"72\" y1=\"6\" x2=\"72\" y2=\"114\" stroke=\"black\"/><line x1=\"90\" y1=\"6\" x2=\"90\" y2=\"114\" stroke=\"black\"/><line x1=\"108\" y1=\"6\" x2=\"108\" y2=\"114\" stroke=\"black\"/><line x1=\"126\" y1=\"6\" x2=\"126\" y2=\"114\" stroke=\"black\"/><line x1=\"18\" y1=\"6\" x2=\"126\" y2=\"6\" stroke=\"black\"/><line x1=\"18\" y1=\"24\" x2=\"126\" y2=\"24\" stroke=\"black\"/><line x1=\"18\" y1=\"42\" x2=\"126\" y2=\"42\" stroke=\"black\"/><line x1=\"18\" y1=\"60\" x2=\"126\" y2=\"60\" stroke=\"black\"/><line x1=\"18\" y1=\"78\" x2=\"126\" y2=\"78\" stroke=\"black\"/><line x1=\"18\" y1=\"96\" x2=\"126\" y2=\"96\" stroke=\"black\"/><line x1=\"18\" y1=\"114\" x2=\"126\" y2=\"114\" stroke=\"black\"/><text x=\"27.0\" y=\"126\" text-anchor=\"middle\">A</text><text x=\"45.0\" y=\"126\" text-anchor=\"middle\">B</text><text x=\"63.0\" y=\"126\" text-anchor=\"middle\">C</text><text x=\"81.0\" y=\"126\" text-anchor=\"middle\">D</text><text x=\"99.0\" y=\"126\" text-anchor=\"middle\">E</text><text x=\"117.0\" y=\"126\" text-anchor=\"middle\">F</text><text x=\"12\" y=\"109.0\" text-anchor=\"end\">1</text><text x=\"12\" y=\"91.0\" text-anchor=\"end\">2</text><text x=\"12\" y=\"73.0\" text-anchor=\"end\">3</text><text x=\"12\" y=\"55.0\" text-anchor=\"end\">4</text><text x=\"12\" y=\"37.0\" text-anchor=\"end\">5</text><text x=\"12\" y=\"19.0\" text-anchor=\"end\">6</text><line x1=\"72.0\" y1=\"1\" x2=\"72.0\" y2=\"119\" stroke=\"black\" stroke-width=\"2.5\" stroke-dasharray=\"5 3\"/><line x1=\"13\" y1=\"60.0\" x2=\"131\" y2=\"60.0\" stroke=\"black\" stroke-width=\"2.5\" stroke-dasharray=\"5 3\"/></svg>",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "8",
+    "12"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Systematic listing",
+     "steps": [
+      "With two mirror lines, squares come in families of 4 (one in each quarter).",
+      "A6's family: A6, F6, A1, F1 (3 missing). B5's family: B5, E5, B2, E2 (2 missing, since B5 and E5 are both shaded). C4's family: C4, D4, C3, D3 (2 missing).",
+      "3 + 2 + 2 = 7."
+     ]
+    },
+    {
+     "name": "Look for the total",
+     "steps": [
+      "There are 3 families of 4, so the finished pattern has 12 shaded squares. 5 are shaded already: 12 - 5 = 7."
+     ]
+    }
+   ],
+   "trap": "E (12) is the total in the finished pattern, not the EXTRA squares. A (5) gives each shaded square just one partner.",
+   "targetSeconds": 120,
+   "needsSketch": true
+  },
+  {
+   "id": "G2-H2",
+   "tier": "hard",
+   "stem": "A long strip of paper is folded in half, then in half again, then in half a third time, always end to end. Then it is cut once straight across the middle of the folded strip, through all the layers. How many separate pieces of paper are there?",
+   "figure": null,
+   "options": [
+    "3",
+    "4",
+    "6",
+    "8",
+    "9"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Simpler case, then scale",
+     "steps": [
+      "No folds: 1 cut makes 2 pieces. One fold (2 layers): the cut crosses the strip in 2 places, making 3 pieces. Two folds (4 layers): 4 cuts, 5 pieces.",
+      "Three folds give 8 layers, so 8 cuts along the strip: 8 + 1 = 9 pieces."
+     ]
+    },
+    {
+     "name": "Posts and gaps",
+     "steps": [
+      "Unfolded, the strip has 8 cut marks along it. The pieces are like posts and the cuts are like the gaps between them on a straight line: one more piece than cuts.",
+      "8 + 1 = 9."
+     ]
+    }
+   ],
+   "trap": "D (8) counts the layers. Cutting a strip in 8 places makes 9 pieces, just as 1 cut makes 2.",
+   "targetSeconds": 110,
+   "needsSketch": true,
+   "secondary": "S4"
+  },
+  {
+   "id": "G2-H3",
+   "tier": "hard",
+   "stem": "A 5 by 5 grid has one shaded square, at A1. Columns have letters and rows have numbers, so square B3 is in column B and row 3. The grid is given three quarter turns clockwise, and then a half turn. Where is the shaded square now?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 116 114\" width=\"116\" height=\"114\" font-family=\"sans-serif\" font-size=\"11\"><rect x=\"18\" y=\"78\" width=\"18\" height=\"18\" fill=\"#888\"/><line x1=\"18\" y1=\"6\" x2=\"18\" y2=\"96\" stroke=\"black\"/><line x1=\"36\" y1=\"6\" x2=\"36\" y2=\"96\" stroke=\"black\"/><line x1=\"54\" y1=\"6\" x2=\"54\" y2=\"96\" stroke=\"black\"/><line x1=\"72\" y1=\"6\" x2=\"72\" y2=\"96\" stroke=\"black\"/><line x1=\"90\" y1=\"6\" x2=\"90\" y2=\"96\" stroke=\"black\"/><line x1=\"108\" y1=\"6\" x2=\"108\" y2=\"96\" stroke=\"black\"/><line x1=\"18\" y1=\"6\" x2=\"108\" y2=\"6\" stroke=\"black\"/><line x1=\"18\" y1=\"24\" x2=\"108\" y2=\"24\" stroke=\"black\"/><line x1=\"18\" y1=\"42\" x2=\"108\" y2=\"42\" stroke=\"black\"/><line x1=\"18\" y1=\"60\" x2=\"108\" y2=\"60\" stroke=\"black\"/><line x1=\"18\" y1=\"78\" x2=\"108\" y2=\"78\" stroke=\"black\"/><line x1=\"18\" y1=\"96\" x2=\"108\" y2=\"96\" stroke=\"black\"/><text x=\"27.0\" y=\"108\" text-anchor=\"middle\">A</text><text x=\"45.0\" y=\"108\" text-anchor=\"middle\">B</text><text x=\"63.0\" y=\"108\" text-anchor=\"middle\">C</text><text x=\"81.0\" y=\"108\" text-anchor=\"middle\">D</text><text x=\"99.0\" y=\"108\" text-anchor=\"middle\">E</text><text x=\"12\" y=\"91.0\" text-anchor=\"end\">1</text><text x=\"12\" y=\"73.0\" text-anchor=\"end\">2</text><text x=\"12\" y=\"55.0\" text-anchor=\"end\">3</text><text x=\"12\" y=\"37.0\" text-anchor=\"end\">4</text><text x=\"12\" y=\"19.0\" text-anchor=\"end\">5</text></svg>",
+   "options": [
+    "A1",
+    "A5",
+    "C3",
+    "E1",
+    "E5"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Look for the total",
+     "steps": [
+      "A half turn is 2 quarter turns, so that is 5 quarter turns clockwise altogether. Four quarter turns bring everything back to the start, so it is the same as ONE quarter turn clockwise.",
+      "One quarter turn clockwise moves the bottom-left corner to the top-left corner: A5."
+     ]
+    },
+    {
+     "name": "Track one corner",
+     "steps": [
+      "Follow the corner: bottom-left, then top-left, top-right, bottom-right (three quarter turns: E1). A half turn sends bottom-right to top-left: A5."
+     ]
+    }
+   ],
+   "trap": "D (E1) stops after the three quarter turns. A (A1) thinks all the turning cancels out.",
+   "targetSeconds": 110,
+   "needsSketch": true
+  },
+  {
+   "id": "G2-H4",
+   "tier": "hard",
+   "stem": "A round clock has no numbers on it, only 12 marks. Mia sees the clock in a mirror. In the mirror it looks like half past 2. What is the real time?",
+   "figure": null,
+   "options": [
+    "2:30",
+    "3:30",
+    "8:30",
+    "9:30",
+    "10:30"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Count to the mirror line",
+     "steps": [
+      "A mirror swaps left and right. The minute hand points straight down, so it stays where it is.",
+      "The hour hand looks halfway between the 2 and 3 marks on the right. Really it is halfway between the 9 and 10 marks on the left: 9:30."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw the mirror clock with hands at half past 2. Flip the drawing left-to-right (or hold it to a window and look from the back). It reads 9:30."
+     ]
+    }
+   ],
+   "trap": "E (10:30) swaps 2 for 10 but forgets the hand is PAST the 2, so its mirror image is BEFORE the 10. C (8:30) is a half turn, not a mirror flip.",
+   "targetSeconds": 120,
+   "needsSketch": true
+  },
+  {
+   "id": "G2-S1",
+   "tier": "stretch",
+   "stem": "The dashed line is a mirror line that runs from corner to corner. Squares B1, D2 and C3 are shaded. Columns have letters and rows have numbers, so square B3 is in column B and row 3. Which two squares must also be shaded so that the pattern is symmetrical?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 114 112\" width=\"114\" height=\"112\" font-family=\"sans-serif\" font-size=\"11\"><rect x=\"40\" y=\"72\" width=\"22\" height=\"22\" fill=\"#888\"/><rect x=\"62\" y=\"28\" width=\"22\" height=\"22\" fill=\"#888\"/><rect x=\"84\" y=\"50\" width=\"22\" height=\"22\" fill=\"#888\"/><line x1=\"18\" y1=\"6\" x2=\"18\" y2=\"94\" stroke=\"black\"/><line x1=\"40\" y1=\"6\" x2=\"40\" y2=\"94\" stroke=\"black\"/><line x1=\"62\" y1=\"6\" x2=\"62\" y2=\"94\" stroke=\"black\"/><line x1=\"84\" y1=\"6\" x2=\"84\" y2=\"94\" stroke=\"black\"/><line x1=\"106\" y1=\"6\" x2=\"106\" y2=\"94\" stroke=\"black\"/><line x1=\"18\" y1=\"6\" x2=\"106\" y2=\"6\" stroke=\"black\"/><line x1=\"18\" y1=\"28\" x2=\"106\" y2=\"28\" stroke=\"black\"/><line x1=\"18\" y1=\"50\" x2=\"106\" y2=\"50\" stroke=\"black\"/><line x1=\"18\" y1=\"72\" x2=\"106\" y2=\"72\" stroke=\"black\"/><line x1=\"18\" y1=\"94\" x2=\"106\" y2=\"94\" stroke=\"black\"/><text x=\"29.0\" y=\"106\" text-anchor=\"middle\">A</text><text x=\"51.0\" y=\"106\" text-anchor=\"middle\">B</text><text x=\"73.0\" y=\"106\" text-anchor=\"middle\">C</text><text x=\"95.0\" y=\"106\" text-anchor=\"middle\">D</text><text x=\"12\" y=\"87.0\" text-anchor=\"end\">1</text><text x=\"12\" y=\"65.0\" text-anchor=\"end\">2</text><text x=\"12\" y=\"43.0\" text-anchor=\"end\">3</text><text x=\"12\" y=\"21.0\" text-anchor=\"end\">4</text><line x1=\"14\" y1=\"98\" x2=\"110\" y2=\"2\" stroke=\"black\" stroke-width=\"2.5\" stroke-dasharray=\"5 3\"/></svg>",
+   "options": [
+    "A2 and B4",
+    "A2 and D3",
+    "A4 and D3",
+    "B4 and C2",
+    "C1 and B3"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Count to the mirror line",
+     "steps": [
+      "Across a corner-to-corner line, 'how far along' and 'how far up' swap. B1 is 2nd along, 1st up, so its partner is 1st along, 2nd up: A2.",
+      "D2 is 4th along, 2nd up; its partner is 2nd along, 4th up: B4. C3 sits on the line, so it is its own partner."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Fold the grid along the dashed line. The bottom-right triangle lands on the top-left triangle: B1 lands on A2 and D2 lands on B4."
+     ]
+    }
+   ],
+   "trap": "E (C1 and B3) uses an up-and-down mirror line down the middle. D uses a mirror line across the middle. Look at which way THIS line goes.",
+   "targetSeconds": 120,
+   "needsSketch": true
+  },
+  {
+   "id": "G2-S2",
+   "tier": "stretch",
+   "stem": "A square sheet of paper is folded in half, then in half again the other way, to make a smaller square. A small triangle is cut off EACH of the four corners of the small square. The paper is unfolded. How many holes are completely inside the sheet (not touching its edge)?",
+   "figure": null,
+   "options": [
+    "0",
+    "1",
+    "2",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Track one corner",
+     "steps": [
+      "Work out where each corner of the small square came from. One was the centre of the sheet: its cuts join into 1 hole in the middle.",
+      "One is where the sheet's four own corners are stacked: those cuts just snip the corners off. The other two are at the middle of the sheet's edges: those cuts make notches in the edge.",
+      "Only the centre one is a hole inside the sheet: 1."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw the sheet with both fold lines. Mark a cut at each corner of one quarter, then mirror across the fold lines. Count the gaps that do not touch the outside edge: 1."
+     ]
+    }
+   ],
+   "trap": "D (4) counts one hole per cut corner. Three of the four corners are on the edge of the sheet once it is unfolded.",
+   "targetSeconds": 140,
+   "needsSketch": true
+  },
+  {
+   "id": "G2-S3",
+   "tier": "stretch",
+   "stem": "The Start shape is first flipped over the dashed mirror line, and then given a quarter turn clockwise. Which picture shows the result?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 70\" width=\"370\" height=\"70\" font-family=\"sans-serif\" font-size=\"11\"><rect x=\"6\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"20\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"20\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"20\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"34\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><line x1=\"6\" y1=\"6\" x2=\"6\" y2=\"48\" stroke=\"black\"/><line x1=\"20\" y1=\"6\" x2=\"20\" y2=\"48\" stroke=\"black\"/><line x1=\"34\" y1=\"6\" x2=\"34\" y2=\"48\" stroke=\"black\"/><line x1=\"48\" y1=\"6\" x2=\"48\" y2=\"48\" stroke=\"black\"/><line x1=\"6\" y1=\"6\" x2=\"48\" y2=\"6\" stroke=\"black\"/><line x1=\"6\" y1=\"20\" x2=\"48\" y2=\"20\" stroke=\"black\"/><line x1=\"6\" y1=\"34\" x2=\"48\" y2=\"34\" stroke=\"black\"/><line x1=\"6\" y1=\"48\" x2=\"48\" y2=\"48\" stroke=\"black\"/><line x1=\"27.0\" y1=\"1\" x2=\"27.0\" y2=\"53\" stroke=\"black\" stroke-width=\"2.5\" stroke-dasharray=\"5 3\"/><text x=\"27.0\" y=\"62\" text-anchor=\"middle\">Start</text><rect x=\"80\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"94\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"94\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"108\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"108\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><line x1=\"80\" y1=\"6\" x2=\"80\" y2=\"48\" stroke=\"black\"/><line x1=\"94\" y1=\"6\" x2=\"94\" y2=\"48\" stroke=\"black\"/><line x1=\"108\" y1=\"6\" x2=\"108\" y2=\"48\" stroke=\"black\"/><line x1=\"122\" y1=\"6\" x2=\"122\" y2=\"48\" stroke=\"black\"/><line x1=\"80\" y1=\"6\" x2=\"122\" y2=\"6\" stroke=\"black\"/><line x1=\"80\" y1=\"20\" x2=\"122\" y2=\"20\" stroke=\"black\"/><line x1=\"80\" y1=\"34\" x2=\"122\" y2=\"34\" stroke=\"black\"/><line x1=\"80\" y1=\"48\" x2=\"122\" y2=\"48\" stroke=\"black\"/><text x=\"101.0\" y=\"62\" text-anchor=\"middle\">Picture 1</text><rect x=\"138\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"152\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"152\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"152\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"166\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><line x1=\"138\" y1=\"6\" x2=\"138\" y2=\"48\" stroke=\"black\"/><line x1=\"152\" y1=\"6\" x2=\"152\" y2=\"48\" stroke=\"black\"/><line x1=\"166\" y1=\"6\" x2=\"166\" y2=\"48\" stroke=\"black\"/><line x1=\"180\" y1=\"6\" x2=\"180\" y2=\"48\" stroke=\"black\"/><line x1=\"138\" y1=\"6\" x2=\"180\" y2=\"6\" stroke=\"black\"/><line x1=\"138\" y1=\"20\" x2=\"180\" y2=\"20\" stroke=\"black\"/><line x1=\"138\" y1=\"34\" x2=\"180\" y2=\"34\" stroke=\"black\"/><line x1=\"138\" y1=\"48\" x2=\"180\" y2=\"48\" stroke=\"black\"/><text x=\"159.0\" y=\"62\" text-anchor=\"middle\">Picture 2</text><rect x=\"196\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"196\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"210\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"210\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"224\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><line x1=\"196\" y1=\"6\" x2=\"196\" y2=\"48\" stroke=\"black\"/><line x1=\"210\" y1=\"6\" x2=\"210\" y2=\"48\" stroke=\"black\"/><line x1=\"224\" y1=\"6\" x2=\"224\" y2=\"48\" stroke=\"black\"/><line x1=\"238\" y1=\"6\" x2=\"238\" y2=\"48\" stroke=\"black\"/><line x1=\"196\" y1=\"6\" x2=\"238\" y2=\"6\" stroke=\"black\"/><line x1=\"196\" y1=\"20\" x2=\"238\" y2=\"20\" stroke=\"black\"/><line x1=\"196\" y1=\"34\" x2=\"238\" y2=\"34\" stroke=\"black\"/><line x1=\"196\" y1=\"48\" x2=\"238\" y2=\"48\" stroke=\"black\"/><text x=\"217.0\" y=\"62\" text-anchor=\"middle\">Picture 3</text><rect x=\"254\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"268\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"268\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"282\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"282\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><line x1=\"254\" y1=\"6\" x2=\"254\" y2=\"48\" stroke=\"black\"/><line x1=\"268\" y1=\"6\" x2=\"268\" y2=\"48\" stroke=\"black\"/><line x1=\"282\" y1=\"6\" x2=\"282\" y2=\"48\" stroke=\"black\"/><line x1=\"296\" y1=\"6\" x2=\"296\" y2=\"48\" stroke=\"black\"/><line x1=\"254\" y1=\"6\" x2=\"296\" y2=\"6\" stroke=\"black\"/><line x1=\"254\" y1=\"20\" x2=\"296\" y2=\"20\" stroke=\"black\"/><line x1=\"254\" y1=\"34\" x2=\"296\" y2=\"34\" stroke=\"black\"/><line x1=\"254\" y1=\"48\" x2=\"296\" y2=\"48\" stroke=\"black\"/><text x=\"275.0\" y=\"62\" text-anchor=\"middle\">Picture 4</text><rect x=\"312\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"326\" y=\"34\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"326\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"326\" y=\"6\" width=\"14\" height=\"14\" fill=\"#888\"/><rect x=\"340\" y=\"20\" width=\"14\" height=\"14\" fill=\"#888\"/><line x1=\"312\" y1=\"6\" x2=\"312\" y2=\"48\" stroke=\"black\"/><line x1=\"326\" y1=\"6\" x2=\"326\" y2=\"48\" stroke=\"black\"/><line x1=\"340\" y1=\"6\" x2=\"340\" y2=\"48\" stroke=\"black\"/><line x1=\"354\" y1=\"6\" x2=\"354\" y2=\"48\" stroke=\"black\"/><line x1=\"312\" y1=\"6\" x2=\"354\" y2=\"6\" stroke=\"black\"/><line x1=\"312\" y1=\"20\" x2=\"354\" y2=\"20\" stroke=\"black\"/><line x1=\"312\" y1=\"34\" x2=\"354\" y2=\"34\" stroke=\"black\"/><line x1=\"312\" y1=\"48\" x2=\"354\" y2=\"48\" stroke=\"black\"/><text x=\"333.0\" y=\"62\" text-anchor=\"middle\">Picture 5</text></svg>",
+   "options": [
+    "Picture 1",
+    "Picture 2",
+    "Picture 3",
+    "Picture 4",
+    "Picture 5"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Step by step",
+     "steps": [
+      "Do one move at a time and sketch the middle step. After the flip, the top tab is on the LEFT and the side tab is on the RIGHT (that is Picture 2).",
+      "Now give that a quarter turn clockwise: the bar lies flat across the middle, the tab that was at the top-left moves to the top-right, and the side tab points down. Picture 4."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Picture 2 is the flip only. Picture 1 is the turn only. Picture 5 is a half turn. That leaves 3 and 4, which are the flip followed by a turn each way. Turning the page clockwise shows it is Picture 4."
+     ]
+    }
+   ],
+   "trap": "Picture 1 forgets the flip and Picture 2 forgets the turn. Picture 3 does the flip and then turns the wrong way.",
+   "targetSeconds": 150,
+   "needsSketch": true
+  },
+  {
+   "id": "G2-B1",
+   "tier": "beyond",
+   "stem": "An arrow points north. It turns 270 degrees clockwise, and then 90 degrees anticlockwise. Which way does it point now? (A quarter turn is 90 degrees.)",
+   "figure": null,
+   "options": [
+    "north",
+    "north-east",
+    "east",
+    "south",
+    "west"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Look for the total",
+     "steps": [
+      "270 clockwise then 90 back leaves 180 degrees clockwise: a half turn.",
+      "A half turn from north is south."
+     ]
+    },
+    {
+     "name": "Step by step",
+     "steps": [
+      "270 degrees is three quarter turns clockwise: east, south, west. Then one quarter turn anticlockwise from west: south."
+     ]
+    }
+   ],
+   "trap": "E (west) stops after the first turn. A (north) thinks the turns cancel exactly.",
+   "targetSeconds": 80,
+   "needsSketch": false,
+   "secondary": "G4"
+  },
+  {
+   "id": "G2-B2",
+   "tier": "beyond",
+   "stem": "On a grid, the point (2, 5) is 2 units across and 5 units up. A mirror line goes straight up and down through 4 on the 'across' axis. Where is the mirror image of the point (2, 5)?",
+   "figure": null,
+   "options": [
+    "(2, 3)",
+    "(4, 5)",
+    "(6, 3)",
+    "(6, 5)",
+    "(8, 5)"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Count to the mirror line",
+     "steps": [
+      "The point is 2 units to the left of the line (from 2 to 4). Its image is 2 units to the right: 6 across.",
+      "An up-and-down mirror does not change the height: 5 up. So (6, 5)."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Sketch the axes, the line at 4 and the point. Fold along the line: the point lands at (6, 5)."
+     ]
+    }
+   ],
+   "trap": "E (8, 5) doubles the 4. B (4, 5) puts the point ON the line.",
+   "targetSeconds": 100,
+   "needsSketch": true
+  }
+ ]
+}

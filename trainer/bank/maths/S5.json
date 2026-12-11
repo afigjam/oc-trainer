@@ -1,0 +1,865 @@
+{
+ "section": "maths",
+ "skill": "S5",
+ "name": "Statement checking",
+ "kidName": "True, false, then choose",
+ "lesson": {
+  "idea": "Some questions give you three statements and ask which are correct. Do not look at the options yet. Check each statement on its own and write T or F beside it on your working paper. Only then find the option that matches your three marks.",
+  "example": {
+   "stem": "A bag holds 5 red counters, 3 blue counters and 1 green counter. One counter is taken out without looking.\n1. Red is the most likely colour.\n2. It is impossible to take out a yellow counter.\n3. Blue and green are equally likely.\nWhich of the statements are correct?\nOptions: 1 only / 1 and 2 only / 1 and 3 only / 2 and 3 only / 1, 2 and 3",
+   "figure": null,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: Red has the most counters (5). T.",
+      "2: There are no yellow counters. T.",
+      "3: There are 3 blue and only 1 green, so blue is more likely. F.",
+      "T, T, F matches '1 and 2 only'."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Statement 3 is false, so cross out every option that contains 3. That leaves '1 only' and '1 and 2 only'.",
+      "Statement 2 is true, so the answer must contain 2: '1 and 2 only'."
+     ]
+    }
+   ],
+   "answer": "1 and 2 only"
+  },
+  "watchOut": "'1 only' means statements 2 and 3 are FALSE. Never stop at the first true statement: check all three.",
+  "practice": [
+   "S5-L1",
+   "S5-L2",
+   "S5-L3"
+  ]
+ },
+ "items": [
+  {
+   "id": "S5-L1",
+   "tier": "lesson",
+   "stem": "Look at the number 4608.\n1. The digit 6 is worth 600.\n2. It is an even number.\n3. Rounded to the nearest hundred, it is 4700.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "2 only",
+    "3 only",
+    "1 and 2 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: The 6 is in the hundreds place. True.",
+      "2: It ends in 8. True.",
+      "3: 4608 is only 8 past 4600, so it rounds to 4600. False.",
+      "Write T or F beside each statement, THEN read the options: 1 and 2 only."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Statement 3 is false, so cross out every option that contains 3.",
+      "Statement 1 and statement 2 are true, so the answer must contain 1 and 2. Only '1 and 2 only' is left."
+     ]
+    }
+   ],
+   "trap": "Stopping as soon as statement 1 is true and choosing '1 only'. 'Only' means the other two are false, so check them all.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "secondary": "N1"
+  },
+  {
+   "id": "S5-L2",
+   "tier": "lesson",
+   "stem": "A rectangle is drawn. It is not a square.\n1. It has four right angles.\n2. All four of its sides are the same length.\n3. It has exactly two lines of symmetry.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "1 only",
+    "3 only",
+    "1 and 2 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: Every rectangle has four right angles. True.",
+      "2: Only a square has four equal sides, and this is not a square. False.",
+      "3: It folds onto itself across the middle both ways, but not corner to corner. True.",
+      "Write T or F beside each statement, THEN read the options: 1 and 3 only."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Statement 2 is false, so cross out every option that contains 2.",
+      "Statement 1 and statement 3 are true, so the answer must contain 1 and 3. Only '1 and 3 only' is left."
+     ]
+    }
+   ],
+   "trap": "Counting the diagonals as lines of symmetry. Fold a sheet of paper corner to corner: the halves do not match.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "secondary": "G1"
+  },
+  {
+   "id": "S5-L3",
+   "tier": "lesson",
+   "stem": "A film starts at 2:45 pm and runs for 90 minutes.\n1. It ends at 4:15 pm.\n2. It runs for longer than 1 1/2 hours.\n3. At 3:15 pm exactly half of the film has been shown.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "1 only",
+    "2 only",
+    "3 only",
+    "1 and 3 only",
+    "2 and 3 only"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: 2:45 plus 1 hour is 3:45, plus 30 minutes is 4:15. True.",
+      "2: 90 minutes IS 1 1/2 hours, not longer. False.",
+      "3: Half of 90 is 45 minutes, and 45 minutes after 2:45 is 3:30. False.",
+      "Write T or F beside each statement, THEN read the options: 1 only."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Statement 2 and statement 3 are false, so cross out every option that contains 2 or 3.",
+      "Statement 1 is true, so the answer must contain 1. Only '1 only' is left."
+     ]
+    }
+   ],
+   "trap": "Statement 2: 'longer than' is not the same as 'equal to'. Read each word.",
+   "targetSeconds": 70,
+   "needsSketch": false,
+   "secondary": "M2"
+  },
+  {
+   "id": "S5-W1",
+   "tier": "warm",
+   "stem": "A spinner has 8 equal sections. 4 are red, 3 are blue and 1 is yellow. It is spun once.\n1. It is less likely to land on red than on blue.\n2. It can land on yellow, but yellow is the least likely colour.\n3. It is just as likely to land on red as on a colour that is not red.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "2 only",
+    "3 only",
+    "1 and 3 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: Red has 4 sections and blue has only 3, so red is MORE likely. False.",
+      "2: Yellow has 1 section: possible, and the fewest. True.",
+      "3: 4 sections are red and 4 are not red. True.",
+      "Write T or F beside each statement, THEN read the options: 2 and 3 only."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Statement 1 is false, so cross out every option that contains 1.",
+      "Statement 2 and statement 3 are true, so the answer must contain 2 and 3. Only '2 and 3 only' is left."
+     ]
+    }
+   ],
+   "trap": "Statement 3 looks odd, but count: 4 red against 3 + 1 = 4 not red.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "secondary": "D3"
+  },
+  {
+   "id": "S5-W2",
+   "tier": "warm",
+   "stem": "Tia has three cards showing 2, 5 and 8. She uses all three cards to make 3-digit numbers.\n1. Every number she can make is even.\n2. The largest number she can make is 852.\n3. She can make exactly 4 different numbers.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "1 only",
+    "2 only",
+    "1 and 2 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: 285 ends in 5, so it is odd. False.",
+      "2: Put the biggest digits first: 8, 5, 2. True.",
+      "3: List them: 258, 285, 528, 582, 825, 852. That is 6. False.",
+      "Write T or F beside each statement, THEN read the options: 2 only."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Statement 1 and statement 3 are false, so cross out every option that contains 1 or 3.",
+      "Statement 2 is true, so the answer must contain 2. Only '2 only' is left."
+     ]
+    }
+   ],
+   "trap": "To show 'every' is false, you need just ONE example that breaks it (285).",
+   "targetSeconds": 70,
+   "needsSketch": false,
+   "secondary": "N3"
+  },
+  {
+   "id": "S5-W3",
+   "tier": "warm",
+   "stem": "The table shows the books borrowed from a class library.\n| Day | Mon | Tue | Wed | Thu |\n| Books | 12 | 9 | 15 | 12 |\n1. The fewest books were borrowed on Tuesday.\n2. 48 books were borrowed altogether.\n3. 6 more books were borrowed on Wednesday than on Tuesday.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "1 only",
+    "2 only",
+    "1 and 2 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: 9 is the smallest number. True.",
+      "2: 12 + 9 + 15 + 12 = 48. True.",
+      "3: 15 - 9 = 6. True.",
+      "Write T or F beside each statement, THEN read the options: 1, 2 and 3."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Statement 1 and statement 2 and statement 3 are true, so the answer must contain 1 and 2 and 3. Only '1, 2 and 3' is left."
+     ]
+    }
+   ],
+   "trap": "Thinking 'they cannot ALL be true'. Sometimes they are. Trust your checking.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "secondary": "D1"
+  },
+  {
+   "id": "S5-W4",
+   "tier": "warm",
+   "stem": "A ribbon is 150 cm long.\n1. It is longer than 1 m.\n2. It is 1 1/2 m long.\n3. If it is cut into 3 equal pieces, each piece is 45 cm long.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "2 only",
+    "3 only",
+    "1 and 2 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: 1 m is 100 cm. True.",
+      "2: 100 cm + 50 cm is 1 1/2 m. True.",
+      "3: 150 / 3 = 50 cm, not 45 cm. False.",
+      "Write T or F beside each statement, THEN read the options: 1 and 2 only."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Statement 3 is false, so cross out every option that contains 3.",
+      "Statement 1 and statement 2 are true, so the answer must contain 1 and 2. Only '1 and 2 only' is left."
+     ]
+    }
+   ],
+   "trap": "Statement 3: do the division. 45 + 45 + 45 is only 135.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "secondary": "U2"
+  },
+  {
+   "id": "S5-W5",
+   "tier": "warm",
+   "stem": "Think about whole numbers.\n1. An even number plus an even number is always even.\n2. An odd number plus an odd number is always odd.\n3. An even number times an odd number is always even.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "1 only",
+    "3 only",
+    "1 and 2 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: For example 4 + 6 = 10. Pairs plus pairs make pairs. True.",
+      "2: 3 + 5 = 8, which is even. The two 'odd ones out' pair up. False.",
+      "3: For example 2 x 3 = 6. Doubling anything gives an even number. True.",
+      "Write T or F beside each statement, THEN read the options: 1 and 3 only."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Statement 2 is false, so cross out every option that contains 2.",
+      "Statement 1 and statement 3 are true, so the answer must contain 1 and 3. Only '1 and 3 only' is left."
+     ]
+    }
+   ],
+   "trap": "Statement 2 sounds right because of the word 'odd'. Test it with small numbers.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "secondary": "N4"
+  },
+  {
+   "id": "S5-T1",
+   "tier": "test",
+   "stem": "A cake is cut into 12 equal slices. Ali eats 3 slices and Bea eats 4 slices.\n1. Ali ate 1/3 of the cake.\n2. Bea ate 1/3 of the cake.\n3. Less than half of the cake is left.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "1 only",
+    "2 only",
+    "1 and 2 only",
+    "1 and 3 only",
+    "2 and 3 only"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: 3 slices out of 12 is 1/4. False.",
+      "2: 4 slices out of 12 is 1/3, because 3 lots of 4 make 12. True.",
+      "3: 12 - 3 - 4 = 5 slices are left, and half the cake is 6 slices. True.",
+      "Write T or F beside each statement, THEN read the options: 2 and 3 only."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Statement 1 is false, so cross out every option that contains 1.",
+      "Statement 2 and statement 3 are true, so the answer must contain 2 and 3. Only '2 and 3 only' is left."
+     ]
+    }
+   ],
+   "trap": "Statement 1: '3 slices' is not 'one third'. A third of 12 is 4.",
+   "targetSeconds": 80,
+   "needsSketch": false,
+   "secondary": "F1"
+  },
+  {
+   "id": "S5-T2",
+   "tier": "test",
+   "stem": "A square has sides of 4 cm.\n1. Its perimeter is 16 cm.\n2. Its area is 8 square cm.\n3. If it is cut in half to make two equal rectangles, each rectangle has a perimeter of 12 cm.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "2 only",
+    "3 only",
+    "1 and 3 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: 4 x 4 sides: 4 + 4 + 4 + 4 = 16. True.",
+      "2: Area is 4 x 4 = 16 square cm. False.",
+      "3: Each rectangle is 4 cm by 2 cm: (4 + 2) x 2 = 12. True.",
+      "Write T or F beside each statement, THEN read the options: 1 and 3 only."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Statement 2 is false, so cross out every option that contains 2.",
+      "Statement 1 and statement 3 are true, so the answer must contain 1 and 3. Only '1 and 3 only' is left."
+     ]
+    }
+   ],
+   "trap": "Statement 3 feels wrong because half of 16 is 8. Perimeter does not halve when you cut a shape: the cut makes new edges.",
+   "targetSeconds": 90,
+   "needsSketch": true,
+   "secondary": "U3"
+  },
+  {
+   "id": "S5-T3",
+   "tier": "test",
+   "stem": "A dice has faces numbered 1 to 6. It is rolled once.\n1. Rolling an even number is as likely as rolling an odd number.\n2. Rolling a number greater than 4 is as likely as rolling a number less than 3.\n3. Rolling a 6 is more likely than rolling a 1.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "1 only",
+    "3 only",
+    "1 and 2 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: Even: 2, 4, 6. Odd: 1, 3, 5. Three each. True.",
+      "2: Greater than 4: 5 and 6. Less than 3: 1 and 2. Two each. True.",
+      "3: Each face is equally likely. False.",
+      "Write T or F beside each statement, THEN read the options: 1 and 2 only."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Statement 3 is false, so cross out every option that contains 3.",
+      "Statement 1 and statement 2 are true, so the answer must contain 1 and 2. Only '1 and 2 only' is left."
+     ]
+    }
+   ],
+   "trap": "Statement 2: 'greater than 4' does not include 4, and 'less than 3' does not include 3. List the numbers.",
+   "targetSeconds": 80,
+   "needsSketch": false,
+   "secondary": "D3"
+  },
+  {
+   "id": "S5-T4",
+   "tier": "test",
+   "stem": "A number pattern begins 3, 7, 11, 15, and keeps going with the same rule.\n1. The next number is 18.\n2. The number 30 is in the pattern.\n3. Every number in the pattern is odd.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "1 only",
+    "2 only",
+    "3 only",
+    "1 and 3 only",
+    "2 and 3 only"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: The rule is add 4, so the next number is 19. False.",
+      "2: The pattern goes 19, 23, 27, 31. It jumps over 30. False.",
+      "3: It starts odd, and adding 4 (an even number) keeps it odd. True.",
+      "Write T or F beside each statement, THEN read the options: 3 only."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Statement 1 and statement 2 are false, so cross out every option that contains 1 or 2.",
+      "Statement 3 is true, so the answer must contain 3. Only '3 only' is left."
+     ]
+    }
+   ],
+   "trap": "Statement 3 uses 'every'. You cannot list them all, so use a reason: odd + even is always odd.",
+   "targetSeconds": 90,
+   "needsSketch": false,
+   "secondary": "P1"
+  },
+  {
+   "id": "S5-T5",
+   "tier": "test",
+   "stem": "The 3rd of May is a Wednesday. May has 31 days.\n1. The 10th of May is a Wednesday.\n2. The 20th of May is a Saturday.\n3. The 1st of June is a Thursday.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "2 only",
+    "3 only",
+    "1 and 3 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: 7 days later is the same weekday. True.",
+      "2: The 17th is a Wednesday, so the 20th is three days on: Saturday. True.",
+      "3: The 31st is 28 days after the 3rd, so it is a Wednesday. The next day is Thursday. True.",
+      "Write T or F beside each statement, THEN read the options: 1, 2 and 3."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Statement 1 and statement 2 and statement 3 are true, so the answer must contain 1 and 2 and 3. Only '1, 2 and 3' is left."
+     ]
+    }
+   ],
+   "trap": "Jump in sevens (3, 10, 17, 24, 31 are all Wednesdays) instead of counting day by day.",
+   "targetSeconds": 100,
+   "needsSketch": true,
+   "secondary": "M3"
+  },
+  {
+   "id": "S5-T6",
+   "tier": "test",
+   "stem": "3 show tickets cost $12 altogether. All tickets are the same price.\n1. $30 is enough to buy 8 tickets.\n2. 1 ticket costs $4.\n3. 6 tickets cost $24.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "1 only",
+    "3 only",
+    "1 and 2 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: 8 tickets cost 8 x 4 = $32, which is more than $30. False.",
+      "2: 12 / 3 = 4. True.",
+      "3: Double 3 tickets: double $12. True.",
+      "Write T or F beside each statement, THEN read the options: 2 and 3 only."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Statement 1 is false, so cross out every option that contains 1.",
+      "Statement 2 and statement 3 are true, so the answer must contain 2 and 3. Only '2 and 3 only' is left."
+     ]
+    }
+   ],
+   "trap": "Do the easy statements first (2 and 3). They give you the price you need for statement 1.",
+   "targetSeconds": 80,
+   "needsSketch": false,
+   "secondary": "R1"
+  },
+  {
+   "id": "S5-H1",
+   "tier": "hard",
+   "stem": "The table shows how many goals a soccer team scored in each of its games.\n| Goals in a game | 0 | 1 | 2 | 3 | 4 | 5 |\n| Number of games | 1 | 2 | 3 | 2 | 1 | 1 |\n1. The team played 10 games.\n2. The team scored 15 goals altogether.\n3. The team scored 2 or more goals in more than half of its games.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "1 only",
+    "2 only",
+    "1 and 2 only",
+    "1 and 3 only",
+    "2 and 3 only"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: 1 + 2 + 3 + 2 + 1 + 1 = 10 games. True.",
+      "2: Goals: 0 x 1 + 1 x 2 + 2 x 3 + 3 x 2 + 4 x 1 + 5 x 1 = 0 + 2 + 6 + 6 + 4 + 5 = 23. False.",
+      "3: 3 + 2 + 1 + 1 = 7 games, and half of 10 is 5. True.",
+      "Write T or F beside each statement, THEN read the options: 1 and 3 only."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Statement 2 is false, so cross out every option that contains 2.",
+      "Statement 1 and statement 3 are true, so the answer must contain 1 and 3. Only '1 and 3 only' is left."
+     ]
+    }
+   ],
+   "trap": "Statement 2 adds the top row (0 + 1 + 2 + 3 + 4 + 5 = 15). Each number of goals must be multiplied by how many games it happened in.",
+   "targetSeconds": 120,
+   "needsSketch": true,
+   "secondary": "D1"
+  },
+  {
+   "id": "S5-H2",
+   "tier": "hard",
+   "stem": "A square sheet of paper is folded once so that one half lies exactly on top of the other half. Think about the shape of the folded paper.\n1. It could be a rectangle.\n2. It could be a triangle.\n3. It could be a square.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "2 only",
+    "3 only",
+    "1 and 2 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: Fold it side to side. True.",
+      "2: Fold it corner to corner. True.",
+      "3: There are only those two kinds of fold that make the halves match, and neither gives a square. False.",
+      "Write T or F beside each statement, THEN read the options: 1 and 2 only."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Statement 3 is false, so cross out every option that contains 3.",
+      "Statement 1 and statement 2 are true, so the answer must contain 1 and 2. Only '1 and 2 only' is left."
+     ]
+    }
+   ],
+   "trap": "Statement 3: a square comes from folding TWICE. Read 'folded once'.",
+   "targetSeconds": 100,
+   "needsSketch": true,
+   "secondary": "G2"
+  },
+  {
+   "id": "S5-H3",
+   "tier": "hard",
+   "stem": "Zed is thinking of a 2-digit number. It is odd. It is greater than 60. Its two digits add up to 9.\n1. Zed's number must be less than 80.\n2. Zed's number could be 81.\n3. Zed's number must be a multiple of 3.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "1 only",
+    "3 only",
+    "1 and 2 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: List the numbers above 60 whose digits add to 9: 63, 72, 81, 90. The odd ones are 63 and 81. It could be 81, so it need not be less than 80. False.",
+      "2: 81 is odd, above 60, and 8 + 1 = 9. True.",
+      "3: 63 = 3 x 21 and 81 = 3 x 27. Both possible numbers are multiples of 3. True.",
+      "Write T or F beside each statement, THEN read the options: 2 and 3 only."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Statement 1 is false, so cross out every option that contains 1.",
+      "Statement 2 and statement 3 are true, so the answer must contain 2 and 3. Only '2 and 3 only' is left."
+     ]
+    }
+   ],
+   "trap": "'Must' means true for EVERY possible number. 'Could' means true for at least one. List all the possible numbers first.",
+   "targetSeconds": 120,
+   "needsSketch": true,
+   "secondary": "N4"
+  },
+  {
+   "id": "S5-H4",
+   "tier": "hard",
+   "stem": "Jug A holds 1 1/2 litres. Jug B holds 750 mL. Jug C holds 1200 mL.\n1. Jug C holds 500 mL more than jug B.\n2. Jug A holds twice as much as jug B.\n3. Jugs B and C together hold more than 2 litres.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "1 only",
+    "2 only",
+    "3 only",
+    "1 and 3 only",
+    "2 and 3 only"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: 1200 - 750 = 450 mL. False.",
+      "2: Jug A is 1500 mL, and 750 + 750 = 1500. True.",
+      "3: 750 + 1200 = 1950 mL, which is just under 2000 mL. False.",
+      "Write T or F beside each statement, THEN read the options: 2 only."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Statement 1 and statement 3 are false, so cross out every option that contains 1 or 3.",
+      "Statement 2 is true, so the answer must contain 2. Only '2 only' is left."
+     ]
+    }
+   ],
+   "trap": "Change everything to millilitres first. 1 1/2 litres is 1500 mL, not 1050 or 150.",
+   "targetSeconds": 110,
+   "needsSketch": true,
+   "secondary": "U2"
+  },
+  {
+   "id": "S5-S1",
+   "tier": "stretch",
+   "stem": "Four friends ran a race. Nobody tied. Ana finished before Ben. Cho finished after Ben. Dev finished before Cho.\n1. Cho must have come last.\n2. Ana must have won.\n3. Dev could have come third.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "2 only",
+    "3 only",
+    "1 and 3 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: Ana, Ben and Dev all finished before Cho. True.",
+      "2: Dev could have beaten Ana: Dev, Ana, Ben, Cho fits every clue. False.",
+      "3: Ana, Ben, Dev, Cho fits every clue. True.",
+      "Write T or F beside each statement, THEN read the options: 1 and 3 only."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Statement 2 is false, so cross out every option that contains 2.",
+      "Statement 1 and statement 3 are true, so the answer must contain 1 and 3. Only '1 and 3 only' is left."
+     ]
+    }
+   ],
+   "trap": "Statement 2: the clues never compare Dev with Ana, so Dev might be first. Try to build an order that breaks each 'must'.",
+   "targetSeconds": 140,
+   "needsSketch": true,
+   "secondary": "S6"
+  },
+  {
+   "id": "S5-S2",
+   "tier": "stretch",
+   "stem": "A rectangle is made from 12 square tiles. Each tile has sides of 1 cm. All 12 tiles are used, with no gaps and no overlaps.\n1. The perimeter of the rectangle could be 14 cm.\n2. The perimeter of the rectangle could be 16 cm.\n3. The perimeter of the rectangle must be an even number of centimetres.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "1 only",
+    "3 only",
+    "1 and 2 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: 3 rows of 4: (3 + 4) x 2 = 14. True.",
+      "2: 2 rows of 6: (2 + 6) x 2 = 16. True.",
+      "3: The only other rectangle is 1 row of 12, with perimeter 26. All three perimeters (14, 16, 26) are even. True.",
+      "Write T or F beside each statement, THEN read the options: 1, 2 and 3."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Statement 1 and statement 2 and statement 3 are true, so the answer must contain 1 and 2 and 3. Only '1, 2 and 3' is left."
+     ]
+    }
+   ],
+   "trap": "For 'must', list EVERY rectangle: 1 by 12, 2 by 6 and 3 by 4. Do not forget the long thin one.",
+   "targetSeconds": 140,
+   "needsSketch": true,
+   "secondary": "U3"
+  },
+  {
+   "id": "S5-S3",
+   "tier": "stretch",
+   "stem": "Each of the 24 children in a class has exactly one pet.\n| Pet | Dog | Cat | Fish | Bird |\n| Children | 12 | 8 | 3 | 1 |\n1. One quarter of the children have a cat.\n2. Half of the children have a dog.\n3. The children with a fish or a bird make up 1/6 of the class.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "1 only",
+    "2 only",
+    "1 and 2 only",
+    "1 and 3 only",
+    "2 and 3 only"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: A quarter of 24 is 6, but 8 children have a cat (that is 1/3). False.",
+      "2: Half of 24 is 12. True.",
+      "3: 3 + 1 = 4 children, and 24 / 6 = 4. True.",
+      "Write T or F beside each statement, THEN read the options: 2 and 3 only."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Statement 1 is false, so cross out every option that contains 1.",
+      "Statement 2 and statement 3 are true, so the answer must contain 2 and 3. Only '2 and 3 only' is left."
+     ]
+    }
+   ],
+   "trap": "Statement 1: check a fraction by working out that fraction of 24, not by how the numbers look.",
+   "targetSeconds": 120,
+   "needsSketch": false,
+   "secondary": "F1"
+  },
+  {
+   "id": "S5-B1",
+   "tier": "beyond",
+   "stem": "A scooter costs $80. In a sale it is 25% off.\n1. The saving is $20.\n2. At 50% off it would cost $30.\n3. The sale price is $60.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "2 only",
+    "3 only",
+    "1 and 3 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: 25% is one quarter, and a quarter of $80 is $20. True.",
+      "2: 50% is half, so it would cost $40. False.",
+      "3: 80 - 20 = 60. True.",
+      "Write T or F beside each statement, THEN read the options: 1 and 3 only."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Statement 2 is false, so cross out every option that contains 2.",
+      "Statement 1 and statement 3 are true, so the answer must contain 1 and 3. Only '1 and 3 only' is left."
+     ]
+    }
+   ],
+   "trap": "Statement 2 halves the SALE price ($60) instead of the full price.",
+   "targetSeconds": 100,
+   "needsSketch": false,
+   "secondary": "F3"
+  },
+  {
+   "id": "S5-B2",
+   "tier": "beyond",
+   "stem": "Four quiz scores are 4, 6, 8 and 10.\n1. The average (mean) score is 7.\n2. If a fifth score of 7 is added, the average stays at 7.\n3. If every score goes up by 2, the average goes up by 8.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "1 only",
+    "3 only",
+    "1 and 2 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: The total is 28, and 28 / 4 = 7. True.",
+      "2: The new total is 35, and 35 / 5 = 7. True.",
+      "3: The total goes up by 8, but shared between 4 scores that is 2 each: the average becomes 9. False.",
+      "Write T or F beside each statement, THEN read the options: 1 and 2 only."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Statement 3 is false, so cross out every option that contains 3.",
+      "Statement 1 and statement 2 are true, so the answer must contain 1 and 2. Only '1 and 2 only' is left."
+     ]
+    }
+   ],
+   "trap": "Statement 3 mixes up the total with the average.",
+   "targetSeconds": 120,
+   "needsSketch": false,
+   "secondary": "D1"
+  }
+ ]
+}

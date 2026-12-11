@@ -1,0 +1,412 @@
+{
+ "section": "thinking",
+ "name": "Thinking Skills diagnostic",
+ "description": "12 items across Critical Thinking, Logical Deduction and Problem Solving (no Spatial). Ordered easy to hard, strands interleaved. Each item carries its skill code and tier.",
+ "suggestedMinutes": 13,
+ "items": [
+  {
+   "id": "CT1-D1",
+   "tier": "warm",
+   "stem": "A bus driver says: \"Passengers should stay in their seats while the bus is moving.\"\n\nWhich one of these statements, if true, best supports the bus driver's claim?",
+   "figure": null,
+   "options": [
+    "Buses are often full in the morning.",
+    "Passengers who are standing can fall and be hurt when the bus brakes suddenly.",
+    "Some buses have more seats than others.",
+    "Passengers pay when they get on the bus."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Say 'because'",
+     "steps": [
+      "'Passengers should stay seated BECAUSE people who are standing can fall and be hurt when the bus brakes.' That is a reason."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A, C and D are facts about buses. None of them says why sitting down is a good idea."
+     ]
+    }
+   ],
+   "trap": "A is about seats, but a full bus is not a reason to stay seated.",
+   "targetSeconds": 35,
+   "needsSketch": false,
+   "skill": "CT1"
+  },
+  {
+   "id": "PS1-D1",
+   "tier": "warm",
+   "stem": "The table shows the fruit at breakfast club each day.\n\nDay | Fruit\nMonday | apple, banana\nTuesday | banana, orange\nWednesday | apple, orange, pear\nThursday | pear, banana\n\nOn which day can Zac have both an apple and an orange?",
+   "figure": null,
+   "options": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Find the apple days first",
+     "steps": [
+      "Apple: Monday and Wednesday.",
+      "Of those, which has orange? Wednesday."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Monday has no orange. Tuesday has no apple. Thursday has neither.",
+      "Wednesday has both."
+     ]
+    }
+   ],
+   "trap": "A and B each have one of the two fruits. 'Both' needs the same day.",
+   "targetSeconds": 35,
+   "needsSketch": false,
+   "skill": "PS1"
+  },
+  {
+   "id": "LD1-D1",
+   "tier": "warm",
+   "stem": "Jon runs faster than Kit. Lee runs slower than Kit.\n\nWho is the fastest runner?",
+   "figure": null,
+   "options": [
+    "Jon",
+    "Kit",
+    "Lee",
+    "It is not possible to tell"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Draw a line",
+     "steps": [
+      "Fastest on the left: J  K. Lee is slower than Kit: J  K  L.",
+      "Jon is fastest."
+     ]
+    },
+    {
+     "name": "Who has nobody ahead?",
+     "steps": [
+      "Kit has Jon ahead. Lee has Kit ahead. Nobody is faster than Jon."
+     ]
+    }
+   ],
+   "trap": "Kit is in both clues, which links them into one chain. So it is possible to tell.",
+   "targetSeconds": 30,
+   "needsSketch": true,
+   "skill": "LD1"
+  },
+  {
+   "id": "CT2-D1",
+   "tier": "test",
+   "stem": "Every day when the school bell rings at 3 o'clock, Max's dog is waiting at the school gate. Today Max's sister sees the dog at the gate.\n\nMax's sister: \"The dog is at the gate, so it must be 3 o'clock.\"\n\nWhich one of the following sentences shows the mistake Max's sister has made?",
+   "figure": null,
+   "options": [
+    "The school bell might be broken.",
+    "Max might have two dogs.",
+    "The dog might be hungry.",
+    "The dog might be at the gate at other times as well."
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Backwards rule' mistake.",
+      "The rule goes: 3 o'clock, so the dog is at the gate.",
+      "She went backwards: dog at the gate, so 3 o'clock."
+     ]
+    },
+    {
+     "name": "Tell a 'but what if' story",
+     "steps": [
+      "But what if the dog gets to the gate at half past 2 and waits?",
+      "Then the dog is at the gate and it is not 3 o'clock."
+     ]
+    }
+   ],
+   "trap": "A is about the bell, but her reasoning did not use the bell. She used the dog.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "skill": "CT2"
+  },
+  {
+   "id": "LD2-D1",
+   "tier": "test",
+   "stem": "Five beach towels lie in a row. They belong to Pia, Quin, Rob, Sam and Tess.\n- Quin's towel is at the left end.\n- Pia's towel is in the middle.\n- Sam's towel is next to Quin's.\n- Tess's towel is at an end.\n\nWhose towel is next to Tess's?",
+   "figure": null,
+   "options": [
+    "Pia's",
+    "Quin's",
+    "Rob's",
+    "Sam's"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Draw the slots",
+     "steps": [
+      "Five slots. Quin 1, Pia 3.",
+      "Sam is next to Quin: slot 2.",
+      "Tess is at an end. Slot 1 is taken, so Tess is 5. Rob is 4.",
+      "Next to Tess is Rob."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Quin is at the far end from Tess. Sam is next to Quin. Pia is in the middle, slot 3, and Tess is in slot 5, so they are not neighbours.",
+      "Rob is left, in slot 4."
+     ]
+    }
+   ],
+   "trap": "A: Pia is in the middle, two places from Tess, not next to her.",
+   "targetSeconds": 65,
+   "needsSketch": true,
+   "skill": "LD2"
+  },
+  {
+   "id": "CT3-D1",
+   "tier": "test",
+   "stem": "Every child who finishes the reading challenge gets a certificate.\n\nAbby: \"Tom got a certificate, so he must have finished the reading challenge.\"\n\nBen: \"Lucy did not get a certificate, so she did not finish the reading challenge.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Abby only",
+    "Ben only",
+    "Both Abby and Ben",
+    "Neither Abby nor Ben"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Abby: certificates might also be given for other things, such as swimming. Cross.",
+      "Ben: if Lucy had finished, she would have a certificate. She has none, so she did not finish. Tick."
+     ]
+    },
+    {
+     "name": "Draw the arrow",
+     "steps": [
+      "Finishes the challenge -> certificate.",
+      "Abby goes against the arrow. Ben uses the safe reverse (no certificate -> did not finish)."
+     ]
+    }
+   ],
+   "trap": "Abby uses the rule backwards. If you accept that, you will choose 'Both'.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "box": "Every child who finishes the reading challenge gets a certificate.",
+   "skill": "CT3"
+  },
+  {
+   "id": "LD4-D1",
+   "tier": "test",
+   "stem": "Jess is thinking of a whole number from 1 to 20. She says it is odd and it is greater than 12.\n\nWhich one of these extra clues would tell you Jess's number?",
+   "figure": null,
+   "options": [
+    "It is less than 18.",
+    "It is a multiple of 3.",
+    "It is not 19.",
+    "It has two digits."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "List what is still possible",
+     "steps": [
+      "Odd numbers greater than 12, up to 20: 13, 15, 17, 19.",
+      "Multiples of 3 in that list: only 15."
+     ]
+    },
+    {
+     "name": "Test each option",
+     "steps": [
+      "A leaves 13, 15, 17. C leaves 13, 15, 17. D leaves all four.",
+      "B leaves one number."
+     ]
+    }
+   ],
+   "trap": "D is true of every number left, so it tells you nothing new.",
+   "targetSeconds": 60,
+   "needsSketch": true,
+   "skill": "LD4"
+  },
+  {
+   "id": "CT4-D1",
+   "tier": "test",
+   "stem": "All the puppies at the animal shelter have had their injections. Rusty has not had his injections.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Rusty is a kitten.",
+    "Rusty is an old dog.",
+    "Rusty will have his injections soon.",
+    "Rusty is not a puppy at the animal shelter."
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Use the safe reverse",
+     "steps": [
+      "Puppy at the shelter -> has had injections.",
+      "Rusty has NOT had injections, so Rusty is NOT a puppy at the shelter."
+     ]
+    },
+    {
+     "name": "Try to break each option",
+     "steps": [
+      "A and B: Rusty could be a puppy that lives somewhere else. Broken.",
+      "C: we know nothing about the future. Broken.",
+      "D: if Rusty were a puppy at the shelter, he would have had his injections. Cannot be broken."
+     ]
+    }
+   ],
+   "trap": "A and B guess what Rusty is. We only know one thing he is not.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "skill": "CT4"
+  },
+  {
+   "id": "PS1-D2",
+   "tier": "test",
+   "stem": "For a lunch deal you choose one item from each list. You cannot have the same item twice.\n\nList 1: sandwich, wrap, apple\nList 2: apple, sushi, muffin\nList 3: juice, milk, yoghurt, muffin\n\nKai wants sushi and a muffin as two of his three items. Which one of these can he not have as his third item?",
+   "figure": null,
+   "options": [
+    "apple",
+    "juice",
+    "sandwich",
+    "wrap"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Pin down what you can",
+     "steps": [
+      "Sushi is only in list 2. So list 2 is used for sushi.",
+      "The muffin must then come from list 3. So list 3 is used too.",
+      "The third item must come from list 1: sandwich, wrap or apple. Juice is not in list 1."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Apple, sandwich and wrap are all in list 1, which is still free.",
+      "Juice is only in list 3, and list 3 is needed for the muffin."
+     ]
+    }
+   ],
+   "trap": "A: apple is in list 2 with sushi, but it is also in list 1, so Kai can still have it.",
+   "targetSeconds": 65,
+   "needsSketch": true,
+   "skill": "PS1"
+  },
+  {
+   "id": "CT3-D2",
+   "tier": "hard",
+   "stem": "A jar holds 5 lemon lollies and 2 mint lollies and nothing else. Kim takes lollies out without looking.\n\nSam: \"If Kim takes out 3 lollies, at least one of them must be lemon.\"\n\nTara: \"If Kim takes out 5 lollies, at least one of them must be mint.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Sam only",
+    "Tara only",
+    "Both Sam and Tara",
+    "Neither Sam nor Tara"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Worst luck test",
+     "steps": [
+      "Sam: the worst luck is taking both mints first. The third lolly must then be lemon. Tick.",
+      "Tara: Kim could take all 5 lemon lollies and no mint. Cross."
+     ]
+    },
+    {
+     "name": "Count what is not wanted",
+     "steps": [
+      "Sam: only 2 lollies are not lemon, so 3 lollies cannot all be 'not lemon'. Sure.",
+      "Tara: 5 lollies are not mint, so 5 lollies can all be 'not mint'. Not sure."
+     ]
+    }
+   ],
+   "trap": "Tara's statement is likely to come true, but 'must' means it happens even with the worst luck.",
+   "targetSeconds": 80,
+   "needsSketch": false,
+   "box": "A jar holds 5 lemon lollies and 2 mint lollies and nothing else. Kim takes lollies out without looking.",
+   "skill": "CT3"
+  },
+  {
+   "id": "LD3-D1",
+   "tier": "hard",
+   "stem": "Someone left the gate open. It was one of four children.\n\nAsha says: \"It wasn't me.\"\nBo says: \"Dan did it.\"\nCleo says: \"It wasn't Bo.\"\nDan says: \"Bo did it.\"\n\nExactly one of the four children is lying. Who left the gate open?",
+   "figure": null,
+   "options": [
+    "Asha",
+    "Bo",
+    "Cleo",
+    "Dan"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Try each case",
+     "steps": [
+      "Asha did it: Asha lies, Bo lies. Two liars. No.",
+      "Bo did it: Bo lies, Cleo lies. Two liars. No.",
+      "Cleo did it: Bo lies, Dan lies. Two liars. No.",
+      "Dan did it: Asha true, Bo true, Cleo true, Dan lies. One liar. Yes."
+     ]
+    },
+    {
+     "name": "Find the pair that disagree",
+     "steps": [
+      "Cleo says it was not Bo. Dan says it was Bo. One of those two is the liar.",
+      "So Asha and Bo are telling the truth. Bo says Dan did it."
+     ]
+    }
+   ],
+   "trap": "B: Dan blames Bo, but if Bo did it then both Bo and Cleo would be lying.",
+   "targetSeconds": 100,
+   "needsSketch": true,
+   "skill": "LD3"
+  },
+  {
+   "id": "PS5-D1",
+   "tier": "hard",
+   "stem": "A number machine has one rule: if the number is less than 10, double it. Otherwise, take away 7.\n\nThe number 6 is put in. Each answer is put back into the machine until the rule has been used four times. What is the final answer?",
+   "figure": null,
+   "options": [
+    "3",
+    "5",
+    "10",
+    "20"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Follow the rule step by step",
+     "steps": [
+      "6 is less than 10: double it. 12.",
+      "12 is not less than 10: take away 7. 5.",
+      "5 is less than 10: double it. 10.",
+      "10 is NOT less than 10: take away 7. 3."
+     ]
+    },
+    {
+     "name": "Check the tricky step",
+     "steps": [
+      "The only tricky number is 10. 'Less than 10' does not include 10 itself.",
+      "So the fourth step is 10 - 7 = 3, not 10 doubled."
+     ]
+    }
+   ],
+   "trap": "D doubles the 10 on the last step. C stops after three steps. B stops after two.",
+   "targetSeconds": 90,
+   "needsSketch": true,
+   "skill": "PS5"
+  }
+ ]
+}

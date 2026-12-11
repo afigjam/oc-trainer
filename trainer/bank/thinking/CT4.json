@@ -1,0 +1,705 @@
+{
+ "section": "thinking",
+ "skill": "CT4",
+ "name": "What must be true",
+ "kidName": "It has to be true",
+ "lesson": {
+  "idea": "You are given some information and you must find the one statement that HAS to be true. 'Probably true' and 'could be true' are not good enough. Test each option by trying to imagine a way the information is true but the option is false. If you can, cross it out.",
+  "example": {
+   "stem": "Every child in the swim squad can swim 100 metres.\n\nWhich one of the following statements must be true?\nA Children who are not in the squad cannot swim 100 metres.\nB Anyone who can swim 100 metres is in the squad.\nC No one in the squad is unable to swim 100 metres.\nD The squad swims 100 metres at every training session.",
+   "figure": null,
+   "methods": [
+    {
+     "name": "Try to break each option",
+     "steps": [
+      "A: imagine a boy who swims 100 metres but plays tennis instead of joining the squad. The information is still true. A is broken.",
+      "B: the same boy breaks B.",
+      "D: nothing is said about training. Broken.",
+      "C: someone in the squad who cannot swim 100 metres would make the information false. C cannot be broken."
+     ]
+    },
+    {
+     "name": "Draw the arrow",
+     "steps": [
+      "In the squad -> can swim 100 m.",
+      "Safe reverse: cannot swim 100 m -> not in the squad. That is what C says.",
+      "A and B go against the arrow."
+     ]
+    },
+    {
+     "name": "Say it another way",
+     "steps": [
+      "'Every child in the squad can' is the same as 'no child in the squad cannot'. That is C."
+     ]
+    }
+   ],
+   "answer": "C"
+  },
+  "watchOut": "Do not pick an option just because it is sensible or likely. Ask: could it be false while everything I was told stays true?",
+  "practice": [
+   "CT4-L1",
+   "CT4-L2",
+   "CT4-L3"
+  ]
+ },
+ "items": [
+  {
+   "id": "CT4-L1",
+   "tier": "lesson",
+   "stem": "All the books on the top shelf are about animals.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "There are no animal books on the other shelves.",
+    "A book about cars is not on the top shelf.",
+    "Most books in the library are about animals.",
+    "The top shelf has more books than any other shelf."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Use the rule",
+     "steps": [
+      "Top shelf -> about animals.",
+      "A car book is not about animals, so it cannot be on the top shelf. B must be true."
+     ]
+    },
+    {
+     "name": "Try to break each option",
+     "steps": [
+      "A: imagine an animal book on the bottom shelf. The rule is still true. A is broken.",
+      "C and D: the rule says nothing about how many books there are. Broken.",
+      "B: imagine a car book on the top shelf. Now the rule is false. B cannot be broken."
+     ]
+    }
+   ],
+   "trap": "A is the backwards rule. 'All top-shelf books are about animals' does not mean 'all animal books are on the top shelf'.",
+   "targetSeconds": 45,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-L2",
+   "tier": "lesson",
+   "stem": "No student in class 4M was late to school today.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Some students in other classes were late today.",
+    "The students in 4M are never late.",
+    "If Jade was late today, she is not in 4M.",
+    "Everyone in 4M walked to school today."
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Use the rule",
+     "steps": [
+      "In 4M -> not late today.",
+      "Jade was late, so she cannot be in 4M."
+     ]
+    },
+    {
+     "name": "Try to break each option",
+     "steps": [
+      "A: maybe no one in the whole school was late. Broken.",
+      "B: we only know about today. Broken.",
+      "D: nothing is said about walking. Broken.",
+      "C: Jade late AND in 4M would make the rule false. Cannot be broken."
+     ]
+    }
+   ],
+   "trap": "B stretches 'today' into 'never'. Stick to what the information covers.",
+   "targetSeconds": 45,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-L3",
+   "tier": "lesson",
+   "stem": "Some of the players in the Hawks team are left-handed.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "At least one Hawks player is left-handed.",
+    "Most Hawks players are right-handed.",
+    "Some Hawks players are not left-handed.",
+    "No other team has left-handed players."
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Use the meaning of 'some'",
+     "steps": [
+      "'Some' means at least one. It could be one, a few, or even all.",
+      "So A must be true."
+     ]
+    },
+    {
+     "name": "Try to break each option",
+     "steps": [
+      "B and C: imagine every Hawks player is left-handed. 'Some are left-handed' is still true. B and C are broken.",
+      "D: nothing is said about other teams. Broken."
+     ]
+    }
+   ],
+   "trap": "C is the trap. In these puzzles 'some are' does not promise 'some are not'.",
+   "targetSeconds": 45,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-W1",
+   "tier": "warm",
+   "stem": "Every Saturday last year, Nan went to the markets.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Nan only went to the markets on Saturdays.",
+    "Nan never went to the markets on a Sunday.",
+    "Nan likes the markets.",
+    "Nan went to the markets on the last Saturday of last year."
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Use the rule",
+     "steps": [
+      "Every Saturday last year includes the last Saturday of last year."
+     ]
+    },
+    {
+     "name": "Try to break each option",
+     "steps": [
+      "A and B: she could have gone on other days too. Broken.",
+      "C: maybe she goes because she has to. Broken."
+     ]
+    }
+   ],
+   "trap": "A adds the word 'only'. The information never says that.",
+   "targetSeconds": 35,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-W2",
+   "tier": "warm",
+   "stem": "The school canteen sells only sandwiches, fruit and milk.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Most children buy sandwiches.",
+    "You cannot buy a pie at the school canteen.",
+    "The canteen sells apples.",
+    "Sandwiches cost more than fruit."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Use the rule",
+     "steps": [
+      "A pie is not a sandwich, fruit or milk. So the canteen does not sell it."
+     ]
+    },
+    {
+     "name": "Try to break each option",
+     "steps": [
+      "C: the fruit could be bananas only. Broken.",
+      "A and D: nothing is said about what children buy or about prices. Broken."
+     ]
+    }
+   ],
+   "trap": "C is likely, but 'fruit' does not have to include apples.",
+   "targetSeconds": 35,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-W3",
+   "tier": "warm",
+   "stem": "At least 10 children came to the party.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Exactly 10 children came to the party.",
+    "More than 10 children came to the party.",
+    "Fewer than 20 children came to the party.",
+    "More than 9 children came to the party."
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "List what is allowed",
+     "steps": [
+      "'At least 10' means 10, 11, 12 and so on.",
+      "Every one of those numbers is more than 9."
+     ]
+    },
+    {
+     "name": "Try to break each option",
+     "steps": [
+      "A: 12 children came. Broken.",
+      "B: exactly 10 came. Broken.",
+      "C: 25 came. Broken."
+     ]
+    }
+   ],
+   "trap": "B forgets that 'at least 10' includes 10 itself.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-W4",
+   "tier": "warm",
+   "stem": "Whenever it rains, Biscuit the cat stays inside.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "If Biscuit is outside, it is not raining.",
+    "If Biscuit is inside, it is raining.",
+    "Biscuit goes outside whenever it is not raining.",
+    "Biscuit does not like getting wet."
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Use the safe reverse",
+     "steps": [
+      "Rain -> inside.",
+      "Safe reverse: NOT inside -> NOT raining. That is A."
+     ]
+    },
+    {
+     "name": "Try to break each option",
+     "steps": [
+      "B and C: Biscuit could be asleep inside on a sunny day. Broken.",
+      "D: we are not told why she stays in. Broken."
+     ]
+    }
+   ],
+   "trap": "B is the rule backwards.",
+   "targetSeconds": 45,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-W5",
+   "tier": "warm",
+   "stem": "Every team in the competition has played at least three games.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Every team has played exactly three games.",
+    "Some team has played more than three games.",
+    "No team has played only two games.",
+    "Every team has won at least one game."
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "List what is allowed",
+     "steps": [
+      "Each team has played 3, 4, 5 or more games.",
+      "So no team has played 2."
+     ]
+    },
+    {
+     "name": "Try to break each option",
+     "steps": [
+      "A: one team has played 4. Broken.",
+      "B: every team has played exactly 3. Broken.",
+      "D: a team could have lost all its games. Broken."
+     ]
+    }
+   ],
+   "trap": "A and B each guess more than we are told.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-T1",
+   "tier": "test",
+   "stem": "A park ranger says: \"To see a platypus in this creek, you have to be here before sunrise.\"\n\nIf the ranger is correct, which one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Everyone who is at the creek before sunrise sees a platypus.",
+    "Platypuses sleep all day.",
+    "Some people who arrive at midday see a platypus in this creek.",
+    "Anyone who sees a platypus in this creek was there before sunrise."
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Needed, not enough",
+     "steps": [
+      "Being there before sunrise is NEEDED.",
+      "So anyone who did see a platypus must have been there before sunrise. That is D."
+     ]
+    },
+    {
+     "name": "Try to break each option",
+     "steps": [
+      "A: you could be early and still see nothing. Broken.",
+      "B: we are not told what platypuses do in the day. Broken.",
+      "C: this goes against the ranger."
+     ]
+    }
+   ],
+   "trap": "A turns 'you have to be early' into 'if you are early you will see one'.",
+   "targetSeconds": 50,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-T2",
+   "tier": "test",
+   "stem": "In soccer, a team loses a game only if the other team scores more goals than it does. The Wombats lost every game they played this season.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "The Wombats did not score any goals this season.",
+    "In every game the Wombats played, the other team scored at least one goal.",
+    "The Wombats will get a new coach.",
+    "The Wombats scored fewer goals this season than every other team."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Use the rule",
+     "steps": [
+      "To lose, the other team must score MORE than you.",
+      "The least you can score is 0, so the other team scored at least 1 every time."
+     ]
+    },
+    {
+     "name": "Try to break each option",
+     "steps": [
+      "A and D: the Wombats could have lost every game 5 goals to 6. They scored lots of goals. Broken.",
+      "C: nothing is said about coaches. Broken."
+     ]
+    }
+   ],
+   "trap": "A is the trap. Losing does not mean scoring nothing.",
+   "targetSeconds": 55,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-T3",
+   "tier": "test",
+   "stem": "All of Grandma's hens are brown. Some of Grandma's hens lay blue eggs.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Some brown hens lay blue eggs.",
+    "All brown hens lay blue eggs.",
+    "All blue eggs are laid by brown hens.",
+    "Grandma's hens lay more blue eggs than brown eggs."
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Join the two facts",
+     "steps": [
+      "Pick one of Grandma's hens that lays blue eggs.",
+      "It is one of Grandma's hens, so it is brown.",
+      "So there is a brown hen that lays blue eggs."
+     ]
+    },
+    {
+     "name": "Try to break each option",
+     "steps": [
+      "B: only some of her hens lay blue eggs. Broken.",
+      "C: a neighbour's white hen could lay blue eggs. Broken.",
+      "D: only one hen might lay blue eggs. Broken."
+     ]
+    }
+   ],
+   "trap": "B and C both stretch 'some' into 'all'.",
+   "targetSeconds": 50,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-T4",
+   "tier": "test",
+   "stem": "Yesterday, every child under 8 who was in the pool had an adult in the pool with them.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Every child who had an adult with them was under 8.",
+    "No children over 8 were in the pool yesterday.",
+    "A child who was in the pool yesterday without an adult was at least 8 years old.",
+    "Adults were only allowed in the pool with a child."
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Use the safe reverse",
+     "steps": [
+      "Under 8 and in the pool -> had an adult.",
+      "Safe reverse: in the pool with NO adult -> NOT under 8, so 8 or older."
+     ]
+    },
+    {
+     "name": "Try to break each option",
+     "steps": [
+      "A: a 10-year-old could swim with her dad. Broken.",
+      "B: older children could be there. Broken.",
+      "D: nothing is said about adults on their own. Broken."
+     ]
+    }
+   ],
+   "trap": "A is the rule backwards.",
+   "targetSeconds": 55,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-T5",
+   "tier": "test",
+   "stem": "Jack has more stickers than Emma. Emma has more than 20 stickers.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Jack has exactly 22 stickers.",
+    "Jack has at least 22 stickers.",
+    "Emma has exactly 21 stickers.",
+    "Together they have more than 50 stickers."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Find the smallest case",
+     "steps": [
+      "Emma has at least 21.",
+      "Jack has more than Emma, so at least 22."
+     ]
+    },
+    {
+     "name": "Try to break each option",
+     "steps": [
+      "A and C: Emma could have 30 and Jack 40. Broken.",
+      "D: Emma 21 and Jack 22 make 43. Broken."
+     ]
+    }
+   ],
+   "trap": "A gives the smallest case as if it were the only case.",
+   "targetSeconds": 50,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-H1",
+   "tier": "hard",
+   "stem": "There are 25 children in class 4K. 13 of them are girls. 20 of the children in the class can swim.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "All of the girls can swim.",
+    "At least 8 of the girls can swim.",
+    "At least 8 of the boys can swim.",
+    "More girls than boys can swim."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Count the non-swimmers",
+     "steps": [
+      "25 - 20 = 5 children cannot swim.",
+      "Worst case for the girls: all 5 are girls. Then 13 - 5 = 8 girls can swim.",
+      "So at least 8 girls can swim."
+     ]
+    },
+    {
+     "name": "Try to break each option",
+     "steps": [
+      "A: one girl could be a non-swimmer. Broken.",
+      "C: there are 12 boys. If all 5 non-swimmers are boys, only 7 boys can swim. Broken.",
+      "D: 8 girls and 12 boys could be the swimmers. Broken."
+     ]
+    }
+   ],
+   "trap": "C looks the same as B, but there are only 12 boys, so the smallest number for boys is 7.",
+   "targetSeconds": 80,
+   "needsSketch": true
+  },
+  {
+   "id": "CT4-H2",
+   "tier": "hard",
+   "stem": "Only Year 4 students are in the recorder group. Everyone in the recorder group played at assembly on Friday.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Every Year 4 student played at assembly on Friday.",
+    "Everyone who played at assembly on Friday is in the recorder group.",
+    "A student who did not play at assembly on Friday is not in the recorder group.",
+    "A Year 4 student who played at assembly on Friday is in the recorder group."
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Draw the arrows",
+     "steps": [
+      "Recorder group -> Year 4. Recorder group -> played on Friday.",
+      "Safe reverse of the second arrow: did NOT play -> NOT in the group. That is C."
+     ]
+    },
+    {
+     "name": "Try to break each option",
+     "steps": [
+      "A: most of Year 4 might not be in the group. Broken.",
+      "B and D: a Year 4 drummer could have played at assembly too. Broken."
+     ]
+    }
+   ],
+   "trap": "D is the trap. It joins two true-sounding things, but both arrows start from the recorder group, not from Year 4.",
+   "targetSeconds": 70,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-H3",
+   "tier": "hard",
+   "stem": "The museum is closed every Monday. Last week (Monday to Sunday), Ali visited the museum on four days in a row.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Ali visited the museum on Tuesday.",
+    "Ali visited the museum on Wednesday.",
+    "Ali visited the museum on Saturday.",
+    "Ali visited the museum on Friday."
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "List the cases",
+     "steps": [
+      "Monday is out. Four days in a row can be Tue-Fri, Wed-Sat or Thu-Sun.",
+      "Thursday and Friday are in all three.",
+      "Friday is the one offered."
+     ]
+    },
+    {
+     "name": "Slide a block",
+     "steps": [
+      "Draw six boxes for Tue to Sun. Slide a block of four along them.",
+      "The two middle boxes (Thu, Fri) are covered wherever the block sits."
+     ]
+    }
+   ],
+   "trap": "A, B and C are each true in some cases but not in all three.",
+   "targetSeconds": 75,
+   "needsSketch": true
+  },
+  {
+   "id": "CT4-H4",
+   "tier": "hard",
+   "stem": "All of the red boxes contain marbles. None of the boxes on the top shelf contain marbles.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "None of the red boxes are on the top shelf.",
+    "All of the boxes that contain marbles are red.",
+    "All of the boxes that are not on the top shelf are red.",
+    "The boxes on the top shelf are empty."
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Join the two facts",
+     "steps": [
+      "A red box has marbles.",
+      "A box on the top shelf has no marbles.",
+      "So a red box cannot be on the top shelf."
+     ]
+    },
+    {
+     "name": "Try to break each option",
+     "steps": [
+      "B: a blue box on the floor could hold marbles. Broken.",
+      "C: same blue box. Broken.",
+      "D: a top-shelf box could hold pencils. Broken."
+     ]
+    }
+   ],
+   "trap": "D is tempting, but 'no marbles' is not the same as 'empty'.",
+   "targetSeconds": 65,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-S1",
+   "tier": "stretch",
+   "stem": "Four children shared 10 stickers. All the stickers were given out, and every child got at least 2 stickers.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Every child got 2 or 3 stickers.",
+    "Exactly two children got 2 stickers.",
+    "No child got more than 4 stickers.",
+    "One child got 4 stickers."
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Give out the minimum first",
+     "steps": [
+      "Give each child 2. That uses 8. There are 2 stickers left.",
+      "The 2 extras go to one child (2, 2, 2, 4) or to two children (2, 2, 3, 3).",
+      "In both cases nobody has more than 4."
+     ]
+    },
+    {
+     "name": "Try to break each option",
+     "steps": [
+      "A and B: break them with 2, 2, 2, 4.",
+      "D: break it with 2, 2, 3, 3."
+     ]
+    }
+   ],
+   "trap": "Each wrong option is true in one of the two cases. 'Must be true' needs both.",
+   "targetSeconds": 80,
+   "needsSketch": true
+  },
+  {
+   "id": "CT4-S2",
+   "tier": "stretch",
+   "stem": "At camp, every child who went canoeing also went swimming. No child who went swimming went abseiling. Jo went abseiling. Kit went swimming.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Kit went canoeing.",
+    "Jo did not go canoeing.",
+    "Kit did only one activity.",
+    "Every child who did not go canoeing went abseiling."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Follow the arrows",
+     "steps": [
+      "Canoeing -> swimming. Swimming -> no abseiling.",
+      "Jo went abseiling, so Jo did not swim (safe reverse).",
+      "Jo did not swim, so Jo did not canoe (safe reverse again)."
+     ]
+    },
+    {
+     "name": "Try to break each option",
+     "steps": [
+      "A: swimming does not mean canoeing. Backwards. Broken.",
+      "C: Kit could have canoed as well. Broken.",
+      "D: a child could do nothing at all. Broken."
+     ]
+    }
+   ],
+   "trap": "A is the first rule backwards.",
+   "targetSeconds": 80,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-S3",
+   "tier": "stretch",
+   "stem": "Lena's birthday is in a month that has 30 days. This year her birthday is on the fifth Saturday of that month.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Her birthday is on the 30th.",
+    "The month has five Sundays.",
+    "The month has five Fridays.",
+    "The first day of the month is a Friday or a Saturday."
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "List the cases",
+     "steps": [
+      "Saturdays are 7 days apart. For five of them to fit in 30 days they are the 1st, 8th, 15th, 22nd, 29th or the 2nd, 9th, 16th, 23rd, 30th.",
+      "(Starting on the 3rd, the fifth would be the 31st. Too late.)",
+      "So the 1st is a Saturday, or the 2nd is a Saturday and the 1st is a Friday."
+     ]
+    },
+    {
+     "name": "Try to break each option",
+     "steps": [
+      "A: in the first case her birthday is the 29th. Broken.",
+      "B: in the second case the Sundays are the 3rd, 10th, 17th, 24th. Only four. Broken.",
+      "C: in the first case the Fridays are the 7th, 14th, 21st, 28th. Only four. Broken."
+     ]
+    }
+   ],
+   "trap": "A, B and C are each true in one case only.",
+   "targetSeconds": 90,
+   "needsSketch": true,
+   "secondary": "PS3"
+  }
+ ]
+}

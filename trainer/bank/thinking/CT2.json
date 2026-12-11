@@ -1,0 +1,894 @@
+{
+ "section": "thinking",
+ "skill": "CT2",
+ "name": "Spot the mistake",
+ "kidName": "Spot the mistake",
+ "lesson": {
+  "idea": "Someone says something that sounds sensible but does not really follow. Your job is to pick the sentence that shows why. Most mistakes belong to one of six families. Learn the six cards and ask: which card is this?",
+  "cards": [
+   {
+    "code": "CT2a",
+    "kidName": "Needed isn't enough",
+    "means": "Something you need is not a promise that you will get the result.",
+    "example": "You need a ticket to see the show. Having a ticket does not mean you will get a good seat."
+   },
+   {
+    "code": "CT2b",
+    "kidName": "Backwards rule",
+    "means": "A rule was used the wrong way round.",
+    "example": "All magpies are black and white. A black and white bird is not always a magpie."
+   },
+   {
+    "code": "CT2c",
+    "kidName": "Could be something else",
+    "means": "Another cause or another answer is possible, or two things can both be true.",
+    "example": "The grass is wet. It might have rained, or the sprinkler might have been on."
+   },
+   {
+    "code": "CT2d",
+    "kidName": "Just me isn't everyone",
+    "means": "What happened to me or my friends does not tell us about everybody.",
+    "example": "I have never seen a snake in the bush, but that does not mean there are none."
+   },
+   {
+    "code": "CT2e",
+    "kidName": "Unfair comparison",
+    "means": "Two things were compared in a way that is not fair.",
+    "example": "I scored 9 in an easy quiz and you scored 7 in a hard one. That does not show I am better."
+   },
+   {
+    "code": "CT2f",
+    "kidName": "Most isn't all",
+    "means": "'Most' was treated like 'all', or something practical was left out.",
+    "example": "Most days in January are hot. That does not mean tomorrow will be hot."
+   }
+  ],
+  "example": {
+   "stem": "To be allowed in the deep end of the pool, a child must be able to swim 25 metres.\n\nEllie: \"I can swim 50 metres, so the lifeguard will let me in the deep end today.\"\n\nWhich one of the following sentences shows the mistake Ellie has made?\nA Ellie might be able to swim even further than 50 metres.\nB Some children cannot swim 25 metres.\nC Being able to swim 25 metres might not be the only thing that is needed.\nD The deep end is colder than the shallow end.",
+   "figure": null,
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "Swimming 25 metres is NEEDED for the deep end.",
+      "Ellie treats it as ENOUGH. That is the 'Needed isn't enough' card.",
+      "Look for the option that says it: C."
+     ]
+    },
+    {
+     "name": "Tell a 'but what if' story",
+     "steps": [
+      "Make up a story where everything in the rule is true but Ellie is still wrong.",
+      "But what if the deep end is closed for a swimming lesson today? Or children also need an adult with them?",
+      "The rule is still true and Ellie still does not get in. C fits that story."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A agrees with Ellie. B is about other children. D is about the water.",
+      "None of them shows a mistake. C is left."
+     ]
+    }
+   ],
+   "answer": "C"
+  },
+  "watchOut": "The right answer must show why the person's conclusion might be wrong. Cross out options that are just extra facts, and options that disagree with what you were told.",
+  "practice": [
+   "CT2-L1",
+   "CT2-L2",
+   "CT2-L3"
+  ]
+ },
+ "items": [
+  {
+   "id": "CT2-L1",
+   "tier": "lesson",
+   "stem": "The coach says: \"You need to come to at least five training sessions to be picked for the grand final team.\"\n\nZoe: \"I have been to six training sessions, so I will definitely be picked.\"\n\nWhich one of the following sentences shows the mistake Zoe has made?",
+   "figure": null,
+   "options": [
+    "Zoe might have miscounted her training sessions.",
+    "Going to at least five sessions does not mean you will be picked.",
+    "The grand final might be played on a different day.",
+    "Some players went to more sessions than Zoe."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Needed isn't enough' mistake.",
+      "Five sessions are NEEDED to be picked.",
+      "The coach never said five sessions are ENOUGH to be picked.",
+      "B says exactly this."
+     ]
+    },
+    {
+     "name": "Tell a 'but what if' story",
+     "steps": [
+      "But what if 20 players all went to five sessions and the team only has 11 places?",
+      "Then the coach's rule is true and Zoe could still miss out.",
+      "So her 'definitely' is the mistake."
+     ]
+    }
+   ],
+   "trap": "D is a reason Zoe might miss out, but it does not name the mistake in her thinking. B does.",
+   "targetSeconds": 45,
+   "needsSketch": false,
+   "sub": "CT2a"
+  },
+  {
+   "id": "CT2-L2",
+   "tier": "lesson",
+   "stem": "Ravi: \"Since we got a fish tank in our classroom, our class has been much quieter. Watching the fish must be calming everyone down.\"\n\nWhich one of the following sentences shows the mistake Ravi has made?",
+   "figure": null,
+   "options": [
+    "Fish cannot hear the children.",
+    "Other classes do not have a fish tank.",
+    "Something else might have made the class quieter.",
+    "The class might be noisy again next term."
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Could be something else' mistake.",
+      "Two things happened together: the tank arrived and the class got quieter.",
+      "That does not prove one caused the other. A new seating plan could be the cause.",
+      "C says this."
+     ]
+    },
+    {
+     "name": "Tell a 'but what if' story",
+     "steps": [
+      "But what if the teacher also changed the seating plan that week?",
+      "Then the fish might have nothing to do with it.",
+      "Ravi did not think about other causes."
+     ]
+    }
+   ],
+   "trap": "B and D are about other classes or other times. They do not show what is wrong with Ravi's 'must be'.",
+   "targetSeconds": 45,
+   "needsSketch": false,
+   "sub": "CT2c"
+  },
+  {
+   "id": "CT2-L3",
+   "tier": "lesson",
+   "stem": "A sign in the bike shop says that most children in Liam's town can ride a bike.\n\nLiam: \"That can't be right. None of my three best friends can ride a bike.\"\n\nWhich one of the following sentences shows the mistake Liam has made?",
+   "figure": null,
+   "options": [
+    "Liam's friends might not be like most children in the town.",
+    "Liam might learn to ride a bike soon.",
+    "Some adults cannot ride a bike.",
+    "The sign might also be about scooters."
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Just me isn't everyone' mistake.",
+      "Liam knows about three children.",
+      "The sign is about all the children in the town.",
+      "Three friends cannot tell you about everyone. A says this."
+     ]
+    },
+    {
+     "name": "Tell a 'but what if' story",
+     "steps": [
+      "But what if Liam and his friends all live on a very steep hill where nobody rides?",
+      "Then his friends are unusual, and the sign can still be right."
+     ]
+    }
+   ],
+   "trap": "D guesses that the sign is about something else. The stem tells us what the sign says, so that is not the mistake.",
+   "targetSeconds": 45,
+   "needsSketch": false,
+   "sub": "CT2d"
+  },
+  {
+   "id": "CT2-W1",
+   "tier": "warm",
+   "stem": "A sign at the water park says: \"You must be at least 120 cm tall to go on the Rapids slide.\"\n\nSam: \"I am 125 cm tall, so I will definitely get a ride on the Rapids slide today.\"\n\nWhich one of the following sentences shows the mistake Sam has made?",
+   "figure": null,
+   "options": [
+    "Sam might grow taller next year.",
+    "Some slides have no height limit.",
+    "Being tall enough does not mean Sam will get a ride.",
+    "Sam's little sister is only 110 cm tall."
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Needed isn't enough' mistake.",
+      "Being 120 cm tall is needed for the slide.",
+      "It is not all you need. The slide might be closed, or the queue might be too long.",
+      "C says this."
+     ]
+    },
+    {
+     "name": "Tell a 'but what if' story",
+     "steps": [
+      "But what if the slide is shut for repairs today?",
+      "Sam is still tall enough, but he gets no ride.",
+      "So 'definitely' is wrong."
+     ]
+    }
+   ],
+   "trap": "D is about someone else. It does not show a mistake in what Sam said about himself.",
+   "targetSeconds": 40,
+   "needsSketch": false,
+   "sub": "CT2a"
+  },
+  {
+   "id": "CT2-W2",
+   "tier": "warm",
+   "stem": "All of the school's footballs have a red stripe.\n\nKai finds a football with a red stripe in the park. Kai: \"This must be one of the school's footballs.\"\n\nWhich one of the following sentences shows the mistake Kai has made?",
+   "figure": null,
+   "options": [
+    "The school might have lost more than one football.",
+    "The football might be flat.",
+    "The school's footballs might be kept in the sports shed.",
+    "Footballs that do not belong to the school might have a red stripe too."
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Backwards rule' mistake.",
+      "The rule goes: school football, so red stripe.",
+      "Kai went backwards: red stripe, so school football.",
+      "Other footballs can have red stripes. D says this."
+     ]
+    },
+    {
+     "name": "Tell a 'but what if' story",
+     "steps": [
+      "But what if the sports shop sells hundreds of footballs with a red stripe?",
+      "Then this ball could belong to anyone."
+     ]
+    }
+   ],
+   "trap": "A sounds like it is about lost footballs, but it does not explain why this ball might not be the school's.",
+   "targetSeconds": 40,
+   "needsSketch": false,
+   "sub": "CT2b"
+  },
+  {
+   "id": "CT2-W3",
+   "tier": "warm",
+   "stem": "Nina's torch will not turn on.\n\nNina: \"The batteries must be flat.\"\n\nWhich one of the following sentences shows the mistake Nina has made?",
+   "figure": null,
+   "options": [
+    "The torch might not work for a different reason, such as a broken globe.",
+    "Nina might have a second torch.",
+    "New batteries can be bought at the shops.",
+    "The torch worked last week."
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Could be something else' mistake.",
+      "Flat batteries are one possible cause.",
+      "A broken globe or a broken switch are others.",
+      "Nina picked one cause and said 'must'. A shows another cause is possible."
+     ]
+    },
+    {
+     "name": "Tell a 'but what if' story",
+     "steps": [
+      "But what if the globe is broken?",
+      "Then new batteries would not fix the torch, so Nina's 'must be' is wrong."
+     ]
+    }
+   ],
+   "trap": "D is true-sounding, but it does not tell us what is wrong with Nina's thinking.",
+   "targetSeconds": 40,
+   "needsSketch": false,
+   "sub": "CT2c"
+  },
+  {
+   "id": "CT2-W4",
+   "tier": "warm",
+   "stem": "Grandpa: \"I have swum at this beach for years and I have never been stung by a bluebottle. So there are no bluebottles at this beach.\"\n\nWhich one of the following sentences shows the mistake Grandpa has made?",
+   "figure": null,
+   "options": [
+    "Grandpa might swim at other beaches too.",
+    "There might be bluebottles at the beach even though Grandpa has never been stung.",
+    "Bluebottle stings hurt.",
+    "Grandpa might be a strong swimmer."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Just me isn't everyone' mistake.",
+      "Grandpa only knows what has happened to him.",
+      "Other swimmers might have been stung, or he may have just been lucky.",
+      "B says this."
+     ]
+    },
+    {
+     "name": "Tell a 'but what if' story",
+     "steps": [
+      "But what if bluebottles wash in on days when Grandpa is not there?",
+      "Then his story is true and bluebottles are still at the beach."
+     ]
+    }
+   ],
+   "trap": "A and D are about Grandpa, but they do not show why 'never stung' does not mean 'none here'.",
+   "targetSeconds": 40,
+   "needsSketch": false,
+   "sub": "CT2d"
+  },
+  {
+   "id": "CT2-W5",
+   "tier": "warm",
+   "stem": "Most of the students in class 4B play soccer. Tom is in class 4B.\n\nMs Ali: \"So Tom plays soccer.\"\n\nWhich one of the following sentences shows the mistake Ms Ali has made?",
+   "figure": null,
+   "options": [
+    "Tom might play soccer for a different club.",
+    "Students in other classes play soccer too.",
+    "Tom might be one of the students in 4B who do not play soccer.",
+    "Soccer is not the only sport."
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Most isn't all' mistake.",
+      "'Most' leaves some students out.",
+      "Tom could be one of them.",
+      "C says this."
+     ]
+    },
+    {
+     "name": "Tell a 'but what if' story",
+     "steps": [
+      "But what if 20 of the 25 students play soccer and Tom is one of the other 5?",
+      "Then 'most play soccer' is true and Ms Ali is still wrong about Tom."
+     ]
+    }
+   ],
+   "trap": "A still has Tom playing soccer, so it does not show a mistake.",
+   "targetSeconds": 40,
+   "needsSketch": false,
+   "sub": "CT2f"
+  },
+  {
+   "id": "CT2-T1",
+   "tier": "test",
+   "stem": "Everyone in the school choir went on the excursion to the Opera House. Ella went on the excursion to the Opera House.\n\nJosh: \"So Ella must be in the choir.\"\n\nWhich one of the following sentences shows the mistake Josh has made?",
+   "figure": null,
+   "options": [
+    "Some choir members might have been sick on the day.",
+    "Ella might not enjoy singing.",
+    "The choir might go on other excursions.",
+    "Students who are not in the choir might have gone on the excursion too."
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Backwards rule' mistake.",
+      "The rule goes: in the choir, so went on the excursion.",
+      "Josh used it backwards: went on the excursion, so in the choir.",
+      "Others could have gone too. D says this."
+     ]
+    },
+    {
+     "name": "Tell a 'but what if' story",
+     "steps": [
+      "But what if the whole of Year 4 went, and the choir is only part of Year 4?",
+      "Then Ella could have gone without being in the choir."
+     ]
+    }
+   ],
+   "trap": "A cannot be right, because we are told everyone in the choir went.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "sub": "CT2b"
+  },
+  {
+   "id": "CT2-T2",
+   "tier": "test",
+   "stem": "The bakery's bread was not delivered this morning. The baker says it can only be because the van broke down or because the driver is sick.\n\nThe baker: \"I have just heard that the driver is sick today. So the van must be fine.\"\n\nWhich one of the following sentences shows the mistake the baker has made?",
+   "figure": null,
+   "options": [
+    "The bread might be delivered tomorrow.",
+    "The driver might be sick and the van might be broken as well.",
+    "The bakery might have more than one driver.",
+    "The van might be old."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Could be something else' mistake.",
+      "There were two possible causes.",
+      "Finding one cause does not rule out the other. Both can be true at once.",
+      "B says this."
+     ]
+    },
+    {
+     "name": "Tell a 'but what if' story",
+     "steps": [
+      "But what if the driver woke up sick AND the van has a flat battery?",
+      "Everything the baker heard is still true, but the van is not fine."
+     ]
+    }
+   ],
+   "trap": "D hints the van could break, but it does not show the real mistake: thinking that one cause cancels the other.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "sub": "CT2c"
+  },
+  {
+   "id": "CT2-T3",
+   "tier": "test",
+   "stem": "Ava and Ben are in different classes. Ava got 18 words right in her class's spelling test. Ben got 15 words right in his class's spelling test.\n\nAva: \"I must be a better speller than Ben.\"\n\nWhich one of the following sentences shows the mistake Ava has made?",
+   "figure": null,
+   "options": [
+    "Ben might be better at maths than Ava.",
+    "Ava might have studied for longer.",
+    "The two tests might not have been equally hard.",
+    "Ben might do better in the next test."
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Unfair comparison' mistake.",
+      "The two scores come from two different tests.",
+      "If Ben's test had harder words, 15 could be the better result.",
+      "C says this."
+     ]
+    },
+    {
+     "name": "Tell a 'but what if' story",
+     "steps": [
+      "But what if Ava's test had words like 'cat' and Ben's had words like 'rhythm'?",
+      "Then the scores cannot be compared."
+     ]
+    }
+   ],
+   "trap": "B would explain why Ava spells well. It does not show a mistake.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "sub": "CT2e"
+  },
+  {
+   "id": "CT2-T4",
+   "tier": "test",
+   "stem": "The bus trip to the pool takes 20 minutes. Riding a bike to the pool takes 30 minutes.\n\nLily: \"If I leave home now, I will get to the pool sooner by bus than by bike.\"\n\nWhich one of the following sentences shows the mistake Lily has made?",
+   "figure": null,
+   "options": [
+    "Lily might have to wait for the bus to come.",
+    "Lily might swim for a long time.",
+    "The pool might be busy.",
+    "The bus might be full of other swimmers."
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Most isn't all' mistake.",
+      "This card is also for 'something was left out'.",
+      "Lily counted the bus trip but left out the wait at the bus stop.",
+      "If she waits 15 minutes, the bus takes 35 minutes in all. A says this."
+     ]
+    },
+    {
+     "name": "Tell a 'but what if' story",
+     "steps": [
+      "But what if the next bus comes in 15 minutes?",
+      "15 + 20 = 35 minutes by bus, but only 30 by bike.",
+      "So the bus is not always sooner."
+     ]
+    }
+   ],
+   "trap": "D is about the bus, but a full bus still takes 20 minutes. It does not show what Lily forgot.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "sub": "CT2f"
+  },
+  {
+   "id": "CT2-T5",
+   "tier": "test",
+   "stem": "The recipe says: \"The cake needs at least 40 minutes in the oven.\"\n\nDad: \"The cake has been in the oven for 45 minutes, so it is definitely cooked.\"\n\nWhich one of the following sentences shows the mistake Dad has made?",
+   "figure": null,
+   "options": [
+    "The oven might be too small.",
+    "Dad might not like cake.",
+    "The cake might burn if it is left in too long.",
+    "A cake might need more than the smallest amount of time."
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Needed isn't enough' mistake.",
+      "'At least 40 minutes' is the smallest time that could work.",
+      "It does not promise the cake is cooked after 40 minutes, or after 45.",
+      "D says this."
+     ]
+    },
+    {
+     "name": "Tell a 'but what if' story",
+     "steps": [
+      "But what if this cake needs 55 minutes?",
+      "'At least 40' is still true, and at 45 minutes the cake is not cooked."
+     ]
+    }
+   ],
+   "trap": "C is a different worry (too long). Dad's mistake is thinking the least time is always enough.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "sub": "CT2a"
+  },
+  {
+   "id": "CT2-H1",
+   "tier": "hard",
+   "stem": "At today's carnival, every player in the Sharks team is wearing blue socks.\n\nAt the carnival, Ms Wong sees one girl in blue socks and another girl in white socks. Ms Wong: \"The first girl is in the Sharks and the second girl is not.\"\n\nWhich one of the following sentences shows the mistake Ms Wong has made?",
+   "figure": null,
+   "options": [
+    "A Sharks player might be wearing white socks.",
+    "Players in other teams might wear blue socks too.",
+    "The girl in white socks might be in the Sharks.",
+    "The Sharks might change their sock colour next season."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Check each half",
+     "steps": [
+      "Second girl: white socks. Every Shark is wearing blue today, so she is not a Shark. That half is right.",
+      "First girl: blue socks. The rule does not say ONLY Sharks wear blue. That half is the mistake.",
+      "B names it."
+     ]
+    },
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Backwards rule' mistake.",
+      "Shark, so blue socks: the rule goes this way only.",
+      "Blue socks, so Shark: that is the rule used backwards."
+     ]
+    }
+   ],
+   "trap": "A and C both go against the rule we were given, so they cannot be true. The mistake is only about the first girl.",
+   "targetSeconds": 55,
+   "needsSketch": false,
+   "sub": "CT2b"
+  },
+  {
+   "id": "CT2-H2",
+   "tier": "hard",
+   "stem": "Olivia asked the 20 children in her swimming squad which sport they like best. 15 of them said swimming.\n\nOlivia: \"So swimming is the favourite sport of most children at our school.\"\n\nWhich one of the following sentences shows the mistake Olivia has made?",
+   "figure": null,
+   "options": [
+    "Five of the children did not choose swimming.",
+    "Some children might like two sports equally.",
+    "Children in a swimming squad are more likely to pick swimming than other children are.",
+    "Olivia should have asked 15 more children in her squad."
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Just me isn't everyone' mistake.",
+      "Olivia asked a special group: children who chose to join a swimming squad.",
+      "They are not like the whole school.",
+      "C says this."
+     ]
+    },
+    {
+     "name": "Tell a 'but what if' story",
+     "steps": [
+      "But what if she asked 20 children at soccer training instead?",
+      "Most would probably say soccer.",
+      "So the answer depends on who you ask, and a squad is not a fair sample of a school."
+     ]
+    }
+   ],
+   "trap": "D is the trap. Asking more children from the same squad has the same problem.",
+   "targetSeconds": 55,
+   "needsSketch": false,
+   "sub": "CT2d"
+  },
+  {
+   "id": "CT2-H3",
+   "tier": "hard",
+   "stem": "This season the Dolphins won 6 games and the Marlins won 4 games.\n\nJai: \"The Dolphins won more games, so they must be the better team.\"\n\nWhich one of the following sentences shows the mistake Jai has made?",
+   "figure": null,
+   "options": [
+    "The Marlins might have played fewer games than the Dolphins.",
+    "The Dolphins might have lost some games.",
+    "The Marlins might win more games next season.",
+    "Some games might have ended in a draw."
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Unfair comparison' mistake.",
+      "Counting wins is only fair if both teams played the same number of games.",
+      "If the Dolphins won 6 out of 12 and the Marlins won 4 out of 4, the Marlins look better.",
+      "A says this."
+     ]
+    },
+    {
+     "name": "Tell a 'but what if' story",
+     "steps": [
+      "But what if the Marlins only played 4 games and won them all?",
+      "Then fewer wins does not mean a worse team."
+     ]
+    }
+   ],
+   "trap": "B is close, but 'lost some games' on its own does not show the comparison is unfair. A does.",
+   "targetSeconds": 55,
+   "needsSketch": false,
+   "sub": "CT2e"
+  },
+  {
+   "id": "CT2-H4",
+   "tier": "hard",
+   "stem": "Most Year 4 students at Bay School are in the swimming club. Most members of the swimming club can dive.\n\nMr Chen: \"So most Year 4 students at Bay School can dive.\"\n\nWhich one of the following sentences shows the mistake Mr Chen has made?",
+   "figure": null,
+   "options": [
+    "Some Year 4 students are not in the swimming club.",
+    "Diving is harder than swimming.",
+    "Students in other years might be able to dive.",
+    "The Year 4 students in the club might be among the members who cannot dive."
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Most isn't all' mistake.",
+      "'Most club members can dive' leaves some members out.",
+      "The Year 4 members could be the ones left out, for example if the divers are mostly Year 6.",
+      "D says this."
+     ]
+    },
+    {
+     "name": "Tell a 'but what if' story",
+     "steps": [
+      "But what if the club has 100 members: 30 from Year 4 who cannot dive yet and 70 older students who can?",
+      "Both 'most' sentences can still be true, yet no Year 4 student can dive."
+     ]
+    }
+   ],
+   "trap": "A is true, but it is not the mistake. Even the Year 4 students who ARE in the club might not be divers.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "sub": "CT2f"
+  },
+  {
+   "id": "CT2-S1",
+   "tier": "stretch",
+   "stem": "At the swim school, a swimmer needs at least three stars to move up to the Gold squad. Everyone in the Gold squad wears a gold cap.\n\nTia has four stars. Leo: \"So Tia will be wearing a gold cap next week.\"\n\nWhich one of the following sentences shows the mistake Leo has made?",
+   "figure": null,
+   "options": [
+    "Swimmers in other squads might wear gold caps too.",
+    "Tia might have more stars than Leo.",
+    "Having enough stars does not mean Tia will be moved up to the Gold squad.",
+    "Tia might lose her cap."
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Follow Leo's steps",
+     "steps": [
+      "Step 1: Tia has enough stars, so she will move up. This uses 'needs at least three' as if it were a promise. Mistake.",
+      "Step 2: She is in the Gold squad, so she wears a gold cap. This step is fine.",
+      "C names the mistake in step 1."
+     ]
+    },
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Needed isn't enough' mistake.",
+      "Three stars are needed. They may not be enough. The coach might also need a free place in the squad."
+     ]
+    }
+   ],
+   "trap": "A describes the Backwards rule mistake, but Leo never said 'gold cap, so Gold squad'. Pick the mistake that was really made.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "sub": "CT2a"
+  },
+  {
+   "id": "CT2-S2",
+   "tier": "stretch",
+   "stem": "In a reading challenge, class 4R read 80 books and class 4S read 70 books. There are 30 students in 4R and 20 students in 4S.\n\nMrs Rao: \"4R read more books, so 4R must have the keener readers.\"\n\nWhich one of the following sentences shows the mistake Mrs Rao has made?",
+   "figure": null,
+   "options": [
+    "Some students like reading more than others.",
+    "4R has more students, so its books are shared among more readers.",
+    "4S might read more books next term.",
+    "Both classes read more than 60 books."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Unfair comparison' mistake.",
+      "Totals are not a fair way to compare classes of different sizes.",
+      "80 books for 30 students is fewer than 3 each. 70 books for 20 students is more than 3 each.",
+      "So 4S did more reading each. B says this."
+     ]
+    },
+    {
+     "name": "Try 3 books each",
+     "steps": [
+      "If every 4R student read 3 books, that would be 90 books. They read only 80, so fewer than 3 each.",
+      "If every 4S student read 3 books, that would be 60 books. They read 70, so more than 3 each.",
+      "So 4S read more per student, and the total was not a fair way to compare."
+     ]
+    }
+   ],
+   "trap": "A and D are true-sounding facts, but neither shows why a bigger total does not mean keener readers.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "sub": "CT2e"
+  },
+  {
+   "id": "CT2-S3",
+   "tier": "stretch",
+   "stem": "All the rabbits in the pet corner have a tag on one ear.\n\nDr Lim checks an animal from the pet corner and finds no ear tag. Ali: \"Then it is not a rabbit, so it must be a guinea pig.\"\n\nWhich one of the following sentences shows the mistake Ali has made?",
+   "figure": null,
+   "options": [
+    "Some rabbits in the pet corner might not have a tag.",
+    "Guinea pigs might have ear tags as well.",
+    "The pet corner might have animals that are neither rabbits nor guinea pigs.",
+    "Dr Lim might check another animal next."
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Check each half",
+     "steps": [
+      "'No tag, so not a rabbit': all rabbits there have a tag, so this half is right.",
+      "'So it must be a guinea pig': nobody said the pet corner has only rabbits and guinea pigs. This half is the mistake.",
+      "C names it."
+     ]
+    },
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Could be something else' mistake.",
+      "Ali jumped to one answer when others were possible: a lizard, a chicken, a mouse."
+     ]
+    }
+   ],
+   "trap": "A goes against what we were told. B does not matter, because this animal has no tag.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "sub": "CT2c"
+  },
+  {
+   "id": "CT2-S4",
+   "tier": "stretch",
+   "stem": "Jade wants to buy 10 stickers. At the corner shop, the stickers cost 50 cents each. On a website, the same stickers cost 40 cents each, plus $2 postage for the whole order.\n\nJade: \"The website stickers cost less each, so I will pay less if I buy my 10 stickers from the website.\"\n\nWhich one of the following sentences shows the mistake Jade has made?",
+   "figure": null,
+   "options": [
+    "The website stickers might take a week to arrive.",
+    "The corner shop might run out of stickers.",
+    "With the postage added, the 10 website stickers cost more than the 10 shop stickers.",
+    "The shop stickers cost 10 cents more each than the website stickers."
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Work out both totals",
+     "steps": [
+      "Shop: 10 lots of 50 cents is $5.",
+      "Website: 10 lots of 40 cents is $4. Add $2 postage: $6.",
+      "$6 is more than $5, so Jade would pay MORE on the website. C says this."
+     ]
+    },
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "Jade looked only at the price of one sticker. She left out something practical: the postage.",
+      "She saves 10 cents on each sticker, which is $1 for 10 stickers. The postage is $2, so it costs more than she saves.",
+      "Her mistake is about how much she pays, so the answer must be about the cost. That is C."
+     ]
+    }
+   ],
+   "trap": "A is the trap. Waiting a week is a real problem with the website, but Jade only said she would PAY less. D agrees with Jade.",
+   "targetSeconds": 70,
+   "needsSketch": false,
+   "sub": "CT2f"
+  },
+  {
+   "id": "CT2-S5",
+   "tier": "stretch",
+   "stem": "At Rosa's school, the children in the school band get higher marks in maths than the children who are not in the band.\n\nRosa: \"So if I join the band, my maths marks will go up.\"\n\nWhich one of the following sentences shows the mistake Rosa has made?",
+   "figure": null,
+   "options": [
+    "Rosa might not be given a place in the band.",
+    "The children in the band might get higher marks in spelling as well.",
+    "Children who are not in the band might play sport instead.",
+    "Children who were already good at maths might be the ones who chose to join the band."
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Could be something else' mistake.",
+      "Rosa thinks: band first, then good maths marks. So the band must cause the marks.",
+      "It could be the other way round: good at maths first, then they joined the band. Then joining would not change Rosa's marks. D says this."
+     ]
+    },
+    {
+     "name": "Tell a 'but what if' story",
+     "steps": [
+      "But what if the band only has room for a few children, and the ones who put their names down were already the top maths students?",
+      "Then band children would have higher maths marks, just as we were told, and the band did nothing to cause it.",
+      "D fits that story."
+     ]
+    }
+   ],
+   "trap": "A is the trap. Rosa said 'IF I join', so it does not matter whether she gets a place. Her mistake is about what joining would do.",
+   "targetSeconds": 65,
+   "needsSketch": false,
+   "sub": "CT2c"
+  },
+  {
+   "id": "CT2-S6",
+   "tier": "stretch",
+   "stem": "Most of the children who catch Bus 12 to school live in Bay Street. Zac lives in Bay Street.\n\nMs Hall: \"So Zac probably catches Bus 12 to school.\"\n\nWhich one of the following sentences shows the mistake Ms Hall has made?",
+   "figure": null,
+   "options": [
+    "Some of the children on Bus 12 do not live in Bay Street.",
+    "Many children might live in Bay Street, and only a few of them might catch Bus 12.",
+    "Bus 12 might stop in other streets as well.",
+    "Zac might be late for the bus on some days."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "We were told: most Bus 12 children are Bay Street children.",
+      "Ms Hall used it the other way round: most Bay Street children are Bus 12 children. That is the 'Backwards rule' mistake, this time with 'most'.",
+      "B shows why the backwards rule can be false."
+     ]
+    },
+    {
+     "name": "Try it with numbers",
+     "steps": [
+      "Say 10 children catch Bus 12 and 8 of them live in Bay Street. That is most of the bus.",
+      "Now say 100 children live in Bay Street. Only 8 of the 100 catch Bus 12, so a Bay Street child like Zac probably does NOT catch it.",
+      "Everything we were told is still true, and Ms Hall is wrong. That is what B describes."
+     ]
+    }
+   ],
+   "trap": "A is the trap. It is true that 'most' is not 'all', but Ms Hall only said 'probably'. Her real mistake is turning the rule around.",
+   "targetSeconds": 65,
+   "needsSketch": false,
+   "sub": "CT2b"
+  }
+ ]
+}

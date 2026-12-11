@@ -1,0 +1,739 @@
+{
+ "section": "thinking",
+ "skill": "PS5",
+ "name": "Procedures, rules and codes",
+ "kidName": "Follow the rule",
+ "lesson": {
+  "idea": "These questions give you a rule, a code or a set of steps. You do not need to be clever. You need to be careful. Do exactly what the rule says, one step at a time, and write each step down. Often the fastest way is to test the four options against the rule and cross out any that break it.",
+  "example": {
+   "stem": "In a secret code, each letter is changed to the next letter of the alphabet. So HAT becomes IBU.\n\nA B C D E F G H I J K L M N O P Q R S T U V W X Y Z\n\nWhich word is written in the code as QFO?\nA PEN\nB PAN\nC RGP\nD PET",
+   "figure": null,
+   "methods": [
+    {
+     "name": "Undo the code",
+     "steps": [
+      "The code goes forward one letter. To decode, go back one letter.",
+      "Q back 1 is P. F back 1 is E. O back 1 is N.",
+      "PEN."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Put each option into code and see which gives QFO.",
+      "PEN -> QFO. Yes.",
+      "PAN -> QBO. PET -> QFU. RGP is what you get by going forward again, and it is not a word."
+     ]
+    },
+    {
+     "name": "Cross out one letter at a time",
+     "steps": [
+      "Second code letter is F, so the real second letter is E. Cross out PAN.",
+      "Third code letter is O, so the real third letter is N. Cross out PET.",
+      "PEN is left."
+     ]
+    }
+   ],
+   "answer": "A"
+  },
+  "watchOut": "Check which way the rule goes. To decode a message or to find what went INTO a machine, you must go backwards and undo the last step first.",
+  "practice": [
+   "PS5-L1",
+   "PS5-L2",
+   "PS5-L3"
+  ]
+ },
+ "items": [
+  {
+   "id": "PS5-L1",
+   "tier": "lesson",
+   "stem": "Beads are threaded on a string. The rule is: two beads of the same colour must never be next to each other. (R = red, B = blue, G = green.)\n\nWhich string follows the rule?",
+   "figure": null,
+   "options": [
+    "R B B G R",
+    "R G R G G",
+    "B R G B R",
+    "G G R B R"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Hunt for doubles",
+     "steps": [
+      "Look along each string for two of the same letter side by side.",
+      "A has B B. B has G G at the end. D has G G at the start.",
+      "C has no doubles."
+     ]
+    },
+    {
+     "name": "Check each neighbour pair",
+     "steps": [
+      "For C: B-R, R-G, G-B, B-R. All different. C follows the rule."
+     ]
+    }
+   ],
+   "trap": "B looks fine until the last two beads. Check right to the end.",
+   "targetSeconds": 35,
+   "needsSketch": false,
+   "sub": "rule-check"
+  },
+  {
+   "id": "PS5-L2",
+   "tier": "lesson",
+   "stem": "In a secret code, each letter is changed to the next letter of the alphabet. So CAT becomes DBU.\n\nA B C D E F G H I J K L M N O P Q R S T U V W X Y Z\n\nWhat does DOG become?",
+   "figure": null,
+   "options": [
+    "EPH",
+    "CNF",
+    "EPG",
+    "DPH"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "One letter at a time",
+     "steps": [
+      "D -> E. O -> P. G -> H.",
+      "EPH."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "B (CNF) uses the letter BEFORE each one. Wrong direction.",
+      "C changes G to G. D changes D to D.",
+      "A changes all three letters forwards."
+     ]
+    }
+   ],
+   "trap": "B goes backwards. The example CAT -> DBU shows the code goes forwards.",
+   "targetSeconds": 40,
+   "needsSketch": false,
+   "sub": "code"
+  },
+  {
+   "id": "PS5-L3",
+   "tier": "lesson",
+   "stem": "A number machine follows two steps in order: first double the number, then add 3.\n\nThe number 4 goes in. What comes out?",
+   "figure": null,
+   "options": [
+    "7",
+    "10",
+    "11",
+    "14"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Follow the steps in order",
+     "steps": [
+      "Double 4 is 8.",
+      "8 add 3 is 11."
+     ]
+    },
+    {
+     "name": "Check with the wrong order",
+     "steps": [
+      "If you add first you get 4 + 3 = 7, then double is 14. That is option D, and it is wrong because the machine doubles FIRST."
+     ]
+    }
+   ],
+   "trap": "D does the steps in the wrong order. A only adds 3.",
+   "targetSeconds": 35,
+   "needsSketch": false,
+   "sub": "procedure"
+  },
+  {
+   "id": "PS5-W1",
+   "tier": "warm",
+   "stem": "A robot's light changes colour in this order, again and again: red, green, blue, yellow, red, green, blue, yellow, ...\n\nThe first colour is red. What is the 10th colour?",
+   "figure": null,
+   "options": [
+    "red",
+    "green",
+    "blue",
+    "yellow"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Write them out",
+     "steps": [
+      "1 red, 2 green, 3 blue, 4 yellow, 5 red, 6 green, 7 blue, 8 yellow, 9 red, 10 green."
+     ]
+    },
+    {
+     "name": "Use groups of four",
+     "steps": [
+      "The pattern repeats every 4. After 8 colours, two full groups are done.",
+      "The 9th is like the 1st (red). The 10th is like the 2nd (green)."
+     ]
+    }
+   ],
+   "trap": "A is the 9th colour. Count carefully: the 10th is one more.",
+   "targetSeconds": 40,
+   "needsSketch": false,
+   "sub": "procedure"
+  },
+  {
+   "id": "PS5-W2",
+   "tier": "warm",
+   "stem": "A robot starts facing north. It understands three commands.\nF: move forward one step\nR: turn right on the spot\nL: turn left on the spot\n\nThe robot follows these commands in order: F, R, F, F.\n\nWhere does it finish, compared with where it started?",
+   "figure": null,
+   "options": [
+    "1 step north and 2 steps east",
+    "3 steps north",
+    "2 steps north and 1 step east",
+    "1 step north and 2 steps west"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Draw it on a grid",
+     "steps": [
+      "North is up. F: up 1.",
+      "R: now facing east (right on the page).",
+      "F, F: right 2.",
+      "Finish: up 1 and right 2, which is 1 north and 2 east."
+     ]
+    },
+    {
+     "name": "Keep a list",
+     "steps": [
+      "Facing north. F: 1 north.",
+      "R: facing east. F: 1 east. F: 2 east.",
+      "Total: 1 north, 2 east."
+     ]
+    }
+   ],
+   "trap": "B forgets the turn. D turns the wrong way (right from north is east, not west).",
+   "targetSeconds": 45,
+   "needsSketch": true,
+   "sub": "procedure"
+  },
+  {
+   "id": "PS5-W3",
+   "tier": "warm",
+   "stem": "In a number code, A = 1, B = 2, C = 3, D = 4, E = 5, F = 6, G = 7 and so on.\n\nWhich word is written as 3, 1, 2?",
+   "figure": null,
+   "options": [
+    "BAG",
+    "BAD",
+    "ACE",
+    "CAB"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Decode",
+     "steps": [
+      "3 is C. 1 is A. 2 is B. The word is CAB."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "BAG is 2, 1, 7. BAD is 2, 1, 4. ACE is 1, 3, 5.",
+      "CAB is 3, 1, 2."
+     ]
+    }
+   ],
+   "trap": "A and B use the right kind of letters but in a different order. Decode each number in turn.",
+   "targetSeconds": 35,
+   "needsSketch": false,
+   "sub": "code"
+  },
+  {
+   "id": "PS5-W4",
+   "tier": "warm",
+   "stem": "In a dance, C means clap, S means stamp and J means jump. The rule is: straight after every clap there must be a stamp.\n\nWhich dance breaks the rule?",
+   "figure": null,
+   "options": [
+    "C S J C S",
+    "J C S S J",
+    "C S C J S",
+    "S J C S J"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Check after every C",
+     "steps": [
+      "A: C then S, C then S. Fine.",
+      "B: C then S. Fine.",
+      "C: first C then S, fine. Second C then J. Broken.",
+      "D: C then S. Fine."
+     ]
+    },
+    {
+     "name": "Look for a C not followed by S",
+     "steps": [
+      "Scan for 'C J' or 'C C' or a C at the very end.",
+      "Only option C has 'C J'."
+     ]
+    }
+   ],
+   "trap": "B has two stamps in a row, but the rule does not forbid that. Only check what comes after a clap.",
+   "targetSeconds": 40,
+   "needsSketch": false,
+   "sub": "rule-check"
+  },
+  {
+   "id": "PS5-W5",
+   "tier": "warm",
+   "stem": "A number machine follows two steps in order: first add 4, then double.\n\nThe number 18 comes out. What number went in?",
+   "figure": null,
+   "options": [
+    "5",
+    "7",
+    "11",
+    "44"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Go backwards",
+     "steps": [
+      "Undo the last step first. Undo 'double': half of 18 is 9.",
+      "Undo 'add 4': 9 take away 4 is 5.",
+      "Check: 5 + 4 = 9, doubled is 18."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "5: 5 + 4 = 9, doubled is 18. Yes.",
+      "7: 7 + 4 = 11, doubled is 22. No.",
+      "11: 15, doubled is 30. No. 44 is far too big."
+     ]
+    }
+   ],
+   "trap": "B undoes the steps in the wrong order (18 - 4 = 14, halved is 7). Undo the LAST step first.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "sub": "procedure"
+  },
+  {
+   "id": "PS5-T1",
+   "tier": "test",
+   "stem": "In a secret code, each letter is changed to the letter 3 places after it in the alphabet. After Z the alphabet starts again at A.\n\nA B C D E F G H I J K L M N O P Q R S T U V W X Y Z\n\nWhich word is written in the code as VXQ?",
+   "figure": null,
+   "options": [
+    "SON",
+    "SUN",
+    "RUN",
+    "SUM"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Go back 3",
+     "steps": [
+      "V back 3 is S. X back 3 is U. Q back 3 is N.",
+      "SUN."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "All the options except RUN start with S, and S + 3 = V. RUN is out.",
+      "Second letter: O + 3 = R, but we need X. U + 3 = X. So SON is out.",
+      "Third letter: N + 3 = Q. M + 3 = P. So SUM is out. SUN is left."
+     ]
+    }
+   ],
+   "trap": "If you go forwards 3 from VXQ instead of back, you get YAT, which is none of the options. To decode, go the opposite way.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "sub": "code"
+  },
+  {
+   "id": "PS5-T2",
+   "tier": "test",
+   "stem": "Coloured tiles are laid in a row. (B = blue, W = white, R = red, G = green.) There are two rules.\n- The tile straight after a blue tile must be white.\n- A red tile must not be at either end of the row.\n\nWhich row follows both rules?",
+   "figure": null,
+   "options": [
+    "W B W R G",
+    "R W B W G",
+    "G B R W W",
+    "W R B G W"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "One rule at a time",
+     "steps": [
+      "Red at an end: B starts with R. Cross it out.",
+      "After blue comes white? C has B then R. D has B then G. Cross them out.",
+      "A: B is followed by W, and R is fourth, not at an end. A is fine."
+     ]
+    },
+    {
+     "name": "Check A fully",
+     "steps": [
+      "W, B, W, R, G. The blue tile is followed by white. The red tile is in the middle part of the row."
+     ]
+    }
+   ],
+   "trap": "D keeps red away from the ends but puts green after blue. Check both rules on every row.",
+   "targetSeconds": 55,
+   "needsSketch": false,
+   "sub": "rule-check"
+  },
+  {
+   "id": "PS5-T3",
+   "tier": "test",
+   "stem": "Jai is building a billy cart. There are five jobs.\nC: cut the wood\nS: sand the wood\nP: paint the wood\nW: fit the wheels\nT: test drive\n\nThe wood must be cut before it is sanded, and sanded before it is painted. The wheels go on after the paint. The test drive is last.\n\nWhich order works?",
+   "figure": null,
+   "options": [
+    "C, P, S, W, T",
+    "S, C, P, W, T",
+    "C, S, W, P, T",
+    "C, S, P, W, T"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Build the chain",
+     "steps": [
+      "Cut -> sand -> paint -> wheels -> test drive.",
+      "That is C, S, P, W, T."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "A paints before sanding.",
+      "B sands before cutting.",
+      "C fits the wheels before painting.",
+      "D breaks nothing."
+     ]
+    }
+   ],
+   "trap": "C has only one pair the wrong way round (wheels and paint). Check every 'before' rule.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "sub": "procedure"
+  },
+  {
+   "id": "PS5-T4",
+   "tier": "test",
+   "stem": "A robot starts facing north. It understands three commands.\nF: move forward one step\nR: turn right on the spot\nL: turn left on the spot\n\nThe robot follows these commands in order: F, F, R, F, L, F, F, R.\n\nHow many steps north of its starting point does the robot finish?",
+   "figure": null,
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Draw it on a grid",
+     "steps": [
+      "F, F: up 2.",
+      "R: facing east. F: right 1.",
+      "L: facing north again. F, F: up 2 more.",
+      "R: turns to face east but does not move.",
+      "Total up: 2 + 2 = 4."
+     ]
+    },
+    {
+     "name": "Only count the north moves",
+     "steps": [
+      "Keep track of which way it faces: north, north, (turn) east, (turn) north, north, (turn) east.",
+      "Forward moves made while facing north: 4."
+     ]
+    }
+   ],
+   "trap": "D counts all five F commands. One of them was made while facing east.",
+   "targetSeconds": 70,
+   "needsSketch": true,
+   "sub": "procedure"
+  },
+  {
+   "id": "PS5-T5",
+   "tier": "test",
+   "stem": "In a secret code, the letters of a word are swapped in pairs: the 1st and 2nd letters change places, then the 3rd and 4th change places, and so on. If there is a letter left over at the end, it stays where it is. So LUNCH becomes ULCNH.\n\nWhich word is written in the code as ELSAT?",
+   "figure": null,
+   "options": [
+    "SLATE",
+    "STEAL",
+    "LEAST",
+    "TALES"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Swap back",
+     "steps": [
+      "Swap the pairs of ELSAT again: EL -> LE, SA -> AS, T stays.",
+      "LEAST."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Put each option into code. SLATE -> LSTAE. STEAL -> TSAEL. TALES -> ATELS.",
+      "LEAST -> ELSAT. That matches."
+     ]
+    }
+   ],
+   "trap": "All four words use the same five letters, so you cannot just check which letters are there. Do the swaps.",
+   "targetSeconds": 65,
+   "needsSketch": true,
+   "sub": "code"
+  },
+  {
+   "id": "PS5-H1",
+   "tier": "hard",
+   "stem": "In a secret code, each letter is changed to a letter right next to it in the alphabet: either the one just before it or the one just after it. So C could be written as B or as D. Spaces are left out.\n\nA B C D E F G H I J K L M N O P Q R S T U V W X Y Z\n\nYou receive this message: NDFSBUMPNO\n\nWhich of the following could the message be?",
+   "figure": null,
+   "options": [
+    "COME AT NOON",
+    "MEET AT NINE",
+    "MEET AT NOON",
+    "MEET ME SOON"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Check letter by letter and cross out",
+     "steps": [
+      "1st code letter N: the real letter is M or O. COME starts with C. Cross out A.",
+      "5th code letter B: the real letter is A or C. 'MEET ME SOON' has M fifth. Cross out D.",
+      "8th code letter P: the real letter is O or Q. 'MEET AT NINE' has I eighth. Cross out B.",
+      "MEET AT NOON is left."
+     ]
+    },
+    {
+     "name": "Check the answer fully",
+     "steps": [
+      "M-N, E-D, E-F, T-S, A-B, T-U, N-M, O-P, O-N, N-O.",
+      "Every pair is one step apart in the alphabet. It fits."
+     ]
+    }
+   ],
+   "trap": "B matches the first seven letters. Keep checking to the end before you choose.",
+   "targetSeconds": 110,
+   "needsSketch": true,
+   "sub": "code"
+  },
+  {
+   "id": "PS5-H2",
+   "tier": "hard",
+   "stem": "A parcel must get from Ashby to Dunmore today. It can only travel on these vans.\n\nVan 1: leaves Ashby 9:00 am, arrives Brill 10:00 am\nVan 2: leaves Brill 9:30 am, arrives Corby 11:00 am\nVan 3: leaves Corby 11:30 am, arrives Dunmore 12:30 pm\n\nWith only these vans the parcel cannot get to Dunmore today. Which one of these extra vans would make it possible?",
+   "figure": null,
+   "options": [
+    "A van that leaves Ashby at 12:00 noon and arrives at Corby at 1:00 pm",
+    "A van that leaves Brill at 10:15 am and arrives at Corby at 11:15 am",
+    "A van that leaves Brill at 9:45 am and arrives at Dunmore at 11:45 am",
+    "A van that leaves Ashby at 8:45 am and arrives at Brill at 9:45 am"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Find the broken link",
+     "steps": [
+      "The parcel reaches Brill at 10:00 on van 1. Van 2 left Brill at 9:30. That is the gap.",
+      "We need a way out of Brill after 10:00 that reaches Corby by 11:30 (for van 3), or goes on to Dunmore.",
+      "B leaves Brill at 10:15 and reaches Corby at 11:15, in time for van 3."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "A: reaches Corby at 1:00 pm, after van 3 has gone.",
+      "C: leaves Brill at 9:45, before the parcel gets there at 10:00.",
+      "D: reaches Brill at 9:45, but van 2 left at 9:30. Still stuck.",
+      "B works: Ashby 9:00, Brill 10:00, wait, Brill 10:15, Corby 11:15, Corby 11:30, Dunmore 12:30."
+     ]
+    }
+   ],
+   "trap": "D is tempting because it gets to Brill earlier, but 9:45 is still after van 2 has left.",
+   "targetSeconds": 110,
+   "needsSketch": true,
+   "sub": "procedure",
+   "secondary": "PS3"
+  },
+  {
+   "id": "PS5-H3",
+   "tier": "hard",
+   "stem": "A number machine has one rule: if the number is even, halve it. If the number is odd, add 5.\n\nA number is put in. The answer is put back in, so the rule is used twice. The final answer is 4.\n\nWhich of these numbers could have been put in at the start?",
+   "figure": null,
+   "options": [
+    "3",
+    "6",
+    "9",
+    "11"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Test the options",
+     "steps": [
+      "3 is odd: 3 + 5 = 8. 8 is even: half is 4. Yes.",
+      "6 -> 3 -> 8. No.",
+      "9 -> 14 -> 7. No.",
+      "11 -> 16 -> 8. No."
+     ]
+    },
+    {
+     "name": "Go backwards",
+     "steps": [
+      "What gives 4? Halving 8 does. (An odd number plus 5 is at least 6, so that way cannot give 4.)",
+      "What gives 8? Halving 16, or 3 + 5.",
+      "16 is not offered, so the start was 3."
+     ]
+    }
+   ],
+   "trap": "D gets to 8 after two goes. It would need a third go to reach 4.",
+   "targetSeconds": 100,
+   "needsSketch": true,
+   "sub": "procedure"
+  },
+  {
+   "id": "PS5-H4",
+   "tier": "hard",
+   "stem": "In a card game, you may put a card on the pile only if it has the same colour or the same number as the card on top of the pile. The card you put down becomes the new top card.\n\nThe top card is a blue 4. Tia holds these five cards: red 4, blue 7, red 7, green 9, green 2.\n\nWhat is the largest number of cards Tia can put down, one after another?",
+   "figure": null,
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Find a chain",
+     "steps": [
+      "Blue 4 -> blue 7 (same colour) -> red 7 (same number) -> red 4 (same colour). That is 3 cards.",
+      "The green 9 and green 2 share no colour or number with any of the others, so they can never be played.",
+      "So 3 is the most."
+     ]
+    },
+    {
+     "name": "Look for cards that cannot join",
+     "steps": [
+      "Green 9 and green 2: no other card is green, and no other card has a 9 or a 2. They are stuck.",
+      "That leaves three cards, and blue 4 -> red 4 -> red 7 -> blue 7 plays all three."
+     ]
+    }
+   ],
+   "trap": "A stops after two cards. D assumes every card can be played somehow.",
+   "targetSeconds": 105,
+   "needsSketch": true,
+   "sub": "rule-check"
+  },
+  {
+   "id": "PS5-S1",
+   "tier": "stretch",
+   "stem": "In a secret code, the 1st letter of a word moves one place forward in the alphabet, the 2nd letter moves one place back, the 3rd moves one place forward, the 4th moves one place back, and so on. So JUMP becomes KTNO.\n\nA B C D E F G H I J K L M N O P Q R S T U V W X Y Z\n\nWhich word is written in the code as GQPF?",
+   "figure": null,
+   "options": [
+    "FLAG",
+    "FROM",
+    "GRIP",
+    "FROG"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Undo each step",
+     "steps": [
+      "To decode, do the opposite: 1st letter back, 2nd forward, 3rd back, 4th forward.",
+      "G back 1 is F. Q forward 1 is R. P back 1 is O. F forward 1 is G.",
+      "FROG."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "FLAG: F -> G, L -> K. The code has Q second. No.",
+      "FROM: F -> G, R -> Q, O -> P, M -> L. The code has F last. No.",
+      "GRIP: G -> H. The code starts with G. No.",
+      "FROG: G, Q, P, F. Yes."
+     ]
+    }
+   ],
+   "trap": "If you move every letter back one place you get FPOE, which is not a word. The direction changes at each letter.",
+   "targetSeconds": 115,
+   "needsSketch": true,
+   "sub": "code"
+  },
+  {
+   "id": "PS5-S2",
+   "tier": "stretch",
+   "stem": "A robot starts facing north. It understands three commands.\nF: move forward one step\nR: turn right on the spot\nL: turn left on the spot\n\nThe robot does the three commands F, F, R, and then does those same three commands again, and then a third time. After that it does one more F.\n\nWhere does it finish, compared with where it started?",
+   "figure": null,
+   "options": [
+    "1 step east",
+    "1 step west",
+    "2 steps east",
+    "exactly where it started"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Draw it on a grid",
+     "steps": [
+      "Round 1: up 2, turn to face east.",
+      "Round 2: right 2, turn to face south.",
+      "Round 3: down 2, turn to face west. Now it is 2 steps east of the start.",
+      "Last F: 1 step west. It finishes 1 step east of the start."
+     ]
+    },
+    {
+     "name": "See the square",
+     "steps": [
+      "Doing 'F, F, R' four times would draw a square and come back to the start.",
+      "After three times the robot is at the fourth corner, 2 steps east of the start, facing west.",
+      "One step forward leaves it 1 step east of the start."
+     ]
+    }
+   ],
+   "trap": "C forgets the last F. D thinks the square has been finished, but that would need one more F.",
+   "targetSeconds": 115,
+   "needsSketch": true,
+   "sub": "procedure"
+  },
+  {
+   "id": "PS5-S3",
+   "tier": "stretch",
+   "stem": "Kim makes strings of exactly three beads. Each bead is red or blue. The rule is: two red beads must never be next to each other. The order of the beads matters, so red-blue-blue is different from blue-blue-red.\n\nHow many different strings can Kim make?",
+   "figure": null,
+   "options": [
+    "4",
+    "5",
+    "6",
+    "8"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "List by number of reds",
+     "steps": [
+      "No reds: BBB. That is 1.",
+      "One red: RBB, BRB, BBR. That is 3.",
+      "Two reds: they must not touch, so RBR. That is 1.",
+      "Three reds: not allowed.",
+      "1 + 3 + 1 = 5."
+     ]
+    },
+    {
+     "name": "List all, then cross out",
+     "steps": [
+      "All 8 strings: BBB, BBR, BRB, BRR, RBB, RBR, RRB, RRR.",
+      "Cross out any with RR: BRR, RRB, RRR.",
+      "5 are left."
+     ]
+    }
+   ],
+   "trap": "D counts all 8 strings without using the rule. A misses RBR.",
+   "targetSeconds": 110,
+   "needsSketch": true,
+   "sub": "rule-check"
+  }
+ ]
+}

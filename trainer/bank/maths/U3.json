@@ -1,0 +1,817 @@
+{
+ "section": "maths",
+ "skill": "U3",
+ "name": "Length and perimeter in context",
+ "kidName": "Walking the edge",
+ "lesson": {
+  "idea": "Perimeter is the distance all the way around a shape. For a rectangle, one length plus one width is exactly halfway round. When things are spaced along a straight line (posts, trees, lights), there is one more post than gaps. Around a closed loop, posts and gaps are equal.",
+  "example": {
+   "stem": "A rectangular vegetable garden is 9 m long. The fence around it is 30 m long altogether. How wide is the garden?",
+   "figure": null,
+   "methods": [
+    {
+     "name": "Half-perimeter",
+     "steps": [
+      "Length + width is half the fence: 30 / 2 = 15 m.",
+      "Width = 15 - 9 = 6 m."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Sketch the rectangle. The two long sides use 9 + 9 = 18 m.",
+      "30 - 18 = 12 m is left for the two short sides, so each is 6 m."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "If the options were 3, 6, 12, 15 and 21 m, try 6: 9 + 6 + 9 + 6 = 30. It fits."
+     ]
+    }
+   ],
+   "answer": "6 m"
+  },
+  "watchOut": "A rectangle has FOUR sides. Do not stop after adding one length and one width, and do not forget sides with no number written on them.",
+  "practice": [
+   "U3-L1",
+   "U3-L2",
+   "U3-L3"
+  ]
+ },
+ "items": [
+  {
+   "id": "U3-L1",
+   "tier": "lesson",
+   "stem": "A rectangular pool is 25 m long and 10 m wide. Mia walks once all the way around the edge of the pool. How far does she walk?",
+   "figure": null,
+   "options": [
+    "35 m",
+    "50 m",
+    "60 m",
+    "70 m",
+    "250 m"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Draw it",
+     "steps": [
+      "Sketch the rectangle and write a length on all four sides: 25, 10, 25, 10.",
+      "Add them: 25 + 10 + 25 + 10 = 70 m."
+     ]
+    },
+    {
+     "name": "Half-perimeter",
+     "steps": [
+      "One long side and one short side is 25 + 10 = 35 m. That is halfway round.",
+      "Double it: 70 m."
+     ]
+    }
+   ],
+   "trap": "A (35 m) is only halfway round: one long side and one short side. E (250 m) is 25 x 10, which is the area, not the distance around.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "U3-L2",
+   "tier": "lesson",
+   "stem": "A piece of wire 48 cm long is bent to make a rectangle. The rectangle is 14 cm long. How wide is it?",
+   "figure": null,
+   "options": [
+    "5 cm",
+    "10 cm",
+    "17 cm",
+    "20 cm",
+    "34 cm"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Half-perimeter",
+     "steps": [
+      "Length + width is half the wire: 48 / 2 = 24 cm.",
+      "Width = 24 - 14 = 10 cm."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Two long sides use 14 + 14 = 28 cm.",
+      "48 - 28 = 20 cm is left for the two short sides, so each is 10 cm."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try 10 cm: 14 + 10 + 14 + 10 = 48. It fits."
+     ]
+    }
+   ],
+   "trap": "D (20 cm) is what is left for BOTH short sides; you still have to halve it. E (34 cm) takes away only one long side.",
+   "targetSeconds": 50,
+   "needsSketch": false
+  },
+  {
+   "id": "U3-L3",
+   "tier": "lesson",
+   "stem": "A straight fence is 20 m long. It has a post every 4 m, including a post at each end. How many posts are there?",
+   "figure": null,
+   "options": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Posts and gaps",
+     "steps": [
+      "Gaps: 20 / 4 = 5.",
+      "A straight line has one more post than gaps: 5 + 1 = 6."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Mark posts at 0, 4, 8, 12, 16 and 20 m.",
+      "Count the marks: 6."
+     ]
+    }
+   ],
+   "trap": "B (5) is the number of gaps. The post at the start has no gap before it, so add one.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "U3-W1",
+   "tier": "warm",
+   "stem": "A square sandpit has a perimeter of 36 m. How long is each side?",
+   "figure": null,
+   "options": [
+    "6 m",
+    "9 m",
+    "12 m",
+    "18 m",
+    "32 m"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Inverse operations",
+     "steps": [
+      "A square has 4 equal sides, so one side is 36 / 4 = 9 m."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try 9: 9 + 9 + 9 + 9 = 36. Correct."
+     ]
+    }
+   ],
+   "trap": "D (18 m) is half the perimeter, which is two sides. A (6 m) comes from 6 x 6 = 36, but that is an area fact.",
+   "targetSeconds": 30,
+   "needsSketch": false
+  },
+  {
+   "id": "U3-W2",
+   "tier": "warm",
+   "stem": "A sports field is a rectangle 80 m long and 50 m wide. Tom runs 2 full laps around its edge. How far does he run?",
+   "figure": null,
+   "options": [
+    "80 m",
+    "130 m",
+    "260 m",
+    "390 m",
+    "520 m"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Half-perimeter",
+     "steps": [
+      "Halfway round is 80 + 50 = 130 m, so one lap is 260 m.",
+      "Two laps: 260 x 2 = 520 m."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "One lap: 80 + 50 + 80 + 50 = 260 m.",
+      "Two laps is double: 520 m."
+     ]
+    }
+   ],
+   "trap": "C (260 m) is one lap. B (130 m) is half a lap. Read the last line: it asks for 2 laps.",
+   "targetSeconds": 45,
+   "needsSketch": false
+  },
+  {
+   "id": "U3-W3",
+   "tier": "warm",
+   "stem": "A triangle has three equal sides, each 12 cm long. A piece of string fits exactly once around it. The same string is then made into a square. How long is each side of the square?",
+   "figure": null,
+   "options": [
+    "3 cm",
+    "4 cm",
+    "9 cm",
+    "12 cm",
+    "16 cm"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Look for the total",
+     "steps": [
+      "The string is 3 x 12 = 36 cm long. That total does not change.",
+      "Square: 36 / 4 = 9 cm."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "9 cm gives 4 x 9 = 36 cm, the same as 3 x 12 = 36 cm."
+     ]
+    }
+   ],
+   "trap": "D (12 cm) keeps the side the same, but a square has 4 sides, so it would need 48 cm of string. E (16 cm) multiplies by 4 and divides by 3, the wrong way round.",
+   "targetSeconds": 45,
+   "needsSketch": false
+  },
+  {
+   "id": "U3-W4",
+   "tier": "warm",
+   "stem": "9 trees are planted in a straight line. Each tree is 5 m from the next one. How far is it from the first tree to the last tree?",
+   "figure": null,
+   "options": [
+    "40 m",
+    "45 m",
+    "50 m",
+    "54 m",
+    "60 m"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Posts and gaps",
+     "steps": [
+      "9 trees in a line have 8 gaps between them.",
+      "8 x 5 = 40 m."
+     ]
+    },
+    {
+     "name": "Simpler case, then scale",
+     "steps": [
+      "Try 3 trees: tree, gap, tree, gap, tree. That is 2 gaps, one fewer than the trees.",
+      "So 9 trees have 8 gaps: 40 m."
+     ]
+    }
+   ],
+   "trap": "B (45 m) is 9 x 5. It counts trees instead of gaps.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "U3-W5",
+   "tier": "warm",
+   "stem": "A rectangle is 6 cm wide. It is twice as long as it is wide. What is its perimeter?",
+   "figure": null,
+   "options": [
+    "18 cm",
+    "24 cm",
+    "30 cm",
+    "36 cm",
+    "72 cm"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Half-perimeter",
+     "steps": [
+      "Length = 2 x 6 = 12 cm. Length + width = 18 cm.",
+      "Perimeter = 18 x 2 = 36 cm."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Sides are 12, 6, 12 and 6.",
+      "12 + 6 + 12 + 6 = 36 cm."
+     ]
+    }
+   ],
+   "trap": "A (18 cm) is only halfway round. E (72 cm) is 12 x 6, the area.",
+   "targetSeconds": 45,
+   "needsSketch": false
+  },
+  {
+   "id": "U3-T1",
+   "tier": "test",
+   "stem": "The diagram shows the floor of an L-shaped room. All the corners are right angles. Some lengths are shown. What is the perimeter of the room?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 184\" width=\"220\" height=\"184\" font-family=\"sans-serif\" font-size=\"11\"><polygon points=\"38,146 182,146 182,74 128,74 128,38 38,38\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/><text x=\"110\" y=\"162.6\" text-anchor=\"middle\">8 m</text><text x=\"18.2\" y=\"96\" text-anchor=\"middle\">6 m</text><text x=\"83\" y=\"31.2\" text-anchor=\"middle\">5 m</text><text x=\"201.8\" y=\"114\" text-anchor=\"middle\">4 m</text></svg>",
+   "options": [
+    "23 m",
+    "25 m",
+    "28 m",
+    "30 m",
+    "48 m"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Draw it",
+     "steps": [
+      "Find the two missing sides. Across: 8 - 5 = 3 m. Up: 6 - 4 = 2 m.",
+      "Add all six sides: 8 + 4 + 3 + 2 + 5 + 6 = 28 m."
+     ]
+    },
+    {
+     "name": "Rearrange",
+     "steps": [
+      "Push the two inside-corner sides out to the corner. The L becomes an 8 m by 6 m rectangle with the same distance around.",
+      "8 + 6 = 14, doubled is 28 m."
+     ]
+    }
+   ],
+   "trap": "A (23 m) adds only the four numbers printed on the diagram and forgets the two sides with no label. E (48 m) is 8 x 6, an area.",
+   "targetSeconds": 75,
+   "needsSketch": true
+  },
+  {
+   "id": "U3-T2",
+   "tier": "test",
+   "stem": "A block of streets is a rectangle 150 m long and 100 m wide. Ava starts at a corner and jogs around the block. She stops for a drink after 1200 m. How much further must she jog to finish her third lap?",
+   "figure": null,
+   "options": [
+    "100 m",
+    "200 m",
+    "300 m",
+    "400 m",
+    "500 m"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Half-perimeter",
+     "steps": [
+      "One lap is (150 + 100) x 2 = 500 m.",
+      "Three laps are 1500 m. 1500 - 1200 = 300 m."
+     ]
+    },
+    {
+     "name": "Number line jumps",
+     "steps": [
+      "Laps end at 500, 1000 and 1500 m.",
+      "From 1200 to 1500 is a jump of 300 m."
+     ]
+    }
+   ],
+   "trap": "B (200 m) is how far she is INTO her third lap, not how far she has left.",
+   "targetSeconds": 75,
+   "needsSketch": false
+  },
+  {
+   "id": "U3-T3",
+   "tier": "test",
+   "stem": "A straight driveway is 60 m long. Flags are put along BOTH sides of it. On each side there is a flag every 10 m, with a flag at the very start and a flag at the very end. How many flags are there altogether?",
+   "figure": null,
+   "options": [
+    "7",
+    "10",
+    "12",
+    "13",
+    "14"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Posts and gaps",
+     "steps": [
+      "One side: 60 / 10 = 6 gaps, so 6 + 1 = 7 flags.",
+      "Two sides: 7 x 2 = 14."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Mark one side at 0, 10, 20, 30, 40, 50, 60: that is 7 flags.",
+      "Do the same for the other side: 14."
+     ]
+    }
+   ],
+   "trap": "C (12) counts gaps, not flags. D (13) adds the extra flag for only one side.",
+   "targetSeconds": 60,
+   "needsSketch": false
+  },
+  {
+   "id": "U3-T4",
+   "tier": "test",
+   "stem": "A rectangular garden is 10 m long and 6 m wide. Posts are put around its edge, 2 m apart, with one post at each corner. How many of the posts are NOT corner posts?",
+   "figure": null,
+   "options": [
+    "10",
+    "12",
+    "14",
+    "16",
+    "20"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Posts and gaps",
+     "steps": [
+      "The edge is a closed loop, so posts = gaps. Perimeter = 32 m, so 32 / 2 = 16 posts.",
+      "Take away the 4 corner posts: 12."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Each 10 m side has posts at 2, 4, 6 and 8 m between its corners: 4 posts. Each 6 m side has posts at 2 and 4 m: 2 posts.",
+      "4 + 4 + 2 + 2 = 12."
+     ]
+    }
+   ],
+   "trap": "D (16) is all the posts. Read the last line: the corner posts are left out. E (20) counts each side on its own (6 + 6 + 4 + 4), so every corner post is counted twice.",
+   "targetSeconds": 80,
+   "needsSketch": true
+  },
+  {
+   "id": "U3-T5",
+   "tier": "test",
+   "stem": "A wire is bent into a shape with 6 equal sides, each 5 cm long. The same wire is then straightened and bent into a rectangle that is 4 cm wide. How long is the rectangle?",
+   "figure": null,
+   "options": [
+    "11 cm",
+    "13 cm",
+    "22 cm",
+    "26 cm",
+    "30 cm"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Half-perimeter",
+     "steps": [
+      "The wire is 6 x 5 = 30 cm. Length + width = 15 cm.",
+      "Length = 15 - 4 = 11 cm."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try 11: 11 + 4 + 11 + 4 = 30 cm. That matches the wire."
+     ]
+    }
+   ],
+   "trap": "D (26 cm) takes one width from the whole wire. C (22 cm) is what is left for BOTH long sides.",
+   "targetSeconds": 70,
+   "needsSketch": false
+  },
+  {
+   "id": "U3-T6",
+   "tier": "test",
+   "stem": "A piece of string is 24 cm long. All of it is used to make the outline of a shape.\n1. It can make a square with sides of 6 cm.\n2. It can make a rectangle 10 cm long and 2 cm wide.\n3. It can make a rectangle 8 cm long and 8 cm wide.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "1 only",
+    "1 and 2 only",
+    "1 and 3 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: 4 x 6 = 24. True.",
+      "2: 10 + 2 = 12, doubled is 24. True.",
+      "3: 8 + 8 = 16, doubled is 32. False.",
+      "True, true, false: 1 and 2 only."
+     ]
+    },
+    {
+     "name": "Half-perimeter",
+     "steps": [
+      "Length + width must be 12. Check each: 6 + 6 = 12 yes, 10 + 2 = 12 yes, 8 + 8 = 16 no."
+     ]
+    }
+   ],
+   "trap": "Statement 3 is tempting because 8 + 8 + 8 = 24, but a rectangle has four sides.",
+   "targetSeconds": 75,
+   "needsSketch": false,
+   "secondary": "S5"
+  },
+  {
+   "id": "U3-H1",
+   "tier": "hard",
+   "stem": "Two rectangles are each 8 cm long and 3 cm wide. They are joined to make the T-shape shown. The end of one rectangle sits against the middle of a long side of the other. What is the perimeter of the T-shape?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 168 201\" width=\"168\" height=\"201\" font-family=\"sans-serif\" font-size=\"11\"><polygon points=\"40,40 128,40 128,73 100.5,73 100.5,161 67.5,161 67.5,73 40,73\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/><text x=\"84\" y=\"35.2\" text-anchor=\"middle\">8 cm</text><text x=\"151.1\" y=\"60.5\" text-anchor=\"middle\">3 cm</text><text x=\"123.6\" y=\"121\" text-anchor=\"middle\">8 cm</text><text x=\"84\" y=\"174.9\" text-anchor=\"middle\">3 cm</text></svg>",
+   "options": [
+    "32 cm",
+    "35 cm",
+    "38 cm",
+    "41 cm",
+    "44 cm"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Look for the total",
+     "steps": [
+      "Each rectangle has perimeter (8 + 3) x 2 = 22 cm, so 44 cm for two.",
+      "Where they touch, 3 cm of EACH rectangle is hidden inside: 6 cm.",
+      "44 - 6 = 38 cm."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Walk the edge: top 8, down 3, in 2 1/2, down 8, across 3, up 8, out 2 1/2, up 3.",
+      "8 + 3 + 2 1/2 + 8 + 3 + 8 + 2 1/2 + 3 = 38 cm."
+     ]
+    }
+   ],
+   "trap": "E (44 cm) just adds the two perimeters. D (41 cm) takes the joined edge away once, but it is lost from both rectangles.",
+   "targetSeconds": 100,
+   "needsSketch": true
+  },
+  {
+   "id": "U3-H2",
+   "tier": "hard",
+   "stem": "A rectangular card is 10 cm long and 4 cm wide. A square with sides of 2 cm is cut from one corner of the card. What happens to the perimeter of the card?",
+   "figure": null,
+   "options": [
+    "It gets 8 cm shorter",
+    "It gets 4 cm shorter",
+    "It stays the same",
+    "It gets 4 cm longer",
+    "It gets 8 cm longer"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Rearrange",
+     "steps": [
+      "The cut removes 2 cm from each of two edges, and adds two new 2 cm edges inside the corner.",
+      "Lose 4 cm, gain 4 cm: no change."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Before: 10 + 4 + 10 + 4 = 28 cm.",
+      "After: 10 + 4 + 8 + 2 + 2 + 2 = 28 cm. The same."
+     ]
+    }
+   ],
+   "trap": "A and B feel right because the card got smaller. The AREA is smaller, but the edge is not.",
+   "targetSeconds": 90,
+   "needsSketch": true
+  },
+  {
+   "id": "U3-H3",
+   "tier": "hard",
+   "stem": "Street lights stand in a straight line along a road, the same distance apart. From the 1st light to the 4th light is 90 m. How far is it from the 1st light to the 10th light?",
+   "figure": null,
+   "options": [
+    "225 m",
+    "240 m",
+    "270 m",
+    "300 m",
+    "360 m"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Posts and gaps",
+     "steps": [
+      "1st to 4th is 3 gaps, so one gap is 90 / 3 = 30 m.",
+      "1st to 10th is 9 gaps: 9 x 30 = 270 m."
+     ]
+    },
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "3 gaps make 90 m. 9 gaps is 3 times as many gaps, so 3 x 90 = 270 m."
+     ]
+    }
+   ],
+   "trap": "A (225 m) divides 90 by 4 lights instead of 3 gaps. D (300 m) uses 10 gaps for 10 lights.",
+   "targetSeconds": 90,
+   "needsSketch": true
+  },
+  {
+   "id": "U3-H4",
+   "tier": "hard",
+   "stem": "Three identical rectangles are placed side by side, long sides touching, to make a square. The perimeter of the square is 48 cm. What is the perimeter of ONE of the rectangles?",
+   "figure": null,
+   "options": [
+    "16 cm",
+    "24 cm",
+    "32 cm",
+    "36 cm",
+    "48 cm"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Draw it",
+     "steps": [
+      "Square side: 48 / 4 = 12 cm.",
+      "Each rectangle is 12 cm long and 12 / 3 = 4 cm wide.",
+      "Perimeter: (12 + 4) x 2 = 32 cm."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "A rectangle 12 by 4 has perimeter 32 cm. Three of them side by side are 12 by 12, a square with perimeter 48 cm. It fits."
+     ]
+    }
+   ],
+   "trap": "A (16 cm) shares 48 by 3. Perimeters do not share out like that, because inside edges are hidden.",
+   "targetSeconds": 100,
+   "needsSketch": true
+  },
+  {
+   "id": "U3-S1",
+   "tier": "stretch",
+   "stem": "A rectangular card is 10 cm long and 6 cm wide. A square notch with sides of 2 cm is cut out of the middle of one long side, as shown. What is the perimeter of the card now?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 176\" width=\"240\" height=\"176\" font-family=\"sans-serif\" font-size=\"11\"><polygon points=\"40,136 200,136 200,40 136,40 136,72 104,72 104,40 40,40\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/><text x=\"120\" y=\"151.2\" text-anchor=\"middle\">10 cm</text><text x=\"17.6\" y=\"92\" text-anchor=\"middle\">6 cm</text><text x=\"120\" y=\"87.2\" text-anchor=\"middle\">2 cm</text><text x=\"155.2\" y=\"60\" text-anchor=\"middle\">2 cm</text></svg>",
+   "options": [
+    "24 cm",
+    "28 cm",
+    "32 cm",
+    "34 cm",
+    "36 cm"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Rearrange",
+     "steps": [
+      "The uncut card has perimeter (10 + 6) x 2 = 32 cm.",
+      "The notch removes 2 cm of edge but adds three new 2 cm edges: 6 - 2 = 4 cm more.",
+      "32 + 4 = 36 cm."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Walk the edge: 10 + 6 + 4 + 2 + 2 + 2 + 4 + 6 = 36 cm."
+     ]
+    }
+   ],
+   "trap": "C (32 cm) says nothing changes. That is true for a CORNER cut, but a notch in the middle of a side adds its two side walls. B (28 cm) subtracts instead of adding.",
+   "targetSeconds": 110,
+   "needsSketch": true
+  },
+  {
+   "id": "U3-S2",
+   "tier": "stretch",
+   "stem": "A staircase has 5 steps. Each step is 20 cm high and 30 cm deep. A strip of carpet runs from the floor, up and over every step, and stops at the back of the top step. How long is the strip of carpet?",
+   "figure": null,
+   "options": [
+    "0.5 m",
+    "1 m",
+    "1.5 m",
+    "2 m",
+    "2.5 m"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "One step needs 20 cm up and 30 cm along: 50 cm.",
+      "5 steps: 5 x 50 = 250 cm = 2.5 m."
+     ]
+    },
+    {
+     "name": "Rearrange",
+     "steps": [
+      "All the 'up' parts stacked make 5 x 20 = 100 cm. All the 'along' parts make 5 x 30 = 150 cm.",
+      "100 + 150 = 250 cm = 2.5 m."
+     ]
+    }
+   ],
+   "trap": "B (1 m) counts only the ups and C (1.5 m) only the alongs. Also watch the units: 250 cm is 2.5 m.",
+   "targetSeconds": 100,
+   "needsSketch": true,
+   "secondary": "U2"
+  },
+  {
+   "id": "U3-S3",
+   "tier": "stretch",
+   "stem": "A rectangle has a perimeter of 30 cm. It is 3 cm longer than it is wide. How long is the rectangle?",
+   "figure": null,
+   "options": [
+    "6 cm",
+    "9 cm",
+    "12 cm",
+    "13 cm",
+    "18 cm"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Sum and difference",
+     "steps": [
+      "Length + width = half of 30 = 15 cm. Length - width = 3 cm.",
+      "Take the 3 off: 12, then share: width 6. Length = 6 + 3 = 9 cm."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try 9: width is 6, and (9 + 6) x 2 = 30. Correct."
+     ]
+    },
+    {
+     "name": "Guess, check, improve",
+     "steps": [
+      "Guess 10 and 7: sum 17, too big. Try 9 and 6: sum 15. Yes."
+     ]
+    }
+   ],
+   "trap": "A (6 cm) is the width; the question asks for the length. E (18 cm) forgets to halve the perimeter first.",
+   "targetSeconds": 100,
+   "needsSketch": false,
+   "secondary": "S3"
+  },
+  {
+   "id": "U3-B1",
+   "tier": "beyond",
+   "stem": "A rectangle is three times as long as it is wide. Its perimeter is 64 cm. What is its area?",
+   "figure": null,
+   "options": [
+    "96 square cm",
+    "128 square cm",
+    "192 square cm",
+    "256 square cm",
+    "512 square cm"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Bar model",
+     "steps": [
+      "Draw the width as 1 bar and the length as 3 bars. Going round uses 1 + 3 + 1 + 3 = 8 bars.",
+      "8 bars = 64 cm, so 1 bar = 8 cm. Width 8 cm, length 24 cm.",
+      "Area = 24 x 8 = 192 square cm."
+     ]
+    },
+    {
+     "name": "Guess, check, improve",
+     "steps": [
+      "Try width 10: length 30, perimeter 80, too big. Try width 8: length 24, perimeter 64. Yes.",
+      "24 x 8 = 192."
+     ]
+    }
+   ],
+   "trap": "D (256) treats the shape as a square with 16 cm sides. Read the last line: it asks for area, not a side.",
+   "targetSeconds": 120,
+   "needsSketch": true,
+   "secondary": "U4"
+  },
+  {
+   "id": "U3-B2",
+   "tier": "beyond",
+   "stem": "Lia walks around the edge of a rectangular sports field that is 90 m long and 60 m wide. She walks 50 m every minute. How long does she take to walk 2 full laps?",
+   "figure": null,
+   "options": [
+    "3 minutes",
+    "6 minutes",
+    "8 minutes",
+    "10 minutes",
+    "12 minutes"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Half-perimeter",
+     "steps": [
+      "One lap = (90 + 60) x 2 = 300 m. Two laps = 600 m.",
+      "600 / 50 = 12 minutes."
+     ]
+    },
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "One lap of 300 m at 50 m a minute takes 6 minutes.",
+      "Two laps take 12 minutes."
+     ]
+    }
+   ],
+   "trap": "B (6 minutes) is one lap only.",
+   "targetSeconds": 100,
+   "needsSketch": false,
+   "secondary": "R4"
+  }
+ ]
+}

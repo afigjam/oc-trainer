@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Touch Typing</title>
+<style>
+/* VOICE: a friendly coach for a 10-year-old; clear, encouraging, never babyish.
+   IDEA: the keyboard itself, painted in finger zones like a learner's keyboard cover.
+   PICTURE: a large live keyboard with the next key and finger lit; it is the page.
+   COLOUR and TYPE: white ground, four finger colours mirrored left/right; Arial throughout.
+   LAYOUT: title bar, then the working area; the home screen is a lesson path beside today's goal. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#eef0f3);--mute:light-dark(#5f6672,#a3a9b4);--line:light-dark(#e3e6ea,#2a2e35);--card:light-dark(#f4f5f7,#1b1e23);--key:light-dark(#ffffff,#22262c);
+--f0:#e4572e;--f1:#f2a516;--f2:#1fa39a;--f3:#3a6fe0;--th:#8a8f99;--ok:#1d9a55;--bad:#d62839}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);padding:10px 18px;min-height:44px;font-weight:600}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--f3);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+select{font:inherit;font-size:16px;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px max(4vw,16px);border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav button{padding:8px 14px;min-height:40px}
+nav button[aria-current=true]{background:var(--ink);color:var(--bg)}
+nav button:not([aria-current=true]){background:transparent;color:var(--ink);border-color:var(--line)}
+main{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px)}
+h2{font-size:32px;line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h3{font-size:20px;margin:0 0 8px}
+.mute{color:var(--mute)}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.card{background:var(--card);border-radius:18px;padding:20px}
+.path{display:grid;gap:18px}
+.stage h3{display:flex;gap:10px;align-items:baseline}
+.lessons{display:flex;flex-wrap:wrap;gap:8px}
+.lbtn{background:var(--key);color:var(--ink);border:2px solid var(--line);padding:8px 12px;min-height:44px;font-weight:600;text-align:left}
+.lbtn.done{border-color:var(--ok)}
+.lbtn.next{border-color:var(--f3);box-shadow:0 0 0 3px color-mix(in srgb,var(--f3) 25%,transparent)}
+.lbtn .st{color:var(--f1);margin-inline-start:6px;letter-spacing:1px}
+.goal{display:grid;gap:14px}
+.ring{display:flex;gap:16px;align-items:center}
+.big{font-size:44px;font-weight:800;line-height:1}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.bar>i{display:block;height:100%;background:var(--ok)}
+.kb{display:grid;gap:6px;user-select:none;margin-top:18px}
+.row{display:flex;gap:6px}
+.k{flex:1 1 0;height:clamp(36px,5.2vw,58px);border-radius:9px;background:var(--key);border:2px solid var(--line);display:grid;place-items:center;font:600 clamp(12px,1.5vw,17px) Arial,Helvetica,sans-serif;position:relative;transition:transform .08s}
+.k::after{content:"";position:absolute;inset:auto 18% 5px;height:5px;border-radius:3px;background:var(--fc,transparent);opacity:.85}
+.k.home{box-shadow:inset 0 -3px 0 var(--line)}
+.k.bump::before{content:"";position:absolute;bottom:13px;width:12px;height:2px;background:var(--mute)}
+.k.on{background:var(--fc);color:#fff;border-color:var(--fc);transform:translateY(2px)}
+.k.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+.k.locked{opacity:.35}
+.fingers{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:12px}
+.fg{padding:4px 10px;border-radius:20px;border:2px solid var(--fc);font-size:13px;color:var(--mute)}
+.fg.on{background:var(--fc);color:#fff}
+.stage-bar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.stats{display:flex;gap:20px;flex-wrap:wrap}.stats b{font-size:22px}
+.dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.d{background:var(--ok)}.dots i.c{background:var(--f3)}
+.line{font:400 clamp(22px,3.4vw,38px)/1.5 Arial,Helvetica,sans-serif;white-space:pre-wrap;word-break:break-word;background:var(--card);border-radius:16px;padding:18px 22px;min-height:2.2em}
+.line span.d{color:var(--mute)}.line span.e{color:var(--bad);text-decoration:underline wavy}
+.line span.cur{background:color-mix(in srgb,var(--f3) 22%,transparent);border-bottom:4px solid var(--f3);border-radius:3px}
+.nextline{font:400 clamp(16px,2vw,22px) Arial,Helvetica,sans-serif;color:var(--mute);padding:8px 22px;white-space:pre-wrap;min-height:1.6em}
+.intro{display:grid;gap:14px;max-width:760px}
+.newkeys{display:flex;gap:12px;flex-wrap:wrap}.nk{font:700 34px Arial,Helvetica,sans-serif;width:72px;height:72px;border-radius:14px;display:grid;place-items:center;color:#fff;background:var(--fc)}
+.nk small{display:block;font:500 11px Arial,Helvetica,sans-serif;margin-top:-18px}
+.res{display:grid;gap:16px;max-width:760px}
+.resnums{display:flex;gap:28px;flex-wrap:wrap}
+.stars{font-size:40px;color:var(--f1);letter-spacing:4px}
+.flash{color:var(--bad);font-weight:600;min-height:1.5em}
+ul.tick{padding-left:20px}ul.tick li{margin:6px 0}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right}
+.hbar{display:flex;align-items:center;gap:8px}.hbar i{display:block;height:14px;border-radius:4px;background:var(--f3)}
+textarea{width:100%;min-height:240px;font:20px/1.6 Arial,Helvetica,sans-serif;padding:16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{font-size:13px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){h2{font-size:26px}.k{font-size:11px}.row{gap:3px}.kb{gap:3px}}
+@media(prefers-reduced-motion:reduce){.k{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Touch Typing</h1>
+  <nav id="nav">
+    <button data-v="home" aria-current="true">Lessons</button>
+    <button data-v="test">Speed test</button>
+    <button data-v="write">Writing</button>
+    <button data-v="stats">Parents 🔒</button>
+  </nav>
+</header>
+<main id="app"></main>
+<script>window.CLOUD_APP = 'typing';</script>
+<script src="../shared/firebase-config.js?v=202612112307"></script>
+<script src="../shared/cloud.js?v=202612112307"></script>
+<script>
+// Content for the typing module. Kept separate so it can move into the trainer / Lessons app later.
+const WORDS = `a as ad add ads all fall falls lad lads sad dad dads ask asks flask salad salads glad flag flags gas has had hall halls half shall dash flash lash ash gall glass
+alas sags lag lags gash slash
+the of and to in is it you that he was for on are with his they at be this from have or one had by word but not what all were we when your can said there use an each which she do how their if will up other about out many then them these so some her would make like him into time has look two more write go see number no way could people my than first water been call who oil its now find long down day did get come made may part
+are art arts ate ear ears eat eats fear fed feed feet fire fit fly for fort four fur give hat hear her here hide high hire hit hope hot hour huge idea joke jump just keep kept kid kite lake late leaf left leg life light like lift list lot love lost low
+our out over page park past pay pet pie pig play pool port pot pour push put quiet quit quite rain read real red rest ride right road rock roof room rope rose rule run rush safe said sail salt sat say sea seat see seed seek set she ship shop shot show shut side sight sit six sky sleep slow small snow soft soil some song soon sort soup spot star stay step stop story street such sun sure swim
+table tail take talk tall tap tea team tell ten tent test that them then they thing this those three tide tie tiger till tip toe told too top tour town toy tree trip true try turn twist type up us use very wait walk wall want warm wash wave way we wear week well went west wet what wheel when where white who why wide wild will win wind wish with wolf wood word work world write yard year yes yet you young your
+apple brave bridge bright brown bubble bucket cabin cake calm camp candle cave clever cloud coin comet cool corner cousin crab crown cup dance desert dinner dog dragon dream drum duck eagle echo engine even every face family farm fast feather field finish fish forest fox friend frog garden gentle giant gift glow gold grape green ground group happy harbour heavy honey horse island jacket jelly jungle kind kitten ladder lemon letter lion little lucky magic map marble market melon middle minute monkey moon morning mountain mouse music nest never night ocean orange owl paint panda paper parrot pencil penguin picnic planet pocket puzzle quick rabbit rainbow river robot rocket ruler sandwich school secret seven shadow shell silver simple sister smile snake soccer space spider spring square stone storm strong summer sunny tiger tower travel turtle under valley voice volcano wagon window winter wizard yellow zebra zigzag zoo
+box fox fix mix six wax next exit extra taxi oxen lazy zone prize maze size quiz buzz fizz frozen dozen zero`.split(/\s+/).filter(Boolean);
+
+const SENTENCES = [
+  "The quick brown fox jumps over the lazy dog.",
+  "Pack my box with five dozen jugs of juice.",
+  "Our class planted beans on Monday, and they sprouted by Friday.",
+  "Can you guess which planet has the longest day?",
+  "Mia said, \"Let's race to the gate!\"",
+  "I can't find my left shoe anywhere.",
+  "The owl hooted twice, then flew over the barn.",
+  "Kangaroos can't walk backwards, but they can swim.",
+  "Is it true that octopuses have three hearts?",
+  "We packed: apples, sandwiches, water and a map.",
+  "Leo kicked the ball so hard it flew over the fence!",
+  "The library opens early on Saturday mornings.",
+  "Grandma's garden is full of tomatoes and sunflowers.",
+  "\"Where are you going?\" asked the little bear.",
+  "A spider spins a new web almost every day.",
+  "Our team won the final by a single goal.",
+  "Don't forget to bring your hat and sunscreen.",
+  "The moon looked huge as it rose over the hill.",
+  "Who left the tap running in the kitchen?",
+  "Penguins can't fly, but they're superb swimmers.",
+  "My cousin Ava wants to be an astronaut.",
+  "The storm knocked out the power for an hour.",
+  "Read the question twice before you choose an answer.",
+  "Bees visit thousands of flowers to make one jar of honey.",
+  "Wow! That was the best magic trick ever!",
+  "The train leaves the station at half past nine.",
+  "Joseph scored a goal in the very last minute.",
+  "Some frogs can freeze in winter and thaw in spring.",
+  "Please close the gate so the dog stays in the yard.",
+  "Which is heavier: a kilogram of feathers or a kilogram of bricks?",
+  "The whale's song travelled for many kilometres.",
+  "\"Ready, set, go!\" shouted the coach.",
+  "Tom's kite got stuck in the tallest gum tree.",
+  "Clouds are made of tiny drops of water.",
+  "Our teacher said we could have extra time to finish.",
+  "Never give up when a puzzle looks tricky.",
+  "The bakery sells warm bread every morning.",
+  "Can a lizard really grow back its tail?",
+  "Mum asked, \"Have you finished your homework?\"",
+  "The bridge was built more than a hundred years ago."
+];
+
+const PASSAGES = [
+  "Honeybees talk to each other by dancing. When a bee finds a field of flowers, it flies back to the hive and wiggles in a figure of eight. The direction of the wiggle points the way to the food, and the length of the dance tells the other bees how far to fly.",
+  "Long ago, sailors used the stars to find their way across the ocean. On clear nights they looked for bright stars that always rose in the same place. With a simple tool and careful sums, they could work out how far north or south their ship had travelled.",
+  "A volcano forms where melted rock pushes up through a crack in the ground. Over many years, layers of lava and ash pile up and harden. Some volcanoes sleep for centuries, while others rumble and puff smoke almost every day.",
+  "The platypus is one of the strangest animals in the world. It has a bill like a duck, a tail like a beaver and feet with webs between the toes. It lays eggs, yet it feeds its young with milk, and it finds food underwater with its eyes closed."
+];
+
+const PROMPTS = [
+  "Describe the best day you can remember. Where were you, and what made it so good?",
+  "Imagine you found a door in the back of your wardrobe. What happens when you open it?",
+  "Should kids be allowed to choose their own bedtime? Give your reasons.",
+  "Write a short story that begins: The ball rolled into the old shed, and something rolled it back.",
+  "Explain how to play your favourite game to someone who has never played it.",
+  "If you could invent one machine to help at home, what would it do and how would it work?"
+];
+
+</script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+
+/* ---------- keyboard model ---------- */
+const FNAME = ['left little finger','left ring finger','left middle finger','left pointer finger','left thumb','right thumb','right pointer finger','right middle finger','right ring finger','right little finger'];
+const FCOL = ['var(--f0)','var(--f1)','var(--f2)','var(--f3)','var(--th)','var(--th)','var(--f3)','var(--f2)','var(--f1)','var(--f0)'];
+const ROWS = [
+  [['`','~',0],['1','!',0],['2','@',1],['3','#',2],['4','$',3],['5','%',3],['6','^',6],['7','&',6],['8','*',7],['9','(',8],['0',')',9],['-','_',9],['=','+',9],['Backspace','',9,2]],
+  [['Tab','',0,1.5],['q','Q',0],['w','W',1],['e','E',2],['r','R',3],['t','T',3],['y','Y',6],['u','U',6],['i','I',7],['o','O',8],['p','P',9],['[','{',9],[']','}',9],['\\','|',9,1.5]],
+  [['Caps','',0,1.8],['a','A',0],['s','S',1],['d','D',2],['f','F',3],['g','G',3],['h','H',6],['j','J',6],['k','K',7],['l','L',8],[';',':',9],["'",'"',9],['Enter','',9,2.2]],
+  [['ShiftL','',0,2.4],['z','Z',0],['x','X',1],['c','C',2],['v','V',3],['b','B',3],['n','N',6],['m','M',6],[',','<',7],['.','>',8],['/','?',9],['ShiftR','',9,2.6]],
+  [[' ','',4,7]]
+];
+const BASE = {}, FING = {};
+for (const r of ROWS) for (const [b, s, f] of r) { BASE[b] = b; FING[b] = f; if (s) BASE[s] = b; }
+FING[' '] = 4;
+const HOME = new Set(['a','s','d','f','j','k','l',';']);
+const baseOf = ch => BASE[ch] ?? ch.toLowerCase();
+const needsShift = ch => ch !== baseOf(ch);
+const fingerOf = ch => FING[baseOf(ch)] ?? 4;
+const shiftFor = ch => (fingerOf(ch) >= 5 ? 'ShiftL' : 'ShiftR');
+const RIGHT_LETTERS = 'yuiophjklnm', LEFT_LETTERS = 'qwertasdfgzxcvb';
+
+/* ---------- lessons ---------- */
+const STAGES = ['Home row','Top row','Bottom row','Capitals and punctuation','Numbers','Real typing'];
+const TARGET = [8, 10, 12, 14, 14, 18];
+const L = (stage, title, keys, kind = 'keys', tip = '') => ({ stage, title, keys, kind, tip });
+const LESSONS = [
+  L(0,'F and J','fj ','keys','Feel the little bumps on F and J. Your pointer fingers always come back to them.'),
+  L(0,'D and K','dk','keys','Middle fingers rest on D and K.'),
+  L(0,'S and L','sl','keys','Ring fingers rest on S and L.'),
+  L(0,'A and ;','a;','keys','Little fingers rest on A and the semicolon.'),
+  L(0,'G and H','gh','keys','Stretch your pointer fingers in one step, then come straight back home.'),
+  L(0,'Home row review','','review'),
+  L(1,'E and I','ei','keys','Reach up with your middle fingers. Keep the other fingers resting on the home row.'),
+  L(1,'R and U','ru','keys','Pointer fingers reach up and slightly left.'),
+  L(1,'T and Y','ty','keys','A longer reach for the pointer fingers. Come back to F and J after each one.'),
+  L(1,'W and O','wo','keys','Ring fingers reach up.'),
+  L(1,'Q and P','qp','keys','Little fingers reach up. Keep your wrists still.'),
+  L(1,'Top row review','','review'),
+  L(2,'C and comma','c,','keys','Middle fingers curl down.'),
+  L(2,'V and M','vm','keys','Pointer fingers curl down.'),
+  L(2,'B and N','bn','keys','Pointer fingers reach down and to the middle.'),
+  L(2,'X and full stop','x.','keys','Ring fingers curl down.'),
+  L(2,'Z and /','z/','keys','Little fingers curl down. This one takes practice!'),
+  L(2,'All letters review','','review'),
+  L(3,'Capitals with left Shift','YUIOPHJKLNM','caps','For a capital typed with your right hand, hold Shift with your left little finger.'),
+  L(3,'Capitals with right Shift','QWERTASDFGZXCVB','caps','For a capital typed with your left hand, hold Shift with your right little finger. Always use the opposite hand.'),
+  L(3,"Apostrophe and ?","'?",'punct','The apostrophe is beside ; under your right little finger. ? is Shift and /.'),
+  L(3,'! " and :','!":','punct','! is Shift and 1. " is Shift and the apostrophe. : is Shift and ;.'),
+  L(3,'Sentences','','sentences'),
+  L(4,'Numbers 1 to 5','12345','numbers','Reach up two rows from home. Keep your fingers curved.'),
+  L(4,'Numbers 6 to 0','67890','numbers','The right pointer finger does both 6 and 7.'),
+  L(4,'Numbers review','','numrev'),
+  L(5,'Sentence practice','','sentences'),
+  L(5,'Passages','','passages'),
+];
+
+function allowedAt(idx) {
+  const s = new Set([' ']);
+  for (let i = 0; i <= idx; i++) for (const c of LESSONS[i].keys) s.add(c);
+  if (idx >= 21) [...'?!":\''].forEach(c => s.add(c));
+  return s;
+}
+const lettersOk = (w, set) => [...w].every(c => set.has(c.toLowerCase()) || set.has(c));
+
+/* ---------- text generation ---------- */
+const LINE = 44;
+function fill(gen) { let out = ''; let guard = 0; while (out.length < LINE - 6 && guard++ < 60) { const w = gen(); if (!w) break; if (out.length + w.length + 1 > LINE + 4) break; out += (out ? ' ' : '') + w; } return out; }
+function groups(chars, n, must) { return () => { let g = ''; const len = 2 + Math.floor(Math.random() * 3); for (let i = 0; i < len; i++) g += pick(chars); if (must && ![...g].some(c => must.includes(c))) g = g.slice(1) + pick(must); return g; }; }
+function wordGen(set, favour) {
+  const ok = WORDS.filter(w => lettersOk(w, set));
+  const fav = favour ? ok.filter(w => [...favour].some(c => w.includes(c))) : [];
+  if (ok.length < 6) return null;
+  return () => (fav.length >= 4 && Math.random() < 0.65 ? pick(fav) : pick(ok));
+}
+function sentenceLines(set, n) {
+  const ok = shuffle(SENTENCES.filter(s => [...s].every(c => set.has(c) || set.has(c.toLowerCase()))));
+  return ok.slice(0, n);
+}
+function wrap(text) { const out = []; let cur = ''; for (const w of text.split(' ')) { if (cur && (cur + ' ' + w).length > LINE + 8) { out.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w; } if (cur) out.push(cur); return out; }
+
+function buildLines(idx) {
+  const les = LESSONS[idx], set = allowedAt(idx), letters = [...set].filter(c => /[a-z;,.\/]/.test(c));
+  const lines = [];
+  if (les.kind === 'keys') {
+    const nk = [...les.keys].filter(c => c !== ' ');
+    lines.push(fill(() => pick(nk).repeat(3)));
+    lines.push(fill(() => { const a = pick(nk), b = pick(nk); return a + b + a; }));
+    lines.push(fill(groups(letters, 0, nk)));
+    lines.push(fill(groups(letters, 0, nk)));
+    const wg = wordGen(set, nk.join(''));
+    for (let i = 0; i < 2; i++) lines.push(fill(wg || groups(letters, 0, nk)));
+  } else if (les.kind === 'review') {
+    const wg = wordGen(set);
+    for (let i = 0; i < 6; i++) lines.push(fill(wg || groups(letters)));
+  } else if (les.kind === 'caps') {
+    const caps = [...les.keys], wg = wordGen(set);
+    const capWord = () => { const w = wg(); const c = w[0].toUpperCase(); return caps.includes(c) && Math.random() < 0.8 ? c + w.slice(1) : w; };
+    lines.push(fill(() => { const c = pick(caps); return c + c.toLowerCase() + c; }));
+    for (let i = 0; i < 5; i++) lines.push(fill(capWord));
+  } else if (les.kind === 'punct') {
+    const wg = wordGen(new Set([...set].map(c => c.toLowerCase())));
+    const p = [...les.keys];
+    const deco = () => { const w = wg(); const q = pick(p); return q === '"' ? '"' + w + '"' : q === "'" ? pick(["it's","don't","can't","I'm","we're","let's","she's","that's"]) : w + q; };
+    for (let i = 0; i < 3; i++) lines.push(fill(() => Math.random() < 0.5 ? deco() : wg()));
+    lines.push(...sentenceLines(set, 3));
+  } else if (les.kind === 'sentences') {
+    lines.push(...sentenceLines(set, 6));
+  } else if (les.kind === 'numbers') {
+    const d = [...les.keys], wg = wordGen(allowedAt(21));
+    lines.push(fill(() => pick(d).repeat(3)));
+    lines.push(fill(groups(d)));
+    for (let i = 0; i < 4; i++) lines.push(fill(() => Math.random() < 0.5 ? groups(d)() : groups(d)() + ' ' + wg()));
+  } else if (les.kind === 'numrev') {
+    const wg = wordGen(allowedAt(21)), num = () => String(Math.floor(Math.random() * 999) + 1);
+    const forms = [() => num() + ' ' + wg(), () => 'Room ' + num(), () => num() + ' and ' + num(), () => 'Page ' + num(), () => num() + ' cm'];
+    for (let i = 0; i < 6; i++) lines.push(fill(() => pick(forms)()));
+  } else if (les.kind === 'passages') {
+    lines.push(...wrap(pick(PASSAGES)));
+  }
+  return lines.filter(Boolean).map(s => s.trim());
+}
+
+/* ---------- state and storage ---------- */
+const LS = 'touch-typing-v1';
+const blank = () => ({ passed: {}, best: {}, keys: {}, sessions: [], tests: [], hints: 'always', posture: false, pinHash: '', updatedAt: 0 });
+let S = blank();
+const SNAP = window.JOE_SNAPSHOT || null; // set only in the parent's private copy
+try { const raw = localStorage.getItem(LS); if (raw) S = Object.assign(blank(), JSON.parse(raw)); } catch (e) {}
+let dbRef = null, saving = Promise.resolve();
+function save() {
+  if (SNAP) return;
+  S.updatedAt = Date.now();
+  try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {}
+  if (dbRef) saving = saving.then(() => dbRef.set(JSON.parse(JSON.stringify(S)))).catch(() => {});
+}
+(async () => {
+  if (SNAP) return;
+  try {
+    if (!window.claude || !claude.use) return;
+    const db = await claude.use('db'); if (!db) return;
+    const ref = db.doc('progress/joseph');
+    const snap = await ref.get();
+    dbRef = ref;
+    const remote = snap.exists ? snap.data() : null;
+    if (remote && (remote.updatedAt || 0) > (S.updatedAt || 0)) { S = Object.assign(blank(), JSON.parse(JSON.stringify(remote))); try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} render(); }
+    else { if ((S.updatedAt || 0) > ((remote && remote.updatedAt) || 0)) save(); render(); }
+  } catch (e) { dbRef = null; }
+})();
+
+const nextLesson = () => { for (let i = 0; i < LESSONS.length; i++) if (!S.passed[i]) return i; return LESSONS.length - 1; };
+const unlocked = i => i === 0 || !!S.passed[i - 1] || !!S.passed[i];
+const todayMins = () => S.sessions.filter(s => s.date === today()).reduce((a, s) => a + s.secs, 0) / 60;
+function streak() { const days = new Set(S.sessions.filter(s => s.secs > 0).map(s => s.date)); let n = 0; const d = new Date(); if (!days.has(today())) d.setDate(d.getDate() - 1); for (;;) { const k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); if (!days.has(k)) break; n++; d.setDate(d.getDate() - 1); } return n; }
+function problemKeys(min = 12) { return Object.entries(S.keys).filter(([k, v]) => v.h + v.m >= min && k !== ' ').map(([k, v]) => [k, v.m / (v.h + v.m)]).filter(([, r]) => r >= 0.06).sort((a, b) => b[1] - a[1]).slice(0, 5); }
+
+/* ---------- keyboard rendering ---------- */
+function kbHTML(opts = {}) {
+  const heat = opts.heat || {}, allowed = opts.allowed;
+  return '<div class="kb" aria-hidden="true">' + ROWS.map(r => '<div class="row">' + r.map(([b, s, f, w]) => {
+    const label = b === ' ' ? 'space' : b === 'ShiftL' || b === 'ShiftR' ? 'shift' : b === 'Backspace' ? '⌫' : b === 'Caps' ? 'caps' : b === 'Enter' ? 'enter' : b === 'Tab' ? 'tab' : b.toUpperCase();
+    const isKey = b.length === 1;
+    const lock = allowed && isKey && b !== ' ' && !allowed.has(b) ? ' locked' : '';
+    const h = heat[b] ? `;background:color-mix(in srgb,var(--bad) ${Math.round(Math.min(1, heat[b] * 4) * 70)}%,var(--key))` : '';
+    return `<div class="k${HOME.has(b) ? ' home' : ''}${b === 'f' || b === 'j' ? ' bump' : ''}${lock}" data-k="${esc(b)}" style="flex-grow:${w || 1};--fc:${isKey || b.startsWith('Shift') ? FCOL[f] : 'transparent'}${h}">${esc(label)}</div>`;
+  }).join('') + '</div>').join('') + '</div>';
+}
+const fingersHTML = () => '<div class="fingers" aria-hidden="true">' + FNAME.map((n, i) => `<span class="fg" data-f="${i}" style="--fc:${FCOL[i]}">${n.replace(' finger', '')}</span>`).join('') + '</div>';
+
+/* ---------- views ---------- */
+let view = 'home', run = null, queue = [];
+function setNav(v) { document.querySelectorAll('#nav button').forEach(b => b.setAttribute('aria-current', String(b.dataset.v === v))); }
+function render() {
+  setNav(['home','test','write','stats'].includes(view) ? view : 'home');
+  const app = $('#app');
+  if (view === 'home') app.innerHTML = homeHTML();
+  else if (view === 'stats') app.innerHTML = parentUnlocked() ? statsHTML() : pinHTML();
+  else if (view === 'test') app.innerHTML = testIntroHTML();
+  else if (view === 'write') app.innerHTML = writeIntroHTML();
+  else if (view === 'posture') app.innerHTML = postureHTML();
+  const h = $('#hints'); if (h) h.value = S.hints;
+}
+function homeHTML() {
+  const nx = nextLesson(), mins = todayMins(), goal = 12, pk = problemKeys();
+  const path = STAGES.map((st, si) => `<div class="stage"><h3>${esc(st)} <span class="mute note">target ${TARGET[si]} words a minute</span></h3><div class="lessons">` +
+    LESSONS.map((l, i) => l.stage !== si ? '' : `<button class="lbtn${S.passed[i] ? ' done' : ''}${i === nx && !S.passed[i] ? ' next' : ''}" data-les="${i}" ${unlocked(i) ? '' : 'disabled'}>${esc(l.title)}${S.best[i] ? `<span class="st">${'★'.repeat(S.best[i].stars)}</span>` : ''}</button>`).join('') + '</div></div>').join('');
+  return `<div class="grid"><section><h2>${S.posture ? 'Ready for today?' : 'Start with how to sit'}</h2>
+  <p class="mute">About 12 minutes a day: a warm-up, your next lesson, then extra practice on the keys you find tricky. A new lesson unlocks when you reach 94% accuracy.</p>
+  <div class="toolbar"><button id="go-today">${S.posture ? "Start today's practice" : 'How to sit and where your fingers go'}</button>
+  ${S.posture ? '<button class="ghost" id="go-posture">How to sit</button>' : ''}</div>
+  ${kbHTML({ allowed: allowedAt(Math.max(0, nx)) })}${fingersHTML()}</section>
+  <aside class="goal card"><div class="ring"><div><div class="big">${Math.floor(mins)}<span class="mute" style="font-size:20px"> / ${goal} min</span></div><div class="mute">today</div></div></div>
+  <div class="bar"><i style="width:${Math.min(100, mins / goal * 100)}%"></i></div>
+  <div class="stats"><div><b>${streak()}</b><div class="mute note">day streak</div></div><div><b>${Object.keys(S.passed).length}/${LESSONS.length}</b><div class="mute note">lessons done</div></div><div><b>${S.tests.length ? Math.max(...S.tests.map(t => t.wpm)) : '–'}</b><div class="mute note">best speed test</div></div></div>
+  <div><h3>Tricky keys</h3>${pk.length ? '<p>' + pk.map(([k, r]) => `<b>${esc(k === ' ' ? 'space' : k.toUpperCase())}</b> ${Math.round(r * 100)}% missed`).join(' · ') + '</p><button class="ghost" id="go-problem">Practise these</button>' : '<p class="mute note">None yet. Keys you often miss will show up here.</p>'}</div>
+  <div><label class="note mute" for="hints">Keyboard hints</label><br><select id="hints"><option value="always">Always show the next key</option><option value="stuck">Only when I'm stuck</option><option value="off">Off (test yourself)</option></select></div>
+  </aside></div><div class="path" style="margin-top:32px"><h2 style="font-size:26px">Your lessons</h2>${path}</div>`;
+}
+function postureHTML() {
+  return `<div class="intro"><h2>How to sit and where your fingers go</h2>
+  <ul class="tick"><li>Sit up tall with your back against the chair and both feet flat on the floor.</li><li>Keep the screen about an arm's length away, with your eyes level with the top of it.</li><li>Let your elbows hang loosely by your sides. Wrists float just above the desk and don't rest on it.</li>
+  <li>Put your left fingers on <b>A S D F</b> and your right fingers on <b>J K L ;</b>. This is the <b>home row</b>.</li><li>Feel the little bumps on F and J. You can find home without looking.</li><li>Rest your thumbs lightly on the space bar.</li>
+  <li>Look at the screen, not your hands. It feels slow at first. That's normal, and it's how you get fast later.</li><li>Accuracy first. Speed comes by itself.</li></ul>
+  ${kbHTML()}${fingersHTML()}<div class="toolbar"><button id="posture-ok">Got it, let's start</button></div></div>`;
+}
+
+/* ---------- running a drill ---------- */
+function startRun(cfg) {
+  run = Object.assign({ li: 0, pos: 0, err: new Set(), ks: 0, ok: 0, active: 0, last: 0, perKey: {}, idle: null }, cfg);
+  view = 'run'; renderRun(); window.scrollTo(0, 0);
+}
+function startQueue(items) { queue = items; nextInQueue(); }
+function nextInQueue() { const c = queue.shift(); if (c) startRun(c); else { view = 'home'; render(); } }
+
+function lessonCfg(i) { return { kind: 'lesson', idx: i, title: LESSONS[i].title, lines: buildLines(i), allowed: allowedAt(i) }; }
+function todayQueue() {
+  const nx = nextLesson(), q = [];
+  if (nx > 0 || S.passed[0]) { const w = lessonCfg(Math.max(0, nx - 1)); w.kind = 'warm'; w.title = 'Warm-up'; w.lines = w.lines.slice(-2); q.push(w); }
+  q.push(lessonCfg(nx));
+  const p = problemCfg(); if (p) q.push(p);
+  return q;
+}
+function problemCfg() {
+  const pk = problemKeys().map(([k]) => k); if (!pk.length) return null;
+  const nx = nextLesson(), set = allowedAt(nx), wg = wordGen(set, pk.join(''));
+  const letters = [...set].filter(c => /[a-z;,.\/]/.test(c));
+  const lines = []; for (let i = 0; i < 4; i++) lines.push(fill(i < 2 ? groups(letters, 0, pk) : (wg || groups(letters, 0, pk))));
+  return { kind: 'problem', title: 'Tricky keys', lines, allowed: set };
+}
+function renderRun() {
+  const r = run, l = r.lines[r.li] || '';
+  const chars = [...l].map((c, i) => `<span class="${i < r.pos ? 'd' + (r.err.has(r.li + ':' + i) ? ' e' : '') : i === r.pos ? 'cur' : ''}">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('');
+  const wpm = r.active > 3000 ? Math.round(r.ok / 5 / (r.active / 60000)) : 0, acc = r.ks ? Math.round(r.ok / r.ks * 100) : 100;
+  const newKeys = r.kind === 'lesson' && r.li === 0 && r.pos === 0 && LESSONS[r.idx].keys.trim() ? `<div class="intro" style="margin-bottom:16px"><div class="newkeys">${[...LESSONS[r.idx].keys].filter(c => c !== ' ').map(c => `<div class="nk" style="--fc:${FCOL[fingerOf(c)]}">${esc(c)}</div>`).join('')}</div><p>${esc(LESSONS[r.idx].tip)} ${[...LESSONS[r.idx].keys].filter(c => c !== ' ' && c.length).slice(0, 2).map(c => `<b>${esc(c)}</b> uses your ${FNAME[fingerOf(c)]}.`).join(' ')}</p></div>` : '';
+  $('#app').innerHTML = `<div class="stage-bar"><div><h2 style="font-size:26px;margin:0">${esc(r.title)}</h2><div class="dots">${r.lines.map((_, i) => `<i class="${i < r.li ? 'd' : i === r.li ? 'c' : ''}"></i>`).join('')}</div></div>
+  <div class="stats"><div><b id="wpm">${wpm}</b> <span class="mute note">words/min</span></div><div><b id="acc">${acc}%</b> <span class="mute note">accuracy</span></div><button class="ghost" id="quit">Stop (Esc)</button></div></div>
+  ${newKeys}<div class="line" id="line">${chars}</div><div class="nextline">${esc(r.lines[r.li + 1] || '')}</div><div class="flash" id="flash"></div>${kbHTML({ allowed: r.allowed })}${fingersHTML()}`;
+  hint();
+}
+function hint(force) {
+  document.querySelectorAll('.k.on,.fg.on').forEach(e => e.classList.remove('on'));
+  if (!run || view !== 'run') return;
+  const mode = S.hints;
+  if (mode === 'off' || (mode === 'stuck' && !force)) { clearTimeout(run.idle); if (mode === 'stuck') run.idle = setTimeout(() => hint(true), 1800); return; }
+  const ch = (run.lines[run.li] || '')[run.pos]; if (ch == null) return;
+  const b = baseOf(ch), k = document.querySelector(`.k[data-k="${CSS.escape(b)}"]`);
+  if (k) k.classList.add('on');
+  const fe = document.querySelector(`.fg[data-f="${fingerOf(ch)}"]`); if (fe) fe.classList.add('on');
+  if (needsShift(ch)) { const s = document.querySelector(`.k[data-k="${shiftFor(ch)}"]`); if (s) s.classList.add('on'); const sf = document.querySelector(`.fg[data-f="${shiftFor(ch) === 'ShiftL' ? 0 : 9}"]`); if (sf) sf.classList.add('on'); }
+}
+function onKey(e) {
+  if (view !== 'run' || !run) return;
+  if (e.key === 'Escape') { finishRun(true); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+  e.preventDefault();
+  const r = run, line = r.lines[r.li], exp = line[r.pos], now = performance.now();
+  if (r.last) r.active += Math.min(now - r.last, 3000); r.last = now;
+  r.ks++;
+  const b = baseOf(exp), pk = r.perKey[b] || (r.perKey[b] = { h: 0, m: 0 });
+  const flash = $('#flash');
+  if (e.key === exp) {
+    r.ok++; pk.h++; r.pos++; r.show = false; flash.textContent = '';
+    if (r.pos >= line.length) { r.li++; r.pos = 0; if (r.li >= r.lines.length) { finishRun(false); return; } renderRun(); return; }
+    const spans = $('#line').children; spans[r.pos - 1].className = 'd' + (r.err.has(r.li + ':' + (r.pos - 1)) ? ' e' : ''); spans[r.pos].className = 'cur';
+  } else {
+    pk.m++; r.err.add(r.li + ':' + r.pos);
+    const wk = document.querySelector(`.k[data-k="${CSS.escape(baseOf(e.key))}"]`); if (wk) { wk.classList.add('wrong'); setTimeout(() => wk.classList.remove('wrong'), 250); }
+    flash.textContent = `Try again: that was ${e.key === ' ' ? 'space' : e.key}. Use your ${FNAME[fingerOf(exp)]}.`;
+    r.show = true;
+  }
+  $('#wpm').textContent = r.active > 3000 ? Math.round(r.ok / 5 / (r.active / 60000)) : 0;
+  $('#acc').textContent = Math.round(r.ok / r.ks * 100) + '%';
+  hint(r.show);
+}
+let lastRunIdx = 0;
+function finishRun(quit) {
+  const r = run; clearTimeout(r.idle); if (r.kind === 'lesson') lastRunIdx = r.idx;
+  if (r.kind === 'test' && !quit && r.active > 3000) S.tests.push({ date: today(), wpm: Math.round(r.ok / 5 / (Math.min(r.active, 60000) / 60000)), acc: r.ks ? Math.round(r.ok / r.ks * 100) : 0 });
+  const secs = Math.round(r.active / 1000), wpm = r.active > 3000 ? Math.round(r.ok / 5 / (r.active / 60000)) : 0, acc = r.ks ? r.ok / r.ks : 0;
+  for (const [k, v] of Object.entries(r.perKey)) { const s = S.keys[k] || (S.keys[k] = { h: 0, m: 0 }); s.h += v.h; s.m += v.m; }
+  if (secs > 0) S.sessions.push({ date: today(), kind: r.kind, title: r.title, secs, wpm, acc: Math.round(acc * 1000) / 10 });
+  if (S.sessions.length > 400) S.sessions = S.sessions.slice(-400);
+  let stars = 0, passed = false;
+  if (r.kind === 'lesson' && !quit) {
+    const t = TARGET[LESSONS[r.idx].stage];
+    stars = acc >= 0.94 ? 1 + (wpm >= t ? 1 : 0) + (wpm >= t + 5 && acc >= 0.98 ? 1 : 0) : 0;
+    passed = stars > 0;
+    if (passed) S.passed[r.idx] = true;
+    const b = S.best[r.idx]; if (!b || stars > b.stars || (stars === b.stars && wpm > b.wpm)) S.best[r.idx] = { stars, wpm, acc: Math.round(acc * 1000) / 10 };
+  }
+  save();
+  if (quit) { queue = []; view = 'home'; render(); return; }
+  const miss = Object.entries(r.perKey).filter(([, v]) => v.m).sort((a, b) => b[1].m - a[1].m).slice(0, 4);
+  view = 'result';
+  const more = queue.length ? `<button id="cont">Next: ${esc(queue[0].title)}</button>` : '<button id="home">Back to lessons</button>';
+  const retry = r.kind === 'lesson' ? '<button class="ghost" id="retry">Try this lesson again</button>' : '';
+  const nxL = nextLesson(), again = r.kind !== 'lesson' && !queue.length && S.best[nxL] && !S.passed[nxL] ? `<button data-les="${nxL}">Now try ${esc(LESSONS[nxL].title)} again</button>` : '';
+  $('#app').innerHTML = `<div class="res"><h2>${r.kind !== 'lesson' ? 'Done!' : passed ? 'Lesson passed!' : 'Nearly there'}</h2>
+  ${r.kind === 'lesson' ? `<div class="stars" aria-label="${stars} stars">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>` : ''}
+  <div class="resnums"><div><div class="big">${Math.round(acc * 100)}%</div><div class="mute">accuracy</div></div><div><div class="big">${wpm}</div><div class="mute">words a minute</div></div><div><div class="big">${Math.max(1, Math.round(secs / 60))}</div><div class="mute">${Math.round(secs / 60) > 1 ? 'minutes' : 'minute'}</div></div></div>
+  ${r.kind === 'lesson' ? `<p>${passed ? (stars < 3 ? `Next goal: ${stars === 1 ? `${TARGET[LESSONS[r.idx].stage]} words a minute for 2 stars` : '98% accuracy and a little faster for 3 stars'}. You can come back to it any time.` : 'Great accuracy and speed. Brilliant work.') : 'You need 94% accuracy to unlock the next lesson. Slow down a little and keep your eyes on the screen. Accuracy first!'}</p>` : ''}
+  ${miss.length ? `<p class="mute">Keys to watch: ${miss.map(([k, v]) => `<b>${esc(k === ' ' ? 'space' : k.toUpperCase())}</b> (${v.m} missed)`).join(', ')}</p>` : '<p class="mute">No mistakes. Wow!</p>'}
+  <div class="toolbar">${again}${passed || r.kind !== 'lesson' ? more + retry : retry.replace('ghost', '') + more.replace('<button', '<button class="ghost"')}</div></div>`;
+  run = null;
+}
+
+/* ---------- speed test ---------- */
+function testIntroHTML() {
+  const nx = nextLesson(), ready = !!S.passed[5];
+  return `<div class="intro"><h2>One-minute speed test</h2><p>Type for one minute without stopping. Your speed only counts the letters you get right, so stay accurate. Do one test a week to see how you're improving.</p>
+  ${ready ? '<div class="toolbar"><button id="test-go">Start the test</button></div>' : '<p class="mute">Unlocks after the Home row review lesson.</p>'}
+  ${S.tests.length ? '<h3>Your tests</h3>' + barsHTML(S.tests.slice(-10).map(t => [t.date, t.wpm, t.acc + '%'])) : ''}</div>`;
+}
+function startTest() {
+  const nx = nextLesson(), set = allowedAt(Math.max(5, nx - 1));
+  let lines = S.passed[21] ? sentenceLines(set, 12) : [];
+  if (lines.length < 8) { const wg = wordGen(set); lines = []; for (let i = 0; i < 12; i++) lines.push(fill(wg)); }
+  startRun({ kind: 'test', title: 'Speed test', lines, allowed: set, limit: 60000 });
+  const tick = () => { if (!run || run.kind !== 'test') return; const left = Math.max(0, 60 - Math.floor(run.active / 1000)); const st = $('#quit'); if (st) st.textContent = left + 's left · Stop'; if (run.active >= 60000) finishRun(false); else setTimeout(tick, 250); };
+  setTimeout(tick, 250);
+}
+
+/* ---------- free writing ---------- */
+let writeState = null;
+function writeIntroHTML() {
+  const ready = !!S.passed[22];
+  return `<div class="intro"><h2>Writing practice</h2><p>Five minutes of free writing to a prompt, just like the writing task in the selective high school test in Year 6. Don't stop to fix every typo. Keep your ideas flowing and your fingers on the home row.</p>
+  ${ready ? `<div class="toolbar"><button id="write-go">Start five minutes</button></div>` : '<p class="mute">Unlocks after the Sentences lesson in Capitals and punctuation.</p>'}</div>`;
+}
+function startWrite() {
+  const p = pick(PROMPTS); view = 'writing';
+  $('#app').innerHTML = `<div class="intro" style="max-width:none"><div class="stage-bar"><h2 style="font-size:24px;margin:0">${esc(p)}</h2><div class="stats"><div><b id="wleft">5:00</b> <span class="mute note">left</span></div><div><b id="wwords">0</b> <span class="mute note">words</span></div></div></div><textarea id="wta" spellcheck="false" aria-label="Your writing"></textarea><div class="toolbar"><button class="ghost" id="wstop">Finish now</button></div></div>`;
+  writeState = { start: 0, prompt: p }; const ta = $('#wta'); ta.focus();
+  const tick = () => { if (view !== 'writing') return; const st = writeState; if (st.start) { const left = Math.max(0, 300 - Math.floor((Date.now() - st.start) / 1000)); $('#wleft').textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); if (!left) return endWrite(); } setTimeout(tick, 500); };
+  ta.addEventListener('input', () => { if (!writeState.start) writeState.start = Date.now(); $('#wwords').textContent = (ta.value.trim().match(/\S+/g) || []).length; });
+  tick();
+}
+function endWrite() {
+  const ta = $('#wta'); if (!ta) return; const words = (ta.value.trim().match(/\S+/g) || []).length;
+  const secs = writeState.start ? Math.min(300, Math.round((Date.now() - writeState.start) / 1000)) : 0;
+  if (secs) { S.sessions.push({ date: today(), kind: 'writing', title: 'Writing', secs, wpm: Math.round(words / (secs / 60)), acc: null }); save(); }
+  const text = ta.value; view = 'wdone';
+  $('#app').innerHTML = `<div class="res"><h2>${words} words in ${Math.max(1, Math.round(secs / 60))} minute${Math.round(secs / 60) > 1 ? 's' : ''}</h2><p class="mute">Read it back once. What would you change to make it better?</p><textarea readonly>${esc(text)}</textarea><div class="toolbar"><button id="copyw">Copy my writing</button><button class="ghost" id="home">Back to lessons</button></div></div>`;
+  $('#copyw').onclick = () => navigator.clipboard?.writeText(text).then(() => $('#copyw').textContent = 'Copied', () => {});
+}
+
+/* ---------- progress (parent view) ---------- */
+function barsHTML(rows) { const max = Math.max(10, ...rows.map(r => r[1])); return '<table><tbody>' + rows.map(([a, v, c]) => `<tr><td style="width:7.5em">${esc(a)}</td><td><div class="hbar"><i style="width:${v / max * 100}%"></i><b>${v}</b></div></td><td class="n">${esc(c)}</td></tr>`).join('') + '</tbody></table>'; }
+function statsHTML() {
+  const byDay = {}; for (const s of S.sessions) { const d = byDay[s.date] || (byDay[s.date] = { secs: 0, n: 0, w: 0, a: 0, an: 0 }); d.secs += s.secs; d.n++; d.w += s.wpm; if (s.acc != null) { d.a += s.acc; d.an++; } }
+  const days = Object.entries(byDay).sort().slice(-14).reverse();
+  const heat = {}; for (const [k, v] of Object.entries(S.keys)) if (v.h + v.m >= 8) heat[k] = v.m / (v.h + v.m);
+  const total = S.sessions.reduce((a, s) => a + s.secs, 0) / 60;
+  return pinSetupHTML() + `<h2>Progress</h2><p class="mute">${Math.round(total)} minute${Math.round(total) === 1 ? '' : 's'} practised in total · ${Object.keys(S.passed).length} of ${LESSONS.length} lessons passed · ${streak()}-day streak${SNAP ? ' · a copy from Joe\'s PC' : dbRef ? ' · saved online' : ' · saved on this computer only'}</p>
+  <div class="grid"><section><h3>Keys missed most</h3><p class="mute note">Redder keys are missed more often.</p>${kbHTML({ heat })}
+  <h3 style="margin-top:24px">Speed tests (words a minute)</h3>${S.tests.length ? barsHTML(S.tests.slice(-10).map(t => [t.date, t.wpm, t.acc + '%'])) : '<p class="mute">No speed tests yet.</p>'}</section>
+  <aside class="card"><h3>Last 14 days</h3>${days.length ? `<table class="stack"><thead><tr><th>Day</th><th class="n">Minutes</th><th class="n">Avg speed</th><th class="n">Accuracy</th></tr></thead><tbody>${days.map(([d, v]) => `<tr><td>${esc(d)}</td><td class="n">${Math.round(v.secs / 60)}</td><td class="n">${Math.round(v.w / v.n)}</td><td class="n">${v.an ? Math.round(v.a / v.an) + '%' : '–'}</td></tr>`).join('')}</tbody></table>` : '<p class="mute">No practice yet.</p>'}
+  <h3 style="margin-top:20px">Lessons</h3><table><tbody>${LESSONS.map((l, i) => S.best[i] ? `<tr><td>${esc(l.title)}</td><td class="n">${'★'.repeat(S.best[i].stars)}</td><td class="n">${S.best[i].wpm} wpm</td><td class="n">${S.best[i].acc}%</td></tr>` : '').join('') || '<tr><td class="mute">None yet</td></tr>'}</tbody></table>
+  <div class="toolbar" style="margin-top:16px"><button class="ghost" id="lock">Lock</button></div>${backupHTML()}${signOutHTML()}</aside></div>`;
+}
+
+/* ---------- parent PIN ---------- */
+let unlockedUntil = 0;
+const parentUnlocked = () => !!SNAP || window.CLOUD_ROLE === 'parent' || Date.now() < unlockedUntil; // a parent's own login needs no PIN
+// A parent's reset code (kept by the parent) clears a forgotten PIN; progress is kept.
+const RESET_HASH = '56187c3f855d8ac0ba8c5ee1e7faa0176108033070c591b7a10577d31cba6a54';
+async function resetCodeOk(code) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('pin-reset:' + code)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('') === RESET_HASH; }
+async function hashPin(pin) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('touch-typing:' + pin)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+function pinSetupHTML() { // shown to a parent signed in with their own login, until a PIN exists for Joe's devices
+  if (window.CLOUD_ROLE !== 'parent' || S.pinHash) return '';
+  return `<div class="card" style="margin:0 0 18px"><b>Set a parent PIN for Joe's devices.</b> <span class="mute">You don't need it here, but on Joe's devices this page asks for it.</span>
+  <form id="pinform" class="toolbar"><input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="PIN" placeholder="PIN" style="width:8em"><input id="pin2" type="password" inputmode="numeric" autocomplete="off" aria-label="Repeat PIN" placeholder="Repeat" style="width:8em"><button>Set PIN</button></form><p class="flash" id="pinmsg"></p></div>`;
+}
+const signOutHTML = () => window.CLOUD_ROLE ? '<p class="mute note" style="margin-top:18px">Signed in on this device. <button class="link" data-signout>Sign this device out</button></p>' : '';
+function pinHTML() {
+  const setting = !S.pinHash;
+  if (setting && window.CLOUD_ROLE === 'kid') return `<div class="intro" style="max-width:440px"><h2>Parents only</h2><p class="mute">A parent sets this page up from their own login.</p></div>`;
+  return `<div class="intro" style="max-width:420px"><h2>${setting ? 'Set a parent PIN' : 'Parents only'}</h2>
+  <p class="mute">${setting ? 'Choose a PIN of 4 to 8 digits. It keeps this page private. Set it before Joseph starts.' : 'Enter the parent PIN to see progress. Forgotten it? Enter your reset code instead.'}</p>
+  <form id="pinform" class="toolbar"><input id="pin" type="password" inputmode="numeric" autocomplete="off" pattern="[0-9]{4,8}" aria-label="PIN" style="font:inherit;font-size:20px;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:10em">
+  ${setting ? '<input id="pin2" type="password" inputmode="numeric" autocomplete="off" aria-label="Repeat PIN" placeholder="Repeat" style="font:inherit;font-size:20px;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:10em">' : ''}
+  <button type="submit">${setting ? 'Set PIN' : 'Unlock'}</button></form><p class="flash" id="pinmsg"></p></div>`;
+}
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'pinform') return; e.preventDefault();
+  const pin = $('#pin').value.trim(), msg = $('#pinmsg');
+  if (!/^\d{4,8}$/.test(pin)) { msg.textContent = 'Use 4 to 8 digits.'; return; }
+  const h = await hashPin(pin);
+  if (!S.pinHash) { if ($('#pin2').value.trim() !== pin) { msg.textContent = "The two PINs don't match."; return; } S.pinHash = h; save(); unlockedUntil = Date.now() + 15 * 60000; render(); return; }
+  if (h === S.pinHash) { unlockedUntil = Date.now() + 15 * 60000; render(); } else if (await resetCodeOk(pin)) { S.pinHash = ''; save(); render(); } else { msg.textContent = 'That PIN is not right.'; $('#pin').value = ''; }
+});
+
+/* ---------- events ---------- */
+document.addEventListener('keydown', onKey);
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.v) { view = t.dataset.v; run = null; queue = []; render(); return; }
+  if (t.dataset.les) { startQueue([lessonCfg(+t.dataset.les)]); return; }
+  switch (t.id) {
+    case 'go-today': if (!S.posture) { view = 'posture'; render(); } else startQueue(todayQueue()); break;
+    case 'go-posture': view = 'posture'; render(); break;
+    case 'posture-ok': S.posture = true; save(); startQueue([lessonCfg(nextLesson())]); break;
+    case 'go-problem': { const p = problemCfg(); if (p) startQueue([p]); break; }
+    case 'quit': if (run) finishRun(true); break;
+    case 'cont': nextInQueue(); break;
+    case 'home': queue = []; view = 'home'; render(); break;
+    case 'retry': { const i = lastRunIdx; queue = []; startQueue([lessonCfg(i)]); break; }
+    case 'lock': unlockedUntil = 0; render(); break;
+    case 'test-go': startTest(); break;
+    case 'write-go': startWrite(); break;
+    case 'wstop': endWrite(); break;
+  }
+});
+document.addEventListener('change', e => { if (e.target.id === 'hints') { S.hints = e.target.value; save(); } });
+function snapBanner(when) { const d = document.createElement('div'); d.id = 'snapnote'; d.style.cssText = 'background:#fff4cc;color:#3a2e00;padding:10px max(4vw,16px);font-size:15px;border-bottom:1px solid #e6d48a'; d.textContent = "Joe's progress" + (when ? ', copied from his PC on ' + when : '') + '. View only: nothing you do here is saved.'; const m = document.getElementById('app'); m.parentNode.insertBefore(d, m); }
+if (location.hash === '#parents' || SNAP) view = 'stats';
+addEventListener('hashchange', () => { if (location.hash === '#parents') { view = 'stats'; render(); window.scrollTo(0, 0); } });
+if (SNAP) fetch(SNAP, { cache: 'no-store' }).then(r => r.json()).then(d => { S = Object.assign(blank(), d.typing || {}); snapBanner(d.copied); render(); }, () => { snapBanner(''); render(); }); else render();
+/* ---------- save progress file (child or parent) ---------- */
+function saveProgressFile(msgId) {
+  const say = h => { const m = document.getElementById(msgId); if (m) m.innerHTML = h; };
+  const fname = 'touch-typing-backup-' + today() + '.json', body = bkData();
+  const viaClaude = (window.claude && claude.use) ? claude.use('downloads') : Promise.resolve(null);
+  viaClaude.then(dl => {
+    if (dl) return dl.save({ filename: fname, data: body }).then(() => say('Saved. Thank you!'), err => say(err && err.code === 'declined' ? 'Not saved. Press the button again and choose Save.' : 'Saving didn\'t work here. Tell a parent.'));
+    try { const url = URL.createObjectURL(new Blob([body], { type: 'application/json' })); const a = document.createElement('a'); a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 10000); say('Saved to the Downloads folder. If nothing appeared, tell a parent.'); }
+    catch (err) { say('Saving didn\'t work here. Tell a parent.'); }
+  });
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-save]')) saveProgressFile('savemsg'); });
+/* ---------- back-to-top button ---------- */
+(() => {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = '↑ Top'; b.setAttribute('aria-label', 'Back to top');
+  b.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:50;padding:10px 16px;border-radius:22px;border:1px solid #bbb;background:#fff;color:#222;font:600 14px Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer;display:none';
+  b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  document.body.appendChild(b);
+  addEventListener('scroll', () => { b.style.display = scrollY > 500 ? 'block' : 'none'; }, { passive: true });
+})();
+/* ---------- backup (parents page) ---------- */
+let bkPending = null;
+function backupHTML() {
+  return `<div class="backup" style="margin-top:22px"><h3>Backup</h3><p class="mute note">${dbRef ? 'Progress is saved online.' : 'Progress is saved in this browser on this computer.'} Download a backup now and then, or use one to move progress to another computer.</p>
+  <div class="toolbar"><button class="ghost sm" data-bk="export">Download backup</button><button class="ghost sm" data-bk="pick">Restore from file</button><button class="ghost sm" data-bk="text">Backup as text</button></div>
+  <input type="file" id="bkfile" accept=".json,application/json,text/plain" hidden>
+  <div id="bkbox" hidden><p class="mute note">Copy this text into a file to keep it, or paste a backup here and press Restore from text.</p><textarea id="bktext" rows="5" style="width:100%;box-sizing:border-box;font:12px monospace" spellcheck="false"></textarea><div class="toolbar"><button class="ghost sm" data-bk="restore-text">Restore from text</button></div></div>
+  <p class="flash" id="bkmsg"></p></div>`;
+}
+function bkData() { const d = JSON.parse(JSON.stringify(S)); delete d.pinHash; return JSON.stringify({ app: 'touch-typing', exportedAt: new Date().toISOString(), data: d }); }
+function bkMsg(html) { const m = document.getElementById('bkmsg'); if (m) m.innerHTML = html; }
+function bkStage(text) {
+  let o; try { o = JSON.parse(text); } catch (e) { bkMsg('That isn\'t a backup.'); return; }
+  if (!o || o.app !== 'touch-typing' || !o.data || typeof o.data !== 'object') { bkMsg('That isn\'t a backup for Touch Typing.'); return; }
+  bkPending = o;
+  bkMsg(`Backup from ${esc(String(o.exportedAt || '').slice(0, 10))}. Restoring replaces the progress saved here. <button class="sm" data-bk="confirm">Restore it</button> <button class="ghost sm" data-bk="cancel">Cancel</button>`);
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-bk]'); if (!t || !parentUnlocked()) return;
+  const k = t.dataset.bk;
+  if (k === 'export') { saveProgressFile('bkmsg'); } else if (k === 'pick') document.getElementById('bkfile').click();
+  else if (k === 'text') { document.getElementById('bkbox').hidden = false; const ta = document.getElementById('bktext'); ta.value = bkData(); ta.focus(); ta.select(); }
+  else if (k === 'restore-text') bkStage(document.getElementById('bktext').value.trim());
+  else if (k === 'confirm' && bkPending) { const pin = S.pinHash; S = Object.assign(blank(), bkPending.data); S.pinHash = pin; bkPending = null; save(); render(); bkMsg('Restored.'); }
+  else if (k === 'cancel') { bkPending = null; bkMsg(''); }
+});
+document.addEventListener('change', e => { if (e.target.id !== 'bkfile' || !e.target.files || !e.target.files[0]) return; e.target.files[0].text().then(bkStage); e.target.value = ''; });
+}
+</script>
+</body>
+</html>

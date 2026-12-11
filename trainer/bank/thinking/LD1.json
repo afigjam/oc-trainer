@@ -1,0 +1,735 @@
+{
+ "section": "thinking",
+ "skill": "LD1",
+ "name": "Ordering and ranking",
+ "kidName": "Line them up",
+ "lesson": {
+  "idea": "Ordering puzzles give you clues like 'taller than' or 'finished before'. Turn the words into a picture: draw a line and write initials on it, with the biggest (or the first) on the left. Join clues that share a name. Then read the answer off your line.",
+  "example": {
+   "stem": "Four friends ran a race. Ava finished before Ben. Cody finished after Ben. Dee finished before Ava.\n\nWho came third?\nA Ava\nB Ben\nC Cody\nD Dee",
+   "figure": null,
+   "methods": [
+    {
+     "name": "Draw a line",
+     "steps": [
+      "First on the left. Clue 1: A  B.",
+      "Clue 2: Cody is after Ben: A  B  C.",
+      "Clue 3: Dee is before Ava: D  A  B  C.",
+      "Third is Ben."
+     ]
+    },
+    {
+     "name": "Count who is ahead",
+     "steps": [
+      "Ben has Ava ahead of him, and Dee is ahead of Ava. That is two people ahead.",
+      "So Ben is third."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "If Ava were third, two people would be ahead of her, but only Dee is. No.",
+      "Cody has Ben, Ava and Dee ahead: fourth. Dee has nobody ahead: first.",
+      "Ben is third."
+     ]
+    }
+   ],
+   "answer": "B"
+  },
+  "watchOut": "Check which way each clue goes ('before' or 'after', 'older' or 'younger'), and read the last line: does it ask for first, last, second or what cannot be true?",
+  "practice": [
+   "LD1-L1",
+   "LD1-L2",
+   "LD1-L3"
+  ]
+ },
+ "items": [
+  {
+   "id": "LD1-L1",
+   "tier": "lesson",
+   "stem": "Tia is older than Sam. Sam is older than Raf.\n\nWho is the youngest?",
+   "figure": null,
+   "options": [
+    "Tia",
+    "Sam",
+    "Raf",
+    "It is not possible to tell"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Draw a line",
+     "steps": [
+      "Put the oldest on the left: T  S  R.",
+      "Raf is at the young end."
+     ]
+    },
+    {
+     "name": "Count who is older",
+     "steps": [
+      "Raf has two people older than him (Sam, and Tia who is older than Sam).",
+      "So Raf is the youngest."
+     ]
+    }
+   ],
+   "trap": "D is tempting if you do not join the two clues. Sam is in both, so they link into one chain.",
+   "targetSeconds": 30,
+   "needsSketch": true,
+   "sub": "LD1a"
+  },
+  {
+   "id": "LD1-L2",
+   "tier": "lesson",
+   "stem": "Kim is taller than Leo. Mo is taller than Kim.\n\nWho is the tallest?",
+   "figure": null,
+   "options": [
+    "Kim",
+    "Leo",
+    "Mo",
+    "It is not possible to tell"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Draw a line",
+     "steps": [
+      "Tallest on the left. Clue 1: K  L. Clue 2 puts M to the left of K: M  K  L.",
+      "Mo is the tallest."
+     ]
+    },
+    {
+     "name": "Who has nobody above them?",
+     "steps": [
+      "Leo has Kim above. Kim has Mo above. Nobody is taller than Mo."
+     ]
+    }
+   ],
+   "trap": "Kim is the first name you read and is 'taller' in clue 1, but clue 2 puts Mo above Kim.",
+   "targetSeconds": 30,
+   "needsSketch": true,
+   "sub": "LD1a"
+  },
+  {
+   "id": "LD1-L3",
+   "tier": "lesson",
+   "stem": "In a spelling contest, Eva scored more than Finn. Gus scored less than Finn. Hal scored more than Eva.\n\nWho came second?",
+   "figure": null,
+   "options": [
+    "Eva",
+    "Finn",
+    "Gus",
+    "Hal"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Draw a line",
+     "steps": [
+      "Highest on the left. E  F. Gus is below Finn: E  F  G. Hal is above Eva: H  E  F  G.",
+      "Second is Eva."
+     ]
+    },
+    {
+     "name": "Count who is ahead",
+     "steps": [
+      "Eva has exactly one person ahead of her (Hal). So she is second."
+     ]
+    }
+   ],
+   "trap": "Finn is second in the first two clues, before Hal is added. Use every clue before you answer.",
+   "targetSeconds": 40,
+   "needsSketch": true,
+   "sub": "LD1b"
+  },
+  {
+   "id": "LD1-W1",
+   "tier": "warm",
+   "stem": "A maths book is thicker than an atlas. A dictionary is thicker than the maths book.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "The atlas is the thinnest of the three.",
+    "The dictionary is the thinnest of the three.",
+    "The maths book is the thickest of the three.",
+    "The atlas is thicker than the dictionary."
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Draw a line",
+     "steps": [
+      "Thickest on the left: D  M  A.",
+      "The atlas is at the thin end."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "B and D are the wrong way round. C is wrong because the dictionary is thicker than the maths book."
+     ]
+    }
+   ],
+   "trap": "C: the maths book is 'thicker' in clue 1, but it is in the middle overall.",
+   "targetSeconds": 35,
+   "needsSketch": true,
+   "sub": "LD1a"
+  },
+  {
+   "id": "LD1-W2",
+   "tier": "warm",
+   "stem": "Zoe finished a race ahead of Yan. Yan finished ahead of Xia. Will finished behind Xia.\n\nWho won the race?",
+   "figure": null,
+   "options": [
+    "Will",
+    "Xia",
+    "Yan",
+    "Zoe"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Draw a line",
+     "steps": [
+      "First on the left: Z  Y  X  W.",
+      "Zoe is first."
+     ]
+    },
+    {
+     "name": "Who has nobody ahead?",
+     "steps": [
+      "Yan has Zoe ahead. Xia has Yan ahead. Will has Xia ahead. Only Zoe has nobody ahead."
+     ]
+    }
+   ],
+   "trap": "Will is last, not first. Check which end of your line is the winner.",
+   "targetSeconds": 30,
+   "needsSketch": true,
+   "sub": "LD1b"
+  },
+  {
+   "id": "LD1-W3",
+   "tier": "warm",
+   "stem": "Ben arrived at school at 8:10. Cai arrived 5 minutes before Ben. Dev arrived 10 minutes after Cai.\n\nWho arrived last?",
+   "figure": null,
+   "options": [
+    "Ben",
+    "Cai",
+    "Dev",
+    "Ben and Dev arrived together"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Work out the times",
+     "steps": [
+      "Cai: 8:10 - 5 minutes = 8:05.",
+      "Dev: 8:05 + 10 minutes = 8:15.",
+      "Latest is Dev at 8:15."
+     ]
+    },
+    {
+     "name": "Draw a line",
+     "steps": [
+      "On a time line, Cai is 5 minutes left of Ben. Dev is 10 minutes right of Cai, which is 5 minutes right of Ben.",
+      "Order: Cai, Ben, Dev."
+     ]
+    }
+   ],
+   "trap": "If you add Dev's 10 minutes to Ben's time, or forget that it is measured from Cai, you may get the wrong order.",
+   "targetSeconds": 40,
+   "needsSketch": false,
+   "sub": "LD1b"
+  },
+  {
+   "id": "LD1-W4",
+   "tier": "warm",
+   "stem": "Four pumpkins are weighed. Pumpkin P is heavier than Q. Pumpkin R is lighter than Q. Pumpkin S is heavier than P.\n\nWhich pumpkin is the second heaviest?",
+   "figure": null,
+   "options": [
+    "P",
+    "Q",
+    "R",
+    "S"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Draw a line",
+     "steps": [
+      "Heaviest on the left: P  Q, then R after Q: P  Q  R, then S before P: S  P  Q  R.",
+      "Second is P."
+     ]
+    },
+    {
+     "name": "Count who is heavier",
+     "steps": [
+      "Only S is heavier than P. So P is second heaviest."
+     ]
+    }
+   ],
+   "trap": "Q is second after two clues. S goes on the front and moves everyone back one place.",
+   "targetSeconds": 40,
+   "needsSketch": true,
+   "sub": "LD1b"
+  },
+  {
+   "id": "LD1-W5",
+   "tier": "warm",
+   "stem": "Amy, Bao and Cal each finished a puzzle at a different time. Amy was not first. Cal was not first and was not last.\n\nWho finished first?",
+   "figure": null,
+   "options": [
+    "Amy",
+    "Bao",
+    "Cal",
+    "It is not possible to tell"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Cross out",
+     "steps": [
+      "Amy was not first. Cal was not first. Only Bao is left to be first."
+     ]
+    },
+    {
+     "name": "Fill the slots",
+     "steps": [
+      "Cal is not first or last, so Cal is second. Amy is not first, so Amy is third. Bao is first."
+     ]
+    }
+   ],
+   "trap": "D: 'not' clues look weak, but two of them leave only one person for first place.",
+   "targetSeconds": 40,
+   "needsSketch": false,
+   "sub": "LD1b"
+  },
+  {
+   "id": "LD1-T1",
+   "tier": "test",
+   "stem": "Five teams ran in a relay: the Reds, Blues, Greens, Golds and Whites. No teams tied.\n- The Whites came last.\n- The Greens finished exactly two places ahead of the Reds.\n- The Blues finished straight after the Greens.\n- The Golds did not win.\n\nWhich team came fourth?",
+   "figure": null,
+   "options": [
+    "Blues",
+    "Golds",
+    "Greens",
+    "Reds"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Fill the slots",
+     "steps": [
+      "Draw 5 slots. Whites go in slot 5.",
+      "Greens, Blues, Reds must sit together in that order (G, B, R) in slots 1-3 or 2-4.",
+      "If they take slots 2-4, the Golds are first, but the Golds did not win. So G, B, R are in slots 1-3.",
+      "Golds are fourth."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "If the Reds were fourth, the Greens would be second and Blues third, leaving the Golds first. Not allowed.",
+      "Blues or Greens fourth would push the Reds to fifth or beyond. Not allowed.",
+      "So the Golds are fourth."
+     ]
+    }
+   ],
+   "trap": "D (Reds) comes from the other way of placing Greens-Blues-Reds, which the last clue rules out.",
+   "targetSeconds": 65,
+   "needsSketch": true,
+   "sub": "LD1b"
+  },
+  {
+   "id": "LD1-T2",
+   "tier": "test",
+   "stem": "Ali, Bea, Col and Dot each planted a sunflower. Bea's and Col's sunflowers each opened on a day when no other sunflower opened.\n- Bea's sunflower opened before Col's.\n- Ali's and Dot's sunflowers opened on the same day as each other.\n- Col's sunflower was not the last to open.\n\nWhose sunflower opened first?",
+   "figure": null,
+   "options": [
+    "Ali's and Dot's together",
+    "Bea's",
+    "Col's",
+    "It is not possible to tell"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Use the 'not last' clue",
+     "steps": [
+      "Col's was not last, so something opened after Col's.",
+      "It was not Bea's (hers was before Col's). So it was Ali's and Dot's, together.",
+      "Order: Bea, Col, then Ali and Dot."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "If Ali and Dot were first, or between Bea and Col, then Col would be last. Not allowed.",
+      "Col cannot be first because Bea was before Col.",
+      "So Bea was first."
+     ]
+    }
+   ],
+   "trap": "A: it is easy to put the pair first. That would leave Col's last, which breaks the third clue.",
+   "targetSeconds": 60,
+   "needsSketch": true,
+   "sub": "LD1b"
+  },
+  {
+   "id": "LD1-T3",
+   "tier": "test",
+   "stem": "Ned, Opal, Pip and Quin raced their scooters. The scooters were red, blue, green and yellow.\n- Quin won the race.\n- Opal rode the green scooter and finished straight after Pip.\n- The blue scooter came last.\n- Pip did not ride the red scooter.\n\nWho rode the yellow scooter?",
+   "figure": null,
+   "options": [
+    "Ned",
+    "Opal",
+    "Pip",
+    "Quin"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Make a table",
+     "steps": [
+      "Places: Quin is 1st. Pip and Opal are next to each other: 2nd and 3rd, or 3rd and 4th.",
+      "Opal's scooter is green, but the last scooter is blue, so Opal is not last. Pip 2nd, Opal 3rd, Ned 4th.",
+      "Ned is last, so Ned has blue. Opal has green. Red and yellow are left for Quin and Pip.",
+      "Pip did not ride red, so Pip has yellow."
+     ]
+    },
+    {
+     "name": "Cross out colours for Pip",
+     "steps": [
+      "Not green (Opal's). Not red (clue 4).",
+      "Not blue: blue came last, and Pip finished ahead of Opal.",
+      "Only yellow is left for Pip."
+     ]
+    }
+   ],
+   "trap": "The question asks about a colour, but you need the finishing order first to know who had blue.",
+   "targetSeconds": 75,
+   "needsSketch": true,
+   "sub": "LD1c"
+  },
+  {
+   "id": "LD1-T4",
+   "tier": "test",
+   "stem": "Abby, Bo, Cam, Dan and Eli line up from shortest to tallest. They are all different heights.\n- Cam is taller than Abby but shorter than Eli.\n- Dan is shorter than Abby.\n\nWhich one of the following cannot be true?",
+   "figure": null,
+   "options": [
+    "Bo is the tallest.",
+    "Cam is in the middle of the line.",
+    "Abby is second shortest.",
+    "Eli is third in the line."
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Build the chain",
+     "steps": [
+      "Dan, Abby, Cam, Eli must be in that order. Bo can go anywhere.",
+      "Eli has Dan, Abby and Cam all shorter than him, so Eli is 4th or 5th. He cannot be 3rd."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "A: D A C E B works.",
+      "B: D A C E B has Cam third. Works.",
+      "C: D A C E B has Abby second. Works.",
+      "D: Eli third would leave only two places below him for three people. Impossible."
+     ]
+    }
+   ],
+   "trap": "Nothing is said about Bo, so Bo can be anywhere. Do not assume Bo is in the middle.",
+   "targetSeconds": 70,
+   "needsSketch": true,
+   "sub": "LD1d"
+  },
+  {
+   "id": "LD1-T5",
+   "tier": "test",
+   "stem": "Mia is 2 years older than Noah. Noah is 3 years younger than Otto. Pia is 2 years older than Mia.\n\nWho is the second oldest?",
+   "figure": null,
+   "options": [
+    "Mia",
+    "Noah",
+    "Otto",
+    "Pia"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Use Noah as zero",
+     "steps": [
+      "Noah 0, Mia +2, Otto +3, Pia +4.",
+      "Order from oldest: Pia, Otto, Mia, Noah.",
+      "Second oldest is Otto."
+     ]
+    },
+    {
+     "name": "Pick an age",
+     "steps": [
+      "Say Noah is 6. Then Mia is 8, Otto is 9 and Pia is 10.",
+      "Second oldest is Otto."
+     ]
+    }
+   ],
+   "trap": "Mia looks second if you only compare her with Pia and Noah. Otto is 1 year older than Mia.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "sub": "LD1b"
+  },
+  {
+   "id": "LD1-H1",
+   "tier": "hard",
+   "stem": "Five swimmers, Jess, Kali, Lou, Mei and Nia, swam a race. No two tied.\n- Kali finished before Lou but after Mei.\n- Nia finished exactly two places behind Jess.\n- Lou was not last.\n\nWho came third?",
+   "figure": null,
+   "options": [
+    "Jess",
+    "Kali",
+    "Lou",
+    "Nia"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Fill the slots",
+     "steps": [
+      "Mei, Kali, Lou are in that order. Lou is not last and has two people ahead, so Lou is 3rd or 4th.",
+      "If Lou is 3rd, Mei and Kali are 1st and 2nd, and Jess and Nia are 4th and 5th. But Nia must be two places behind Jess. No.",
+      "So Lou is 4th. Jess and Nia are two apart using the free slots, and slot 5 must be one of them: Jess 3rd, Nia 5th.",
+      "Order: Mei, Kali, Jess, Lou, Nia."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try Kali 3rd: Mei is 1st or 2nd, Lou 4th, so Jess and Nia get the other early slot and 5th. They are not two apart. No.",
+      "Try Lou 3rd: shown above to fail. Try Nia 3rd: Jess is 1st, leaving 2, 4, 5 for Mei, Kali, Lou, so Lou is last. No.",
+      "Jess 3rd works."
+     ]
+    }
+   ],
+   "trap": "C (Lou) is what you get if you place Mei, Kali, Lou in slots 1-3 without checking the Jess and Nia clue.",
+   "targetSeconds": 100,
+   "needsSketch": true,
+   "sub": "LD1b"
+  },
+  {
+   "id": "LD1-H2",
+   "tier": "hard",
+   "stem": "Ali, Bec, Cho and Dev are all different ages and all different heights.\n- Ali is older than Bec, and Bec is older than Cho.\n- Dev is the youngest.\n- The oldest child is the shortest.\n- Cho is taller than Dev.\n- Bec is shorter than Dev.\n\nWho is the second tallest?",
+   "figure": null,
+   "options": [
+    "Ali",
+    "Bec",
+    "Cho",
+    "Dev"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Two lines",
+     "steps": [
+      "Age line, oldest first: Ali, Bec, Cho, Dev.",
+      "So the oldest is Ali, and Ali is the shortest.",
+      "Height line, shortest first: Ali, then Bec is shorter than Dev, and Dev is shorter than Cho: Ali, Bec, Dev, Cho.",
+      "Second tallest is Dev."
+     ]
+    },
+    {
+     "name": "Count who is taller",
+     "steps": [
+      "Dev is taller than Bec (clue 5) and taller than Ali (Ali is the shortest). Only Cho is taller than Dev.",
+      "So Dev is second tallest."
+     ]
+    }
+   ],
+   "trap": "The first two clues are about age, not height. Keep two separate lines.",
+   "targetSeconds": 95,
+   "needsSketch": true,
+   "sub": "LD1c"
+  },
+  {
+   "id": "LD1-H3",
+   "tier": "hard",
+   "stem": "Fay, Gus, Hana, Ivy and Jai are in a canteen queue.\n- Gus is somewhere in front of Hana.\n- There are exactly two people between Fay and Jai.\n- Ivy is straight behind Gus.\n\nWhich one of the following cannot be true?",
+   "figure": null,
+   "options": [
+    "Fay is at the front of the queue.",
+    "Jai is straight in front of Hana.",
+    "Gus is straight behind Jai.",
+    "Hana is straight behind Ivy."
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Find all the queues",
+     "steps": [
+      "Fay and Jai are in places 1 and 4, or 2 and 5.",
+      "Gus and Ivy need two places together. If Fay and Jai take 2 and 5, the free places are 1, 3, 4, so Gus and Ivy are 3 and 4 and Hana is 1. But Gus must be in front of Hana. No.",
+      "So Fay and Jai take 1 and 4 (either way round), Gus is 2, Ivy is 3, Hana is 5.",
+      "Hana is always behind place 4, never straight behind Ivy."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "A: Fay, Gus, Ivy, Jai, Hana works.",
+      "B: the same queue has Jai straight in front of Hana.",
+      "C: Jai, Gus, Ivy, Fay, Hana works.",
+      "D: no queue works."
+     ]
+    }
+   ],
+   "trap": "There are two possible queues. An option is only impossible if it fails in both.",
+   "targetSeconds": 105,
+   "needsSketch": true,
+   "sub": "LD1d"
+  },
+  {
+   "id": "LD1-H4",
+   "tier": "hard",
+   "stem": "In a game, Asha, Billie, Chen and Dara scored 4, 6, 7 and 9 points, but not in that order.\n- Asha scored 2 more points than Billie.\n- Chen scored more points than Dara.\n- Dara did not get the lowest score.\n\nHow many points did Dara score?",
+   "figure": null,
+   "options": [
+    "4",
+    "6",
+    "7",
+    "9"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Try both cases",
+     "steps": [
+      "'2 more' can be 6 and 4, or 9 and 7.",
+      "Case 1: Asha 6, Billie 4. Then Chen and Dara have 9 and 7: Chen 9, Dara 7. Dara is not lowest. Works.",
+      "Case 2: Asha 9, Billie 7. Then Chen 6, Dara 4. Dara is lowest. Not allowed.",
+      "Dara scored 7."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Dara 4: lowest. No.",
+      "Dara 9: Chen could not score more. No.",
+      "Dara 6: Chen has 7 or 9, leaving 4 with 9 or 4 with 7 for Asha and Billie. Neither pair is 2 apart. No.",
+      "Dara 7 works."
+     ]
+    }
+   ],
+   "trap": "A comes from case 2, which the last clue rules out.",
+   "targetSeconds": 90,
+   "needsSketch": true,
+   "sub": "LD1b"
+  },
+  {
+   "id": "LD1-S1",
+   "tier": "stretch",
+   "stem": "Ari, Bel, Cam and Dee ran a race. No two tied.\n- Ari finished before Bel.\n- Cam finished before Dee.\n- Cam did not win.\n\nHow many different finishing orders are possible?",
+   "figure": null,
+   "options": [
+    "2",
+    "3",
+    "4",
+    "6"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Who can win?",
+     "steps": [
+      "The winner is not Bel (behind Ari), not Dee (behind Cam) and not Cam. So Ari won.",
+      "Now place Bel, Cam and Dee in 2nd to 4th with Cam before Dee: B C D, C B D, C D B.",
+      "That is 3 orders."
+     ]
+    },
+    {
+     "name": "List and cross out",
+     "steps": [
+      "With only the first two clues there are 6 orders: ABCD, ACBD, ACDB, CABD, CADB, CDAB.",
+      "Cross out the three that start with Cam.",
+      "3 are left."
+     ]
+    }
+   ],
+   "trap": "D (6) forgets the third clue. A (2) misses one of the three orders.",
+   "targetSeconds": 100,
+   "needsSketch": true,
+   "sub": "LD1b"
+  },
+  {
+   "id": "LD1-S2",
+   "tier": "stretch",
+   "stem": "Six children ran a cross-country race: Ada, Ben, Col, Dee, Eve and Fin. No two tied.\n- Ben finished straight after Eve.\n- Ada finished exactly three places ahead of Dee.\n- Fin finished after Ada but before Eve.\n- Col finished after Fin.\n\nWho came third?",
+   "figure": null,
+   "options": [
+    "Col",
+    "Dee",
+    "Eve",
+    "Fin"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Fill the slots",
+     "steps": [
+      "Ada can be 1st, 2nd or 3rd (with Dee 4th, 5th or 6th).",
+      "After Ada come Fin, then Eve, then Ben straight after Eve, and also Col after Fin and Dee. That is five people after Ada, so Ada is 1st and Dee is 4th.",
+      "Eve and Ben need two places together after Fin: with slot 4 taken, they are 5th and 6th (2-3 would leave no room for Fin before Eve).",
+      "Fin and Col fill 2nd and 3rd, Fin first. Order: Ada, Fin, Col, Dee, Eve, Ben."
+     ]
+    },
+    {
+     "name": "Count who is behind Ada",
+     "steps": [
+      "Fin, Eve, Ben, Col and Dee are all behind Ada, so Ada is first and Dee is fourth.",
+      "Eve-Ben as a pair cannot be 2nd-3rd (Fin must be ahead of Eve), so they are 5th-6th.",
+      "Fin then Col take 2nd and 3rd."
+     ]
+    }
+   ],
+   "trap": "D (Fin) is second, not third. Col must come after Fin.",
+   "targetSeconds": 115,
+   "needsSketch": true,
+   "sub": "LD1b"
+  },
+  {
+   "id": "LD1-S3",
+   "tier": "stretch",
+   "stem": "Ari, Bel, Cam and Dee ran two races. In the first race, Ari was 1st, Bel 2nd, Cam 3rd and Dee 4th. In the second race:\n- nobody finished in the same place as in the first race\n- Cam finished ahead of Ari\n- Bel finished straight after Dee\n- Ari was not last.\n\nWho came second in the second race?",
+   "figure": null,
+   "options": [
+    "Ari",
+    "Bel",
+    "Cam",
+    "Dee"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Fill the slots",
+     "steps": [
+      "Dee then Bel are together: places 1-2, 2-3 or 3-4.",
+      "2-3 would put Bel 3rd and Dee 2nd: allowed so far. 1-2 would put Bel 2nd again: not allowed.",
+      "Try Dee 2nd, Bel 3rd: Cam and Ari take 1st and 4th with Cam ahead, so Ari is last. Not allowed.",
+      "So Dee 3rd, Bel 4th. Cam and Ari take 1st and 2nd with Cam ahead: Cam, Ari, Dee, Bel."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Bel 2nd is the same place as before. No.",
+      "Cam 2nd would need Ari 3rd or 4th and Dee-Bel together: only places 3-4 are together, so Ari would have no place. No.",
+      "Dee 2nd makes Ari last. No.",
+      "Ari 2nd: Cam 1st, Dee 3rd, Bel 4th. Everyone has changed place. Works."
+     ]
+    }
+   ],
+   "trap": "D (Dee) fits three of the clues. Only the last clue rules it out.",
+   "targetSeconds": 115,
+   "needsSketch": true,
+   "sub": "LD1b"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "section": "maths",
+ "skill": "U1",
+ "name": "Reading scales",
+ "kidName": "What is one small step worth?",
+ "lesson": {
+  "idea": "On a jug, a ruler, a thermometer or kitchen scales, not every mark has a number. Find two marks that DO have numbers, count the small steps between them, and share the gap equally. That tells you what one small step is worth. Then count steps from a mark you know.",
+  "example": {
+   "stem": "The jug has marks that are equally spaced. Only two marks are labelled. The grey part is water. How much water is in the jug?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 190\" width=\"160\" height=\"190\" font-family=\"sans-serif\" font-size=\"11\"><rect x=\"60\" y=\"44.0\" width=\"80\" height=\"126.0\" fill=\"#bbb\"/><polyline points=\"60,14 60,170 140,170 140,14\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/><line x1=\"60\" y1=\"152.0\" x2=\"72\" y2=\"152.0\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"60\" y1=\"134.0\" x2=\"72\" y2=\"134.0\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"60\" y1=\"116.0\" x2=\"72\" y2=\"116.0\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"60\" y1=\"98.0\" x2=\"82\" y2=\"98.0\" stroke=\"black\" stroke-width=\"2\"/><text x=\"54\" y=\"102.0\" text-anchor=\"end\">100 mL</text><line x1=\"60\" y1=\"80.0\" x2=\"72\" y2=\"80.0\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"60\" y1=\"62.0\" x2=\"72\" y2=\"62.0\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"60\" y1=\"44.0\" x2=\"72\" y2=\"44.0\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"60\" y1=\"26.0\" x2=\"82\" y2=\"26.0\" stroke=\"black\" stroke-width=\"2\"/><text x=\"54\" y=\"30.0\" text-anchor=\"end\">200 mL</text><line x1=\"60\" y1=\"44.0\" x2=\"140\" y2=\"44.0\" stroke=\"black\" stroke-width=\"1.5\"/></svg>",
+   "methods": [
+    {
+     "name": "Scale interval",
+     "steps": [
+      "From 100 mL to 200 mL is a gap of 100 mL. There are 4 small steps in that gap, so each step is 100 / 4 = 25 mL.",
+      "The water is 3 steps above 100 mL: 100 + 75 = 175 mL."
+     ]
+    },
+    {
+     "name": "Count back from the top label",
+     "steps": [
+      "The water is 1 step below the 200 mL mark, and a step is 25 mL.",
+      "200 - 25 = 175 mL."
+     ]
+    },
+    {
+     "name": "Benchmark to a half",
+     "steps": [
+      "Halfway between 100 and 200 is 150 mL (the second small mark above 100). The water is at the next mark up, halfway between 150 and 200: 175 mL."
+     ]
+    }
+   ],
+   "answer": "175 mL"
+  },
+  "watchOut": "Never assume a small step is worth 1 or 10. Count the STEPS (the gaps), not the marks, between two labelled marks and divide.",
+  "practice": []
+ },
+ "items": []
+}

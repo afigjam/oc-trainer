@@ -1,0 +1,764 @@
+{
+ "section": "thinking",
+ "skill": "CT3",
+ "name": "Whose reasoning is correct",
+ "kidName": "Tick or cross?",
+ "lesson": {
+  "idea": "The box gives a rule, and the rule is true. Two people each say something. Judge them one at a time and write a tick or a cross for each. A rule only runs one way: 'if A then B' lets you say 'A, so B' and 'not B, so not A'. Nothing else is safe.",
+  "example": {
+   "stem": "If it is raining at 8 am on Saturday, the cricket game is cancelled.\n\nAisha: \"It is raining at 8 am on Saturday, so the game is cancelled.\"\n\nBen: \"The game was cancelled, so it must have been raining at 8 am.\"\n\nIf the information in the box is true, whose reasoning is correct?\nA Aisha only\nB Ben only\nC Both Aisha and Ben\nD Neither Aisha nor Ben",
+   "figure": null,
+   "box": "If it is raining at 8 am on Saturday, the cricket game is cancelled.",
+   "methods": [
+    {
+     "name": "Draw the arrow",
+     "steps": [
+      "Write the rule as an arrow: rain at 8 am -> cancelled.",
+      "Aisha starts at 'rain' and goes along the arrow. Tick.",
+      "Ben starts at 'cancelled' and goes against the arrow. Cross."
+     ]
+    },
+    {
+     "name": "Try to break it",
+     "steps": [
+      "For each speaker, try to tell a story where the box is true but the speaker is wrong.",
+      "Aisha: it rains at 8 am and the game goes ahead? The box does not allow that. She cannot be broken. Tick.",
+      "Ben: the game is cancelled because the other team did not turn up, on a sunny day. The box is still true. He is broken. Cross."
+     ]
+    },
+    {
+     "name": "Tick and cross on paper",
+     "steps": [
+      "Write A and B on your paper. Put a tick or cross next to each before you look at the options.",
+      "A tick, B cross means 'Aisha only'."
+     ]
+    }
+   ],
+   "answer": "A (Aisha only)"
+  },
+  "watchOut": "Do not decide on both speakers at once. And watch for the backwards rule: 'B happened, so A happened' is not safe.",
+  "practice": [
+   "CT3-L1",
+   "CT3-L2",
+   "CT3-L3"
+  ]
+ },
+ "items": [
+  {
+   "id": "CT3-L1",
+   "tier": "lesson",
+   "stem": "All the Year 4 students at Hill School have a blue library bag.\n\nTom: \"Chloe is in Year 4 at Hill School, so she has a blue library bag.\"\n\nSara: \"Ming has a blue library bag, so he must be in Year 4 at Hill School.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Tom only",
+    "Sara only",
+    "Both Tom and Sara",
+    "Neither Tom nor Sara"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Tom: The rule says every Year 4 student has one. Chloe is in Year 4, so she has one. Tick.",
+      "Sara: The rule does not say ONLY Year 4 students have blue bags. Ming could be in Year 3. Cross.",
+      "So the answer is: Tom only."
+     ]
+    },
+    {
+     "name": "Draw the arrow",
+     "steps": [
+      "Write the rule as an arrow: Year 4 -> blue bag.",
+      "Tom goes along the arrow. Safe.",
+      "Sara goes against the arrow (blue bag -> Year 4). Not safe."
+     ]
+    }
+   ],
+   "trap": "Sara uses the rule backwards. If you thought she was right, you would choose 'Both'.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "sub": "CT3a",
+   "box": "All the Year 4 students at Hill School have a blue library bag."
+  },
+  {
+   "id": "CT3-L2",
+   "tier": "lesson",
+   "stem": "To join the Nippers squad at the surf club, a child must be able to swim 50 metres.\n\nJack: \"Eli can swim 50 metres, so he will be in the Nippers squad.\"\n\nRuby: \"Dan cannot swim 50 metres, so he cannot join the Nippers squad.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Jack only",
+    "Ruby only",
+    "Both Jack and Ruby",
+    "Neither Jack nor Ruby"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Jack: Swimming 50 metres is needed, but Eli may not want to join, or there may be other things needed. Cross.",
+      "Ruby: Dan does not have the thing that is needed, so he cannot join. Tick.",
+      "So the answer is: Ruby only."
+     ]
+    },
+    {
+     "name": "Draw the arrow",
+     "steps": [
+      "Arrow: in the squad -> can swim 50 m.",
+      "Ruby uses the safe reverse: cannot swim 50 m -> not in the squad.",
+      "Jack goes against the arrow: can swim 50 m -> in the squad. Not safe."
+     ]
+    }
+   ],
+   "trap": "Jack treats 'must be able to' as a promise. Needed is not enough.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "sub": "CT3a",
+   "box": "To join the Nippers squad at the surf club, a child must be able to swim 50 metres."
+  },
+  {
+   "id": "CT3-L3",
+   "tier": "lesson",
+   "stem": "If the temperature is above 35 degrees at lunch time, the students eat lunch inside.\n\nKim: \"It is 38 degrees at lunch time today, so the students will eat lunch inside.\"\n\nLee: \"Yesterday the students ate lunch outside, so it was not above 35 degrees at lunch time yesterday.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Kim only",
+    "Lee only",
+    "Both Kim and Lee",
+    "Neither Kim nor Lee"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Kim: 38 is above 35, so the rule says lunch is inside. Tick.",
+      "Lee: If it had been above 35, lunch would have been inside. It was outside, so it was not above 35. Tick.",
+      "So the answer is: Both Kim and Lee."
+     ]
+    },
+    {
+     "name": "Draw the arrow",
+     "steps": [
+      "Arrow: above 35 -> inside.",
+      "Kim goes along the arrow. Safe.",
+      "Lee uses the safe reverse: NOT inside -> NOT above 35. Also safe."
+     ]
+    }
+   ],
+   "trap": "Lee's reasoning looks backwards, but it is the safe reverse: 'B did not happen, so A did not happen'.",
+   "targetSeconds": 55,
+   "needsSketch": false,
+   "sub": "CT3b",
+   "box": "If the temperature is above 35 degrees at lunch time, the students eat lunch inside."
+  },
+  {
+   "id": "CT3-W1",
+   "tier": "warm",
+   "stem": "Every bus that stops at Hill Street goes to the beach.\n\nAli: \"The 40 bus stops at Hill Street, so it goes to the beach.\"\n\nZara: \"The 55 bus goes to the beach, so it stops at Hill Street.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Ali only",
+    "Zara only",
+    "Both Ali and Zara",
+    "Neither Ali nor Zara"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Ali: The 40 stops at Hill Street, and every bus that stops there goes to the beach. Tick.",
+      "Zara: Other buses could go to the beach by a different road. Cross.",
+      "So the answer is: Ali only."
+     ]
+    },
+    {
+     "name": "Draw the arrow",
+     "steps": [
+      "Arrow: stops at Hill Street -> goes to the beach.",
+      "Ali goes along the arrow. Zara goes against it."
+     ]
+    }
+   ],
+   "trap": "Zara turns the rule around. 'Every Hill Street bus goes to the beach' is not 'every beach bus stops at Hill Street'.",
+   "targetSeconds": 45,
+   "needsSketch": false,
+   "sub": "CT3a",
+   "box": "Every bus that stops at Hill Street goes to the beach."
+  },
+  {
+   "id": "CT3-W2",
+   "tier": "warm",
+   "stem": "Only members of the chess club were in the chess room at lunch time today.\n\nBen: \"Maya is a member of the chess club, so she was in the chess room at lunch time today.\"\n\nCara: \"Finn was not in the chess room at lunch time today, so he is not a member of the chess club.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Ben only",
+    "Cara only",
+    "Both Ben and Cara",
+    "Neither Ben nor Cara"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Ben: Not every member has to have been there. Maya could have been at the canteen. Cross.",
+      "Cara: Finn could be a member who went somewhere else at lunch. Cross.",
+      "So the answer is: Neither Ben nor Cara."
+     ]
+    },
+    {
+     "name": "Draw the arrow",
+     "steps": [
+      "Arrow: in the chess room -> member.",
+      "Ben goes against the arrow (member -> in the room).",
+      "Cara says not in the room -> not a member. That is not the safe reverse either. The safe reverse is: not a member -> not in the room."
+     ]
+    }
+   ],
+   "trap": "'Only members were in the room' tells you about the people IN the room. It tells you nothing about people who were not there.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "sub": "CT3a",
+   "box": "Only members of the chess club were in the chess room at lunch time today."
+  },
+  {
+   "id": "CT3-W3",
+   "tier": "warm",
+   "stem": "Whenever Benji the dog hears the doorbell, he barks.\n\nMia: \"Benji is barking, so the doorbell must have rung.\"\n\nNoah: \"Benji did not bark just now, so he did not hear the doorbell just now.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Mia only",
+    "Noah only",
+    "Both Mia and Noah",
+    "Neither Mia nor Noah"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Mia: Benji might bark at other things, such as a cat. Cross.",
+      "Noah: If he had heard the doorbell he would have barked. He did not bark, so he did not hear it. Tick.",
+      "So the answer is: Noah only."
+     ]
+    },
+    {
+     "name": "Draw the arrow",
+     "steps": [
+      "Arrow: hears doorbell -> barks.",
+      "Mia: barks -> heard doorbell. Against the arrow.",
+      "Noah: no bark -> did not hear it. Safe reverse."
+     ]
+    }
+   ],
+   "trap": "Mia goes backwards along the rule. Dogs bark for lots of reasons.",
+   "targetSeconds": 45,
+   "needsSketch": false,
+   "sub": "CT3b",
+   "box": "Whenever Benji the dog hears the doorbell, he barks."
+  },
+  {
+   "id": "CT3-W4",
+   "tier": "warm",
+   "stem": "Any child aged 7, 8, 9 or 10 can enter the junior fun run. No one else can enter it.\n\nIvy: \"I am 9, so I can enter the junior fun run.\"\n\nMax: \"I am 11, so I cannot enter the junior fun run.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Ivy only",
+    "Max only",
+    "Both Ivy and Max",
+    "Neither Ivy nor Max"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Ivy: 9 is one of the ages allowed. Tick.",
+      "Max: 11 is not one of the ages allowed, and no one else can enter. Tick.",
+      "So the answer is: Both Ivy and Max."
+     ]
+    },
+    {
+     "name": "List who is in and who is out",
+     "steps": [
+      "In: ages 7, 8, 9, 10. Out: every other age.",
+      "Ivy is 9: in. Max is 11: out.",
+      "Both are right."
+     ]
+    }
+   ],
+   "trap": "Here the box gives the rule in both directions ('any child aged...' and 'no one else'), so both speakers are safe.",
+   "targetSeconds": 40,
+   "needsSketch": false,
+   "sub": "CT3c",
+   "box": "Any child aged 7, 8, 9 or 10 can enter the junior fun run. No one else can enter it."
+  },
+  {
+   "id": "CT3-W5",
+   "tier": "warm",
+   "stem": "You cannot borrow a laptop from the school library without a signed note.\n\nHana: \"I have a signed note, so I will be able to borrow a laptop.\"\n\nOmar: \"Jess borrowed a laptop from the school library, so she must have had a signed note.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Hana only",
+    "Omar only",
+    "Both Hana and Omar",
+    "Neither Hana nor Omar"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Hana: A note is needed, but the laptops might all be out, so Hana may still miss out. Cross.",
+      "Omar: No one can borrow without a note, and Jess borrowed, so she had a note. Tick.",
+      "So the answer is: Omar only."
+     ]
+    },
+    {
+     "name": "Draw the arrow",
+     "steps": [
+      "Arrow: borrowed a laptop -> had a note.",
+      "Omar goes along the arrow.",
+      "Hana goes against it (note -> laptop)."
+     ]
+    }
+   ],
+   "trap": "Hana treats the note as a promise. 'Cannot without' means needed, not enough.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "sub": "CT3a",
+   "box": "You cannot borrow a laptop from the school library without a signed note."
+  },
+  {
+   "id": "CT3-T1",
+   "tier": "test",
+   "stem": "Every shop in Bell Street is open on Sundays, except the shops that sell shoes.\n\nJo: \"The toy shop is in Bell Street and does not sell shoes, so it is open on Sundays.\"\n\nPat: \"Lin's shop is in Bell Street and is closed on Sundays, so it must sell shoes.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Jo only",
+    "Pat only",
+    "Both Jo and Pat",
+    "Neither Jo nor Pat"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Jo: Every Bell Street shop that does not sell shoes is open on Sundays. That includes the toy shop. Tick.",
+      "Pat: The only Bell Street shops that are not open on Sundays are the ones that sell shoes. Lin's shop is closed, so it sells shoes. Tick.",
+      "So the answer is: Both Jo and Pat."
+     ]
+    },
+    {
+     "name": "Sort the shops into two groups",
+     "steps": [
+      "Group 1: sells shoes -> closed on Sundays. Group 2: no shoes -> open on Sundays.",
+      "The toy shop is in group 2: open.",
+      "Lin's shop is closed, so it cannot be in group 2. It is in group 1."
+     ]
+    }
+   ],
+   "trap": "Pat's reasoning feels backwards, but for a shop in Bell Street the box says: closed on Sundays means it sells shoes.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "sub": "CT3a",
+   "box": "Every shop in Bell Street is open on Sundays, except the shops that sell shoes."
+  },
+  {
+   "id": "CT3-T2",
+   "tier": "test",
+   "stem": "If it rains on Friday, the athletics carnival will move to Monday. If the carnival moves to Monday, Monday's assembly will be cancelled.\n\nAmy: \"It is raining on Friday, so Monday's assembly will be cancelled.\"\n\nRaj: \"Monday's assembly has been cancelled, so it must have rained on Friday.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Amy only",
+    "Raj only",
+    "Both Amy and Raj",
+    "Neither Amy nor Raj"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Amy: Rain -> carnival moves -> assembly cancelled. Two steps forward. Tick.",
+      "Raj: An assembly can be cancelled for other reasons, such as a teachers' meeting. Cross.",
+      "So the answer is: Amy only."
+     ]
+    },
+    {
+     "name": "Draw the arrow",
+     "steps": [
+      "Chain: rain Friday -> carnival Monday -> no assembly.",
+      "Amy goes along both arrows.",
+      "Raj goes against both arrows."
+     ]
+    }
+   ],
+   "trap": "Raj runs the chain backwards.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "sub": "CT3b",
+   "box": "If it rains on Friday, the athletics carnival will move to Monday. If the carnival moves to Monday, Monday's assembly will be cancelled."
+  },
+  {
+   "id": "CT3-T3",
+   "tier": "test",
+   "stem": "Most of the children in the drama club are in Year 4.\n\nTess: \"Lucy is in the drama club, so she is in Year 4.\"\n\nWill: \"Then most of the children in Year 4 are in the drama club.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Tess only",
+    "Will only",
+    "Both Tess and Will",
+    "Neither Tess nor Will"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Tess: 'Most' is not 'all'. Lucy could be one of the others. Cross.",
+      "Will: The club might have 10 Year 4 children out of 90 in Year 4. Most of the club is Year 4, but most of Year 4 is not in the club. Cross.",
+      "So the answer is: Neither Tess nor Will."
+     ]
+    },
+    {
+     "name": "Try to break it",
+     "steps": [
+      "Make up numbers: the club has 12 children, 10 in Year 4 and 2 in Year 5. Year 4 has 90 children.",
+      "The box is true. Lucy could be one of the 2. Tess is wrong.",
+      "Only 10 out of 90 Year 4 children are in the club. Will is wrong."
+     ]
+    }
+   ],
+   "trap": "Will swaps the two groups around. 'Most of the club are Year 4' and 'most of Year 4 are in the club' are different claims.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "sub": "CT3c",
+   "box": "Most of the children in the drama club are in Year 4."
+  },
+  {
+   "id": "CT3-T4",
+   "tier": "test",
+   "stem": "A bag holds 3 red marbles and 3 green marbles and nothing else. Marbles are taken out without looking.\n\nDev: \"If I take out 2 marbles, I am sure to get two of the same colour.\"\n\nZoe: \"If I take out 4 marbles, I am sure to get at least one of each colour.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Dev only",
+    "Zoe only",
+    "Both Dev and Zoe",
+    "Neither Dev nor Zoe"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Dev: He could get one red and one green. Cross.",
+      "Zoe: There are only 3 of each colour, so 4 marbles cannot all be one colour. Tick.",
+      "So the answer is: Zoe only."
+     ]
+    },
+    {
+     "name": "Worst luck test",
+     "steps": [
+      "For Dev: the worst luck is 1 red and 1 green. So he is not sure.",
+      "For Zoe: the worst luck is 3 of one colour first. The 4th marble must be the other colour. So she is sure."
+     ]
+    }
+   ],
+   "trap": "Dev is thinking of what could happen. 'Sure' means it must happen even with the worst luck.",
+   "targetSeconds": 65,
+   "needsSketch": false,
+   "sub": "CT3d",
+   "box": "A bag holds 3 red marbles and 3 green marbles and nothing else. Marbles are taken out without looking."
+  },
+  {
+   "id": "CT3-T5",
+   "tier": "test",
+   "stem": "To get a pen licence in class 4B, a student must write neatly and must also finish their handwriting book.\n\nJun: \"Kirra is in 4B and has not finished her handwriting book, so she will not get her pen licence yet.\"\n\nAria: \"Mo is in 4B and has finished his handwriting book, so he will get his pen licence.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Jun only",
+    "Aria only",
+    "Both Jun and Aria",
+    "Neither Jun nor Aria"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Jun: Finishing the book is needed. Kirra has not done it, so no licence yet. Tick.",
+      "Aria: Mo also needs to write neatly. We do not know if he does. Cross.",
+      "So the answer is: Jun only."
+     ]
+    },
+    {
+     "name": "Two boxes to tick",
+     "steps": [
+      "A licence needs two ticks: neat writing AND finished book.",
+      "Kirra is missing a tick, so no licence. Jun is right.",
+      "Mo has one tick. We do not know about the other. Aria is wrong."
+     ]
+    }
+   ],
+   "trap": "Aria forgets there are two things needed. Having one of them is not enough.",
+   "targetSeconds": 55,
+   "needsSketch": false,
+   "sub": "CT3a",
+   "box": "To get a pen licence in class 4B, a student must write neatly and must also finish their handwriting book."
+  },
+  {
+   "id": "CT3-H1",
+   "tier": "hard",
+   "stem": "A drawer holds 4 black socks, 4 white socks and 2 grey socks, all loose. Socks are taken out without looking.\n\nFinn: \"If I take out 3 socks, I am sure to have two socks of the same colour.\"\n\nGia: \"If I take out 5 socks, I am sure to have at least one black sock.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Finn only",
+    "Gia only",
+    "Both Finn and Gia",
+    "Neither Finn nor Gia"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Finn: He could get one black, one white and one grey. Cross.",
+      "Gia: There are 6 socks that are not black (4 white and 2 grey). All 5 could be from those. Cross.",
+      "So the answer is: Neither Finn nor Gia."
+     ]
+    },
+    {
+     "name": "Worst luck test",
+     "steps": [
+      "Finn's worst luck: three different colours. No pair. Not sure.",
+      "Gia's worst luck: 4 white and 1 grey. No black. Not sure.",
+      "(You would need 4 socks to be sure of a pair, and 7 to be sure of a black sock.)"
+     ]
+    }
+   ],
+   "trap": "Each speaker is right about what is likely, but not about what is sure. Test the worst luck.",
+   "targetSeconds": 80,
+   "needsSketch": false,
+   "sub": "CT3d",
+   "box": "A drawer holds 4 black socks, 4 white socks and 2 grey socks, all loose. Socks are taken out without looking."
+  },
+  {
+   "id": "CT3-H2",
+   "tier": "hard",
+   "stem": "A spelling contest has 5 rounds. A speller scores 2 points for each round they win and 0 points for each round they lose. A speller needs at least 6 points to reach the final. After 3 rounds, Mai has 4 points and Raj has 0 points.\n\nLeo: \"Mai might still miss out on the final.\"\n\nSuki: \"Raj cannot reach the final now.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Leo only",
+    "Suki only",
+    "Both Leo and Suki",
+    "Neither Leo nor Suki"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Leo: If Mai loses rounds 4 and 5 she stays on 4 points, which is less than 6. Tick.",
+      "Suki: The most Raj can get is 2 + 2 = 4 points, which is less than 6. Tick.",
+      "So the answer is: Both Leo and Suki."
+     ]
+    },
+    {
+     "name": "Best case and worst case",
+     "steps": [
+      "Two rounds are left, worth up to 4 points.",
+      "Mai: worst case 4, best case 8. She might miss out. Leo is right.",
+      "Raj: best case 4. He cannot get 6. Suki is right."
+     ]
+    }
+   ],
+   "trap": "Leo says 'might', so one way of it happening is enough. Suki says 'cannot', so you must check Raj's very best result.",
+   "targetSeconds": 80,
+   "needsSketch": false,
+   "sub": "CT3d",
+   "box": "A spelling contest has 5 rounds. A speller scores 2 points for each round they win and 0 points for each round they lose. A speller needs at least 6 points to reach the final. After 3 rounds, Mai has 4 points and Raj has 0 points."
+  },
+  {
+   "id": "CT3-H3",
+   "tier": "hard",
+   "stem": "All the children who went on the bushwalk wore hats. Only children in Year 4 went on the bushwalk.\n\nZoe: \"Bella is in Year 4, so she wore a hat on the bushwalk.\"\n\nEddie: \"Carl went on the bushwalk, so he is in Year 4 and he wore a hat.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Zoe only",
+    "Eddie only",
+    "Both Zoe and Eddie",
+    "Neither Zoe nor Eddie"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Zoe: 'Only Year 4 went' does not mean ALL of Year 4 went. Bella might have stayed at school. Cross.",
+      "Eddie: Carl went, so he is in Year 4 (only Year 4 went), and he wore a hat (all walkers did). Tick.",
+      "So the answer is: Eddie only."
+     ]
+    },
+    {
+     "name": "Draw the arrow",
+     "steps": [
+      "Two arrows, both starting from 'went on the bushwalk': walk -> hat, and walk -> Year 4.",
+      "Eddie starts at 'walk' and follows both arrows. Safe.",
+      "Zoe starts at 'Year 4' and goes against an arrow. Not safe."
+     ]
+    }
+   ],
+   "trap": "Zoe reads 'only Year 4 went' as 'all of Year 4 went'.",
+   "targetSeconds": 70,
+   "needsSketch": false,
+   "sub": "CT3a",
+   "box": "All the children who went on the bushwalk wore hats. Only children in Year 4 went on the bushwalk."
+  },
+  {
+   "id": "CT3-H4",
+   "tier": "hard",
+   "stem": "There are 20 children in a class. 12 of them have a dog. 11 of them have a cat.\n\nAna: \"At least 3 children in the class must have both a dog and a cat.\"\n\nBen: \"Some children in the class must have neither a dog nor a cat.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Ana only",
+    "Ben only",
+    "Both Ana and Ben",
+    "Neither Ana nor Ben"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Ana: 12 + 11 = 23, which is 3 more than 20. So at least 3 children were counted twice. Tick.",
+      "Ben: If exactly 3 children have both, then 9 have only a dog, 8 have only a cat, and 9 + 8 + 3 = 20. Nobody is left over. Cross.",
+      "So the answer is: Ana only."
+     ]
+    },
+    {
+     "name": "Try to break it",
+     "steps": [
+      "To break Ana, try to fit 12 dog owners and 11 cat owners into 20 children with only 2 children having both. That needs 10 + 9 + 2 = 21 children. Too many. Ana cannot be broken.",
+      "To break Ben, find a class with no child left over: 9 dog only, 8 cat only, 3 both = 20. Ben is broken."
+     ]
+    }
+   ],
+   "trap": "Ben's statement could be true, but it does not have to be. 'Must' needs every case.",
+   "targetSeconds": 85,
+   "needsSketch": true,
+   "sub": "CT3d",
+   "box": "There are 20 children in a class. 12 of them have a dog. 11 of them have a cat."
+  },
+  {
+   "id": "CT3-S1",
+   "tier": "stretch",
+   "stem": "If the creek floods, the bridge is closed. If the bridge is closed, the school bus goes the long way. Whenever the bus goes the long way, it arrives after 9 o'clock.\n\nHugo: \"The bus arrived at 8:45 today, so the creek did not flood.\"\n\nInes: \"The bus arrived at 9:10 today, so the bridge was closed.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Hugo only",
+    "Ines only",
+    "Both Hugo and Ines",
+    "Neither Hugo nor Ines"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Hugo: If the creek had flooded, the bus would have arrived after 9. It arrived before 9, so the creek did not flood. Tick.",
+      "Ines: The bus could be late for another reason, such as a flat tyre. Cross.",
+      "So the answer is: Hugo only."
+     ]
+    },
+    {
+     "name": "Draw the arrow",
+     "steps": [
+      "Chain: flood -> bridge closed -> long way -> after 9.",
+      "Hugo starts with NOT after 9 and walks back: NOT long way, NOT closed, NOT flood. Safe reverse.",
+      "Ines starts with after 9 and walks back without the NOTs. Against the arrows."
+     ]
+    }
+   ],
+   "trap": "Hugo goes backwards with 'did NOT' at every step, which is safe. Ines goes backwards with 'did', which is not.",
+   "targetSeconds": 80,
+   "needsSketch": false,
+   "sub": "CT3b",
+   "box": "If the creek floods, the bridge is closed. If the bridge is closed, the school bus goes the long way. Whenever the bus goes the long way, it arrives after 9 o'clock."
+  },
+  {
+   "id": "CT3-S2",
+   "tier": "stretch",
+   "stem": "The art room has 4 tables. Each table has 6 seats. There are 20 children in the art room and every child is sitting at one of the tables.\n\nPia: \"At least one of the tables must be full.\"\n\nQuin: \"No table can have fewer than 2 children.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Pia only",
+    "Quin only",
+    "Both Pia and Quin",
+    "Neither Pia nor Quin"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Pia: The children could sit 5, 5, 5 and 5. Then no table is full. Cross.",
+      "Quin: If a table had only 1 child (or none), the other three tables could hold at most 18, making 19 at most. But there are 20 children. Tick.",
+      "So the answer is: Quin only."
+     ]
+    },
+    {
+     "name": "Try to break it",
+     "steps": [
+      "Break Pia: 5 + 5 + 5 + 5 = 20 with no full table. Broken.",
+      "Break Quin: put 1 child at a table. The other three tables hold at most 6 + 6 + 6 = 18. That is only 19 seats used. Cannot be done, so Quin is right."
+     ]
+    }
+   ],
+   "trap": "Pia's statement sounds likely, but one example (5 at each table) breaks it.",
+   "targetSeconds": 90,
+   "needsSketch": true,
+   "sub": "CT3d",
+   "box": "The art room has 4 tables. Each table has 6 seats. There are 20 children in the art room and every child is sitting at one of the tables."
+  },
+  {
+   "id": "CT3-S3",
+   "tier": "stretch",
+   "stem": "Every member of the Robotics Club is in Year 5 or Year 6. All of the Year 6 students are away at camp today.\n\nBo: \"Kip is a member of the Robotics Club and is at school today, so Kip is in Year 5.\"\n\nDee: \"Lana is at school today and is not in Year 5, so she is not a member of the Robotics Club.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Bo only",
+    "Dee only",
+    "Both Bo and Dee",
+    "Neither Bo nor Dee"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Bo: Kip is in Year 5 or Year 6. Year 6 are all at camp and Kip is at school, so Kip is not in Year 6. That leaves Year 5. Tick.",
+      "Dee: Lana is at school, so she is not in Year 6. She is not in Year 5 either. Members must be in Year 5 or 6, so she is not a member. Tick.",
+      "So the answer is: Both Bo and Dee."
+     ]
+    },
+    {
+     "name": "Sort by year",
+     "steps": [
+      "Year 6: all at camp. So anyone at school today is NOT in Year 6.",
+      "Kip: member (Year 5 or 6), not Year 6, so Year 5.",
+      "Lana: not Year 6, not Year 5, so cannot be a member."
+     ]
+    }
+   ],
+   "trap": "Each speaker needs two steps. Check both steps before you decide.",
+   "targetSeconds": 85,
+   "needsSketch": false,
+   "sub": "CT3a",
+   "box": "Every member of the Robotics Club is in Year 5 or Year 6. All of the Year 6 students are away at camp today."
+  }
+ ]
+}

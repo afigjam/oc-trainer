@@ -1,0 +1,784 @@
+{
+ "section": "maths",
+ "skill": "U4",
+ "name": "Area by reasoning",
+ "kidName": "The space inside",
+ "lesson": {
+  "idea": "Area is how many squares cover a shape. A square cut from corner to corner makes two half squares, and two halves make one whole. Sometimes it is quicker to find the whole box and take away the empty bits. Cutting a shape up and moving the pieces never changes its area.",
+  "example": {
+   "stem": "The house shape is drawn on a grid of squares. How many grid squares does it cover?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 92 92\" width=\"92\" height=\"92\" font-family=\"sans-serif\" font-size=\"11\"><path d=\"M6,86 L86,86 L86,46 L46,6 L6,46 Z\" fill=\"#bbb\" fill-rule=\"evenodd\" stroke=\"none\"/><line x1=\"6\" y1=\"6\" x2=\"6\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"26\" y1=\"6\" x2=\"26\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"46\" y1=\"6\" x2=\"46\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"66\" y1=\"6\" x2=\"66\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"86\" y1=\"6\" x2=\"86\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"6\" x2=\"86\" y2=\"6\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"26\" x2=\"86\" y2=\"26\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"46\" x2=\"86\" y2=\"46\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"66\" x2=\"86\" y2=\"66\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"86\" x2=\"86\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><polygon points=\"6,86 86,86 86,46 46,6 6,46\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/></svg>",
+   "methods": [
+    {
+     "name": "Pair the half squares",
+     "steps": [
+      "The walls are a 4 by 2 rectangle: 8 squares.",
+      "The roof has 2 whole squares and 4 half squares. 4 halves = 2 wholes, so the roof is 4.",
+      "8 + 4 = 12."
+     ]
+    },
+    {
+     "name": "Whole minus cut-outs",
+     "steps": [
+      "The box around the house is 4 by 4 = 16.",
+      "Each empty top corner is half of a 2 by 2 square = 2. 16 - 2 - 2 = 12."
+     ]
+    },
+    {
+     "name": "Rearrange",
+     "steps": [
+      "Cut the roof down the middle and flip one half over. The two pieces make a 2 by 2 square: 4.",
+      "8 + 4 = 12."
+     ]
+    }
+   ],
+   "answer": "12 squares"
+  },
+  "watchOut": "Do not count a half square as a whole one, or as nothing. And when you use 'whole minus cut-outs', take away EVERY empty piece.",
+  "practice": [
+   "U4-L1",
+   "U4-L2",
+   "U4-L3"
+  ]
+ },
+ "items": [
+  {
+   "id": "U4-L1",
+   "tier": "lesson",
+   "stem": "The shape is drawn on a grid of squares. How many grid squares does the shaded triangle cover?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 92 92\" width=\"92\" height=\"92\" font-family=\"sans-serif\" font-size=\"11\"><path d=\"M6,86 L86,86 L6,6 Z\" fill=\"#bbb\" fill-rule=\"evenodd\" stroke=\"none\"/><line x1=\"6\" y1=\"6\" x2=\"6\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"26\" y1=\"6\" x2=\"26\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"46\" y1=\"6\" x2=\"46\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"66\" y1=\"6\" x2=\"66\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"86\" y1=\"6\" x2=\"86\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"6\" x2=\"86\" y2=\"6\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"26\" x2=\"86\" y2=\"26\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"46\" x2=\"86\" y2=\"46\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"66\" x2=\"86\" y2=\"66\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"86\" x2=\"86\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><polygon points=\"6,86 86,86 6,6\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/></svg>",
+   "options": [
+    "6",
+    "8",
+    "10",
+    "12",
+    "16"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Whole minus cut-outs",
+     "steps": [
+      "The triangle is exactly half of a 4 by 4 square.",
+      "Half of 16 is 8."
+     ]
+    },
+    {
+     "name": "Pair the half squares",
+     "steps": [
+      "Count whole squares inside: 3 + 2 + 1 = 6.",
+      "There are 4 half squares along the sloping side. 4 halves make 2 wholes.",
+      "6 + 2 = 8."
+     ]
+    }
+   ],
+   "trap": "E (16) is the whole square around the triangle. A (6) counts only the whole squares and ignores the halves.",
+   "targetSeconds": 45,
+   "needsSketch": false
+  },
+  {
+   "id": "U4-L2",
+   "tier": "lesson",
+   "stem": "A rectangular lawn is 8 m long and 5 m wide. A square sandpit with sides of 2 m is dug out of the lawn. How many square metres of lawn are left?",
+   "figure": null,
+   "options": [
+    "36",
+    "38",
+    "40",
+    "42",
+    "44"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Whole minus cut-outs",
+     "steps": [
+      "Whole lawn: 8 x 5 = 40 square metres.",
+      "Sandpit: 2 x 2 = 4 square metres.",
+      "40 - 4 = 36."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Sketch 5 rows of 8 squares. Cross out a 2 by 2 block: 4 squares.",
+      "40 - 4 = 36 squares are left."
+     ]
+    }
+   ],
+   "trap": "B (38) takes away 2 instead of 2 x 2. C (40) forgets the sandpit. E (44) adds the sandpit instead of removing it.",
+   "targetSeconds": 50,
+   "needsSketch": false
+  },
+  {
+   "id": "U4-L3",
+   "tier": "lesson",
+   "stem": "A rectangle covers 12 grid squares. Sam cuts it into two pieces and slides the pieces together, without overlapping, to make an L-shape. How many grid squares does the L-shape cover?",
+   "figure": null,
+   "options": [
+    "8",
+    "10",
+    "12",
+    "14",
+    "16"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Rearrange",
+     "steps": [
+      "Cutting and moving pieces does not add or remove any paper.",
+      "The area is still 12 squares."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw a 6 by 2 rectangle. Cut off a 2 by 2 end and move it on top of the other end.",
+      "Count the squares in the L: still 12."
+     ]
+    }
+   ],
+   "trap": "D (14) and E (16) come from thinking a longer-looking shape must be bigger. The edge can change, but the area cannot.",
+   "targetSeconds": 35,
+   "needsSketch": false
+  },
+  {
+   "id": "U4-W1",
+   "tier": "warm",
+   "stem": "The shape is drawn on a grid of squares. The corners of the shaded shape are at the middle of each side of a 4 by 4 square. How many grid squares does the shaded shape cover?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 92 92\" width=\"92\" height=\"92\" font-family=\"sans-serif\" font-size=\"11\"><path d=\"M46,86 L86,46 L46,6 L6,46 Z\" fill=\"#bbb\" fill-rule=\"evenodd\" stroke=\"none\"/><line x1=\"6\" y1=\"6\" x2=\"6\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"26\" y1=\"6\" x2=\"26\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"46\" y1=\"6\" x2=\"46\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"66\" y1=\"6\" x2=\"66\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"86\" y1=\"6\" x2=\"86\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"6\" x2=\"86\" y2=\"6\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"26\" x2=\"86\" y2=\"26\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"46\" x2=\"86\" y2=\"46\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"66\" x2=\"86\" y2=\"66\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"86\" x2=\"86\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><polygon points=\"46,86 86,46 46,6 6,46\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/></svg>",
+   "options": [
+    "2",
+    "4",
+    "6",
+    "8",
+    "16"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Whole minus cut-outs",
+     "steps": [
+      "The big square is 16. Each corner triangle left unshaded is half of a 2 by 2 square: 2 squares.",
+      "Four corners: 8. Then 16 - 8 = 8."
+     ]
+    },
+    {
+     "name": "Pair the half squares",
+     "steps": [
+      "Inside there are 4 whole squares and 8 half squares.",
+      "8 halves = 4 wholes. 4 + 4 = 8."
+     ]
+    }
+   ],
+   "trap": "B (4) counts only the whole squares. E (16) is the whole grid.",
+   "targetSeconds": 50,
+   "needsSketch": false
+  },
+  {
+   "id": "U4-W2",
+   "tier": "warm",
+   "stem": "A wall is 5 m long and 3 m high. It has one window that is 2 m long and 1 m high. Ben paints all of the wall but not the window. How many square metres does he paint?",
+   "figure": null,
+   "options": [
+    "9",
+    "11",
+    "13",
+    "15",
+    "17"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Whole minus cut-outs",
+     "steps": [
+      "Wall: 5 x 3 = 15. Window: 2 x 1 = 2.",
+      "15 - 2 = 13 square metres."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw 3 rows of 5 squares and cross out 2 for the window: 13 left."
+     ]
+    }
+   ],
+   "trap": "D (15) forgets the window. E (17) adds it.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "U4-W3",
+   "tier": "warm",
+   "stem": "A floor is covered exactly by 6 rows of 4 square tiles. Mum swaps them for triangle tiles. Each triangle tile is exactly half of one square tile. How many triangle tiles are needed to cover the floor?",
+   "figure": null,
+   "options": [
+    "6",
+    "12",
+    "24",
+    "36",
+    "48"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Pair the half squares",
+     "steps": [
+      "There are 6 x 4 = 24 square tiles.",
+      "Each square needs 2 triangles: 24 x 2 = 48."
+     ]
+    },
+    {
+     "name": "Simpler case, then scale",
+     "steps": [
+      "One row of 4 squares needs 8 triangles.",
+      "6 rows need 6 x 8 = 48."
+     ]
+    }
+   ],
+   "trap": "B (12) halves the number of tiles. Smaller tiles means MORE tiles, so double.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "U4-W4",
+   "tier": "warm",
+   "stem": "The shape is drawn on a grid of squares. How many grid squares does the shaded shape cover?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 132 52\" width=\"132\" height=\"52\" font-family=\"sans-serif\" font-size=\"11\"><path d=\"M6,46 L86,46 L126,6 L46,6 Z\" fill=\"#bbb\" fill-rule=\"evenodd\" stroke=\"none\"/><line x1=\"6\" y1=\"6\" x2=\"6\" y2=\"46\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"26\" y1=\"6\" x2=\"26\" y2=\"46\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"46\" y1=\"6\" x2=\"46\" y2=\"46\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"66\" y1=\"6\" x2=\"66\" y2=\"46\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"86\" y1=\"6\" x2=\"86\" y2=\"46\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"106\" y1=\"6\" x2=\"106\" y2=\"46\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"126\" y1=\"6\" x2=\"126\" y2=\"46\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"6\" x2=\"126\" y2=\"6\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"26\" x2=\"126\" y2=\"26\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"46\" x2=\"126\" y2=\"46\" stroke=\"black\" stroke-width=\"0.5\"/><polygon points=\"6,46 86,46 126,6 46,6\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/></svg>",
+   "options": [
+    "8",
+    "10",
+    "12",
+    "16",
+    "24"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Rearrange",
+     "steps": [
+      "Cut the triangle off the left end and slide it to the right end. The shape becomes a 4 by 2 rectangle.",
+      "4 x 2 = 8."
+     ]
+    },
+    {
+     "name": "Pair the half squares",
+     "steps": [
+      "Each row has 3 whole squares and 2 half squares: 4 squares.",
+      "Two rows: 8."
+     ]
+    }
+   ],
+   "trap": "C (12) is the 6 by 2 box the shape sits in. The empty corners must come off.",
+   "targetSeconds": 50,
+   "needsSketch": false
+  },
+  {
+   "id": "U4-W5",
+   "tier": "warm",
+   "stem": "A square piece of paper has sides of 10 cm. A small square with sides of 2 cm is cut from each of its four corners. What area of paper is left?",
+   "figure": null,
+   "options": [
+    "64 square cm",
+    "84 square cm",
+    "92 square cm",
+    "96 square cm",
+    "98 square cm"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Whole minus cut-outs",
+     "steps": [
+      "Whole: 10 x 10 = 100. Each corner: 2 x 2 = 4.",
+      "Four corners: 16. 100 - 16 = 84 square cm."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw the cross shape that is left: a 6 by 6 middle (36) and four 6 by 2 arms (12 each, 48).",
+      "36 + 48 = 84."
+     ]
+    }
+   ],
+   "trap": "D (96) removes only one corner. C (92) removes 2 for each corner instead of 2 x 2.",
+   "targetSeconds": 50,
+   "needsSketch": false
+  },
+  {
+   "id": "U4-T1",
+   "tier": "test",
+   "stem": "The shape is drawn on a grid of squares. How many grid squares does the shaded shape cover?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 132 52\" width=\"132\" height=\"52\" font-family=\"sans-serif\" font-size=\"11\"><path d=\"M6,46 L126,46 L86,6 L46,6 Z\" fill=\"#bbb\" fill-rule=\"evenodd\" stroke=\"none\"/><line x1=\"6\" y1=\"6\" x2=\"6\" y2=\"46\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"26\" y1=\"6\" x2=\"26\" y2=\"46\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"46\" y1=\"6\" x2=\"46\" y2=\"46\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"66\" y1=\"6\" x2=\"66\" y2=\"46\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"86\" y1=\"6\" x2=\"86\" y2=\"46\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"106\" y1=\"6\" x2=\"106\" y2=\"46\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"126\" y1=\"6\" x2=\"126\" y2=\"46\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"6\" x2=\"126\" y2=\"6\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"26\" x2=\"126\" y2=\"26\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"46\" x2=\"126\" y2=\"46\" stroke=\"black\" stroke-width=\"0.5\"/><polygon points=\"6,46 126,46 86,6 46,6\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/></svg>",
+   "options": [
+    "6",
+    "7",
+    "8",
+    "10",
+    "12"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Pair the half squares",
+     "steps": [
+      "Bottom row: 4 whole and 2 halves = 5. Top row: 2 whole and 2 halves = 3.",
+      "5 + 3 = 8."
+     ]
+    },
+    {
+     "name": "Whole minus cut-outs",
+     "steps": [
+      "The box around it is 6 by 2 = 12. Each empty corner is half of a 2 by 2 square = 2.",
+      "12 - 2 - 2 = 8."
+     ]
+    },
+    {
+     "name": "Rearrange",
+     "steps": [
+      "Cut off the left triangle, flip it and fit it on the right. You get a 4 by 2 rectangle: 8."
+     ]
+    }
+   ],
+   "trap": "A (6) counts only the whole squares. E (12) is the whole box.",
+   "targetSeconds": 60,
+   "needsSketch": false
+  },
+  {
+   "id": "U4-T2",
+   "tier": "test",
+   "stem": "A square garden has sides of 6 m. Two straight paths from corner to opposite corner cut the garden into 4 equal triangles. What is the area of one triangle? (Ignore the width of the paths.)",
+   "figure": null,
+   "options": [
+    "9 square m",
+    "12 square m",
+    "18 square m",
+    "36 square m",
+    "72 square m"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Whole minus cut-outs",
+     "steps": [
+      "The whole garden is 6 x 6 = 36 square metres.",
+      "4 equal pieces: 36 / 4 = 9."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "The first path cuts the garden in half: 18 square metres each.",
+      "The second path cuts each half in half again: 9."
+     ]
+    }
+   ],
+   "trap": "C (18) is half the garden: that is two triangles, not one.",
+   "targetSeconds": 60,
+   "needsSketch": true
+  },
+  {
+   "id": "U4-T3",
+   "tier": "test",
+   "stem": "A photo is 8 cm long and 6 cm wide. It is glued on card so that a border of card 1 cm wide shows all the way around the photo. What is the area of the border?",
+   "figure": null,
+   "options": [
+    "14 square cm",
+    "28 square cm",
+    "32 square cm",
+    "48 square cm",
+    "80 square cm"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Whole minus cut-outs",
+     "steps": [
+      "The card is 2 cm longer and 2 cm wider than the photo: 10 by 8 = 80.",
+      "Photo: 8 x 6 = 48. Border: 80 - 48 = 32 square cm."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Border strips: top and bottom are 10 by 1 (10 each). Left and right are 6 by 1 (6 each).",
+      "10 + 10 + 6 + 6 = 32."
+     ]
+    }
+   ],
+   "trap": "B (28) is the perimeter of the photo. It misses the four corner squares of the border. E (80) is the whole card.",
+   "targetSeconds": 80,
+   "needsSketch": true
+  },
+  {
+   "id": "U4-T4",
+   "tier": "test",
+   "stem": "Two rectangles are each 3 squares long and 2 squares wide. They are joined along a whole side, without overlapping, to make one bigger rectangle.\n1. The area of the bigger rectangle is 12 squares.\n2. The perimeter of the bigger rectangle is 20 units.\n3. The area would be the same whichever sides were joined.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "1 only",
+    "1 and 2 only",
+    "1 and 3 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: 6 + 6 = 12. True.",
+      "2: The big rectangle is 6 by 2 (perimeter 16) or 3 by 4 (perimeter 14). Never 20. False.",
+      "3: Area just adds, however you join. True.",
+      "True, false, true: 1 and 3 only."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw both ways of joining and count: both have 12 squares; edges are 16 and 14."
+     ]
+    }
+   ],
+   "trap": "Statement 2 adds the two perimeters (10 + 10). Area adds, perimeter does not: the joined sides are hidden inside.",
+   "targetSeconds": 80,
+   "needsSketch": true,
+   "secondary": "S5"
+  },
+  {
+   "id": "U4-T5",
+   "tier": "test",
+   "stem": "The shape is drawn on a grid of squares. How many grid squares does the shaded arrow cover?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 112 92\" width=\"112\" height=\"92\" font-family=\"sans-serif\" font-size=\"11\"><path d=\"M6,86 L66,86 L106,46 L66,6 L6,6 Z\" fill=\"#bbb\" fill-rule=\"evenodd\" stroke=\"none\"/><line x1=\"6\" y1=\"6\" x2=\"6\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"26\" y1=\"6\" x2=\"26\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"46\" y1=\"6\" x2=\"46\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"66\" y1=\"6\" x2=\"66\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"86\" y1=\"6\" x2=\"86\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"106\" y1=\"6\" x2=\"106\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"6\" x2=\"106\" y2=\"6\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"26\" x2=\"106\" y2=\"26\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"46\" x2=\"106\" y2=\"46\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"66\" x2=\"106\" y2=\"66\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"86\" x2=\"106\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><polygon points=\"6,86 66,86 106,46 66,6 6,6\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/></svg>",
+   "options": [
+    "10",
+    "12",
+    "14",
+    "16",
+    "20"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Rearrange",
+     "steps": [
+      "Split it into a 3 by 4 rectangle (12) and a triangle point.",
+      "The point is half of a 4 by 2 rectangle: 4. Total 12 + 4 = 16."
+     ]
+    },
+    {
+     "name": "Whole minus cut-outs",
+     "steps": [
+      "The box around the arrow is 5 by 4 = 20. Each empty corner is half of a 2 by 2 square = 2.",
+      "20 - 2 - 2 = 16."
+     ]
+    }
+   ],
+   "trap": "B (12) leaves off the point. E (20) is the whole box. C (14) counts the half squares as nothing.",
+   "targetSeconds": 70,
+   "needsSketch": false
+  },
+  {
+   "id": "U4-H1",
+   "tier": "hard",
+   "stem": "A square of paper has sides of 8 cm. It is folded in half, then in half again, so there are 4 layers. A rectangle 3 cm long and 1 cm wide is cut out through all the layers. The cut does not touch any edge or fold. The paper is unfolded. What area of paper is left?",
+   "figure": null,
+   "options": [
+    "13 square cm",
+    "52 square cm",
+    "58 square cm",
+    "61 square cm",
+    "64 square cm"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Whole minus cut-outs",
+     "steps": [
+      "Whole sheet: 8 x 8 = 64. One hole: 3 x 1 = 3.",
+      "4 layers means 4 holes: 12. 64 - 12 = 52 square cm."
+     ]
+    },
+    {
+     "name": "Simpler case, then scale",
+     "steps": [
+      "The folded paper is a quarter of the sheet: 16. After the cut it is 13.",
+      "Unfolding gives 4 of these: 4 x 13 = 52."
+     ]
+    }
+   ],
+   "trap": "D (61) takes away one hole, but the cut went through 4 layers. A (13) is the folded-up piece, before unfolding.",
+   "targetSeconds": 100,
+   "needsSketch": true,
+   "secondary": "G2"
+  },
+  {
+   "id": "U4-H2",
+   "tier": "hard",
+   "stem": "The shape is drawn on a grid of squares. The corners of the shaded square are on the edges of a 4 by 4 square. How many grid squares does the shaded square cover?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 92 92\" width=\"92\" height=\"92\" font-family=\"sans-serif\" font-size=\"11\"><path d=\"M26,86 L86,66 L66,6 L6,26 Z\" fill=\"#bbb\" fill-rule=\"evenodd\" stroke=\"none\"/><line x1=\"6\" y1=\"6\" x2=\"6\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"26\" y1=\"6\" x2=\"26\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"46\" y1=\"6\" x2=\"46\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"66\" y1=\"6\" x2=\"66\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"86\" y1=\"6\" x2=\"86\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"6\" x2=\"86\" y2=\"6\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"26\" x2=\"86\" y2=\"26\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"46\" x2=\"86\" y2=\"46\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"66\" x2=\"86\" y2=\"66\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"86\" x2=\"86\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><polygon points=\"26,86 86,66 66,6 6,26\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/></svg>",
+   "options": [
+    "9",
+    "10",
+    "12",
+    "14",
+    "16"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Whole minus cut-outs",
+     "steps": [
+      "The big square is 16. Each white corner triangle is half of a 3 by 1 rectangle: 1 1/2 squares.",
+      "Four of them: 6. 16 - 6 = 10."
+     ]
+    },
+    {
+     "name": "Rearrange",
+     "steps": [
+      "Put two white triangles together: they make a 3 by 1 rectangle (3 squares). Two pairs make 6.",
+      "16 - 6 = 10."
+     ]
+    }
+   ],
+   "trap": "C (12) takes each white triangle as 1 square. Each one is half of a 3 by 1 rectangle, which is 1 1/2 squares. E (16) is the whole big square.",
+   "targetSeconds": 110,
+   "needsSketch": false
+  },
+  {
+   "id": "U4-H3",
+   "tier": "hard",
+   "stem": "A square covers 16 grid squares. A second square is drawn inside it by joining the middle points of its sides. A third square is drawn by joining the middle points of the sides of the second square. The third square is shaded. How many grid squares does it cover?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 92 92\" width=\"92\" height=\"92\" font-family=\"sans-serif\" font-size=\"11\"><path d=\"M26,66 L66,66 L66,26 L26,26 Z\" fill=\"#bbb\" fill-rule=\"evenodd\" stroke=\"none\"/><line x1=\"6\" y1=\"6\" x2=\"6\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"26\" y1=\"6\" x2=\"26\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"46\" y1=\"6\" x2=\"46\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"66\" y1=\"6\" x2=\"66\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"86\" y1=\"6\" x2=\"86\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"6\" x2=\"86\" y2=\"6\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"26\" x2=\"86\" y2=\"26\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"46\" x2=\"86\" y2=\"46\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"66\" x2=\"86\" y2=\"66\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"86\" x2=\"86\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><polygon points=\"26,66 66,66 66,26 26,26\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/><polygon points=\"46,86 86,46 46,6 6,46\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/><rect x=\"6\" y=\"6\" width=\"80\" height=\"80\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/></svg>",
+   "options": [
+    "4",
+    "6",
+    "8",
+    "12",
+    "16"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Rearrange",
+     "steps": [
+      "Joining the middle points cuts off four corner triangles. Folded in, they exactly cover the new square, so each new square is half the one before.",
+      "16, then 8, then 4."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "On the grid the third square is 2 squares by 2 squares.",
+      "2 x 2 = 4."
+     ]
+    }
+   ],
+   "trap": "C (8) stops after one step: that is the second square.",
+   "targetSeconds": 100,
+   "needsSketch": false
+  },
+  {
+   "id": "U4-H4",
+   "tier": "hard",
+   "stem": "A rectangular courtyard is 6 m long and 4 m wide. It is paved with square pavers that have sides of 50 cm. How many pavers are needed?",
+   "figure": null,
+   "options": [
+    "24",
+    "48",
+    "96",
+    "120",
+    "240"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Draw it",
+     "steps": [
+      "Along the 6 m side fit 12 pavers (two for each metre). Along the 4 m side fit 8.",
+      "12 x 8 = 96."
+     ]
+    },
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "One square metre holds 2 x 2 = 4 pavers.",
+      "The courtyard is 24 square metres: 24 x 4 = 96."
+     ]
+    }
+   ],
+   "trap": "A (24) is the area in square metres: one paver per square metre. B (48) uses 2 pavers per square metre, but a square metre takes 2 rows of 2.",
+   "targetSeconds": 100,
+   "needsSketch": true,
+   "secondary": "U2"
+  },
+  {
+   "id": "U4-S1",
+   "tier": "stretch",
+   "stem": "The shape is drawn on a grid of squares. It has one hole in it, shown white. How many grid squares does the shaded part cover?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 132 92\" width=\"132\" height=\"92\" font-family=\"sans-serif\" font-size=\"11\"><path d=\"M6,86 L126,86 L126,46 L86,6 L6,6 Z M66,66 L86,46 L66,26 L46,46 Z\" fill=\"#bbb\" fill-rule=\"evenodd\" stroke=\"none\"/><line x1=\"6\" y1=\"6\" x2=\"6\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"26\" y1=\"6\" x2=\"26\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"46\" y1=\"6\" x2=\"46\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"66\" y1=\"6\" x2=\"66\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"86\" y1=\"6\" x2=\"86\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"106\" y1=\"6\" x2=\"106\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"126\" y1=\"6\" x2=\"126\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"6\" x2=\"126\" y2=\"6\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"26\" x2=\"126\" y2=\"26\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"46\" x2=\"126\" y2=\"46\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"66\" x2=\"126\" y2=\"66\" stroke=\"black\" stroke-width=\"0.5\"/><line x1=\"6\" y1=\"86\" x2=\"126\" y2=\"86\" stroke=\"black\" stroke-width=\"0.5\"/><polygon points=\"6,86 126,86 126,46 86,6 6,6\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/><polygon points=\"66,66 86,46 66,26 46,46\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/></svg>",
+   "options": [
+    "16",
+    "17",
+    "18",
+    "20",
+    "22"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Whole minus cut-outs",
+     "steps": [
+      "The box is 6 by 4 = 24. The missing corner is half of a 2 by 2 square: 2.",
+      "The hole is 4 half squares: 2. So 24 - 2 - 2 = 20."
+     ]
+    },
+    {
+     "name": "Pair the half squares",
+     "steps": [
+      "Count whole shaded squares, then half squares.",
+      "Halves: 2 on the sloping corner and 4 around the hole = 6 halves = 3 squares.",
+      "Whole squares: 17. Total 17 + 3 = 20."
+     ]
+    }
+   ],
+   "trap": "E (22) removes the corner but forgets the hole. C (18) takes the hole as 4 whole squares; it is 4 HALF squares, which is 2.",
+   "targetSeconds": 120,
+   "needsSketch": false
+  },
+  {
+   "id": "U4-S2",
+   "tier": "stretch",
+   "stem": "A rectangle is 9 cm long and 4 cm wide. A square has the same AREA as the rectangle. What is the PERIMETER of the square?",
+   "figure": null,
+   "options": [
+    "12 cm",
+    "18 cm",
+    "24 cm",
+    "26 cm",
+    "36 cm"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Read the last line first",
+     "steps": [
+      "Area of the rectangle: 9 x 4 = 36 square cm.",
+      "A square with area 36 has sides of 6 cm, because 6 x 6 = 36.",
+      "Perimeter: 4 x 6 = 24 cm."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Perimeter 24 means sides of 6, and 6 x 6 = 36 = 9 x 4. It fits."
+     ]
+    }
+   ],
+   "trap": "D (26 cm) is the perimeter of the rectangle. Same area does not mean same perimeter. E (36) is the area.",
+   "targetSeconds": 100,
+   "needsSketch": false,
+   "secondary": "U3"
+  },
+  {
+   "id": "U4-S3",
+   "tier": "stretch",
+   "stem": "The diagram shows an L-shaped room. All the corners are right angles. One straight wall is built to split the room into two rectangles. What could the areas of the two rectangles be?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 184\" width=\"220\" height=\"184\" font-family=\"sans-serif\" font-size=\"11\"><polygon points=\"38,146 182,146 182,74 128,74 128,38 38,38\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/><text x=\"110\" y=\"162.6\" text-anchor=\"middle\">8 m</text><text x=\"18.2\" y=\"96\" text-anchor=\"middle\">6 m</text><text x=\"83\" y=\"31.2\" text-anchor=\"middle\">5 m</text><text x=\"201.8\" y=\"114\" text-anchor=\"middle\">4 m</text></svg>",
+   "options": [
+    "20 and 22 square m",
+    "24 and 18 square m",
+    "28 and 14 square m",
+    "30 and 12 square m",
+    "36 and 6 square m"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Draw it",
+     "steps": [
+      "The wall must start at the inside corner. Draw it straight up-and-down: the left room is 5 by 6 = 30 and the right room is 3 by 4 = 12.",
+      "(Drawn across instead, the rooms are 8 by 4 = 32 and 5 by 2 = 10, which is not an option.)"
+     ]
+    },
+    {
+     "name": "Look for the total",
+     "steps": [
+      "The whole room is 8 x 6 - 3 x 2 = 42. Every option adds to 42, so the total cannot decide it.",
+      "Find the missing sides (3 m and 2 m), then work out each rectangle as above."
+     ]
+    }
+   ],
+   "trap": "Every option adds up to the right total, so you must find the real rectangles. The missing sides are 8 - 5 = 3 m and 6 - 4 = 2 m.",
+   "targetSeconds": 130,
+   "needsSketch": true
+  },
+  {
+   "id": "U4-B1",
+   "tier": "beyond",
+   "stem": "A triangle is drawn inside a rectangle that is 10 cm long and 6 cm high. The bottom side of the triangle is the whole bottom side of the rectangle. The top corner of the triangle touches the top side of the rectangle. What is the area of the triangle?",
+   "figure": null,
+   "options": [
+    "30 square cm",
+    "32 square cm",
+    "36 square cm",
+    "60 square cm",
+    "120 square cm"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Rearrange",
+     "steps": [
+      "Drop a line from the top corner straight down. It splits the rectangle into two smaller rectangles, and the triangle takes exactly half of each.",
+      "Half of 60 is 30 square cm."
+     ]
+    },
+    {
+     "name": "Whole minus cut-outs",
+     "steps": [
+      "The two leftover triangles are halves of those two smaller rectangles, so together they are 30. 60 - 30 = 30."
+     ]
+    }
+   ],
+   "trap": "D (60) is the whole rectangle. It does not matter where along the top the corner touches: the answer is always half.",
+   "targetSeconds": 110,
+   "needsSketch": true
+  },
+  {
+   "id": "U4-B2",
+   "tier": "beyond",
+   "stem": "A square patio is made of 10 rows of 10 tiles. All the tiles around the outside edge are grey. The rest are white. What percentage of the tiles are grey?",
+   "figure": null,
+   "options": [
+    "20%",
+    "32%",
+    "36%",
+    "40%",
+    "64%"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Whole minus cut-outs",
+     "steps": [
+      "There are 100 tiles. The white tiles inside form an 8 by 8 square: 64.",
+      "Grey: 100 - 64 = 36 out of 100 = 36%."
+     ]
+    },
+    {
+     "name": "Posts and gaps",
+     "steps": [
+      "Going round the edge: 4 sides of 10 would be 40, but each corner tile gets counted twice.",
+      "40 - 4 = 36 tiles = 36%."
+     ]
+    }
+   ],
+   "trap": "D (40%) counts the 4 corner tiles twice. E (64%) is the white tiles.",
+   "targetSeconds": 110,
+   "needsSketch": true
+  }
+ ]
+}

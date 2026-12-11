@@ -1,0 +1,528 @@
+{
+ "section": "maths",
+ "name": "Maths starting-point check",
+ "kidName": "Where do I start?",
+ "note": "15 items, one or two per strand, ordered easy to hard. Each item carries 'skill' (ladder to place on), 'strand' and 'tier'.",
+ "items": [
+  {
+   "id": "DIAG-W1",
+   "tier": "warm",
+   "stem": "What number goes in the box to make this true?\n45 + [ ] = 100 - 20",
+   "figure": null,
+   "options": [
+    "35",
+    "45",
+    "55",
+    "65",
+    "125"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Inverse operations",
+     "steps": [
+      "The right side is 100 - 20 = 80.",
+      "45 + ? = 80, so ? = 80 - 45 = 35."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try 35: 45 + 35 = 80, and 100 - 20 = 80. Both sides match."
+     ]
+    }
+   ],
+   "trap": "C (55) makes the left side 100 and forgets the '- 20'. The equals sign means both sides are worth the same.",
+   "targetSeconds": 35,
+   "needsSketch": false,
+   "skill": "C3",
+   "strand": "calculation"
+  },
+  {
+   "id": "DIAG-W2",
+   "tier": "warm",
+   "stem": "Which number is 20 tens more than 4850?",
+   "figure": null,
+   "options": [
+    "4852",
+    "4870",
+    "5050",
+    "6850",
+    "24850"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Common unit",
+     "steps": [
+      "20 tens is 20 x 10 = 200.",
+      "4850 + 200 = 5050."
+     ]
+    },
+    {
+     "name": "Number line jumps",
+     "steps": [
+      "From 4850 jump 150 to reach 5000, then 50 more: 5050."
+     ]
+    }
+   ],
+   "trap": "B (4870) adds 20 ones. D (6850) adds 20 hundreds.",
+   "targetSeconds": 40,
+   "needsSketch": false,
+   "skill": "N1",
+   "strand": "number"
+  },
+  {
+   "id": "DIAG-W3",
+   "tier": "warm",
+   "stem": "Tom is facing south. He makes a quarter turn clockwise. Then he makes a half turn. Which way is he facing now?",
+   "figure": null,
+   "options": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "south-east"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw a compass: N, E, S, W going clockwise. From S, a quarter turn clockwise is W.",
+      "A half turn from W is E."
+     ]
+    },
+    {
+     "name": "Look for the total",
+     "steps": [
+      "A quarter turn plus a half turn is three quarter turns clockwise. From S: W, N, E."
+     ]
+    }
+   ],
+   "trap": "D (west) stops after the first turn. Do both turns, one after the other.",
+   "targetSeconds": 50,
+   "needsSketch": true,
+   "skill": "G4",
+   "strand": "geometry"
+  },
+  {
+   "id": "DIAG-W4",
+   "tier": "warm",
+   "stem": "A bag holds 6 green, 2 purple and 2 orange marbles. One marble is taken out without looking.\n1. Green is the most likely colour.\n2. Purple and orange are equally likely.\n3. The marble is certain to be green.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "1 only",
+    "1 and 2 only",
+    "1 and 3 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: Green has the most marbles (6). True.",
+      "2: 2 purple and 2 orange. True.",
+      "3: It could be purple or orange, so green is likely but not certain. False.",
+      "1 and 2 only."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "Statement 3 is false, so cross out every option that contains 3. Statements 1 and 2 are both true: '1 and 2 only'."
+     ]
+    }
+   ],
+   "trap": "'Most likely' is not the same as 'certain'. Certain means nothing else can happen.",
+   "targetSeconds": 55,
+   "needsSketch": false,
+   "secondary": "S5",
+   "skill": "D3",
+   "strand": "chance"
+  },
+  {
+   "id": "DIAG-T5",
+   "tier": "test",
+   "stem": "Egg cartons hold 6 eggs each. A farmer has 40 eggs. What is the smallest number of cartons needed to hold ALL the eggs?",
+   "figure": null,
+   "options": [
+    "4",
+    "6",
+    "7",
+    "8",
+    "34"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Make a table",
+     "steps": [
+      "Cartons 5, 6, 7. Eggs held 30, 36, 42.",
+      "6 cartons leave 4 eggs out. 7 cartons hold them all."
+     ]
+    },
+    {
+     "name": "Read the last line first",
+     "steps": [
+      "40 / 6 = 6 remainder 4. The 4 left-over eggs still need a carton, so round UP: 7."
+     ]
+    }
+   ],
+   "trap": "B (6) ignores the 4 left-over eggs.",
+   "targetSeconds": 55,
+   "needsSketch": false,
+   "skill": "C2",
+   "strand": "calculation"
+  },
+  {
+   "id": "DIAG-T6",
+   "tier": "test",
+   "stem": "How many quarters are there in 2 1/2?",
+   "figure": null,
+   "options": [
+    "4",
+    "5",
+    "8",
+    "9",
+    "10"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Count in unit fractions",
+     "steps": [
+      "Each whole is 4 quarters: 8 quarters for the 2 wholes.",
+      "A half is 2 quarters. 8 + 2 = 10."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw 2 whole circles and a half circle. Cut every whole into 4 and the half into 2. Count the pieces: 10."
+     ]
+    }
+   ],
+   "trap": "D (9) counts the half as one quarter. B (5) counts halves, not quarters.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "skill": "F2",
+   "strand": "fractions"
+  },
+  {
+   "id": "DIAG-T7",
+   "tier": "test",
+   "stem": "4 identical bottles hold 6 litres of water altogether. How much water do 10 of these bottles hold?",
+   "figure": null,
+   "options": [
+    "10 litres",
+    "12 litres",
+    "15 litres",
+    "24 litres",
+    "60 litres"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Find one, then many",
+     "steps": [
+      "2 bottles hold 3 litres (halve both).",
+      "10 bottles is 5 lots of 2 bottles: 5 x 3 = 15 litres."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Bottles 4, 8, 2, 10. Litres 6, 12, 3, and 12 + 3 = 15."
+     ]
+    }
+   ],
+   "trap": "B (12 litres) adds 6 litres for 6 more bottles. E (60 litres) treats 6 litres as the amount in ONE bottle.",
+   "targetSeconds": 65,
+   "needsSketch": false,
+   "skill": "R1",
+   "strand": "proportion"
+  },
+  {
+   "id": "DIAG-T8",
+   "tier": "test",
+   "stem": "A piece of wire 60 cm long is bent to make a rectangle. The rectangle is 18 cm long. How wide is it?",
+   "figure": null,
+   "options": [
+    "12 cm",
+    "21 cm",
+    "24 cm",
+    "42 cm",
+    "48 cm"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Half-perimeter",
+     "steps": [
+      "Length + width is half the wire: 30 cm.",
+      "Width = 30 - 18 = 12 cm."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try 12: 18 + 12 + 18 + 12 = 60. It fits."
+     ]
+    }
+   ],
+   "trap": "C (24 cm) is what is left for BOTH short sides. D (42 cm) takes away only one long side.",
+   "targetSeconds": 65,
+   "needsSketch": false,
+   "skill": "U3",
+   "strand": "measurement"
+  },
+  {
+   "id": "DIAG-T9",
+   "tier": "test",
+   "stem": "A pattern begins 5, 9, 13, 17, and keeps going with the same rule. What is the 8th number in the pattern?",
+   "figure": null,
+   "options": [
+    "28",
+    "29",
+    "32",
+    "33",
+    "37"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Step by step",
+     "steps": [
+      "The rule is add 4. Keep going: 21, 25, 29, 33. The 8th number is 33."
+     ]
+    },
+    {
+     "name": "Posts and gaps",
+     "steps": [
+      "From the 1st number to the 8th is 7 steps of 4: 28.",
+      "5 + 28 = 33."
+     ]
+    }
+   ],
+   "trap": "E (37) uses 8 steps. From the 1st to the 8th number there are only 7 steps. A (28) is the 7 steps of 4 without the starting 5.",
+   "targetSeconds": 65,
+   "needsSketch": false,
+   "skill": "P1",
+   "strand": "patterns"
+  },
+  {
+   "id": "DIAG-T10",
+   "tier": "test",
+   "stem": "I think of a number. I double it and then subtract 7. The answer is 15. What number did I think of?",
+   "figure": null,
+   "options": [
+    "4",
+    "8",
+    "11",
+    "23",
+    "37"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Work backwards",
+     "steps": [
+      "Undo 'subtract 7': 15 + 7 = 22.",
+      "Undo 'double': 22 / 2 = 11."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try 11: double is 22, subtract 7 is 15. Correct."
+     ]
+    }
+   ],
+   "trap": "D (23) runs 15 forwards through the steps. A (4) subtracts 7 again instead of adding it back.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "skill": "P3",
+   "strand": "patterns"
+  },
+  {
+   "id": "DIAG-T11",
+   "tier": "test",
+   "stem": "The table shows how many pets the children in a class own.\n| Pets owned | 0 | 1 | 2 | 3 |\n| Number of children | 4 | 6 | 3 | 2 |\nHow many pets do the children own altogether?",
+   "figure": null,
+   "options": [
+    "4",
+    "6",
+    "9",
+    "15",
+    "18"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Make a table",
+     "steps": [
+      "Multiply each number of pets by how many children have that many: 0 x 4 = 0, 1 x 6 = 6, 2 x 3 = 6, 3 x 2 = 6.",
+      "0 + 6 + 6 + 6 = 18."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Write out every child's pets: four 0s, six 1s, three 2s, two 3s. Add them all: 18."
+     ]
+    }
+   ],
+   "trap": "D (15) adds the bottom row: that is the number of CHILDREN. B (6) adds the top row.",
+   "targetSeconds": 80,
+   "needsSketch": true,
+   "skill": "D1",
+   "strand": "data"
+  },
+  {
+   "id": "DIAG-H12",
+   "tier": "hard",
+   "stem": "Ben read 1/3 of his book on Saturday. On Sunday he read 1/2 of the pages that were left. He still has 20 pages to read. How many pages are in the book?",
+   "figure": null,
+   "options": [
+    "40",
+    "60",
+    "80",
+    "100",
+    "120"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Bar model",
+     "steps": [
+      "Cut a bar into 3 equal parts. Saturday takes 1 part. Sunday takes half of the 2 parts left, which is 1 part. So 1 part is left, and it is 20 pages.",
+      "3 parts: 60 pages."
+     ]
+    },
+    {
+     "name": "Work backwards",
+     "steps": [
+      "20 pages is half of what was left after Saturday, so 40 were left. 40 is 2/3 of the book, so 1/3 is 20 and the book has 60."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try 60: Saturday 20, leaving 40. Sunday 20, leaving 20. Correct."
+     ]
+    }
+   ],
+   "trap": "E (120) multiplies 20 by 2 and by 3. A (40) stops after undoing Sunday.",
+   "targetSeconds": 100,
+   "needsSketch": true,
+   "secondary": "S2",
+   "skill": "F3",
+   "strand": "fractions"
+  },
+  {
+   "id": "DIAG-H13",
+   "tier": "hard",
+   "stem": "On a balance scale, 3 blocks balance 2 balls. 1 ball balances 6 marbles. How many marbles balance 1 block?",
+   "figure": null,
+   "options": [
+    "4",
+    "6",
+    "9",
+    "12",
+    "18"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Common unit",
+     "steps": [
+      "Change the balls to marbles: 2 balls = 12 marbles. So 3 blocks = 12 marbles.",
+      "1 block = 12 / 3 = 4 marbles."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try 4: 3 blocks = 12 marbles = 2 balls. It balances."
+     ]
+    }
+   ],
+   "trap": "D (12) is for all 3 blocks. C (9) scales the wrong way, making a block heavier than a ball.",
+   "targetSeconds": 100,
+   "needsSketch": true,
+   "skill": "R3",
+   "strand": "proportion"
+  },
+  {
+   "id": "DIAG-H14",
+   "tier": "hard",
+   "stem": "A square card has sides of 6 cm. A triangle is cut off each of its four corners. Each triangle is exactly half of a square with sides of 2 cm. What is the area of the card that is left?",
+   "figure": null,
+   "options": [
+    "16 square cm",
+    "20 square cm",
+    "24 square cm",
+    "28 square cm",
+    "34 square cm"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Whole minus cut-outs",
+     "steps": [
+      "Whole card: 6 x 6 = 36. Each triangle is half of 2 x 2 = 4, so 2 square cm.",
+      "Four triangles: 8. 36 - 8 = 28 square cm."
+     ]
+    },
+    {
+     "name": "Rearrange",
+     "steps": [
+      "Put the four triangles together in pairs: they make two 2 by 2 squares, 8 square cm in all. 36 - 8 = 28."
+     ]
+    }
+   ],
+   "trap": "B (20) takes off a whole 2 by 2 square at each corner. E (34) takes off only one triangle.",
+   "targetSeconds": 100,
+   "needsSketch": true,
+   "skill": "U4",
+   "strand": "measurement"
+  },
+  {
+   "id": "DIAG-H15",
+   "tier": "hard",
+   "stem": "A long strip of paper is folded in half, and then in half again, end to end. Then it is cut once straight across the middle of the folded strip, through all the layers. How many separate pieces of paper are there?",
+   "figure": null,
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "8"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Simpler case, then scale",
+     "steps": [
+      "No folds: 1 cut makes 2 pieces. One fold (2 layers): the cut crosses the strip in 2 places and makes 3 pieces.",
+      "Two folds (4 layers): 4 cuts along the strip make 4 + 1 = 5 pieces."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw the unfolded strip with 4 cut marks along it. Count the parts between and beyond the marks: 5."
+     ]
+    }
+   ],
+   "trap": "B (4) counts the layers. E (8) doubles the layers. Cutting a strip in 4 places gives 5 pieces.",
+   "targetSeconds": 110,
+   "needsSketch": true,
+   "skill": "G2",
+   "strand": "geometry"
+  }
+ ]
+}

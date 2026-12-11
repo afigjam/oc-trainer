@@ -1,0 +1,896 @@
+{
+ "section": "maths",
+ "skill": "F2",
+ "name": "Fractions as numbers",
+ "kidName": "Fractions on the number line",
+ "lesson": {
+  "idea": "A fraction is a number with its own spot on the number line, not just a piece of pizza. You can count in fractions the way you count in ones: 1/4, 2/4, 3/4, 1, 1 1/4 ... To find how many quarters are in a mixed number, count 4 for every whole, then add the extra quarters.",
+  "example": {
+   "stem": "How many quarters are there in 2 3/4?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 352 62\" width=\"352\" height=\"62\" font-family=\"sans-serif\" font-size=\"11\"><line x1=\"10\" y1=\"34\" x2=\"342\" y2=\"34\" stroke=\"black\" stroke-width=\"2\"/><line x1=\"20\" y1=\"26\" x2=\"20\" y2=\"42\" stroke=\"black\" stroke-width=\"2\"/><text x=\"20\" y=\"56\" text-anchor=\"middle\">0</text><line x1=\"46\" y1=\"29\" x2=\"46\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"72\" y1=\"29\" x2=\"72\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"98\" y1=\"29\" x2=\"98\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"124\" y1=\"26\" x2=\"124\" y2=\"42\" stroke=\"black\" stroke-width=\"2\"/><text x=\"124\" y=\"56\" text-anchor=\"middle\">1</text><line x1=\"150\" y1=\"29\" x2=\"150\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"176\" y1=\"29\" x2=\"176\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"202\" y1=\"29\" x2=\"202\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"228\" y1=\"26\" x2=\"228\" y2=\"42\" stroke=\"black\" stroke-width=\"2\"/><text x=\"228\" y=\"56\" text-anchor=\"middle\">2</text><line x1=\"254\" y1=\"29\" x2=\"254\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"280\" y1=\"29\" x2=\"280\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"306\" y1=\"29\" x2=\"306\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"332\" y1=\"26\" x2=\"332\" y2=\"42\" stroke=\"black\" stroke-width=\"2\"/><text x=\"332\" y=\"56\" text-anchor=\"middle\">3</text><polygon points=\"306,24 302,16 310,16\" fill=\"black\"/><text x=\"306\" y=\"13\" text-anchor=\"middle\" font-weight=\"bold\">?</text></svg>",
+   "methods": [
+    {
+     "name": "Count in unit fractions",
+     "steps": [
+      "Each whole is 4 quarters, so 2 wholes are 8 quarters.",
+      "Add the 3 extra quarters: 8 + 3 = 11."
+     ]
+    },
+    {
+     "name": "Number line jumps",
+     "steps": [
+      "On the line, each small step is 1/4. Count the steps from 0 to the arrow: 11."
+     ]
+    },
+    {
+     "name": "Think of quarter hours",
+     "steps": [
+      "A quarter of an hour is 15 minutes. 2 3/4 hours is 2 hours 45 minutes.",
+      "Each hour has 4 quarter hours (8 so far) and 45 minutes is 3 more: 11."
+     ]
+    }
+   ],
+   "answer": "11 quarters"
+  },
+  "watchOut": "On a number line, never guess the size of a step. Count the steps between two numbers you know, then share.",
+  "practice": [
+   "F2-L1",
+   "F2-L2",
+   "F2-L3"
+  ]
+ },
+ "items": [
+  {
+   "id": "F2-L1",
+   "tier": "lesson",
+   "stem": "How many thirds are there in 2 wholes?",
+   "figure": null,
+   "options": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "6"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Count in unit fractions",
+     "steps": [
+      "One whole is 3 thirds.",
+      "Two wholes: 3 + 3 = 6 thirds."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw 2 pizzas and cut each into 3 equal slices. Count the slices: 6."
+     ]
+    }
+   ],
+   "trap": "C (3) is the thirds in ONE whole. D (5) adds 2 and 3 instead of multiplying.",
+   "targetSeconds": 30,
+   "needsSketch": false
+  },
+  {
+   "id": "F2-L2",
+   "tier": "lesson",
+   "stem": "The number line is marked in equal steps. What number is at P?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 248 62\" width=\"248\" height=\"62\" font-family=\"sans-serif\" font-size=\"11\"><line x1=\"10\" y1=\"34\" x2=\"238\" y2=\"34\" stroke=\"black\" stroke-width=\"2\"/><line x1=\"20\" y1=\"26\" x2=\"20\" y2=\"42\" stroke=\"black\" stroke-width=\"2\"/><text x=\"20\" y=\"56\" text-anchor=\"middle\">0</text><line x1=\"46\" y1=\"29\" x2=\"46\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"72\" y1=\"29\" x2=\"72\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"98\" y1=\"29\" x2=\"98\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"124\" y1=\"26\" x2=\"124\" y2=\"42\" stroke=\"black\" stroke-width=\"2\"/><text x=\"124\" y=\"56\" text-anchor=\"middle\">1</text><line x1=\"150\" y1=\"29\" x2=\"150\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"176\" y1=\"29\" x2=\"176\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"202\" y1=\"29\" x2=\"202\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"228\" y1=\"26\" x2=\"228\" y2=\"42\" stroke=\"black\" stroke-width=\"2\"/><text x=\"228\" y=\"56\" text-anchor=\"middle\">2</text><polygon points=\"150,24 146,16 154,16\" fill=\"black\"/><text x=\"150\" y=\"13\" text-anchor=\"middle\" font-weight=\"bold\">P</text></svg>",
+   "options": [
+    "1/4",
+    "3/4",
+    "1 1/4",
+    "1 1/2",
+    "5"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Count in unit fractions",
+     "steps": [
+      "There are 4 steps from 0 to 1, so each step is 1/4.",
+      "P is 1 step past 1: 1 1/4."
+     ]
+    },
+    {
+     "name": "Number line jumps",
+     "steps": [
+      "Count from 0: 1/4, 2/4, 3/4, 1, 1 1/4. P is the fifth mark, 5 quarters, which is 1 1/4."
+     ]
+    }
+   ],
+   "trap": "E (5) counts marks but forgets each mark is only a quarter. A (1/4) forgets the whole 1 that came before.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "F2-L3",
+   "tier": "lesson",
+   "stem": "Here are five fractions:\n1/3    1/4    2/3    1/8    3/4\nHow many of them are less than 1/2?",
+   "figure": null,
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Benchmark to a half",
+     "steps": [
+      "1/3, 1/4 and 1/8 are each one slice when a whole is cut into MORE than 2 slices, so each is smaller than 1/2.",
+      "2/3 and 3/4 are most of a whole, so bigger than 1/2. Three are less."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw five same-size bars and shade each fraction. Rule a line at halfway. Three bars stop short of it."
+     ]
+    }
+   ],
+   "trap": "Thinking 1/8 is big because 8 is big. Cutting into more pieces makes each piece SMALLER.",
+   "targetSeconds": 50,
+   "needsSketch": false
+  },
+  {
+   "id": "F2-W1",
+   "tier": "warm",
+   "stem": "Zara counts in equal steps:\n3/4,  1,  1 1/4,  1 1/2,  ?\nWhat number comes next?",
+   "figure": null,
+   "options": [
+    "1 3/4",
+    "2",
+    "2 1/4",
+    "2 1/2",
+    "2 3/4"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Count in unit fractions",
+     "steps": [
+      "Each step is 1/4. (1 1/2 is the same as 1 2/4.)",
+      "One more quarter: 1 3/4."
+     ]
+    },
+    {
+     "name": "Number line jumps",
+     "steps": [
+      "Mark quarters on a line. After 1 2/4 comes 1 3/4, then 2."
+     ]
+    }
+   ],
+   "trap": "B (2) jumps a half instead of a quarter.",
+   "targetSeconds": 35,
+   "needsSketch": false
+  },
+  {
+   "id": "F2-W2",
+   "tier": "warm",
+   "stem": "How many halves are there in 3 1/2?",
+   "figure": null,
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Count in unit fractions",
+     "steps": [
+      "Each whole is 2 halves, so 3 wholes are 6 halves.",
+      "Plus the extra half: 7."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw 3 whole sandwiches and a half one. Cut the whole ones in half. Count the pieces: 7."
+     ]
+    }
+   ],
+   "trap": "D (6) forgets the extra half. B (4) counts the 3 wholes as one piece each.",
+   "targetSeconds": 35,
+   "needsSketch": false
+  },
+  {
+   "id": "F2-W3",
+   "tier": "warm",
+   "stem": "The number line is marked in equal steps. What number is at Q?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 196 62\" width=\"196\" height=\"62\" font-family=\"sans-serif\" font-size=\"11\"><line x1=\"10\" y1=\"34\" x2=\"186\" y2=\"34\" stroke=\"black\" stroke-width=\"2\"/><line x1=\"20\" y1=\"26\" x2=\"20\" y2=\"42\" stroke=\"black\" stroke-width=\"2\"/><text x=\"20\" y=\"56\" text-anchor=\"middle\">2</text><line x1=\"46\" y1=\"29\" x2=\"46\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"72\" y1=\"29\" x2=\"72\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"98\" y1=\"26\" x2=\"98\" y2=\"42\" stroke=\"black\" stroke-width=\"2\"/><text x=\"98\" y=\"56\" text-anchor=\"middle\">3</text><line x1=\"124\" y1=\"29\" x2=\"124\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"150\" y1=\"29\" x2=\"150\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"176\" y1=\"26\" x2=\"176\" y2=\"42\" stroke=\"black\" stroke-width=\"2\"/><text x=\"176\" y=\"56\" text-anchor=\"middle\">4</text><polygon points=\"124,24 120,16 128,16\" fill=\"black\"/><text x=\"124\" y=\"13\" text-anchor=\"middle\" font-weight=\"bold\">Q</text></svg>",
+   "options": [
+    "2 1/3",
+    "2 2/3",
+    "3 1/4",
+    "3 1/3",
+    "3 2/3"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Count in unit fractions",
+     "steps": [
+      "There are 3 steps from 2 to 3, so each step is 1/3.",
+      "Q is 1 step past 3: 3 1/3."
+     ]
+    },
+    {
+     "name": "Number line jumps",
+     "steps": [
+      "From 2 count on: 2 1/3, 2 2/3, 3, 3 1/3."
+     ]
+    }
+   ],
+   "trap": "C (3 1/4) guesses quarters without counting the steps. Always count the steps between two whole numbers first.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "F2-W4",
+   "tier": "warm",
+   "stem": "Lena cuts 3 oranges into quarters. How many pieces of orange does she have?",
+   "figure": null,
+   "options": [
+    "2",
+    "3",
+    "4",
+    "7",
+    "12"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Count in unit fractions",
+     "steps": [
+      "One orange is 4 quarters.",
+      "3 oranges: 3 x 4 = 12 quarters."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw 3 circles and cut each into 4. Count: 12."
+     ]
+    }
+   ],
+   "trap": "D (7) adds 3 and 4. C (4) is one orange only.",
+   "targetSeconds": 30,
+   "needsSketch": false
+  },
+  {
+   "id": "F2-W5",
+   "tier": "warm",
+   "stem": "Which number is the same as 6 quarters?",
+   "figure": null,
+   "options": [
+    "3/4",
+    "1 1/4",
+    "1 1/2",
+    "2 1/4",
+    "6 1/4"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Count in unit fractions",
+     "steps": [
+      "4 quarters make 1 whole. That leaves 2 quarters, which is 1/2.",
+      "6 quarters = 1 1/2."
+     ]
+    },
+    {
+     "name": "Think of quarter hours",
+     "steps": [
+      "A quarter of an hour is 15 minutes. Six of them make 90 minutes, which is 1 1/2 hours."
+     ]
+    }
+   ],
+   "trap": "E (6 1/4) reads the words as '6 and a quarter'. B (1 1/4) uses only 5 of the quarters.",
+   "targetSeconds": 40,
+   "needsSketch": false
+  },
+  {
+   "id": "F2-T1",
+   "tier": "test",
+   "stem": "Which of these numbers is between 1 and 2?",
+   "figure": null,
+   "options": [
+    "1/4",
+    "1/2",
+    "3/4",
+    "5/4",
+    "9/4"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Count in unit fractions",
+     "steps": [
+      "4 quarters make 1 and 8 quarters make 2.",
+      "So anything from 5 to 7 quarters is between 1 and 2. 5/4 is 1 1/4."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "1/4, 1/2 and 3/4 are less than 1. 9/4 is 2 1/4, more than 2. Only 5/4 is left."
+     ]
+    }
+   ],
+   "trap": "E (9/4) is 2 1/4, just past 2. Change it to a mixed number to check.",
+   "targetSeconds": 50,
+   "needsSketch": false
+  },
+  {
+   "id": "F2-T2",
+   "tier": "test",
+   "stem": "Which of these numbers is closest to 3?",
+   "figure": null,
+   "options": [
+    "2 2/3",
+    "2 3/4",
+    "3 1/5",
+    "3 1/3",
+    "3 1/2"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Number line jumps",
+     "steps": [
+      "Find how far each is from 3: 1/3, 1/4, 1/5, 1/3, 1/2.",
+      "The smallest gap is 1/5, because fifths are smaller than quarters."
+     ]
+    },
+    {
+     "name": "Benchmark to a whole",
+     "steps": [
+      "Draw them on a line around 3. 2 3/4 is a quarter below; 3 1/5 is a fifth above. A fifth is the smaller piece."
+     ]
+    }
+   ],
+   "trap": "B (2 3/4) has a gap of 1/4, which looks small, but 1/5 is smaller still. Check numbers on BOTH sides of 3.",
+   "targetSeconds": 70,
+   "needsSketch": true
+  },
+  {
+   "id": "F2-T3",
+   "tier": "test",
+   "stem": "A toy frog sits at 1 on a number line. Every jump moves it forward 1/3. How many jumps does it take to land on 4?",
+   "figure": null,
+   "options": [
+    "3",
+    "9",
+    "10",
+    "12",
+    "13"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Count in unit fractions",
+     "steps": [
+      "From 1 to 4 is 3 wholes. Each whole takes 3 jumps.",
+      "3 x 3 = 9 jumps."
+     ]
+    },
+    {
+     "name": "Number line jumps",
+     "steps": [
+      "Count: 1 1/3, 1 2/3, 2 (3 jumps), then 3 more to reach 3, then 3 more to reach 4. That is 9."
+     ]
+    }
+   ],
+   "trap": "D (12) is the thirds in 4, as if the frog started at 0. A (3) counts wholes, not jumps.",
+   "targetSeconds": 60,
+   "needsSketch": true
+  },
+  {
+   "id": "F2-T4",
+   "tier": "test",
+   "stem": "A jug holds 2 1/2 litres of juice. It is poured into cups that each hold 1/4 of a litre. How many cups can be filled?",
+   "figure": null,
+   "options": [
+    "4",
+    "5",
+    "8",
+    "9",
+    "10"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Count in unit fractions",
+     "steps": [
+      "1 litre fills 4 cups, so 2 litres fill 8 cups.",
+      "Half a litre is 2 quarters: 2 more cups. 8 + 2 = 10."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw 2 full one-litre jugs and a half-full one. Split each litre into 4 cups. Count the cups: 4 + 4 + 2 = 10."
+     ]
+    }
+   ],
+   "trap": "D (9) counts the half litre as one cup. C (8) forgets the half litre.",
+   "targetSeconds": 60,
+   "needsSketch": false
+  },
+  {
+   "id": "F2-T5",
+   "tier": "test",
+   "stem": "Which list shows the numbers in order from smallest to largest?",
+   "figure": null,
+   "options": [
+    "7/4,  1 1/2,  2 1/4,  5/2",
+    "1 1/2,  7/4,  2 1/4,  5/2",
+    "1 1/2,  2 1/4,  5/2,  7/4",
+    "1 1/2,  2 1/4,  7/4,  5/2",
+    "5/2,  7/4,  1 1/2,  2 1/4"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Count in unit fractions",
+     "steps": [
+      "Turn the top-heavy fractions into mixed numbers: 7/4 = 1 3/4 and 5/2 = 2 1/2.",
+      "Now order them: 1 1/2, 1 3/4, 2 1/4, 2 1/2."
+     ]
+    },
+    {
+     "name": "Number line jumps",
+     "steps": [
+      "Place all four on a line marked in quarters: 6, 7, 9 and 10 quarters."
+     ]
+    }
+   ],
+   "trap": "Putting 7/4 last because 7 is the biggest digit. 7 quarters is only 1 3/4.",
+   "targetSeconds": 80,
+   "needsSketch": true
+  },
+  {
+   "id": "F2-T6",
+   "tier": "test",
+   "stem": "Look at these three statements.\n1. 9 quarters is more than 2.\n2. 5 thirds is more than 2.\n3. 7 halves is the same as 3 1/2.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "1 only",
+    "3 only",
+    "1 and 2 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Statement checking",
+     "steps": [
+      "1: 8 quarters make 2, so 9 quarters is more. True.",
+      "2: 6 thirds make 2, so 5 thirds is less. False.",
+      "3: 6 halves make 3, plus one half. True.",
+      "True, false, true: 1 and 3 only."
+     ]
+    },
+    {
+     "name": "Count in unit fractions",
+     "steps": [
+      "Write each as a mixed number: 2 1/4, 1 2/3, 3 1/2. Then compare."
+     ]
+    }
+   ],
+   "trap": "Statement 2 looks true because 5 is more than 2. Ask how many thirds make 2 wholes: 6.",
+   "targetSeconds": 75,
+   "needsSketch": false,
+   "secondary": "S5"
+  },
+  {
+   "id": "F2-H1",
+   "tier": "hard",
+   "stem": "A counter starts at 5 on a number line. It is moved back 3/4 at a time. Where is it after 6 moves?",
+   "figure": null,
+   "options": [
+    "1/4",
+    "1/2",
+    "3/4",
+    "3 1/2",
+    "4 1/4"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Count in unit fractions",
+     "steps": [
+      "6 moves of 3 quarters is 18 quarters. 16 quarters make 4, so that is 4 1/2.",
+      "5 - 4 1/2 = 1/2."
+     ]
+    },
+    {
+     "name": "Number line jumps",
+     "steps": [
+      "Count back: 4 1/4, 3 1/2, 2 3/4, 2, 1 1/4, 1/2."
+     ]
+    },
+    {
+     "name": "Simpler case, then scale",
+     "steps": [
+      "4 moves of 3/4 make exactly 3. So after 4 moves it is at 2, and two more moves take off 1 1/2: 1/2."
+     ]
+    }
+   ],
+   "trap": "E (4 1/4) is after one move. D (3 1/2) moves back 1/4 each time instead of 3/4.",
+   "targetSeconds": 100,
+   "needsSketch": true
+  },
+  {
+   "id": "F2-H2",
+   "tier": "hard",
+   "stem": "The number line is marked in equal steps. Only 1 and 3 are labelled. What number is at R?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 248 62\" width=\"248\" height=\"62\" font-family=\"sans-serif\" font-size=\"11\"><line x1=\"10\" y1=\"34\" x2=\"238\" y2=\"34\" stroke=\"black\" stroke-width=\"2\"/><line x1=\"20\" y1=\"26\" x2=\"20\" y2=\"42\" stroke=\"black\" stroke-width=\"2\"/><text x=\"20\" y=\"56\" text-anchor=\"middle\">1</text><line x1=\"46\" y1=\"29\" x2=\"46\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"72\" y1=\"29\" x2=\"72\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"98\" y1=\"29\" x2=\"98\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"124\" y1=\"29\" x2=\"124\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"150\" y1=\"29\" x2=\"150\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"176\" y1=\"29\" x2=\"176\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"202\" y1=\"29\" x2=\"202\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"228\" y1=\"26\" x2=\"228\" y2=\"42\" stroke=\"black\" stroke-width=\"2\"/><text x=\"228\" y=\"56\" text-anchor=\"middle\">3</text><polygon points=\"150,24 146,16 154,16\" fill=\"black\"/><text x=\"150\" y=\"13\" text-anchor=\"middle\" font-weight=\"bold\">R</text></svg>",
+   "options": [
+    "1 1/4",
+    "1 5/8",
+    "2 1/4",
+    "2 1/2",
+    "2 5/8"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Count in unit fractions",
+     "steps": [
+      "From 1 to 3 is 2 wholes, shared over 8 steps. So 4 steps make 1 whole and each step is 1/4.",
+      "R is 5 steps past 1: 1 + 5/4 = 2 1/4."
+     ]
+    },
+    {
+     "name": "Number line jumps",
+     "steps": [
+      "The middle mark (4 steps) must be 2. R is one step after it: 2 1/4."
+     ]
+    }
+   ],
+   "trap": "B (1 5/8) sees 8 steps and decides each is 1/8. But the 8 steps cover TWO wholes, so each is 1/4.",
+   "targetSeconds": 100,
+   "needsSketch": false
+  },
+  {
+   "id": "F2-H3",
+   "tier": "hard",
+   "stem": "After a party, 1 3/8 pizzas are left. Every pizza was cut into eighths. Dad packs the slices into lunch boxes, 2 slices in each box. How many lunch boxes can he fill completely?",
+   "figure": null,
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "11"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Count in unit fractions",
+     "steps": [
+      "1 whole pizza is 8 slices, plus 3 more: 11 slices.",
+      "11 / 2 = 5 boxes, with 1 slice left over."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw 11 slices and ring them in twos. 5 rings, 1 slice left."
+     ]
+    }
+   ],
+   "trap": "E (11) is the number of slices, not boxes. Only FULL boxes count, so the odd slice is left out.",
+   "targetSeconds": 90,
+   "needsSketch": false,
+   "secondary": "C2"
+  },
+  {
+   "id": "F2-H4",
+   "tier": "hard",
+   "stem": "What number is exactly halfway between 1 1/2 and 3?",
+   "figure": null,
+   "options": [
+    "2",
+    "2 1/4",
+    "2 1/2",
+    "2 3/4",
+    "4 1/2"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Number line jumps",
+     "steps": [
+      "The gap from 1 1/2 to 3 is 1 1/2, which is 6 quarters.",
+      "Half the gap is 3 quarters. 1 1/2 + 3/4 = 2 1/4."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "Try 2 1/4: it is 3/4 above 1 1/2 and 3/4 below 3. Equal gaps, so it is halfway."
+     ]
+    }
+   ],
+   "trap": "A (2) is the whole number that looks 'in the middle' but it is 1/2 from one end and 1 from the other. E adds the two numbers and stops.",
+   "targetSeconds": 100,
+   "needsSketch": true
+  },
+  {
+   "id": "F2-S1",
+   "tier": "stretch",
+   "stem": "Kanga starts at 0 on a number line and jumps forward 1/2 each time. Wally starts at 6 and jumps backward 1/4 each time. They jump at the same moments. At what number do they land on the same spot?",
+   "figure": null,
+   "options": [
+    "1 1/2",
+    "2",
+    "3",
+    "3 1/2",
+    "4"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Make a table",
+     "steps": [
+      "After 2 jumps: Kanga 1, Wally 5 1/2. After 4: 2 and 5. After 6: 3 and 4 1/2. After 8: 4 and 4.",
+      "They meet at 4."
+     ]
+    },
+    {
+     "name": "Look for the total",
+     "steps": [
+      "Each pair of jumps closes the gap by 1/2 + 1/4 = 3/4. The gap of 6 is 24 quarters, so it takes 24 / 3 = 8 jumps.",
+      "Kanga: 8 halves = 4."
+     ]
+    }
+   ],
+   "trap": "C (3) is the middle of 0 and 6, but Kanga moves twice as fast as Wally, so they meet nearer Wally's end.",
+   "targetSeconds": 130,
+   "needsSketch": true
+  },
+  {
+   "id": "F2-S2",
+   "tier": "stretch",
+   "stem": "The number line is marked in equal steps. Only 2 and 4 are labelled. What number is at S?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 274 62\" width=\"274\" height=\"62\" font-family=\"sans-serif\" font-size=\"11\"><line x1=\"10\" y1=\"34\" x2=\"264\" y2=\"34\" stroke=\"black\" stroke-width=\"2\"/><line x1=\"20\" y1=\"29\" x2=\"20\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"46\" y1=\"29\" x2=\"46\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"72\" y1=\"29\" x2=\"72\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"98\" y1=\"26\" x2=\"98\" y2=\"42\" stroke=\"black\" stroke-width=\"2\"/><text x=\"98\" y=\"56\" text-anchor=\"middle\">2</text><line x1=\"124\" y1=\"29\" x2=\"124\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"150\" y1=\"29\" x2=\"150\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"176\" y1=\"29\" x2=\"176\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"202\" y1=\"29\" x2=\"202\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"228\" y1=\"29\" x2=\"228\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"254\" y1=\"26\" x2=\"254\" y2=\"42\" stroke=\"black\" stroke-width=\"2\"/><text x=\"254\" y=\"56\" text-anchor=\"middle\">4</text><polygon points=\"46,24 42,16 50,16\" fill=\"black\"/><text x=\"46\" y=\"13\" text-anchor=\"middle\" font-weight=\"bold\">S</text></svg>",
+   "options": [
+    "1 1/3",
+    "1 1/2",
+    "1 2/3",
+    "1 3/4",
+    "2 2/3"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Count in unit fractions",
+     "steps": [
+      "From 2 to 4 is 2 wholes over 6 steps, so 3 steps make 1 whole: each step is 1/3.",
+      "S is 2 steps before 2: 2 - 2/3 = 1 1/3."
+     ]
+    },
+    {
+     "name": "Number line jumps",
+     "steps": [
+      "Three steps before 2 would be 1. S is one step after that: 1 1/3."
+     ]
+    }
+   ],
+   "trap": "C (1 2/3) goes back only one step. B (1 1/2) assumes quarter steps without counting.",
+   "targetSeconds": 110,
+   "needsSketch": false
+  },
+  {
+   "id": "F2-S3",
+   "tier": "stretch",
+   "stem": "A ribbon is 5 m long. It is cut into pieces that are each 3/4 of a metre long. How many full pieces are made, and how much ribbon is left over?",
+   "figure": null,
+   "options": [
+    "5 pieces, 1 1/4 m left over",
+    "6 pieces, 1/4 m left over",
+    "6 pieces, 1/2 m left over",
+    "7 pieces, 1/4 m left over",
+    "7 pieces, none left over"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Count in unit fractions",
+     "steps": [
+      "5 m is 20 quarters. Each piece uses 3 quarters.",
+      "20 / 3 = 6 pieces with 2 quarters left. 2 quarters = 1/2 m."
+     ]
+    },
+    {
+     "name": "Simpler case, then scale",
+     "steps": [
+      "4 pieces use exactly 3 m. That leaves 2 m, which gives 2 more pieces (1 1/2 m) and 1/2 m over."
+     ]
+    }
+   ],
+   "trap": "D: a seventh piece would need 21 quarters, and there are only 20. B forgets the remainder is 2 quarters, not 1.",
+   "targetSeconds": 130,
+   "needsSketch": true,
+   "secondary": "C2"
+  },
+  {
+   "id": "F2-S4",
+   "tier": "stretch",
+   "stem": "The number line is marked in equal steps. Only 3/4 and 3 are labelled. What number is at T?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 196 62\" width=\"196\" height=\"62\" font-family=\"sans-serif\" font-size=\"11\"><line x1=\"10\" y1=\"34\" x2=\"186\" y2=\"34\" stroke=\"black\" stroke-width=\"2\"/><line x1=\"20\" y1=\"29\" x2=\"20\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"46\" y1=\"26\" x2=\"46\" y2=\"42\" stroke=\"black\" stroke-width=\"2\"/><text x=\"46\" y=\"56\" text-anchor=\"middle\">3/4</text><line x1=\"72\" y1=\"29\" x2=\"72\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"98\" y1=\"29\" x2=\"98\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"124\" y1=\"26\" x2=\"124\" y2=\"42\" stroke=\"black\" stroke-width=\"2\"/><text x=\"124\" y=\"56\" text-anchor=\"middle\">3</text><line x1=\"150\" y1=\"29\" x2=\"150\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><line x1=\"176\" y1=\"29\" x2=\"176\" y2=\"39\" stroke=\"black\" stroke-width=\"1\"/><polygon points=\"176,24 172,16 180,16\" fill=\"black\"/><text x=\"176\" y=\"13\" text-anchor=\"middle\" font-weight=\"bold\">T</text></svg>",
+   "options": [
+    "3 1/2",
+    "3 2/3",
+    "3 3/4",
+    "4 1/2",
+    "5"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Count in unit fractions",
+     "steps": [
+      "3/4 is 3 quarters and 3 is 12 quarters. The gap is 9 quarters.",
+      "There are 3 steps from 3/4 to 3, so each step is 9 / 3 = 3 quarters.",
+      "T is 2 steps past 3. That is 6 more quarters: 12 + 6 = 18 quarters = 4 1/2."
+     ]
+    },
+    {
+     "name": "Number line jumps",
+     "steps": [
+      "Each step is 3/4. Check: one step back from 3/4 is 0, which fits the first mark.",
+      "Count on from 3/4: 1 1/2, 2 1/4, 3. That lands on the 3, so the step is right.",
+      "Keep going: 3 3/4, then 4 1/2. T is 4 1/2."
+     ]
+    }
+   ],
+   "trap": "A (3 1/2) guesses that each step is 1/4. B (3 2/3) sees 3 steps and decides each is 1/3. C (3 3/4) has the right step but goes only one step past 3.",
+   "targetSeconds": 120,
+   "needsSketch": false
+  },
+  {
+   "id": "F2-S5",
+   "tier": "stretch",
+   "stem": "A baker opens a new bag of flour. Every loaf of bread uses 1/3 of a kilogram of flour. After the baker has made 7 loaves, there is 2/3 of a kilogram of flour left in the bag. How much flour was in the bag at the start?",
+   "figure": null,
+   "options": [
+    "1 2/3 kg",
+    "2 1/3 kg",
+    "3 kg",
+    "7 2/3 kg",
+    "9 kg"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Count in unit fractions",
+     "steps": [
+      "7 loaves use 7 thirds of a kilogram.",
+      "There are 2 thirds left. 7 + 2 = 9 thirds were in the bag.",
+      "3 thirds make 1 kg, so 9 thirds make 3 kg."
+     ]
+    },
+    {
+     "name": "Think in loaves",
+     "steps": [
+      "The 2/3 kg that is left is enough for 2 more loaves.",
+      "So a full bag makes 7 + 2 = 9 loaves.",
+      "Every 3 loaves use 1 kg, so 9 loaves use 3 kg."
+     ]
+    }
+   ],
+   "trap": "B (2 1/3 kg) is only the flour that was USED. E (9 kg) counts 9 thirds but forgets to turn them into kilograms. A (1 2/3 kg) takes the leftover away, but it has to be added back.",
+   "targetSeconds": 110,
+   "needsSketch": true,
+   "secondary": "C2"
+  },
+  {
+   "id": "F2-S6",
+   "tier": "stretch",
+   "stem": "Ivy draws a number line with equal steps. Between 1 and 4 she draws exactly 8 marks. (The 8 marks do not include the marks at 1 and 4.) What number is at the 5th mark after 1?",
+   "figure": null,
+   "options": [
+    "1 5/8",
+    "2 1/3",
+    "2 2/3",
+    "2 7/8",
+    "3"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Draw it",
+     "steps": [
+      "Sketch the line: 1, then 8 marks, then 4. Count the GAPS, not the marks. 8 marks in between make 9 steps.",
+      "From 1 to 4 is 3 wholes. 9 steps shared over 3 wholes is 3 steps for each whole, so each step is 1/3.",
+      "The 5th mark is 5 thirds past 1. 5 thirds = 1 2/3, and 1 + 1 2/3 = 2 2/3."
+     ]
+    },
+    {
+     "name": "Number line jumps",
+     "steps": [
+      "Each step is 1/3, so every third mark is a whole number: the 3rd mark is 2 and the 6th mark is 3.",
+      "The 5th mark is one step before 3: 3 - 1/3 = 2 2/3."
+     ]
+    }
+   ],
+   "trap": "D (2 7/8) uses 8 steps because there are 8 marks. But 8 marks in between make 9 steps. B (2 1/3) counts the mark at 1 as the first mark.",
+   "targetSeconds": 130,
+   "needsSketch": true
+  },
+  {
+   "id": "F2-B1",
+   "tier": "beyond",
+   "stem": "Which decimal is the same as 1 3/4?",
+   "figure": null,
+   "options": [
+    "1.25",
+    "1.34",
+    "1.5",
+    "1.75",
+    "13.4"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Think of money",
+     "steps": [
+      "Three quarters of a dollar is 75c, so 1 3/4 dollars is $1.75."
+     ]
+    },
+    {
+     "name": "Count in unit fractions",
+     "steps": [
+      "1/4 = 0.25. Three of them: 0.75. Add the whole: 1.75."
+     ]
+    }
+   ],
+   "trap": "B (1.34) and E (13.4) just copy the digits 1, 3 and 4.",
+   "targetSeconds": 45,
+   "needsSketch": false
+  },
+  {
+   "id": "F2-B2",
+   "tier": "beyond",
+   "stem": "Which fraction is exactly halfway between 1/2 and 3/4?",
+   "figure": null,
+   "options": [
+    "3/5",
+    "5/8",
+    "2/3",
+    "7/10",
+    "4/5"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Equivalent fractions",
+     "steps": [
+      "Write both in eighths: 1/2 = 4/8 and 3/4 = 6/8.",
+      "Halfway between 4 eighths and 6 eighths is 5 eighths."
+     ]
+    },
+    {
+     "name": "Number line jumps",
+     "steps": [
+      "The gap from 1/2 to 3/4 is 1/4. Half of that gap is 1/8. 1/2 + 1/8 = 5/8."
+     ]
+    }
+   ],
+   "trap": "C (2/3) is what you get by adding the tops and adding the bottoms (4/6 = 2/3). It lies between them, but not exactly in the middle. E (4/5) is bigger than 3/4, so it cannot be between them.",
+   "targetSeconds": 110,
+   "needsSketch": true
+  }
+ ]
+}

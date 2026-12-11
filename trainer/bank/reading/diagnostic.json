@@ -1,0 +1,221 @@
+{
+ "section": "reading",
+ "name": "Reading diagnostic (release 1: cloze and gap-match)",
+ "suggestedMinutes": 12,
+ "sets": [
+  {
+   "id": "DX-CLZ",
+   "part": "cloze",
+   "tier": "test",
+   "title": "The Animal Nobody Believed",
+   "text": "When the first platypus skin reached Britain in 1799, the scientists who examined it were convinced that someone was playing a [[1]] joke on them. The animal had the bill of a duck, the tail of a beaver and the fur of an otter. One expert even [[2]] the skin for stitches, certain that a joker had sewn two animals together.\n\nIn time, the scientists had to [[3]] that the creature was real, but the surprises kept coming. The platypus [[4]] out to be one of only a few mammals that lay eggs. The male has a sharp spur on each back leg that can [[5]] a painful dose of venom. Strangest of all, a platypus hunts with its eyes, ears and nostrils shut. It [[6]] on its rubbery bill, which can pick up the tiny electrical signals given off by shrimps and worms as they move.\n\nToday the platypus is [[7]] as one of Australia's most remarkable animals. It is also a shy one, so anyone hoping to [[8]] a glimpse of it in the wild needs a quiet creek, an early start and plenty of patience.",
+   "items": [
+    {
+     "id": "DX-CLZ-1",
+     "gap": 1,
+     "stem": "",
+     "options": [
+      "handy",
+      "practical",
+      "sensible",
+      "useful"
+     ],
+     "answer": 1,
+     "skill": "V2",
+     "explain": "A 'practical joke' is a trick played on someone. All four words can mean 'useful', but only 'practical' is the partner of 'joke'.",
+     "targetSeconds": 40
+    },
+    {
+     "id": "DX-CLZ-2",
+     "gap": 2,
+     "stem": "",
+     "options": [
+      "peered",
+      "hunted",
+      "searched",
+      "looked"
+     ],
+     "answer": 2,
+     "skill": "V4",
+     "explain": "The gap is followed directly by 'the skin'. 'Searched the skin for stitches' works. The others need a small word first: 'looked AT', 'hunted THROUGH', 'peered AT'.",
+     "targetSeconds": 40
+    },
+    {
+     "id": "DX-CLZ-3",
+     "gap": 3,
+     "stem": "",
+     "options": [
+      "approve",
+      "permit",
+      "receive",
+      "accept"
+     ],
+     "answer": 3,
+     "skill": "V3",
+     "explain": "To 'accept that' something is true is to agree to believe it, often unwillingly. 'Approve' and 'permit' are about giving permission, and 'receive' is about being given a thing.",
+     "targetSeconds": 40
+    },
+    {
+     "id": "DX-CLZ-4",
+     "gap": 4,
+     "stem": "",
+     "options": [
+      "turned",
+      "found",
+      "came",
+      "went"
+     ],
+     "answer": 0,
+     "skill": "V2",
+     "explain": "'Turned out to be' is the phrase for what something proves to be in the end. 'Found out' is a real phrase too, but it means 'discovered' and needs a person to do the finding.",
+     "targetSeconds": 40
+    },
+    {
+     "id": "DX-CLZ-5",
+     "gap": 5,
+     "stem": "",
+     "options": [
+      "send",
+      "hand",
+      "post",
+      "deliver"
+     ],
+     "answer": 3,
+     "skill": "V3",
+     "explain": "All four words are about passing something on, but a sting, a bite or a spur 'delivers' venom. 'Send' and 'post' are for letters and parcels.",
+     "targetSeconds": 40
+    },
+    {
+     "id": "DX-CLZ-6",
+     "gap": 6,
+     "stem": "",
+     "options": [
+      "relies",
+      "needs",
+      "uses",
+      "trusts"
+     ],
+     "answer": 0,
+     "skill": "V4",
+     "explain": "The word after the gap is 'on'. Only 'relies' is followed by 'on'. 'Trusts', 'needs' and 'uses' all take the thing directly (uses its bill).",
+     "targetSeconds": 40
+    },
+    {
+     "id": "DX-CLZ-7",
+     "gap": 7,
+     "stem": "",
+     "options": [
+      "supposed",
+      "thought",
+      "regarded",
+      "believed"
+     ],
+     "answer": 2,
+     "skill": "V4",
+     "explain": "The word after the gap is 'as'. 'Regarded as' is the right pattern. The others need different words: 'thought OF as', 'believed TO be', 'supposed TO be'.",
+     "targetSeconds": 40
+    },
+    {
+     "id": "DX-CLZ-8",
+     "gap": 8,
+     "stem": "",
+     "options": [
+      "hold",
+      "catch",
+      "make",
+      "take"
+     ],
+     "answer": 1,
+     "skill": "V2",
+     "explain": "You 'catch a glimpse' of something you see only for a moment. 'Take' is tempting because we say 'take a look', but the partner of 'glimpse' is 'catch'.",
+     "targetSeconds": 40
+    }
+   ],
+   "completeText": "When the first platypus skin reached Britain in 1799, the scientists who examined it were convinced that someone was playing a practical joke on them. The animal had the bill of a duck, the tail of a beaver and the fur of an otter. One expert even searched the skin for stitches, certain that a joker had sewn two animals together.\n\nIn time, the scientists had to accept that the creature was real, but the surprises kept coming. The platypus turned out to be one of only a few mammals that lay eggs. The male has a sharp spur on each back leg that can deliver a painful dose of venom. Strangest of all, a platypus hunts with its eyes, ears and nostrils shut. It relies on its rubbery bill, which can pick up the tiny electrical signals given off by shrimps and worms as they move.\n\nToday the platypus is regarded as one of Australia's most remarkable animals. It is also a shy one, so anyone hoping to catch a glimpse of it in the wild needs a quiet creek, an early start and plenty of patience.",
+   "wordCount": 188,
+   "typingOk": true
+  },
+  {
+   "id": "DX-GAP",
+   "part": "gapmatch",
+   "tier": "test",
+   "title": "Fishing with Light",
+   "text": "Deep inside certain caves in Australia and New Zealand, visitors switch off their torches, look up and gasp. The ceiling is scattered with thousands of tiny blue-green lights, like a sky full of stars. [[1]] They are the work of glow-worms.\n\nDespite the name, a glow-worm is not a worm at all. [[2]] It spends most of its life in this form, clinging to the damp rock inside a tube it has made from slime.\n\nThe glow comes from the creature's tail, and it is not there for decoration. Beneath its tube, each glow-worm hangs dozens of fine silk threads, every one dotted with sticky droplets. [[3]] Small flying insects head towards the glow and blunder into the threads. The glow-worm feels the tug, hauls up the line and eats whatever is stuck to it.\n\nThe light can also be turned up or down. [[4]] One that has just eaten can afford to dim its light and save energy. And if a visitor talks loudly or shines a torch, the whole ceiling may go dark for several minutes.\n\nAfter many months of fishing in the dark, the glow-worm finally changes into an adult fly. [[5]] In those few days it must find a mate and lay its eggs, so that the lights will shine again.",
+   "sentences": [
+    {
+     "label": "A",
+     "text": "It is the young, grub-like stage of a small fly."
+    },
+    {
+     "label": "B",
+     "text": "For instance, a hungry glow-worm shines more brightly than usual."
+    },
+    {
+     "label": "C",
+     "text": "However, the adult has no mouth and cannot feed, so it lives for only a few days."
+    },
+    {
+     "label": "D",
+     "text": "These are not stars, of course, and they are not crystals either."
+    },
+    {
+     "label": "E",
+     "text": "Guides ask everyone to keep their voices down for this reason."
+    },
+    {
+     "label": "F",
+     "text": "The light is the bait, and the threads are the trap."
+    }
+   ],
+   "spare": "E",
+   "spareExplain": "This matches the idea of visitors talking loudly, but that idea comes AFTER gap 4, and there is no gap there. In every real gap, 'for this reason' has no reason to point back at.",
+   "items": [
+    {
+     "id": "DX-GAP-1",
+     "gap": 1,
+     "answer": "D",
+     "skill": "S1",
+     "explain": "'These' points back at the tiny lights. The next sentence, 'They are the work of glow-worms', finishes the thought: not stars, not crystals, but glow-worms.",
+     "targetSeconds": 80
+    },
+    {
+     "id": "DX-GAP-2",
+     "gap": 2,
+     "answer": "A",
+     "skill": "S4",
+     "explain": "The sentence before says what a glow-worm is NOT, so this one says what it IS. The next sentence says 'in this form', which points back at the young stage.",
+     "targetSeconds": 80
+    },
+    {
+     "id": "DX-GAP-3",
+     "gap": 3,
+     "answer": "F",
+     "skill": "S3",
+     "explain": "This is a general statement, and the next two sentences explain it: insects fly to the light (the bait) and get stuck in the threads (the trap).",
+     "targetSeconds": 80
+    },
+    {
+     "id": "DX-GAP-4",
+     "gap": 4,
+     "answer": "B",
+     "skill": "S2",
+     "explain": "'For instance' brings an example of the light being 'turned up or down'. The next sentence gives the opposite case: 'One that has just eaten' dims its light.",
+     "targetSeconds": 80
+    },
+    {
+     "id": "DX-GAP-5",
+     "gap": 5,
+     "answer": "C",
+     "skill": "S1",
+     "explain": "The next sentence says 'In those few days', which needs 'a few days' to point back at. 'However' also fits: becoming an adult sounds like a happy ending, but it is a short one.",
+     "targetSeconds": 80
+    }
+   ],
+   "completeText": "Deep inside certain caves in Australia and New Zealand, visitors switch off their torches, look up and gasp. The ceiling is scattered with thousands of tiny blue-green lights, like a sky full of stars. These are not stars, of course, and they are not crystals either. They are the work of glow-worms.\n\nDespite the name, a glow-worm is not a worm at all. It is the young, grub-like stage of a small fly. It spends most of its life in this form, clinging to the damp rock inside a tube it has made from slime.\n\nThe glow comes from the creature's tail, and it is not there for decoration. Beneath its tube, each glow-worm hangs dozens of fine silk threads, every one dotted with sticky droplets. The light is the bait, and the threads are the trap. Small flying insects head towards the glow and blunder into the threads. The glow-worm feels the tug, hauls up the line and eats whatever is stuck to it.\n\nThe light can also be turned up or down. For instance, a hungry glow-worm shines more brightly than usual. One that has just eaten can afford to dim its light and save energy. And if a visitor talks loudly or shines a torch, the whole ceiling may go dark for several minutes.\n\nAfter many months of fishing in the dark, the glow-worm finally changes into an adult fly. However, the adult has no mouth and cannot feed, so it lives for only a few days. In those few days it must find a mate and lay its eggs, so that the lights will shine again.",
+   "wordCount": 210,
+   "wordCountComplete": 270,
+   "bankWordCount": 71,
+   "typingOk": true
+  }
+ ]
+}

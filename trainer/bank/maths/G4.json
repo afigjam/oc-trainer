@@ -1,0 +1,744 @@
+{
+ "section": "maths",
+ "skill": "G4",
+ "name": "Position and direction",
+ "kidName": "Find your way",
+ "lesson": {
+  "idea": "A grid reference is a letter then a number: find the column, then the row. The compass points go N, E, S, W clockwise ('Never Eat Slimy Worms'), and NE, SE, SW, NW sit halfway between. North is NOT always at the top of a map. Find the north arrow first, then turn the page (or your head) until the arrow points up.",
+  "example": {
+   "stem": "Look at the map. The arrow shows which way is north. Which place is directly north of the School?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 264 194\" width=\"264\" height=\"194\" font-family=\"sans-serif\" font-size=\"11\"><line x1=\"18\" y1=\"6\" x2=\"18\" y2=\"176\" stroke=\"black\"/><line x1=\"52\" y1=\"6\" x2=\"52\" y2=\"176\" stroke=\"black\"/><line x1=\"86\" y1=\"6\" x2=\"86\" y2=\"176\" stroke=\"black\"/><line x1=\"120\" y1=\"6\" x2=\"120\" y2=\"176\" stroke=\"black\"/><line x1=\"154\" y1=\"6\" x2=\"154\" y2=\"176\" stroke=\"black\"/><line x1=\"188\" y1=\"6\" x2=\"188\" y2=\"176\" stroke=\"black\"/><line x1=\"18\" y1=\"6\" x2=\"188\" y2=\"6\" stroke=\"black\"/><line x1=\"18\" y1=\"40\" x2=\"188\" y2=\"40\" stroke=\"black\"/><line x1=\"18\" y1=\"74\" x2=\"188\" y2=\"74\" stroke=\"black\"/><line x1=\"18\" y1=\"108\" x2=\"188\" y2=\"108\" stroke=\"black\"/><line x1=\"18\" y1=\"142\" x2=\"188\" y2=\"142\" stroke=\"black\"/><line x1=\"18\" y1=\"176\" x2=\"188\" y2=\"176\" stroke=\"black\"/><text x=\"35.0\" y=\"188\" text-anchor=\"middle\">A</text><text x=\"69.0\" y=\"188\" text-anchor=\"middle\">B</text><text x=\"103.0\" y=\"188\" text-anchor=\"middle\">C</text><text x=\"137.0\" y=\"188\" text-anchor=\"middle\">D</text><text x=\"171.0\" y=\"188\" text-anchor=\"middle\">E</text><text x=\"12\" y=\"163.0\" text-anchor=\"end\">1</text><text x=\"12\" y=\"129.0\" text-anchor=\"end\">2</text><text x=\"12\" y=\"95.0\" text-anchor=\"end\">3</text><text x=\"12\" y=\"61.0\" text-anchor=\"end\">4</text><text x=\"12\" y=\"27.0\" text-anchor=\"end\">5</text><text x=\"103.0\" y=\"94.0\" text-anchor=\"middle\" font-size=\"9\">School</text><text x=\"171.0\" y=\"94.0\" text-anchor=\"middle\" font-size=\"9\">Pool</text><text x=\"103.0\" y=\"26.0\" text-anchor=\"middle\" font-size=\"9\">Shop</text><text x=\"35.0\" y=\"94.0\" text-anchor=\"middle\" font-size=\"9\">Park</text><text x=\"103.0\" y=\"162.0\" text-anchor=\"middle\" font-size=\"9\">Oval</text><line x1=\"213\" y1=\"91.0\" x2=\"239\" y2=\"91.0\" stroke=\"black\" stroke-width=\"2\"/><polygon points=\"239,91.0 232,87.0 232,95.0\" fill=\"black\"/><text x=\"248\" y=\"95.0\" text-anchor=\"middle\" font-weight=\"bold\">N</text></svg>",
+   "methods": [
+    {
+     "name": "Turn the page",
+     "steps": [
+      "Turn the page a quarter turn anticlockwise so the north arrow points up.",
+      "Now look straight up from the School: the Pool."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Copy the north arrow onto the School's square. It points to the right.",
+      "Follow it from the School (C3): D3, then E3. The Pool is at E3."
+     ]
+    }
+   ],
+   "answer": "the Pool"
+  },
+  "watchOut": "Do not assume the top of the page is north. On this map the Shop is at the top, but it is WEST of the School.",
+  "practice": [
+   "G4-L1",
+   "G4-L2",
+   "G4-L3"
+  ]
+ },
+ "items": [
+  {
+   "id": "G4-L1",
+   "tier": "lesson",
+   "stem": "Look at the map. Columns have letters and rows have numbers, so D2 is in column D and row 2. What is at D2?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 244 174\" width=\"244\" height=\"174\" font-family=\"sans-serif\" font-size=\"11\"><line x1=\"18\" y1=\"6\" x2=\"18\" y2=\"156\" stroke=\"black\"/><line x1=\"48\" y1=\"6\" x2=\"48\" y2=\"156\" stroke=\"black\"/><line x1=\"78\" y1=\"6\" x2=\"78\" y2=\"156\" stroke=\"black\"/><line x1=\"108\" y1=\"6\" x2=\"108\" y2=\"156\" stroke=\"black\"/><line x1=\"138\" y1=\"6\" x2=\"138\" y2=\"156\" stroke=\"black\"/><line x1=\"168\" y1=\"6\" x2=\"168\" y2=\"156\" stroke=\"black\"/><line x1=\"18\" y1=\"6\" x2=\"168\" y2=\"6\" stroke=\"black\"/><line x1=\"18\" y1=\"36\" x2=\"168\" y2=\"36\" stroke=\"black\"/><line x1=\"18\" y1=\"66\" x2=\"168\" y2=\"66\" stroke=\"black\"/><line x1=\"18\" y1=\"96\" x2=\"168\" y2=\"96\" stroke=\"black\"/><line x1=\"18\" y1=\"126\" x2=\"168\" y2=\"126\" stroke=\"black\"/><line x1=\"18\" y1=\"156\" x2=\"168\" y2=\"156\" stroke=\"black\"/><text x=\"33.0\" y=\"168\" text-anchor=\"middle\">A</text><text x=\"63.0\" y=\"168\" text-anchor=\"middle\">B</text><text x=\"93.0\" y=\"168\" text-anchor=\"middle\">C</text><text x=\"123.0\" y=\"168\" text-anchor=\"middle\">D</text><text x=\"153.0\" y=\"168\" text-anchor=\"middle\">E</text><text x=\"12\" y=\"145.0\" text-anchor=\"end\">1</text><text x=\"12\" y=\"115.0\" text-anchor=\"end\">2</text><text x=\"12\" y=\"85.0\" text-anchor=\"end\">3</text><text x=\"12\" y=\"55.0\" text-anchor=\"end\">4</text><text x=\"12\" y=\"25.0\" text-anchor=\"end\">5</text><text x=\"63.0\" y=\"54.0\" text-anchor=\"middle\" font-size=\"9\">Zoo</text><text x=\"123.0\" y=\"114.0\" text-anchor=\"middle\" font-size=\"9\">Pool</text><text x=\"123.0\" y=\"54.0\" text-anchor=\"middle\" font-size=\"9\">Shop</text><text x=\"33.0\" y=\"144.0\" text-anchor=\"middle\" font-size=\"9\">Park</text><text x=\"153.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"9\">Cafe</text><line x1=\"206\" y1=\"94.0\" x2=\"206\" y2=\"68.0\" stroke=\"black\" stroke-width=\"2\"/><polygon points=\"206,68.0 202,75.0 210,75.0\" fill=\"black\"/><text x=\"206\" y=\"63.0\" text-anchor=\"middle\" font-weight=\"bold\">N</text></svg>",
+   "options": [
+    "Cafe",
+    "Park",
+    "Pool",
+    "Shop",
+    "Zoo"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Draw it",
+     "steps": [
+      "Put a finger on the letter D and slide up. Put another finger on the number 2 and slide across. They meet at the Pool."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "The Cafe is at E5, the Park at A1, the Shop at D4 and the Zoo at B4. Only the Pool is at D2."
+     ]
+    }
+   ],
+   "trap": "D (Shop) counts the rows from the top. Rows are numbered from the BOTTOM on this map: read the numbers beside the grid.",
+   "targetSeconds": 30,
+   "needsSketch": false
+  },
+  {
+   "id": "G4-L2",
+   "tier": "lesson",
+   "stem": "Look at the map. The arrow shows which way is north. Start at the Park. Go 3 squares north and then 1 square east. Where are you?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 244 174\" width=\"244\" height=\"174\" font-family=\"sans-serif\" font-size=\"11\"><line x1=\"18\" y1=\"6\" x2=\"18\" y2=\"156\" stroke=\"black\"/><line x1=\"48\" y1=\"6\" x2=\"48\" y2=\"156\" stroke=\"black\"/><line x1=\"78\" y1=\"6\" x2=\"78\" y2=\"156\" stroke=\"black\"/><line x1=\"108\" y1=\"6\" x2=\"108\" y2=\"156\" stroke=\"black\"/><line x1=\"138\" y1=\"6\" x2=\"138\" y2=\"156\" stroke=\"black\"/><line x1=\"168\" y1=\"6\" x2=\"168\" y2=\"156\" stroke=\"black\"/><line x1=\"18\" y1=\"6\" x2=\"168\" y2=\"6\" stroke=\"black\"/><line x1=\"18\" y1=\"36\" x2=\"168\" y2=\"36\" stroke=\"black\"/><line x1=\"18\" y1=\"66\" x2=\"168\" y2=\"66\" stroke=\"black\"/><line x1=\"18\" y1=\"96\" x2=\"168\" y2=\"96\" stroke=\"black\"/><line x1=\"18\" y1=\"126\" x2=\"168\" y2=\"126\" stroke=\"black\"/><line x1=\"18\" y1=\"156\" x2=\"168\" y2=\"156\" stroke=\"black\"/><text x=\"33.0\" y=\"168\" text-anchor=\"middle\">A</text><text x=\"63.0\" y=\"168\" text-anchor=\"middle\">B</text><text x=\"93.0\" y=\"168\" text-anchor=\"middle\">C</text><text x=\"123.0\" y=\"168\" text-anchor=\"middle\">D</text><text x=\"153.0\" y=\"168\" text-anchor=\"middle\">E</text><text x=\"12\" y=\"145.0\" text-anchor=\"end\">1</text><text x=\"12\" y=\"115.0\" text-anchor=\"end\">2</text><text x=\"12\" y=\"85.0\" text-anchor=\"end\">3</text><text x=\"12\" y=\"55.0\" text-anchor=\"end\">4</text><text x=\"12\" y=\"25.0\" text-anchor=\"end\">5</text><text x=\"63.0\" y=\"54.0\" text-anchor=\"middle\" font-size=\"9\">Zoo</text><text x=\"123.0\" y=\"114.0\" text-anchor=\"middle\" font-size=\"9\">Pool</text><text x=\"123.0\" y=\"54.0\" text-anchor=\"middle\" font-size=\"9\">Shop</text><text x=\"33.0\" y=\"144.0\" text-anchor=\"middle\" font-size=\"9\">Park</text><text x=\"153.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"9\">Cafe</text><line x1=\"206\" y1=\"94.0\" x2=\"206\" y2=\"68.0\" stroke=\"black\" stroke-width=\"2\"/><polygon points=\"206,68.0 202,75.0 210,75.0\" fill=\"black\"/><text x=\"206\" y=\"63.0\" text-anchor=\"middle\" font-weight=\"bold\">N</text></svg>",
+   "options": [
+    "Cafe",
+    "Pool",
+    "Shop",
+    "Zoo",
+    "an empty square"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Draw it",
+     "steps": [
+      "North is up the page. From the Park (A1) go up 3 squares to A4.",
+      "East is to the right. Go 1 square right to B4: the Zoo."
+     ]
+    },
+    {
+     "name": "Step by step",
+     "steps": [
+      "North changes the row number: 1 + 3 = 4. East changes the letter: A to B. B4 is the Zoo."
+     ]
+    }
+   ],
+   "trap": "B (Pool) goes 3 squares EAST and 1 north. Do the moves in the order and direction given.",
+   "targetSeconds": 45,
+   "needsSketch": false
+  },
+  {
+   "id": "G4-L3",
+   "tier": "lesson",
+   "stem": "Kim is facing north. She makes a quarter turn clockwise. Which way is she facing now?",
+   "figure": null,
+   "options": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "north-east"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw a compass: N at the top, then E, S, W going round clockwise. One quarter turn clockwise from N is E."
+     ]
+    },
+    {
+     "name": "Turn the page",
+     "steps": [
+      "Stand up, face the front of the room as 'north', and turn to your right. You are facing where east would be."
+     ]
+    }
+   ],
+   "trap": "D (west) turns anticlockwise. Clockwise is the way clock hands move: from the top round to the right.",
+   "targetSeconds": 30,
+   "needsSketch": false
+  },
+  {
+   "id": "G4-W1",
+   "tier": "warm",
+   "stem": "Look at the map. The arrow shows which way is north. Which place is south-west of the Pool?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 244 174\" width=\"244\" height=\"174\" font-family=\"sans-serif\" font-size=\"11\"><line x1=\"18\" y1=\"6\" x2=\"18\" y2=\"156\" stroke=\"black\"/><line x1=\"48\" y1=\"6\" x2=\"48\" y2=\"156\" stroke=\"black\"/><line x1=\"78\" y1=\"6\" x2=\"78\" y2=\"156\" stroke=\"black\"/><line x1=\"108\" y1=\"6\" x2=\"108\" y2=\"156\" stroke=\"black\"/><line x1=\"138\" y1=\"6\" x2=\"138\" y2=\"156\" stroke=\"black\"/><line x1=\"168\" y1=\"6\" x2=\"168\" y2=\"156\" stroke=\"black\"/><line x1=\"18\" y1=\"6\" x2=\"168\" y2=\"6\" stroke=\"black\"/><line x1=\"18\" y1=\"36\" x2=\"168\" y2=\"36\" stroke=\"black\"/><line x1=\"18\" y1=\"66\" x2=\"168\" y2=\"66\" stroke=\"black\"/><line x1=\"18\" y1=\"96\" x2=\"168\" y2=\"96\" stroke=\"black\"/><line x1=\"18\" y1=\"126\" x2=\"168\" y2=\"126\" stroke=\"black\"/><line x1=\"18\" y1=\"156\" x2=\"168\" y2=\"156\" stroke=\"black\"/><text x=\"33.0\" y=\"168\" text-anchor=\"middle\">A</text><text x=\"63.0\" y=\"168\" text-anchor=\"middle\">B</text><text x=\"93.0\" y=\"168\" text-anchor=\"middle\">C</text><text x=\"123.0\" y=\"168\" text-anchor=\"middle\">D</text><text x=\"153.0\" y=\"168\" text-anchor=\"middle\">E</text><text x=\"12\" y=\"145.0\" text-anchor=\"end\">1</text><text x=\"12\" y=\"115.0\" text-anchor=\"end\">2</text><text x=\"12\" y=\"85.0\" text-anchor=\"end\">3</text><text x=\"12\" y=\"55.0\" text-anchor=\"end\">4</text><text x=\"12\" y=\"25.0\" text-anchor=\"end\">5</text><text x=\"123.0\" y=\"54.0\" text-anchor=\"middle\" font-size=\"9\">Pool</text><text x=\"63.0\" y=\"114.0\" text-anchor=\"middle\" font-size=\"9\">Tap</text><text x=\"123.0\" y=\"114.0\" text-anchor=\"middle\" font-size=\"9\">Hut</text><text x=\"63.0\" y=\"54.0\" text-anchor=\"middle\" font-size=\"9\">Gate</text><text x=\"153.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"9\">Cave</text><text x=\"33.0\" y=\"84.0\" text-anchor=\"middle\" font-size=\"9\">Well</text><line x1=\"206\" y1=\"94.0\" x2=\"206\" y2=\"68.0\" stroke=\"black\" stroke-width=\"2\"/><polygon points=\"206,68.0 202,75.0 210,75.0\" fill=\"black\"/><text x=\"206\" y=\"63.0\" text-anchor=\"middle\" font-weight=\"bold\">N</text></svg>",
+   "options": [
+    "Cave",
+    "Gate",
+    "Hut",
+    "Tap",
+    "Well"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Draw it",
+     "steps": [
+      "South-west is halfway between south (down) and west (left): diagonally down-left.",
+      "From the Pool (D4) step down-left: C3, then B2. The Tap is at B2."
+     ]
+    },
+    {
+     "name": "Eliminate options",
+     "steps": [
+      "The Hut is straight south. The Gate is straight west. The Cave is up-right (north-east). The Well is not on the diagonal. That leaves the Tap."
+     ]
+    }
+   ],
+   "trap": "C (Hut) is south and B (Gate) is west. South-WEST needs both at once: a diagonal.",
+   "targetSeconds": 50,
+   "needsSketch": false
+  },
+  {
+   "id": "G4-W2",
+   "tier": "warm",
+   "stem": "A grid has columns A to E from west to east and rows 1 to 5 from south to north. A beetle starts on square A1. It crawls 3 squares east, then 2 squares north, then 1 square west. Which square is it on now?",
+   "figure": null,
+   "options": [
+    "C3",
+    "D1",
+    "D3",
+    "E3",
+    "E5"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Step by step",
+     "steps": [
+      "3 east: A to D, so D1. 2 north: row 3, so D3. 1 west: back to C, so C3."
+     ]
+    },
+    {
+     "name": "Look for the total",
+     "steps": [
+      "East and west cancel: 3 east and 1 west is 2 east, so column C. North: 2 squares, so row 3. C3."
+     ]
+    }
+   ],
+   "trap": "C (D3) forgets the last move west. D (E3) goes east again instead of west.",
+   "targetSeconds": 50,
+   "needsSketch": true
+  },
+  {
+   "id": "G4-W3",
+   "tier": "warm",
+   "stem": "Ruby is facing west. She makes a half turn. Then she makes a quarter turn anticlockwise (to her left). Which way is she facing now?",
+   "figure": null,
+   "options": [
+    "north",
+    "east",
+    "south",
+    "south-west",
+    "west"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Step by step",
+     "steps": [
+      "A half turn from west faces east.",
+      "A quarter turn to the left from east faces north."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw a compass. Start with a finger on W. Move it halfway round to E, then one quarter anticlockwise to N."
+     ]
+    }
+   ],
+   "trap": "C (south) turns clockwise at the end. Anticlockwise goes N to W to S to E, the opposite way to a clock.",
+   "targetSeconds": 50,
+   "needsSketch": true
+  },
+  {
+   "id": "G4-W4",
+   "tier": "warm",
+   "stem": "Every block in Jai's town is 100 m long. Jai rides 3 blocks east, 2 blocks north, 1 block west and then 2 blocks south. How far is he from where he started?",
+   "figure": null,
+   "options": [
+    "200 m",
+    "400 m",
+    "600 m",
+    "800 m",
+    "1000 m"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Look for the total",
+     "steps": [
+      "North and south cancel: 2 north and 2 south.",
+      "East and west: 3 east and 1 west leaves 2 blocks east: 200 m."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Sketch the path on a grid. It ends 2 blocks to the right of the start, on the same line: 200 m."
+     ]
+    }
+   ],
+   "trap": "D (800 m) is how far he RODE (8 blocks). The question asks how far he is from the start.",
+   "targetSeconds": 55,
+   "needsSketch": true
+  },
+  {
+   "id": "G4-W5",
+   "tier": "warm",
+   "stem": "On Lin's map, the north arrow points to the right-hand side of the page. Which direction is at the TOP of the page?",
+   "figure": null,
+   "options": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "north-west"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Turn the page",
+     "steps": [
+      "Turn the page a quarter turn anticlockwise so the north arrow points up. The old top of the page is now on the left, and left of north is west."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw the arrow pointing right and label it N. Going clockwise from N: E points down, S points left, W points up. The top is west."
+     ]
+    }
+   ],
+   "trap": "B (east) goes round the compass the wrong way. From north, EAST is the next one clockwise.",
+   "targetSeconds": 55,
+   "needsSketch": true
+  },
+  {
+   "id": "G4-T1",
+   "tier": "test",
+   "stem": "Look at the map. The arrow shows which way is north. Which place is directly east of the Jetty?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 244 174\" width=\"244\" height=\"174\" font-family=\"sans-serif\" font-size=\"11\"><line x1=\"18\" y1=\"6\" x2=\"18\" y2=\"156\" stroke=\"black\"/><line x1=\"48\" y1=\"6\" x2=\"48\" y2=\"156\" stroke=\"black\"/><line x1=\"78\" y1=\"6\" x2=\"78\" y2=\"156\" stroke=\"black\"/><line x1=\"108\" y1=\"6\" x2=\"108\" y2=\"156\" stroke=\"black\"/><line x1=\"138\" y1=\"6\" x2=\"138\" y2=\"156\" stroke=\"black\"/><line x1=\"168\" y1=\"6\" x2=\"168\" y2=\"156\" stroke=\"black\"/><line x1=\"18\" y1=\"6\" x2=\"168\" y2=\"6\" stroke=\"black\"/><line x1=\"18\" y1=\"36\" x2=\"168\" y2=\"36\" stroke=\"black\"/><line x1=\"18\" y1=\"66\" x2=\"168\" y2=\"66\" stroke=\"black\"/><line x1=\"18\" y1=\"96\" x2=\"168\" y2=\"96\" stroke=\"black\"/><line x1=\"18\" y1=\"126\" x2=\"168\" y2=\"126\" stroke=\"black\"/><line x1=\"18\" y1=\"156\" x2=\"168\" y2=\"156\" stroke=\"black\"/><text x=\"33.0\" y=\"168\" text-anchor=\"middle\">A</text><text x=\"63.0\" y=\"168\" text-anchor=\"middle\">B</text><text x=\"93.0\" y=\"168\" text-anchor=\"middle\">C</text><text x=\"123.0\" y=\"168\" text-anchor=\"middle\">D</text><text x=\"153.0\" y=\"168\" text-anchor=\"middle\">E</text><text x=\"12\" y=\"145.0\" text-anchor=\"end\">1</text><text x=\"12\" y=\"115.0\" text-anchor=\"end\">2</text><text x=\"12\" y=\"85.0\" text-anchor=\"end\">3</text><text x=\"12\" y=\"55.0\" text-anchor=\"end\">4</text><text x=\"12\" y=\"25.0\" text-anchor=\"end\">5</text><text x=\"93.0\" y=\"114.0\" text-anchor=\"middle\" font-size=\"9\">Jetty</text><text x=\"93.0\" y=\"54.0\" text-anchor=\"middle\" font-size=\"9\">Cafe</text><text x=\"33.0\" y=\"114.0\" text-anchor=\"middle\" font-size=\"9\">Shop</text><text x=\"153.0\" y=\"114.0\" text-anchor=\"middle\" font-size=\"9\">Park</text><text x=\"93.0\" y=\"144.0\" text-anchor=\"middle\" font-size=\"9\">Hut</text><text x=\"153.0\" y=\"54.0\" text-anchor=\"middle\" font-size=\"9\">Zoo</text><line x1=\"219\" y1=\"81.0\" x2=\"193\" y2=\"81.0\" stroke=\"black\" stroke-width=\"2\"/><polygon points=\"193,81.0 200,85.0 200,77.0\" fill=\"black\"/><text x=\"184\" y=\"85.0\" text-anchor=\"middle\" font-weight=\"bold\">N</text></svg>",
+   "options": [
+    "Cafe",
+    "Hut",
+    "Park",
+    "Shop",
+    "Zoo"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Turn the page",
+     "steps": [
+      "Turn the page a quarter turn clockwise so the north arrow points up. Now look to the right of the Jetty: the Cafe."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Copy the arrow onto the Jetty's square: north is to the left. East is a quarter turn clockwise from north, which is UP the page.",
+      "Go up the page from the Jetty (C2): C3, then C4, the Cafe."
+     ]
+    }
+   ],
+   "trap": "C (Park) is to the right on the page, which would be east only if north were at the top. Here it is south. Always check the arrow.",
+   "targetSeconds": 75,
+   "needsSketch": true
+  },
+  {
+   "id": "G4-T2",
+   "tier": "test",
+   "stem": "Lily walks 2 blocks east and then 2 blocks north. All the blocks are the same length. In which direction must she walk to go in a straight line back to where she started?",
+   "figure": null,
+   "options": [
+    "north-east",
+    "south",
+    "south-east",
+    "south-west",
+    "west"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Draw it",
+     "steps": [
+      "Sketch it: she ends up-right of the start. To go straight back she must go down-left: south-west."
+     ]
+    },
+    {
+     "name": "Step by step",
+     "steps": [
+      "To undo 'east then north' she must go south AND west by the same amount. Equal south and west together is south-west."
+     ]
+    }
+   ],
+   "trap": "A (north-east) is the direction she has travelled, not the way back.",
+   "targetSeconds": 60,
+   "needsSketch": true
+  },
+  {
+   "id": "G4-T3",
+   "tier": "test",
+   "stem": "A grid has columns A to E from west to east and rows 1 to 5 from south to north. A robot starts on square C1, facing north. It follows this program:\nForward 2 squares. Turn right. Forward 1 square. Turn right. Forward 1 square.\nWhere is the robot, and which way is it facing?",
+   "figure": null,
+   "options": [
+    "B2, facing south",
+    "D2, facing south",
+    "D2, facing west",
+    "D3, facing east",
+    "D4, facing north"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Step by step",
+     "steps": [
+      "Forward 2 north: C3. Turn right: now facing east. Forward 1: D3.",
+      "Turn right: now facing south. Forward 1: D2, facing south."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw the grid and an arrow for the robot. Turn the paper each time the robot turns so 'forward' is always away from you."
+     ]
+    }
+   ],
+   "trap": "D (D3, facing east) stops before the second turn. A (B2, facing south) turns LEFT both times instead of right.",
+   "targetSeconds": 85,
+   "needsSketch": true
+  },
+  {
+   "id": "G4-T4",
+   "tier": "test",
+   "stem": "On a street map each square is 50 m long. The bakery is 3 squares east and 4 squares north of the school. Mia walks from the school to the bakery along the streets (the grid lines). What is the shortest distance she can walk?",
+   "figure": null,
+   "options": [
+    "250 m",
+    "350 m",
+    "400 m",
+    "500 m",
+    "700 m"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Look for the total",
+     "steps": [
+      "She must cover 3 squares east and 4 squares north in some order: 7 squares.",
+      "7 x 50 = 350 m."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Sketch any staircase route that never goes backwards. Count the squares: always 7. Then 7 x 50 = 350 m."
+     ]
+    }
+   ],
+   "trap": "E (700 m) is there and back. A (250 m) is the straight line across the blocks, but she has to stay on the streets.",
+   "targetSeconds": 75,
+   "needsSketch": true,
+   "secondary": "U3"
+  },
+  {
+   "id": "G4-T5",
+   "tier": "test",
+   "stem": "Kim is facing north. She wants to face south-east. What is the smallest turn she can make?",
+   "figure": null,
+   "options": [
+    "half of a quarter turn",
+    "1 quarter turn",
+    "1 and a half quarter turns",
+    "2 quarter turns",
+    "2 and a half quarter turns"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw the compass with 8 points. Clockwise from N: NE is half a quarter turn, E is 1 quarter turn, SE is 1 and a half."
+     ]
+    },
+    {
+     "name": "Step by step",
+     "steps": [
+      "North to east is 1 quarter turn. South-east is halfway from east to south: another half of a quarter turn."
+     ]
+    }
+   ],
+   "trap": "E (2 and a half) goes round the long way, anticlockwise. D (2 quarter turns) reaches south, not south-east.",
+   "targetSeconds": 80,
+   "needsSketch": true,
+   "secondary": "G1"
+  },
+  {
+   "id": "G4-H1",
+   "tier": "hard",
+   "stem": "Look at the map. The arrow shows which way is north. Emma starts at the Gate. She walks 2 squares north and then 3 squares west. Where does she finish?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 180\" width=\"250\" height=\"180\" font-family=\"sans-serif\" font-size=\"11\"><line x1=\"18\" y1=\"6\" x2=\"18\" y2=\"162\" stroke=\"black\"/><line x1=\"44\" y1=\"6\" x2=\"44\" y2=\"162\" stroke=\"black\"/><line x1=\"70\" y1=\"6\" x2=\"70\" y2=\"162\" stroke=\"black\"/><line x1=\"96\" y1=\"6\" x2=\"96\" y2=\"162\" stroke=\"black\"/><line x1=\"122\" y1=\"6\" x2=\"122\" y2=\"162\" stroke=\"black\"/><line x1=\"148\" y1=\"6\" x2=\"148\" y2=\"162\" stroke=\"black\"/><line x1=\"174\" y1=\"6\" x2=\"174\" y2=\"162\" stroke=\"black\"/><line x1=\"18\" y1=\"6\" x2=\"174\" y2=\"6\" stroke=\"black\"/><line x1=\"18\" y1=\"32\" x2=\"174\" y2=\"32\" stroke=\"black\"/><line x1=\"18\" y1=\"58\" x2=\"174\" y2=\"58\" stroke=\"black\"/><line x1=\"18\" y1=\"84\" x2=\"174\" y2=\"84\" stroke=\"black\"/><line x1=\"18\" y1=\"110\" x2=\"174\" y2=\"110\" stroke=\"black\"/><line x1=\"18\" y1=\"136\" x2=\"174\" y2=\"136\" stroke=\"black\"/><line x1=\"18\" y1=\"162\" x2=\"174\" y2=\"162\" stroke=\"black\"/><text x=\"31.0\" y=\"174\" text-anchor=\"middle\">A</text><text x=\"57.0\" y=\"174\" text-anchor=\"middle\">B</text><text x=\"83.0\" y=\"174\" text-anchor=\"middle\">C</text><text x=\"109.0\" y=\"174\" text-anchor=\"middle\">D</text><text x=\"135.0\" y=\"174\" text-anchor=\"middle\">E</text><text x=\"161.0\" y=\"174\" text-anchor=\"middle\">F</text><text x=\"12\" y=\"153.0\" text-anchor=\"end\">1</text><text x=\"12\" y=\"127.0\" text-anchor=\"end\">2</text><text x=\"12\" y=\"101.0\" text-anchor=\"end\">3</text><text x=\"12\" y=\"75.0\" text-anchor=\"end\">4</text><text x=\"12\" y=\"49.0\" text-anchor=\"end\">5</text><text x=\"12\" y=\"23.0\" text-anchor=\"end\">6</text><text x=\"109.0\" y=\"126.0\" text-anchor=\"middle\" font-size=\"9\">Gate</text><text x=\"161.0\" y=\"48.0\" text-anchor=\"middle\" font-size=\"9\">Well</text><text x=\"31.0\" y=\"74.0\" text-anchor=\"middle\" font-size=\"9\">Tent</text><text x=\"109.0\" y=\"48.0\" text-anchor=\"middle\" font-size=\"9\">Cave</text><text x=\"161.0\" y=\"126.0\" text-anchor=\"middle\" font-size=\"9\">Hut</text><text x=\"83.0\" y=\"100.0\" text-anchor=\"middle\" font-size=\"9\">Tap</text><line x1=\"199\" y1=\"84.0\" x2=\"225\" y2=\"84.0\" stroke=\"black\" stroke-width=\"2\"/><polygon points=\"225,84.0 218,80.0 218,88.0\" fill=\"black\"/><text x=\"234\" y=\"88.0\" text-anchor=\"middle\" font-weight=\"bold\">N</text></svg>",
+   "options": [
+    "Cave",
+    "Hut",
+    "Tap",
+    "Tent",
+    "Well"
+   ],
+   "answer": 4,
+   "methods": [
+    {
+     "name": "Draw it",
+     "steps": [
+      "Copy the arrow: north is to the RIGHT of the page. West is the opposite of east; east is clockwise from north (down the page), so west is UP the page.",
+      "From the Gate (D2): 2 squares right to F2, then 3 squares up to F5: the Well."
+     ]
+    },
+    {
+     "name": "Turn the page",
+     "steps": [
+      "Turn the page a quarter turn anticlockwise so the arrow points up. Now move 2 up and 3 left in the usual way, and you land on the Well."
+     ]
+    }
+   ],
+   "trap": "D (Tent) treats the top of the page as north. B (Hut) stops after the first part of the walk.",
+   "targetSeconds": 110,
+   "needsSketch": true
+  },
+  {
+   "id": "G4-H2",
+   "tier": "hard",
+   "stem": "The pool is directly north of the library. The park is directly east of the library. The pool and the park are the same distance from the library. Dan stands at the pool and looks straight at the park. Which direction is he facing?",
+   "figure": null,
+   "options": [
+    "east",
+    "north-east",
+    "north-west",
+    "south-east",
+    "south-west"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Draw it",
+     "steps": [
+      "Put the library at a corner of a square. The pool is one corner up, the park is one corner to the right.",
+      "From the pool to the park is down and to the right by equal amounts: south-east."
+     ]
+    },
+    {
+     "name": "Step by step",
+     "steps": [
+      "To get from the pool to the park you could walk south to the library, then east the same distance. Equal south and east together is south-east."
+     ]
+    }
+   ],
+   "trap": "B (north-east) is the direction of a point that is north AND east of the library. Dan is looking from the pool, not from the library.",
+   "targetSeconds": 100,
+   "needsSketch": true,
+   "secondary": "S6"
+  },
+  {
+   "id": "G4-H3",
+   "tier": "hard",
+   "stem": "The shop is 2 blocks east and 2 blocks north of Sam's home. Sam walks along the streets and only ever walks east or north. How many different routes can he take from home to the shop?",
+   "figure": null,
+   "options": [
+    "4",
+    "6",
+    "8",
+    "12",
+    "16"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Systematic listing",
+     "steps": [
+      "Each route is 2 easts (E) and 2 norths (N) in some order. List them in order:",
+      "EENN, ENEN, ENNE, NEEN, NENE, NNEE. That is 6."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw the grid of streets. Write at each corner the number of ways to reach it: 1 along the bottom and left edges, and each other corner is the sum of the corner below and the corner to its left.",
+      "The numbers build up 1, 2, 3, then 3, 6. The shop's corner gets 6."
+     ]
+    }
+   ],
+   "trap": "A (4) counts the moves (2 + 2) instead of the different orders.",
+   "targetSeconds": 120,
+   "needsSketch": true,
+   "secondary": "S4"
+  },
+  {
+   "id": "G4-H4",
+   "tier": "hard",
+   "stem": "On a treasure map of an island, the north arrow points to the BOTTOM of the page. A cross marks the treasure in the top-left corner of the page. In which corner of the island is the treasure?",
+   "figure": null,
+   "options": [
+    "north-east",
+    "north-west",
+    "south-east",
+    "south-west",
+    "it cannot be worked out"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Turn the page",
+     "steps": [
+      "Turn the map upside down so north is up. The top-left corner of the page is now at the bottom-right: south-east."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw the arrow pointing down and label it N. Then S is up. East is clockwise from north: with north pointing down, that is to the LEFT.",
+      "Top is south and left is east: south-east."
+     ]
+    }
+   ],
+   "trap": "B (north-west) reads the page as if north were at the top. D (south-west) flips north and south but forgets that east and west swap too.",
+   "targetSeconds": 110,
+   "needsSketch": true
+  },
+  {
+   "id": "G4-S1",
+   "tier": "stretch",
+   "stem": "Look at the map. The arrow shows which way is north. Tom walks from the Cave to the Hut and then to the Well. Which of these describes his walk?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 244 174\" width=\"244\" height=\"174\" font-family=\"sans-serif\" font-size=\"11\"><line x1=\"18\" y1=\"6\" x2=\"18\" y2=\"156\" stroke=\"black\"/><line x1=\"48\" y1=\"6\" x2=\"48\" y2=\"156\" stroke=\"black\"/><line x1=\"78\" y1=\"6\" x2=\"78\" y2=\"156\" stroke=\"black\"/><line x1=\"108\" y1=\"6\" x2=\"108\" y2=\"156\" stroke=\"black\"/><line x1=\"138\" y1=\"6\" x2=\"138\" y2=\"156\" stroke=\"black\"/><line x1=\"168\" y1=\"6\" x2=\"168\" y2=\"156\" stroke=\"black\"/><line x1=\"18\" y1=\"6\" x2=\"168\" y2=\"6\" stroke=\"black\"/><line x1=\"18\" y1=\"36\" x2=\"168\" y2=\"36\" stroke=\"black\"/><line x1=\"18\" y1=\"66\" x2=\"168\" y2=\"66\" stroke=\"black\"/><line x1=\"18\" y1=\"96\" x2=\"168\" y2=\"96\" stroke=\"black\"/><line x1=\"18\" y1=\"126\" x2=\"168\" y2=\"126\" stroke=\"black\"/><line x1=\"18\" y1=\"156\" x2=\"168\" y2=\"156\" stroke=\"black\"/><text x=\"33.0\" y=\"168\" text-anchor=\"middle\">A</text><text x=\"63.0\" y=\"168\" text-anchor=\"middle\">B</text><text x=\"93.0\" y=\"168\" text-anchor=\"middle\">C</text><text x=\"123.0\" y=\"168\" text-anchor=\"middle\">D</text><text x=\"153.0\" y=\"168\" text-anchor=\"middle\">E</text><text x=\"12\" y=\"145.0\" text-anchor=\"end\">1</text><text x=\"12\" y=\"115.0\" text-anchor=\"end\">2</text><text x=\"12\" y=\"85.0\" text-anchor=\"end\">3</text><text x=\"12\" y=\"55.0\" text-anchor=\"end\">4</text><text x=\"12\" y=\"25.0\" text-anchor=\"end\">5</text><text x=\"63.0\" y=\"114.0\" text-anchor=\"middle\" font-size=\"9\">Cave</text><text x=\"153.0\" y=\"114.0\" text-anchor=\"middle\" font-size=\"9\">Hut</text><text x=\"153.0\" y=\"54.0\" text-anchor=\"middle\" font-size=\"9\">Well</text><text x=\"33.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"9\">Tap</text><line x1=\"193\" y1=\"81.0\" x2=\"219\" y2=\"81.0\" stroke=\"black\" stroke-width=\"2\"/><polygon points=\"219,81.0 212,77.0 212,85.0\" fill=\"black\"/><text x=\"228\" y=\"85.0\" text-anchor=\"middle\" font-weight=\"bold\">N</text></svg>",
+   "options": [
+    "3 squares east, then 2 squares north",
+    "3 squares north, then 2 squares east",
+    "3 squares north, then 2 squares west",
+    "3 squares south, then 2 squares east",
+    "2 squares west, then 3 squares north"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Draw it",
+     "steps": [
+      "On the page he goes 3 squares right, then 2 squares up. Now use the arrow: north is to the right, so the first part is 3 squares north.",
+      "East is clockwise from north (down the page), so up the page is west: 2 squares west."
+     ]
+    },
+    {
+     "name": "Turn the page",
+     "steps": [
+      "Turn the page a quarter turn anticlockwise so north is up. His walk now goes 3 up, then 2 to the left: north, then west."
+     ]
+    }
+   ],
+   "trap": "A reads the page as if north were at the top. E has the right directions but in the wrong order.",
+   "targetSeconds": 130,
+   "needsSketch": true
+  },
+  {
+   "id": "G4-S2",
+   "tier": "stretch",
+   "stem": "All the streets in a town run north-south or east-west, and all blocks are the same length. Bella's house is 3 blocks north of the school. Cam's house is 4 blocks east of Bella's house. Dee's house is 3 blocks south and 1 block east of Cam's house.\n1. Dee's house is directly east of the school.\n2. Walking along the streets, Cam's house is closer to the school than Dee's house is.\n3. Walking along the streets, the shortest way from Bella's house to Dee's house is 8 blocks.\nWhich of the statements are correct?",
+   "figure": null,
+   "options": [
+    "1 only",
+    "3 only",
+    "1 and 2 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Draw it",
+     "steps": [
+      "Put the school at a corner of a grid. Bella: 3 up. Cam: 3 up, 4 across. Dee: back down 3 (level with the school) and 5 across.",
+      "1: Dee is level with the school, to the east. True. 2: Cam is 4 + 3 = 7 blocks away, Dee is 5. False. 3: From Bella, 5 across and 3 down = 8. True."
+     ]
+    },
+    {
+     "name": "Statement checking",
+     "steps": [
+      "Track north and east separately. Dee: north 3 - 3 = 0, east 4 + 1 = 5. Then mark each statement T, F, T and match: 1 and 3 only."
+     ]
+    }
+   ],
+   "trap": "Statement 2 feels true because Cam was mentioned first. Count the blocks.",
+   "targetSeconds": 150,
+   "needsSketch": true,
+   "secondary": "S5"
+  },
+  {
+   "id": "G4-S3",
+   "tier": "stretch",
+   "stem": "On Kai's map each square is 20 m long and the north arrow points to the LEFT side of the page. Kai draws his walk on the map. On the page it goes 3 squares up, then 2 squares to the right. Which of these describes his real walk?",
+   "figure": null,
+   "options": [
+    "60 m north, then 40 m east",
+    "60 m east, then 40 m south",
+    "60 m east, then 40 m north",
+    "60 m west, then 40 m north",
+    "60 m south, then 40 m west"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw the arrow pointing left, labelled N. Clockwise from N comes E, which points up the page, then S, which points right.",
+      "Up 3 squares is 60 m east. Right 2 squares is 40 m south."
+     ]
+    },
+    {
+     "name": "Turn the page",
+     "steps": [
+      "Turn the page a quarter turn clockwise so north is up. The walk now goes 3 squares to the right (east), then 2 squares down (south)."
+     ]
+    }
+   ],
+   "trap": "A reads the page as if north were at the top. C gets east right but forgets that the right-hand side is the opposite of north.",
+   "targetSeconds": 140,
+   "needsSketch": true,
+   "secondary": "U2"
+  },
+  {
+   "id": "G4-B1",
+   "tier": "beyond",
+   "stem": "Zoe faces north. She turns clockwise until she faces south-west. Through how many degrees does she turn? (A quarter turn is 90 degrees.)",
+   "figure": null,
+   "options": [
+    "45 degrees",
+    "135 degrees",
+    "180 degrees",
+    "225 degrees",
+    "315 degrees"
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Step by step",
+     "steps": [
+      "North round to south is a half turn: 180 degrees.",
+      "South to south-west is half of a quarter turn: 45 degrees more. 180 + 45 = 225."
+     ]
+    },
+    {
+     "name": "Draw it",
+     "steps": [
+      "Draw the 8 compass points. Each gap is 45 degrees. Clockwise from N to SW is 5 gaps: 5 x 45 = 225."
+     ]
+    }
+   ],
+   "trap": "B (135 degrees) is the short way round, anticlockwise. The question says clockwise.",
+   "targetSeconds": 100,
+   "needsSketch": true
+  },
+  {
+   "id": "G4-B2",
+   "tier": "beyond",
+   "stem": "A boat sails 6 km north and then 8 km east. It sails at a steady 7 km every hour. How long does the trip take?",
+   "figure": null,
+   "options": [
+    "1 hour",
+    "1 1/2 hours",
+    "2 hours",
+    "2 1/2 hours",
+    "3 hours"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Look for the total",
+     "steps": [
+      "The boat sails 6 + 8 = 14 km altogether.",
+      "At 7 km each hour: 14 / 7 = 2 hours."
+     ]
+    },
+    {
+     "name": "Make a table",
+     "steps": [
+      "Hours 1, 2. Kilometres 7, 14. It needs 14 km, so 2 hours."
+     ]
+    }
+   ],
+   "trap": "Using only one leg of the trip (6 km or 8 km). Add both legs before dividing.",
+   "targetSeconds": 80,
+   "needsSketch": false,
+   "secondary": "R4"
+  }
+ ]
+}

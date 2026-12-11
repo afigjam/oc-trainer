@@ -1,0 +1,733 @@
+{
+ "section": "thinking",
+ "skill": "LD3",
+ "name": "If-then and cases",
+ "kidName": "If this, then that",
+ "lesson": {
+  "idea": "An 'if... then...' rule is an arrow: if A happens, B happens. You can follow the arrow forwards (A, so B). You can also use the safe reverse (B did not happen, so A did not happen). When something could be one of a few things, try each case in turn and keep only what is true in all the cases that work.",
+  "example": {
+   "stem": "If Tom goes to the beach, he takes his board. If Tom takes his board, he takes the big bag. Today Tom did not take the big bag.\n\nWhich one of the following statements must be true?\nA Tom went to the beach today.\nB Tom took his board today.\nC Tom did not go to the beach today.\nD Tom stayed at home today.",
+   "figure": null,
+   "methods": [
+    {
+     "name": "Draw the arrows",
+     "steps": [
+      "beach -> board -> big bag.",
+      "We know: NO big bag. Go backwards with NOT at every step.",
+      "NO big bag -> NO board -> NOT at the beach. That is C."
+     ]
+    },
+    {
+     "name": "Try each case",
+     "steps": [
+      "Case 1: Tom went to the beach. Then he took his board, then he took the big bag. But he did not take the bag. Impossible.",
+      "Case 2: Tom did not go to the beach. Nothing goes wrong.",
+      "So he did not go to the beach."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "A and B both lead to 'he took the big bag', which is false.",
+      "D says more than we know. He might have gone to the park.",
+      "C is left."
+     ]
+    }
+   ],
+   "answer": "C"
+  },
+  "watchOut": "Never go backwards without the NOTs. 'He took his board, so he went to the beach' is not safe. For truth-teller puzzles, count how many statements are true in every case.",
+  "practice": [
+   "LD3-L1",
+   "LD3-L2",
+   "LD3-L3"
+  ]
+ },
+ "items": [
+  {
+   "id": "LD3-L1",
+   "tier": "lesson",
+   "stem": "If Ali goes to the party, Bea will go too. If Bea goes to the party, Cy will go too. Ali is going to the party.\n\nWhich of these three friends will go to the party?",
+   "figure": null,
+   "options": [
+    "Ali only",
+    "Ali and Bea only",
+    "Ali, Bea and Cy",
+    "It is not possible to tell"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Draw the arrows",
+     "steps": [
+      "Ali -> Bea -> Cy.",
+      "Start at Ali and follow both arrows: Ali, Bea, Cy all go."
+     ]
+    },
+    {
+     "name": "One step at a time",
+     "steps": [
+      "Ali is going. Rule 1 then says Bea goes.",
+      "Bea is going. Rule 2 then says Cy goes."
+     ]
+    }
+   ],
+   "trap": "B stops one step short. Keep following the arrows until there are none left.",
+   "targetSeconds": 35,
+   "needsSketch": false,
+   "sub": "LD3a"
+  },
+  {
+   "id": "LD3-L2",
+   "tier": "lesson",
+   "stem": "If it is Tuesday, Sam has a piano lesson. Sam does not have a piano lesson today.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Today is Tuesday.",
+    "Today is not Tuesday.",
+    "Today is Wednesday.",
+    "Sam has given up the piano."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Draw the arrows",
+     "steps": [
+      "Tuesday -> piano lesson.",
+      "Safe reverse: NO piano lesson -> NOT Tuesday."
+     ]
+    },
+    {
+     "name": "Try each case",
+     "steps": [
+      "Case 1: today is Tuesday. Then Sam has a lesson. But he does not. This case is impossible.",
+      "Case 2: today is not Tuesday. No problem.",
+      "So today is not Tuesday."
+     ]
+    }
+   ],
+   "trap": "C says more than we know. It could be any day except Tuesday.",
+   "targetSeconds": 40,
+   "needsSketch": false,
+   "sub": "LD3a"
+  },
+  {
+   "id": "LD3-L3",
+   "tier": "lesson",
+   "stem": "Jo has two number cards face down. One card is a 3. The other card is either a 2 or a 5.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "The total of the two cards is more than 4.",
+    "The total of the two cards is 5.",
+    "The total of the two cards is odd.",
+    "The total of the two cards is 8."
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Try each case",
+     "steps": [
+      "Case 1: 3 and 2. Total 5.",
+      "Case 2: 3 and 5. Total 8.",
+      "Both totals are more than 4. Only A is true in both cases."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "B is false in case 2. D is false in case 1. C is false in case 2 (8 is even).",
+      "A is true both times."
+     ]
+    }
+   ],
+   "trap": "B, C and D are each true in one case. 'Must be true' means true in every case.",
+   "targetSeconds": 45,
+   "needsSketch": false,
+   "sub": "LD3b"
+  },
+  {
+   "id": "LD3-W1",
+   "tier": "warm",
+   "stem": "If it rains, Dad drives Eli to school. If Dad drives Eli to school, Eli gets there early. It is raining this morning.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Eli will walk to school.",
+    "Eli will get to school early.",
+    "Eli will be late for school.",
+    "Dad will stay at home."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Draw the arrows",
+     "steps": [
+      "rain -> Dad drives -> early.",
+      "Start at rain and follow both arrows: Eli is early."
+     ]
+    },
+    {
+     "name": "One step at a time",
+     "steps": [
+      "It is raining, so Dad drives.",
+      "Dad drives, so Eli is early."
+     ]
+    }
+   ],
+   "trap": "A and D go against the first rule.",
+   "targetSeconds": 30,
+   "needsSketch": false,
+   "sub": "LD3a"
+  },
+  {
+   "id": "LD3-W2",
+   "tier": "warm",
+   "stem": "If Pip the dog barks, the cat hides under the bed. The cat is not hiding under the bed.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Pip is barking.",
+    "Pip is asleep.",
+    "Pip is not barking.",
+    "The cat is not afraid of Pip."
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Draw the arrows",
+     "steps": [
+      "Pip barks -> cat hides.",
+      "Safe reverse: cat NOT hiding -> Pip NOT barking."
+     ]
+    },
+    {
+     "name": "Try each case",
+     "steps": [
+      "If Pip were barking, the cat would be hiding. It is not.",
+      "So Pip is not barking."
+     ]
+    }
+   ],
+   "trap": "B might be true, but Pip could be awake and quiet. Only C is certain.",
+   "targetSeconds": 35,
+   "needsSketch": false,
+   "sub": "LD3a"
+  },
+  {
+   "id": "LD3-W3",
+   "tier": "warm",
+   "stem": "A teacher is choosing a quiz team. If Uma is chosen, Viv is chosen too. If Viv is chosen, Will is not chosen. Uma is chosen.\n\nWhich of these three students are chosen?",
+   "figure": null,
+   "options": [
+    "Uma and Viv only",
+    "Uma and Will only",
+    "Uma only",
+    "Uma, Viv and Will"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Draw the arrows",
+     "steps": [
+      "Uma -> Viv -> NOT Will.",
+      "Start at Uma: Viv is in, and so Will is out."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "B and C leave out Viv, which breaks rule 1.",
+      "D has Viv and Will together, which breaks rule 2.",
+      "A fits both rules."
+     ]
+    }
+   ],
+   "trap": "D follows the first rule and forgets the second.",
+   "targetSeconds": 40,
+   "needsSketch": false,
+   "sub": "LD3a"
+  },
+  {
+   "id": "LD3-W4",
+   "tier": "warm",
+   "stem": "Lin's secret number is either 4 or 9.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Lin's number is odd.",
+    "Lin's number is less than 10.",
+    "Lin's number is even.",
+    "Lin's number is greater than 5."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Try each case",
+     "steps": [
+      "If it is 4: even, less than 10, not greater than 5.",
+      "If it is 9: odd, less than 10, greater than 5.",
+      "Only 'less than 10' is true both times."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "A fails for 4. C fails for 9. D fails for 4.",
+      "B is left."
+     ]
+    }
+   ],
+   "trap": "A, C and D are each true for one of the numbers only.",
+   "targetSeconds": 35,
+   "needsSketch": false,
+   "sub": "LD3b"
+  },
+  {
+   "id": "LD3-W5",
+   "tier": "warm",
+   "stem": "If the light is green, the door is unlocked. If the door is unlocked, the alarm is off. The alarm is on.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "The door is unlocked.",
+    "The light is green.",
+    "The alarm is broken.",
+    "The light is not green."
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Draw the arrows",
+     "steps": [
+      "green -> unlocked -> alarm off.",
+      "Safe reverse, two steps: alarm NOT off -> NOT unlocked -> NOT green."
+     ]
+    },
+    {
+     "name": "Try each case",
+     "steps": [
+      "If the light were green, the door would be unlocked and the alarm would be off.",
+      "But the alarm is on. So the light is not green."
+     ]
+    }
+   ],
+   "trap": "A and B follow the arrows forwards from nothing. We were only told the alarm is on, so we must work backwards.",
+   "targetSeconds": 45,
+   "needsSketch": false,
+   "sub": "LD3a"
+  },
+  {
+   "id": "LD3-T1",
+   "tier": "test",
+   "stem": "A coach has three players to think about. If Kai plays, Lou plays. If Lou plays, Max does not play. Max is playing today.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Kai is playing but Lou is not.",
+    "Lou is playing but Kai is not.",
+    "Kai and Lou are both playing.",
+    "Neither Kai nor Lou is playing."
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Draw the arrows",
+     "steps": [
+      "Kai -> Lou -> NOT Max.",
+      "Max IS playing. Safe reverse: so Lou is NOT playing, and so Kai is NOT playing."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "A breaks rule 1 (Kai without Lou).",
+      "B and C have Lou playing, so Max would not play. But he is.",
+      "D breaks nothing."
+     ]
+    }
+   ],
+   "trap": "B stops the backwards chain one step early, and also has Lou playing with Max.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "sub": "LD3a"
+  },
+  {
+   "id": "LD3-T2",
+   "tier": "test",
+   "stem": "Zed thinks of a whole number that is bigger than 5 and smaller than 8. Yan doubles Zed's number and then adds 1.\n\nWhich one of the following statements must be true about Yan's answer?",
+   "figure": null,
+   "options": [
+    "It is 13.",
+    "It is an odd number.",
+    "It is less than 14.",
+    "It is more than 13."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Try each case",
+     "steps": [
+      "Zed's number is 6 or 7.",
+      "6 doubled is 12, plus 1 is 13. 7 doubled is 14, plus 1 is 15.",
+      "13 and 15 are both odd. The other options are true for only one of them."
+     ]
+    },
+    {
+     "name": "Think about odd and even",
+     "steps": [
+      "Doubling any whole number gives an even number.",
+      "Even plus 1 is always odd. So B must be true whatever Zed chose."
+     ]
+    }
+   ],
+   "trap": "A and C are true only if Zed chose 6. D is true only if he chose 7.",
+   "targetSeconds": 55,
+   "needsSketch": false,
+   "sub": "LD3b"
+  },
+  {
+   "id": "LD3-T3",
+   "tier": "test",
+   "stem": "A coach must pick exactly two of Ava, Bo, Cy and Di for a doubles team. If Ava is picked, Bo is not picked. If Cy is picked, Di must be picked too.\n\nWhich pair can the coach pick?",
+   "figure": null,
+   "options": [
+    "Bo and Di",
+    "Ava and Bo",
+    "Ava and Cy",
+    "Bo and Cy"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Test the options",
+     "steps": [
+      "Ava and Bo: breaks rule 1.",
+      "Ava and Cy: Cy needs Di, which would make three. Breaks rule 2.",
+      "Bo and Cy: Cy needs Di. Breaks rule 2.",
+      "Bo and Di: Ava is not picked and Cy is not picked, so neither rule is triggered. Allowed."
+     ]
+    },
+    {
+     "name": "Build the pairs",
+     "steps": [
+      "A pair with Cy must be Cy and Di.",
+      "A pair with Ava cannot have Bo or Cy, so it is Ava and Di.",
+      "Without Ava or Cy, the pair is Bo and Di.",
+      "Of these three, only Bo and Di is in the options."
+     ]
+    }
+   ],
+   "trap": "C and D forget that picking Cy forces Di in, leaving no room for anyone else.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "sub": "LD3a"
+  },
+  {
+   "id": "LD3-T4",
+   "tier": "test",
+   "stem": "One of three children ate the last lamington.\n\nAna says: \"Ben ate it.\"\nBen says: \"I did not eat it.\"\nCal says: \"I did not eat it.\"\n\nOnly one of the three children is telling the truth. Who ate the lamington?",
+   "figure": null,
+   "options": [
+    "Ana",
+    "Ben",
+    "Cal",
+    "It is not possible to tell"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Try each case",
+     "steps": [
+      "If Ana ate it: Ana's statement is false, Ben's is true, Cal's is true. Two true. No.",
+      "If Ben ate it: Ana true, Ben false, Cal true. Two true. No.",
+      "If Cal ate it: Ana false, Ben true, Cal false. One true. Yes."
+     ]
+    },
+    {
+     "name": "Find the pair that disagree",
+     "steps": [
+      "Ana says Ben did it. Ben says he did not. Exactly one of those two is true.",
+      "So the one true statement is Ana's or Ben's, and Cal's must be false.",
+      "Cal's statement 'I did not eat it' is false, so Cal ate it."
+     ]
+    }
+   ],
+   "trap": "B: it is tempting to believe the first speaker. Check by counting how many statements would be true.",
+   "targetSeconds": 75,
+   "needsSketch": true,
+   "sub": "LD3c"
+  },
+  {
+   "id": "LD3-T5",
+   "tier": "test",
+   "stem": "Every card in a game has a whole number on it. If the number is even, the card is blue. If a card is blue, it has a star on it. Mia's card has no star.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "The number on Mia's card is odd.",
+    "Mia's card is blue.",
+    "The number on Mia's card is even.",
+    "Mia's card is red."
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Draw the arrows",
+     "steps": [
+      "even -> blue -> star.",
+      "Safe reverse: NO star -> NOT blue -> NOT even. A whole number that is not even is odd."
+     ]
+    },
+    {
+     "name": "Try each case",
+     "steps": [
+      "If the number were even, the card would be blue and would have a star. It has no star.",
+      "So the number is odd."
+     ]
+    }
+   ],
+   "trap": "D: we know the card is not blue, but we do not know what colour it is.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "sub": "LD3a"
+  },
+  {
+   "id": "LD3-H2",
+   "tier": "hard",
+   "stem": "A pizza shop follows these rules.\n- If a pizza has ham, it also has pineapple.\n- If a pizza has pineapple, it does not have olives.\n\nZara's pizza has olives.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Zara's pizza has no ham.",
+    "Zara's pizza has mushrooms.",
+    "Zara's pizza has pineapple.",
+    "Zara's pizza has only one topping."
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Draw the arrows",
+     "steps": [
+      "ham -> pineapple -> NO olives.",
+      "Zara's pizza HAS olives. Safe reverse: so NO pineapple, and so NO ham."
+     ]
+    },
+    {
+     "name": "Try each case",
+     "steps": [
+      "Suppose it had ham. Then it would have pineapple, and then it could not have olives. But it does.",
+      "So it has no ham."
+     ]
+    }
+   ],
+   "trap": "D: the rules do not stop other toppings, such as mushrooms, being added.",
+   "targetSeconds": 85,
+   "needsSketch": false,
+   "sub": "LD3a"
+  },
+  {
+   "id": "LD3-H3",
+   "tier": "hard",
+   "stem": "Lily's bike lock has a three-digit code. The code uses the digits 1, 2 and 3 once each. The first digit is not 1. The last digit is not 3.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "The code starts with 3.",
+    "The 2 is the last digit.",
+    "The 1 is the last digit.",
+    "The 3 comes somewhere before the 1."
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Try each case",
+     "steps": [
+      "Codes that do not start with 1: 213, 231, 312, 321.",
+      "Cross out the one that ends in 3: 213.",
+      "Left: 231, 312, 321. In all three, the 3 is before the 1."
+     ]
+    },
+    {
+     "name": "Test the options",
+     "steps": [
+      "A fails for 231. B fails for 231 and 321. C fails for 312.",
+      "D is true for all three codes."
+     ]
+    }
+   ],
+   "trap": "A, B and C are each true for some of the codes. You need all three codes listed before you can check.",
+   "targetSeconds": 90,
+   "needsSketch": true,
+   "sub": "LD3b"
+  },
+  {
+   "id": "LD3-H4",
+   "tier": "hard",
+   "stem": "A prize is hidden in one of three boxes. Each box has a sign.\n\nRed box: \"The prize is in this box.\"\nBlue box: \"The prize is not in this box.\"\nGreen box: \"The prize is not in the red box.\"\n\nExactly one of the three signs is true. Where is the prize?",
+   "figure": null,
+   "options": [
+    "in the red box",
+    "in the blue box",
+    "in the green box",
+    "It is not possible to tell"
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Try each case",
+     "steps": [
+      "Prize in red: red sign true, blue sign true, green sign false. Two true. No.",
+      "Prize in blue: red false, blue false, green true. One true. Yes.",
+      "Prize in green: red false, blue true, green true. Two true. No."
+     ]
+    },
+    {
+     "name": "Find the pair that disagree",
+     "steps": [
+      "The red sign says the prize is in red. The green sign says it is not. Exactly one of them is true.",
+      "So the blue sign is false. It says 'not in this box', so the prize IS in the blue box."
+     ]
+    }
+   ],
+   "trap": "A: the red box 'claims' the prize, but if it were true the blue sign would be true as well.",
+   "targetSeconds": 90,
+   "needsSketch": true,
+   "sub": "LD3c"
+  },
+  {
+   "id": "LD3-H5",
+   "tier": "hard",
+   "stem": "A window was broken by one of four children.\n\nAbe says: \"It was Bec or Col.\"\nBec says: \"It was not me.\"\nCol says: \"It was Dot.\"\nDot says: \"It was not Abe.\"\n\nExactly one of the four statements is true. Who broke the window?",
+   "figure": null,
+   "options": [
+    "Abe",
+    "Bec",
+    "Col",
+    "Dot"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Try each case",
+     "steps": [
+      "If Abe did it: Abe false, Bec true, Col false, Dot false. One true. Yes.",
+      "If Bec did it: Abe true, Bec false, Col false, Dot true. Two true. No.",
+      "If Col did it: Abe true, Bec true, Col false, Dot true. Three true. No.",
+      "If Dot did it: Abe false, Bec true, Col true, Dot true. Three true. No."
+     ]
+    },
+    {
+     "name": "Look at the 'not' statements",
+     "steps": [
+      "Bec's 'It was not me' is only false if Bec did it. Dot's 'It was not Abe' is only false if Abe did it.",
+      "It can't be both Bec and Abe, so at least one of those two statements is true. That uses up the one true statement.",
+      "So Abe and Col are both wrong: it was not Bec, not Col and not Dot. It was Abe."
+     ]
+    }
+   ],
+   "trap": "B: if Bec did it, Abe's statement and Dot's statement are both true. That makes two.",
+   "targetSeconds": 100,
+   "needsSketch": true,
+   "sub": "LD3c"
+  },
+  {
+   "id": "LD3-S1",
+   "tier": "stretch",
+   "stem": "One of four children is hiding the ball.\n\nAsh says: \"Bri has it.\"\nBri says: \"Dom does not have it.\"\nCal says: \"Ash has it.\"\nDom says: \"I do not have it.\"\n\nExactly two of the four children are lying. Who has the ball?",
+   "figure": null,
+   "options": [
+    "Ash",
+    "Bri",
+    "Cal",
+    "Dom"
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Try each case",
+     "steps": [
+      "Ash has it: Ash lies, Bri true, Cal true, Dom true. One lie. No.",
+      "Bri has it: Ash true, Bri true, Cal lies, Dom true. One lie. No.",
+      "Cal has it: Ash lies, Bri true, Cal lies, Dom true. Two lies. Yes.",
+      "Dom has it: all four are lying. No."
+     ]
+    },
+    {
+     "name": "Spot the matching pair",
+     "steps": [
+      "Bri and Dom say the same thing: Dom does not have it. They are both lying or both telling the truth.",
+      "If both lie, Dom has it, but then Ash and Cal lie too. That is four lies. So Bri and Dom tell the truth.",
+      "The two liars are Ash and Cal. So Bri does not have it and Ash does not have it. Dom does not either. Cal has it."
+     ]
+    }
+   ],
+   "trap": "A and B each make only one person a liar. Count the lies in every case.",
+   "targetSeconds": 110,
+   "needsSketch": true,
+   "sub": "LD3c"
+  },
+  {
+   "id": "LD3-S2",
+   "tier": "stretch",
+   "stem": "Three robots are called Bolt, Cog and Dash. One of them always tells the truth. The other two always lie.\n\nCog says: \"Dash is the truth-teller.\"\nDash says: \"Bolt is a liar.\"\nBolt says: \"Cog is a liar.\"\n\nWhich robot is the truth-teller?",
+   "figure": null,
+   "options": [
+    "Bolt",
+    "Cog",
+    "Dash",
+    "It is not possible to tell"
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Try each case",
+     "steps": [
+      "Cog truthful: then Dash is the truth-teller too. But there is only one. No.",
+      "Dash truthful: then Cog is a liar, but Cog said 'Dash is the truth-teller', which would be true. A liar cannot say something true. No.",
+      "Bolt truthful: Cog is a liar (his statement is false, good). Dash is a liar and says 'Bolt is a liar', which is false, good. Everything fits."
+     ]
+    },
+    {
+     "name": "Start with Cog",
+     "steps": [
+      "If Cog told the truth there would be two truth-tellers. So Cog lies.",
+      "Cog's statement is false, so Dash is not the truth-teller either.",
+      "Only Bolt is left."
+     ]
+    }
+   ],
+   "trap": "C: Dash's statement sounds harmless, but if Dash were truthful then Cog's lie would turn out to be true.",
+   "targetSeconds": 110,
+   "needsSketch": true,
+   "sub": "LD3c"
+  },
+  {
+   "id": "LD3-S3",
+   "tier": "stretch",
+   "stem": "A machine follows these rules.\n- If switch A is up, the light is red.\n- If switch B is up, the light flashes.\n- If the light is red and flashing, the buzzer sounds.\n\nRight now switch A is up and the buzzer is not sounding. Each switch is either up or down.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Switch B is up.",
+    "Switch B is down.",
+    "The light is not red.",
+    "The light is flashing."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Forwards, then backwards",
+     "steps": [
+      "Switch A is up, so the light is red.",
+      "The buzzer is silent, so the light is NOT both red and flashing. It is red, so it is not flashing.",
+      "If switch B were up, the light would flash. It is not flashing, so B is not up. B is down."
+     ]
+    },
+    {
+     "name": "Try each case",
+     "steps": [
+      "Case 1: B is up. Then the light is red (from A) and flashing (from B), so the buzzer sounds. But it is silent. Impossible.",
+      "Case 2: B is down. Nothing goes wrong.",
+      "So B is down."
+     ]
+    }
+   ],
+   "trap": "C: the buzzer being silent does not mean the light is not red. Switch A makes it red. It is the flashing that is missing.",
+   "targetSeconds": 110,
+   "needsSketch": true,
+   "sub": "LD3a",
+   "secondary": "LD3b"
+  }
+ ]
+}

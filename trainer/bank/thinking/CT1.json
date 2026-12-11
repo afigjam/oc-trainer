@@ -1,0 +1,847 @@
+{
+ "section": "thinking",
+ "skill": "CT1",
+ "name": "Support a claim",
+ "kidName": "Back it up",
+ "lesson": {
+  "idea": "A claim is what someone says should happen or is true. A statement supports the claim if it gives a reason to agree with it. The reason must be about the same thing as the claim, and it must push the same way. A statement can be true and still not help.",
+  "example": {
+   "stem": "A swimming coach says: \"Every child should learn to swim before they finish Year 4.\"\n\nWhich one of these statements, if true, best supports the coach's claim?\nA Swimming lessons can cost a lot of money.\nB Children who can swim are much safer around water.\nC Some champion swimmers started lessons when they were four.\nD Many children like running more than swimming.",
+   "figure": null,
+   "methods": [
+    {
+     "name": "Say 'because'",
+     "steps": [
+      "Say the claim, then 'because', then each option.",
+      "'Every child should learn to swim BECAUSE children who can swim are much safer around water.' That sounds right.",
+      "Try the others: '...BECAUSE lessons cost a lot'? No. '...BECAUSE some champions started at four'? No. '...BECAUSE many children like running'? No."
+     ]
+    },
+    {
+     "name": "Which way does it push?",
+     "steps": [
+      "Put a mark next to each option: for, against, or neither.",
+      "A is against (a reason not to). B is for. C is neither (it is about champions, not every child). D is neither or against.",
+      "Only B pushes for the claim."
+     ]
+    },
+    {
+     "name": "Key words",
+     "steps": [
+      "Underline the key words in the claim: 'every child' and 'learn to swim'.",
+      "The best answer talks about children in general and about being able to swim. That is B."
+     ]
+    }
+   ],
+   "answer": "B"
+  },
+  "watchOut": "True is not the same as helpful. Cross out options that are about the topic but give no reason, or that only fit part of the claim.",
+  "practice": [
+   "CT1-L1",
+   "CT1-L2",
+   "CT1-L3"
+  ]
+ },
+ "items": [
+  {
+   "id": "CT1-L1",
+   "tier": "lesson",
+   "stem": "A librarian says: \"Students should be allowed to borrow books over the summer holidays.\"\n\nWhich one of these statements, if true, best supports the librarian's claim?",
+   "figure": null,
+   "options": [
+    "Some books in the library are very old.",
+    "Children who read during the holidays keep their reading skills strong.",
+    "The school library is painted every summer.",
+    "Many students go to the beach in summer."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Say 'because'",
+     "steps": [
+      "Read the claim, then add 'because' and each option in turn.",
+      "'Students should borrow books over summer BECAUSE children who read in the holidays keep their reading skills strong.' That makes sense, so B supports the claim."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A is about the age of books, not about borrowing them in the holidays.",
+      "C is about painting. If anything it is a reason the library might be shut.",
+      "D is about the beach, not about reading.",
+      "Only B is left."
+     ]
+    }
+   ],
+   "trap": "A, C and D may all be true, but none of them gives a reason to let students borrow books over summer.",
+   "targetSeconds": 35,
+   "needsSketch": false,
+   "sub": "CT1b"
+  },
+  {
+   "id": "CT1-L2",
+   "tier": "lesson",
+   "stem": "A soccer coach says: \"Our team should do a warm-up before every game.\"\n\nWhich one of these statements, if true, best supports the coach's claim?",
+   "figure": null,
+   "options": [
+    "A warm-up takes about ten minutes.",
+    "The other teams in the competition do not warm up.",
+    "Players who warm up are less likely to get injured.",
+    "Our team wore new shirts last week."
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Say 'because'",
+     "steps": [
+      "Read the claim, then add 'because' and each option in turn.",
+      "'We should warm up BECAUSE players who warm up are less likely to get injured.' That is a good reason."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A only says how long a warm-up takes.",
+      "B tells us what other teams do. It is not a reason for us to warm up.",
+      "D is about shirts.",
+      "C is the only one that says warming up does something good."
+     ]
+    }
+   ],
+   "trap": "A is on the topic of warm-ups, but it does not say why a warm-up is a good idea.",
+   "targetSeconds": 35,
+   "needsSketch": false,
+   "sub": "CT1b"
+  },
+  {
+   "id": "CT1-L3",
+   "tier": "lesson",
+   "stem": "A teacher says: \"Our class should grow vegetables in the school garden.\"\n\nWhich one of these statements, if true, best supports the teacher's claim?",
+   "figure": null,
+   "options": [
+    "Children who grow vegetables are more willing to eat them.",
+    "Vegetables can be bought cheaply at the shops.",
+    "The school garden is next to the car park.",
+    "Some vegetables take months to grow."
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Say 'because'",
+     "steps": [
+      "Read the claim, then add 'because' and each option in turn.",
+      "'We should grow vegetables BECAUSE children who grow them are more willing to eat them.' That is something good that comes from growing them."
+     ]
+    },
+    {
+     "name": "Which way does it push?",
+     "steps": [
+      "A pushes FOR growing vegetables.",
+      "B pushes AGAINST (why grow them if they are cheap to buy?).",
+      "C pushes neither way.",
+      "D pushes a little AGAINST (it takes a long time)."
+     ]
+    }
+   ],
+   "trap": "B and D are about vegetables, but they push against the claim, not for it.",
+   "targetSeconds": 35,
+   "needsSketch": false,
+   "sub": "CT1b"
+  },
+  {
+   "id": "CT1-W1",
+   "tier": "warm",
+   "stem": "A lifeguard says: \"Everyone at the beach should swim between the flags.\"\n\nWhich one of these statements, if true, best supports the lifeguard's claim?",
+   "figure": null,
+   "options": [
+    "The flags are red and yellow.",
+    "Lifeguards watch the water between the flags most closely.",
+    "The beach is busiest in January.",
+    "Some people prefer swimming in a pool."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Say 'because'",
+     "steps": [
+      "Read the claim, then add 'because' and each option in turn.",
+      "'Swim between the flags BECAUSE that is where the lifeguards watch most closely.' So you are safer there."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A tells us the colour of the flags.",
+      "C tells us when the beach is busy.",
+      "D is about pools.",
+      "None of those is a reason to swim between the flags."
+     ]
+    }
+   ],
+   "trap": "A mentions the flags, so it looks right, but the colour is not a reason to swim there.",
+   "targetSeconds": 30,
+   "needsSketch": false,
+   "sub": "CT1b"
+  },
+  {
+   "id": "CT1-W2",
+   "tier": "warm",
+   "stem": "A principal says: \"Students should wear hats in the playground at lunch time.\"\n\nWhich one of these statements, if true, best supports the principal's claim?",
+   "figure": null,
+   "options": [
+    "School hats come in two colours.",
+    "Some students lose their hats.",
+    "Wearing a hat protects your face and neck from sunburn.",
+    "Lunch time lasts for 40 minutes."
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Say 'because'",
+     "steps": [
+      "Read the claim, then add 'because' and each option in turn.",
+      "'Students should wear hats BECAUSE a hat protects you from sunburn.' That is a reason."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A is about colours.",
+      "B is a problem with hats, so it does not help the claim.",
+      "D is about how long lunch is.",
+      "C is left."
+     ]
+    }
+   ],
+   "trap": "B is about hats, but it is a problem with them, not a reason to wear them.",
+   "targetSeconds": 30,
+   "needsSketch": false,
+   "sub": "CT1b"
+  },
+  {
+   "id": "CT1-W3",
+   "tier": "warm",
+   "stem": "A zookeeper says: \"Visitors should not feed the animals.\"\n\nWhich one of these statements, if true, best supports the zookeeper's claim?",
+   "figure": null,
+   "options": [
+    "The zoo opens at nine o'clock.",
+    "Many visitors bring their lunch to the zoo.",
+    "The animals are fed by keepers in the morning.",
+    "Food that people eat can make zoo animals sick."
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Say 'because'",
+     "steps": [
+      "Read the claim, then add 'because' and each option in turn.",
+      "'Visitors should not feed the animals BECAUSE people's food can make the animals sick.' That is a reason not to do it."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A is about opening time.",
+      "B says visitors have food, not that sharing it is bad.",
+      "C says the animals already get fed, but not that extra food would hurt them.",
+      "D names the harm."
+     ]
+    }
+   ],
+   "trap": "C is tempting. But it only says the animals have had breakfast. D says what goes wrong if visitors feed them.",
+   "targetSeconds": 35,
+   "needsSketch": false,
+   "sub": "CT1b"
+  },
+  {
+   "id": "CT1-W4",
+   "tier": "warm",
+   "stem": "A mum says: \"We should walk to school instead of going by car.\"\n\nWhich one of these statements, if true, best supports the mum's claim?",
+   "figure": null,
+   "options": [
+    "Walking every day helps to keep children fit.",
+    "The family car is blue.",
+    "Going by car is quicker than walking.",
+    "The school has a big car park."
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Say 'because'",
+     "steps": [
+      "Read the claim, then add 'because' and each option in turn.",
+      "'We should walk BECAUSE walking every day keeps children fit.' That is something good about walking."
+     ]
+    },
+    {
+     "name": "Which way does it push?",
+     "steps": [
+      "A pushes for walking.",
+      "B pushes neither way.",
+      "C and D push for the car."
+     ]
+    }
+   ],
+   "trap": "C and D are reasons to take the car. They push the wrong way.",
+   "targetSeconds": 30,
+   "needsSketch": false,
+   "sub": "CT1b"
+  },
+  {
+   "id": "CT1-W5",
+   "tier": "warm",
+   "stem": "A music teacher says: \"Children should practise their instrument for a short time every day.\"\n\nWhich one of these statements, if true, best supports the music teacher's claim?",
+   "figure": null,
+   "options": [
+    "Instruments can cost a lot of money.",
+    "Children who practise a little each day remember more than children who practise once a week.",
+    "Some children like the drums more than the violin.",
+    "The school concert is at the end of the year."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Say 'because'",
+     "steps": [
+      "Read the claim, then add 'because' and each option in turn.",
+      "'Practise a little every day BECAUSE children who do that remember more.' That is a reason."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A is about cost.",
+      "C is about which instrument children like.",
+      "D is about the concert date.",
+      "Only B is about practising every day."
+     ]
+    }
+   ],
+   "trap": "D feels linked to practice, but it does not say why EVERY DAY is a good idea.",
+   "targetSeconds": 35,
+   "needsSketch": false,
+   "sub": "CT1a"
+  },
+  {
+   "id": "CT1-T1",
+   "tier": "test",
+   "stem": "A councillor says: \"A new bike path along the river would be good for everyone in our town, not just for people who ride bikes.\"\n\nWhich one of these statements, if true, best supports the councillor's claim?",
+   "figure": null,
+   "options": [
+    "People who ride bikes would get to work faster.",
+    "Bike paths cost a lot of money to build.",
+    "With more people riding bikes, there would be fewer cars on the roads, so drivers would have less traffic.",
+    "Many other towns already have bike paths."
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Find the key words",
+     "steps": [
+      "The key words are 'everyone ... not just people who ride bikes'.",
+      "So the best support shows that people who do NOT ride bikes are helped too.",
+      "C says drivers are helped. That matches."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A only helps bike riders, and the claim says 'not just' them.",
+      "B pushes against the path.",
+      "D tells us what other towns have, not who is helped."
+     ]
+    }
+   ],
+   "trap": "A is true support for a bike path, but it is about riders only. The claim is about everyone.",
+   "targetSeconds": 45,
+   "needsSketch": false,
+   "sub": "CT1c"
+  },
+  {
+   "id": "CT1-T2",
+   "tier": "test",
+   "stem": "Ms Tran says: \"Students should choose their own project topics, because they work harder on things they are interested in.\"\n\nWhich one of these statements, if true, best supports Ms Tran's claim?",
+   "figure": null,
+   "options": [
+    "Last term, students who chose their own topics spent more time on their projects.",
+    "Some topics are easier than others.",
+    "Teachers know which topics are in the lesson plan.",
+    "The best projects are shown in the school hall."
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Find the reason",
+     "steps": [
+      "Ms Tran's reason is that students work harder when they choose.",
+      "A is an example of exactly that: choosers spent more time."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "B does not say anything about choosing.",
+      "C is a reason for teachers to choose.",
+      "D is about where projects are shown."
+     ]
+    }
+   ],
+   "trap": "C sounds sensible, but it supports the opposite idea (teachers choosing).",
+   "targetSeconds": 40,
+   "needsSketch": false,
+   "sub": "CT1d"
+  },
+  {
+   "id": "CT1-T3",
+   "tier": "test",
+   "stem": "A vet says: \"Dogs should be walked every day, even small dogs.\"\n\nWhich one of these statements, if true, best supports the vet's claim?",
+   "figure": null,
+   "options": [
+    "Large dogs become restless if they are not walked.",
+    "Small dogs that are not walked often become overweight and unhealthy.",
+    "Some people prefer cats to dogs.",
+    "Dogs that are walked every day need washing more often."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Find the key words",
+     "steps": [
+      "The key words are 'even small dogs'.",
+      "The best support must tell us why SMALL dogs need walks.",
+      "B does."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A is about large dogs only.",
+      "C is about cats.",
+      "D is a problem caused by walking, so it pushes against."
+     ]
+    }
+   ],
+   "trap": "A supports walking big dogs. It does not help the 'even small dogs' part.",
+   "targetSeconds": 40,
+   "needsSketch": false,
+   "sub": "CT1c"
+  },
+  {
+   "id": "CT1-T4",
+   "tier": "test",
+   "stem": "A football coach says: \"The best way to get better at goal kicking is to practise with a defender running at you.\"\n\nWhich one of these statements, if true, best supports the coach's claim?",
+   "figure": null,
+   "options": [
+    "Practising any skill helps you to get better at it.",
+    "Goal kicking is the most important skill in football.",
+    "Some players get nervous when a defender runs at them.",
+    "Players who practised with a defender improved more than players who did the same amount of practice without one."
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Find the key words",
+     "steps": [
+      "The claim says this is the BEST way.",
+      "To back up 'best', we need it compared with another way.",
+      "D compares the two kinds of practice, and the defender kind wins."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A is about any practice, so it does not show this way is best.",
+      "B is about how important kicking is.",
+      "C is a problem with the idea."
+     ]
+    }
+   ],
+   "trap": "A is true, but it supports all practice equally. It cannot show that one way is the best.",
+   "targetSeconds": 45,
+   "needsSketch": false,
+   "sub": "CT1c"
+  },
+  {
+   "id": "CT1-T5",
+   "tier": "test",
+   "stem": "A scientist says: \"Rubbish dropped in the street harms sea animals as well as making our streets dirty.\"\n\nWhich one of these statements, if true, best supports the scientist's claim?",
+   "figure": null,
+   "options": [
+    "Rubbish in the street looks ugly.",
+    "Street cleaners start work early in the morning.",
+    "Rain washes street rubbish into drains that run to the sea, where turtles and sea birds swallow it.",
+    "Sea animals such as turtles can live for a very long time."
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Find the key words",
+     "steps": [
+      "The new part of the claim is 'harms sea animals'.",
+      "We need a link from the STREET to the SEA.",
+      "C gives that link: rain, drains, sea, then animals swallow it."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A only supports the 'dirty streets' part.",
+      "B is about cleaners.",
+      "D is about sea animals but not about rubbish."
+     ]
+    }
+   ],
+   "trap": "A supports half the claim. D mentions sea animals. Only C joins street rubbish to sea animals.",
+   "targetSeconds": 45,
+   "needsSketch": false,
+   "sub": "CT1c"
+  },
+  {
+   "id": "CT1-H1",
+   "tier": "hard",
+   "stem": "A dentist says: \"Children should brush their teeth before bed, even if they have already brushed in the morning.\"\n\nWhich one of these statements, if true, best supports the dentist's claim?",
+   "figure": null,
+   "options": [
+    "Brushing your teeth removes bits of food.",
+    "Children who brush twice a day use more toothpaste.",
+    "Food left on teeth overnight does the most damage, because the mouth makes less saliva during sleep.",
+    "Most children have their own toothbrush."
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Find the exact claim",
+     "steps": [
+      "The claim is not just 'brush your teeth'. It is 'brush before BED as well as in the morning'.",
+      "So we need a reason why night-time matters.",
+      "C says the night is when the most damage happens."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A is a reason to brush, but it fits morning brushing just as well.",
+      "B is a cost of brushing twice.",
+      "D does not say when to brush."
+     ]
+    }
+   ],
+   "trap": "A is the trap. It supports brushing in general, not brushing before bed as well.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "sub": "CT1a"
+  },
+  {
+   "id": "CT1-H2",
+   "tier": "hard",
+   "stem": "A sheep farmer says: \"People should not be allowed to fly drones near the paddocks in spring.\"\n\nWhich one of these statements, if true, best supports the farmer's claim?",
+   "figure": null,
+   "options": [
+    "In spring, newborn lambs are easily frightened by drones and can get separated from their mothers.",
+    "Lambs are born in spring.",
+    "Drones make a buzzing noise in every season.",
+    "Drones can take beautiful photos of farms."
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Find the exact claim",
+     "steps": [
+      "The claim is about drones AND spring together.",
+      "A says what goes wrong when drones fly near lambs in spring."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "B is about spring but says nothing about drones.",
+      "C is about drones but gives no reason why spring is special.",
+      "D is a reason to allow drones."
+     ]
+    }
+   ],
+   "trap": "B and C each cover half of the claim. Only A joins drones and spring and names the harm.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "sub": "CT1a"
+  },
+  {
+   "id": "CT1-H3",
+   "tier": "hard",
+   "stem": "Mr Lee says: \"Our school should start a chess club, because playing chess helps children to concentrate in class.\"\n\nWhich one of these statements, if true, best supports Mr Lee's claim?",
+   "figure": null,
+   "options": [
+    "Some children find it hard to concentrate in class.",
+    "Children in chess clubs get better at chess.",
+    "Chess is played in almost every country.",
+    "Teachers at schools with chess clubs say that club members pay attention for longer in lessons."
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Find the reason",
+     "steps": [
+      "Mr Lee's reason is that chess helps concentration IN CLASS.",
+      "D is evidence for that: club members pay attention for longer in lessons."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A says there is a problem. It does not say chess fixes it.",
+      "B is about getting better at chess, not at concentrating in class.",
+      "C is about how popular chess is."
+     ]
+    }
+   ],
+   "trap": "A is the trap. It shows concentration is a problem but gives no reason to think chess helps.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "sub": "CT1d"
+  },
+  {
+   "id": "CT1-H4",
+   "tier": "hard",
+   "stem": "A park ranger says: \"The new nature trail is suitable for visitors of all ages.\"\n\nWhich one of these statements, if true, best supports the ranger's claim?",
+   "figure": null,
+   "options": [
+    "The trail goes past a waterfall.",
+    "The trail is short and flat, with seats every 200 metres.",
+    "Teenagers who tried the trail said it was exciting.",
+    "Young children enjoy seeing the lizards on the trail."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Find the key words",
+     "steps": [
+      "The key words are 'all ages'.",
+      "B describes a trail that is easy for small children, grandparents and everyone in between."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A does not tell us who can manage the trail.",
+      "C is about teenagers only.",
+      "D is about young children only."
+     ]
+    }
+   ],
+   "trap": "C and D each support one age group. The claim is about every age.",
+   "targetSeconds": 45,
+   "needsSketch": false,
+   "sub": "CT1c"
+  },
+  {
+   "id": "CT1-S1",
+   "tier": "stretch",
+   "stem": "A PE teacher says: \"Our school should hold its swimming carnival in the morning, not in the afternoon.\"\n\nWhich one of these statements, if true, best supports the PE teacher's claim?",
+   "figure": null,
+   "options": [
+    "The outdoor pool often has to close for storms in the afternoon, but hardly ever in the morning.",
+    "A swimming carnival is a fun day for the whole school.",
+    "Swimming is good exercise.",
+    "Some parents can only come to watch in the afternoon."
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Find the exact claim",
+     "steps": [
+      "The claim compares two times: morning is better than afternoon.",
+      "We need a statement that makes the morning better or the afternoon worse.",
+      "A does both."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "B and C are reasons to have a carnival at all. They fit the afternoon just as well.",
+      "D is a reason for the afternoon."
+     ]
+    }
+   ],
+   "trap": "B and C are nice things about carnivals, but they do not help choose between morning and afternoon.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "sub": "CT1a"
+  },
+  {
+   "id": "CT1-S2",
+   "tier": "stretch",
+   "stem": "A netball coach says: \"For young players, training twice a week for one hour is better than training once a week for two hours.\"\n\nWhich one of these statements, if true, best supports the coach's claim?",
+   "figure": null,
+   "options": [
+    "Training for two hours a week improves a player's fitness.",
+    "Older players often train three times a week.",
+    "Some players cannot come to training twice a week.",
+    "Young players forget new skills if more than a few days pass between training sessions."
+   ],
+   "answer": 3,
+   "methods": [
+    {
+     "name": "Find the exact claim",
+     "steps": [
+      "Both plans have the same total: two hours a week.",
+      "So the support must be about how the time is SPLIT.",
+      "D says a long gap between sessions is bad, so two sessions beat one."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A is true for both plans, because both are two hours a week.",
+      "B is about older players.",
+      "C is a problem with training twice."
+     ]
+    }
+   ],
+   "trap": "A is the trap. It sounds like support, but it is just as true for one long session.",
+   "targetSeconds": 55,
+   "needsSketch": false,
+   "sub": "CT1a"
+  },
+  {
+   "id": "CT1-S3",
+   "tier": "stretch",
+   "stem": "A teacher says: \"Giving students more homework will not improve their test results.\"\n\nWhich one of these statements, if true, best supports the teacher's claim?",
+   "figure": null,
+   "options": [
+    "Many students do not enjoy homework.",
+    "When nearby schools doubled their homework, their test results stayed the same.",
+    "Students who do their homework regularly score higher in tests.",
+    "Tests are held in Term 4."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Find the exact claim",
+     "steps": [
+      "The claim is a 'will NOT' claim: more homework, same results.",
+      "B is an example of exactly that."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A is about enjoying homework, not about test results.",
+      "C pushes against the claim.",
+      "D is only a date."
+     ]
+    }
+   ],
+   "trap": "A is a reason some people dislike homework, but the claim is about test results. C supports the opposite.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "sub": "CT1a"
+  },
+  {
+   "id": "CT1-S4",
+   "tier": "stretch",
+   "stem": "A scout leader says: \"Buying good tents will cost our group less in the end than buying cheap tents, even though a good tent costs twice as much as a cheap one.\"\n\nWhich one of these statements, if true, best supports the scout leader's claim?",
+   "figure": null,
+   "options": [
+    "Good tents keep campers drier in heavy rain.",
+    "The scout group goes camping four times a year.",
+    "Cheap tents usually tear and have to be replaced after one year, but good tents last for at least five years.",
+    "Cheap tents are lighter to carry."
+   ],
+   "answer": 2,
+   "methods": [
+    {
+     "name": "Find the exact claim",
+     "steps": [
+      "The claim is about MONEY over a long time: good tents cost less 'in the end'.",
+      "The leader already agrees that a good tent costs more on the day you buy it. So we need a reason why the cheap tent ends up costing more later.",
+      "C gives it: cheap tents have to be bought again and again."
+     ]
+    },
+    {
+     "name": "Test it with numbers",
+     "steps": [
+      "Pretend a cheap tent costs $50 and a good tent costs $100.",
+      "If C is true, five years of camping needs five cheap tents ($250) or one good tent ($100).",
+      "So C makes the claim come true. None of the other options changes the cost."
+     ]
+    }
+   ],
+   "trap": "A is the trap. It is a good thing about good tents, but the claim is about cost, not comfort. D is a reason to like cheap tents.",
+   "targetSeconds": 55,
+   "needsSketch": false,
+   "sub": "CT1a"
+  },
+  {
+   "id": "CT1-S5",
+   "tier": "stretch",
+   "stem": "For a science project, Mia grew bean plants in two pots. She gave plant food to pot 1 but not to pot 2. After four weeks, the plants in pot 1 were 10 cm taller than the plants in pot 2.\n\nMia says: \"The plants in pot 1 grew taller because of the plant food.\"\n\nWhich one of these statements, if true, best supports Mia's claim?",
+   "figure": null,
+   "options": [
+    "Mia measured both pots twice, so she is sure the plants in pot 1 were taller.",
+    "Both pots had the same soil and the same amount of water, and they sat side by side on the same windowsill.",
+    "Pot 1 sat on a sunny windowsill and pot 2 sat on a shelf at the back of the room.",
+    "Plant food can be bought at most garden shops."
+   ],
+   "answer": 1,
+   "methods": [
+    {
+     "name": "Find the reason",
+     "steps": [
+      "We already know the plants in pot 1 were taller. Mia's claim is about WHY: the plant food.",
+      "To back up a 'because', show that nothing else could have done it.",
+      "B says everything else was the same for both pots. Then the plant food is the only difference left."
+     ]
+    },
+    {
+     "name": "Which way does it push?",
+     "steps": [
+      "A only says again that pot 1 was taller. It says nothing about why. Neither.",
+      "B takes away other reasons, such as better soil, more water or more sun. For.",
+      "C gives a different reason (more sun) for the taller plants. Against.",
+      "D is about shopping. Neither."
+     ]
+    }
+   ],
+   "trap": "A is the trap. It makes us sure THAT pot 1 grew taller, but the claim is about WHY. C pushes against Mia, because the sun could be the real reason.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "sub": "CT1d"
+  },
+  {
+   "id": "CT1-S6",
+   "tier": "stretch",
+   "stem": "A hockey coach says: \"Our team plays better in the second half of its games than in the first half.\"\n\nWhich one of these statements, if true, best supports the coach's claim?",
+   "figure": null,
+   "options": [
+    "In eight of the team's ten games this season, it scored more goals in the second half than in the first half.",
+    "In last Saturday's game, the team scored three goals in the second half.",
+    "The team has won most of its games this season.",
+    "Players often feel more tired in the second half of a game."
+   ],
+   "answer": 0,
+   "methods": [
+    {
+     "name": "Find the key words",
+     "steps": [
+      "The claim has two parts. It COMPARES the second half with the first half. And it is about the team's games in general, not just one game.",
+      "A compares the two halves, and it covers ten games.",
+      "B is one game only, and it does not tell us what happened in the first half."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "B: three goals in the second half sounds good, but the team might have scored five in the first half.",
+      "C: winning does not tell us which half was better.",
+      "D: being tired is a reason to play worse in the second half.",
+      "A is left."
+     ]
+    }
+   ],
+   "trap": "B is the trap. It is about the second half, but it is only one game and it leaves out the first half, so nothing is compared.",
+   "targetSeconds": 55,
+   "needsSketch": false,
+   "sub": "CT1c"
+  }
+ ]
+}
