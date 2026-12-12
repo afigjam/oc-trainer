@@ -34,6 +34,7 @@ try { const raw = localStorage.getItem(LS); if (raw) S = Object.assign(blank(), 
 let dbRef = null, saving = Promise.resolve();
 function save() {
   if (SNAP) return;
+  snapDay();
   S.updatedAt = Date.now();
   if (S.attempts.length > 3000) S.attempts = S.attempts.slice(-3000);
   try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {}
@@ -167,6 +168,7 @@ function dayMinutes(d = today()) { return Math.round((S.days[d] || 0) / 60); }
 function todaySection() { const order = ['maths', 'thinking', 'reading']; const n = Math.floor(Date.now() / 86400000); return order[n % 3]; }
 function weakestSkill(section) { const all = skillsIn(section).filter(hasLadder), open = all.filter(x => !isDone(x.id)), sk = open.length ? open : all; if (!sk.length) return null; return sk.slice().sort((a, b) => mastery(a.id) - mastery(b.id) || (S.skills[a.id]?.n || 0) - (S.skills[b.id]?.n || 0))[0]; }
 function homeHTML() {
+  restoreDay();
   const sec = todaySection(), diagLeft = Object.keys(SECTIONS).filter(s => BANK.diag[s] && !S.diag[s]);
   const weak = sec === 'reading' ? null : weakestSkill(sec);
   const blocks = dayBlocks();
@@ -672,6 +674,28 @@ function dayBlocks() {
 }
 function startDay() { day = { blocks: dayBlocks(), i: -1, start: Date.now() }; nextBlock(); tickDay(); }
 function curBlock() { return day && day.blocks[day.i]; }
+/* Today's session survives a refresh, a closed tab or a crash: its place (block and time left) is saved with his
+   progress, and comes back as "Carry on with today's session", frozen at the time it had left. */
+function snapDay() {
+  try { day; } catch (e) { return; } // save() can run before the session code has loaded
+  if (!day || !curBlock()) { if (S.live) delete S.live; return; }
+  const left = day.paused ? day.left : Math.max(0, curBlock().until - Date.now());
+  S.live = { d: today(), blocks: day.blocks, i: day.i, left, done: day.done || 0 };
+}
+function restoreDay() {
+  const L = S.live;
+  if (day || !L || L.d !== today() || !Array.isArray(L.blocks) || !L.blocks[L.i]) { if (L && L.d !== today()) delete S.live; return; }
+  day = { blocks: L.blocks, i: L.i, start: Date.now(), paused: true, left: Math.max(0, L.left || 0), done: L.done || 0 };
+}
+window.addEventListener('pagehide', () => { if (day && !day.paused) save(); });
+function unpauseDay() {
+  if (!day || !day.paused) return;
+  const b = curBlock(), left = Math.max(30000, day.left);
+  b.until = Date.now() + left;
+  const before = day.blocks.slice(0, day.i).reduce((t, x) => t + x.mins, 0) * 60000;
+  day.start = Date.now() - before - Math.max(0, b.mins * 60000 - left);
+  day.paused = false; tickDay();
+}
 function nextBlock() {
   day.i++; const b = curBlock();
   if (!b) return endDay();
@@ -688,13 +712,13 @@ function blockTopic(b) { if (b.kind === 'reading') return 'the reading questions
 function endDay() {
   const mins = Math.round((Date.now() - day.start) / 60000); const done = day.blocks.length;
   day.blocks.filter(b => b.misses && b.misses.length && (b.kind === 'skill' || b.kind === 'reading')).forEach(b => { S.revisit = (S.revisit || []).filter(r => !(r.d === today() && r.topic === blockTopic(b))).concat([{ d: today(), topic: blockTopic(b), skill: b.skill || 'reading', misses: b.misses.slice(-6), done: false }]).slice(-20); });
-  save(); day = null; session = null; updateDayBar();
+  day = null; save(); session = null; updateDayBar();
   $('#app').innerHTML = `<div class="res"><h2>Session done!</h2><p>${mins} minute${mins === 1 ? '' : 's'} of focused practice across ${done} blocks. Well done.</p>${revisitHTML()}<p class="mute">Don't forget a few minutes of touch typing.</p><div class="toolbar"><a class="btnlink" href="${TYPING_URL}" target="_blank" rel="noopener">Open typing</a><button class="ghost" data-act="home">Home</button></div></div>`;
   view = { name: 'done' };
 }
 function updateDayBar() {
   const el = $('#daybar'); if (!el) return;
-  if (!day || !curBlock()) { el.hidden = true; return; }
+  if (!day || !curBlock() || day.paused) { el.hidden = true; return; }
   const total = Math.max(0, day.start + day.blocks.reduce((t, x) => t + x.mins, 0) * 60000 - Date.now()), left = blockLeft();
   el.hidden = false; el.innerHTML = `<span>Today's session · block ${day.i + 1} of ${day.blocks.length}: <b>${esc(curBlock().label)}</b></span><span>${Math.ceil(left / 60000)} min left in this block · ${Math.ceil(total / 60000)} min left today <button class="link small" data-ovr="open" title="For parents: move past this block">Parent: move on</button></span>`;
 }
@@ -943,7 +967,7 @@ function parentsHTML() {
 function confirmLeave(t) { if (t.dataset.sure) return true; t.dataset.sure = '1'; const old = t.textContent; t.textContent = 'Leave session?'; setTimeout(() => { t.textContent = old; delete t.dataset.sure; }, 3000); return false; }
 document.addEventListener('click', e => {
   const t = e.target.closest('button,[data-act]'); if (!t) return;
-  if (t.dataset.v) { if (day && !confirmLeave(t)) return; if (bz) { micStop(); if (window.speechSynthesis) speechSynthesis.cancel(); bz = null; } session = null; day = null; updateDayBar(); go(t.dataset.v); return; }
+  if (t.dataset.v) { if (day && !confirmLeave(t)) return; if (bz) { micStop(); if (window.speechSynthesis) speechSynthesis.cancel(); bz = null; } session = null; day = null; save(); updateDayBar(); go(t.dataset.v); return; }
   const a = t.dataset.act; if (!a) return; const s = session;
   switch (a) {
     case 'home': session = null; go('home'); break;
@@ -964,7 +988,7 @@ document.addEventListener('click', e => {
     case 'blitz-arith': startBlitz('arith'); break;
     case 'blitz-spell': startBlitz('spell'); break;
     case 'day-next': nextBlock(); break;
-    case 'day-resume': { const b = curBlock(); if (!b) { day = null; go('home'); } else if (b.kind === 'skill') startPractice(b.skill, { max: 999, until: b.until }); else if (b.kind === 'reading') nextSetForToday(); else if (b.kind === 'blitz') startBlitz(b.bz, Math.max(1, Math.ceil(blockLeft() / 60000))); else nextBlock(); break; }
+    case 'day-resume': { unpauseDay(); const b = curBlock(); if (!b) { day = null; go('home'); } else if (b.kind === 'mental') startMental(Math.max(1, Math.ceil(blockLeft() / 60000))); else if (b.kind === 'skill') startPractice(b.skill, { max: 999, until: b.until }); else if (b.kind === 'reading') nextSetForToday(); else if (b.kind === 'blitz') startBlitz(b.bz, Math.max(1, Math.ceil(blockLeft() / 60000))); else nextBlock(); break; }
     case 'day-quit': endDay(); break;
     case 'mental-stop': endMental(); break;
     case 'set': startSet(t.dataset.set); break;
@@ -1078,5 +1102,5 @@ document.addEventListener('click', e => {
   else if (k === 'cancel') { bkPending = null; bkMsg(''); }
 });
 document.addEventListener('change', e => { if (e.target.id !== 'bkfile' || !e.target.files || !e.target.files[0]) return; e.target.files[0].text().then(bkStage); e.target.value = ''; });
-window.__oc = { overridesHTML: () => overridesHTML(), tutorParentsHTML: () => tutorParentsHTML(), get tutor() { return tutor; }, spellPool: l => spellPool(l), setBee: d => { BEE = d; }, startPractice: id => startPractice(id), get session() { return session; }, get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), startDay: () => startDay(), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
+window.__oc = { get live() { return S.live; }, overridesHTML: () => overridesHTML(), tutorParentsHTML: () => tutorParentsHTML(), get tutor() { return tutor; }, spellPool: l => spellPool(l), setBee: d => { BEE = d; }, startPractice: id => startPractice(id), get session() { return session; }, get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), startDay: () => startDay(), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
 }
