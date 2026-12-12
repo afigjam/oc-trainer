@@ -158,6 +158,7 @@ function renderInner() {
   else if (v === 'set') renderSet();
   else if (v === 'test') renderTest();
   else if (v === 'summary') app.innerHTML = summaryHTML();
+  else if (v === 'blitz') { if (bz) renderBlitz(); else { view = { name: 'home' }; app.innerHTML = homeHTML(); } }
 }
 
 /* ---------- home ---------- */
@@ -172,11 +173,12 @@ function homeHTML() {
   const plan = blocks.map(b => `<li><b>${esc(b.label)}</b> · ${b.mins} minutes</li>`).join('') + `<li><b>Touch typing</b> · separate, 10 to 15 minutes <a class="btnlink sm" href="${TYPING_URL}" target="_blank" rel="noopener">Open</a></li>`;
   return `<section class="hero"><div><h2>${diagLeft.length ? 'First, a quick check-in' : "Today's plan"}</h2>
   ${diagLeft.length ? `<p>A short check-in for each section shows where to start, so nothing is too easy or too hard. It isn't a test, and nobody is counting.</p><div class="toolbar">${diagLeft.map(s => `<button data-act="diag" data-section="${s}" style="--sc:${SECTIONS[s].col}">${esc(SECTIONS[s].long)} check-in</button>`).join('')}</div>` : ''}
-  <ol class="plan">${plan}</ol>${day ? `<div class="toolbar"><button data-act="day-resume">Carry on with today's session</button></div>` : `<div class="toolbar"><button class="go" data-act="day-start">Start today's session · ${sessionMins()} minutes</button></div>`}</div>
+  <ol class="plan">${plan}</ol>${day ? `<div class="toolbar"><button data-act="day-resume">Carry on with today's session</button></div>` : `<div class="toolbar"><button class="go" data-act="day-start">Start today's session · ${dayBlocks().reduce((t, x) => t + x.mins, 0)} minutes</button></div>`}</div>
   <aside class="card"><div class="big">${dayMinutes()}<span class="mute" style="font-size:18px"> min today</span></div>
-  <p class="mute note">One focused ${sessionMins()}-minute session a day, the same length as a real test section.</p></aside></section>
+  <p class="mute note">One focused ${sessionMins()}-minute session a day, the same length as a real test section, plus two ${BLITZ_MINS}-minute Blitzes.</p></aside></section>
   <p class="mute" style="margin:22px 0 8px">Or practise one section yourself:</p>
-  <div class="secgrid">${Object.entries(SECTIONS).map(([k, s]) => `<button class="seccard" data-act="section" data-section="${k}" style="--sc:${s.col}"><span class="secname">${esc(s.long)}</span><span class="bars">${skillsIn(k).map(sk => `<i style="--m:${mastery(sk.id)}" title="${esc(sk.kidName || sk.name)}"></i>`).join('')}</span></button>`).join('')}</div>`;
+  <div class="secgrid">${Object.entries(SECTIONS).map(([k, s]) => `<button class="seccard" data-act="section" data-section="${k}" style="--sc:${s.col}"><span class="secname">${esc(s.long)}</span><span class="bars">${skillsIn(k).map(sk => `<i style="--m:${mastery(sk.id)}" title="${esc(sk.kidName || sk.name)}"></i>`).join('')}</span></button>`).join('')}</div>
+  <div class="toolbar" style="margin-top:14px"><button class="ghost" data-act="blitz-arith">Arithmetic Blitz · ${BLITZ_MINS} min</button><button class="ghost" data-act="blitz-spell">Spelling Blitz · ${BLITZ_MINS} min</button></div>`;
 }
 
 /* ---------- section ---------- */
@@ -208,6 +210,312 @@ function lessonHTML(id) {
   <div class="toolbar">${(L.practice || []).length ? `<button data-act="lesson-practice" data-skill="${esc(id)}">Try 3 practice questions</button>` : ''}${hasLadder(sk) ? `<button class="ghost" data-act="practise" data-skill="${esc(id)}">Go to the ladder</button>` : ''}</div></div>`;
 }
 
+/* ================= Blitz ================= */
+/* Blitz: fast 4-minute rounds between the sections of the daily session.
+   Arithmetic: all four operations, levels 1 to 8, answered out loud (webcam microphone) or typed.
+   Spelling: the word is read aloud with a sentence, Joe types it; missed words come back next time.
+   Uses app.js globals at call time: S, save, esc, $, day, dayNextButton, logSecs, today, view. */
+
+const BLITZ_MINS = 4;
+const BZ_LEVELS = 8, SP_LEVELS = 5;
+
+/* ---------- arithmetic ---------- */
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+function bzQuestion(level) {
+  const op = pick(['+', '−', '×', '÷']);
+  let a, b, ans;
+  const L = Math.max(1, Math.min(BZ_LEVELS, level));
+  if (op === '+') {
+    [a, b] = ({ 1: () => [rnd(1, 10), rnd(1, 10)], 2: () => [rnd(11, 89), rnd(2, 9)], 3: () => { const x = rnd(11, 60); return [x, rnd(11, 99 - x)]; },
+      4: () => [rnd(15, 99), rnd(15, 99)], 5: () => [rnd(120, 899), rnd(25, 499)], 6: () => [rnd(1200, 8999), rnd(150, 4999)],
+      7: () => [rnd(12000, 89999), rnd(1500, 49999)], 8: () => [rnd(12, 99) / 10, rnd(105, 999) / 100] })[L]();
+    ans = a + b;
+  } else if (op === '−') {
+    [a, b] = ({ 1: () => { const x = rnd(5, 20); return [x, rnd(1, x - 1)]; }, 2: () => [rnd(21, 99), rnd(2, 9)], 3: () => { const x = rnd(40, 99); return [x, rnd(11, x - 10)]; },
+      4: () => { const x = rnd(50, 99); return [x, rnd(12, x - 8)]; }, 5: () => { const x = rnd(300, 999); return [x, rnd(45, x - 50)]; },
+      6: () => { const x = rnd(2000, 9999); return [x, rnd(250, x - 200)]; }, 7: () => { const x = rnd(20000, 99999); return [x, rnd(2500, x - 1000)]; },
+      8: () => { const x = rnd(300, 999) / 100; return [x, rnd(105, Math.round(x * 100) - 50) / 100]; } })[L]();
+    ans = a - b;
+  } else if (op === '×') {
+    [a, b] = ({ 1: () => [pick([2, 5, 10]), rnd(1, 10)], 2: () => [rnd(2, 10), rnd(2, 10)], 3: () => [rnd(2, 12), rnd(2, 12)], 4: () => [rnd(12, 50), rnd(2, 9)],
+      5: () => Math.random() < 0.3 ? [rnd(12, 99), pick([10, 100])] : [rnd(12, 99), rnd(3, 9)], 6: () => [rnd(11, 25), rnd(11, 19)],
+      7: () => Math.random() < 0.5 ? [rnd(101, 499), rnd(3, 9)] : [rnd(21, 50), rnd(12, 30)], 8: () => [rnd(12, 99) / 10, rnd(3, 9)] })[L]();
+    if (Math.random() < 0.5 && L < 8) [a, b] = [b, a];
+    ans = a * b;
+  } else {
+    let q;
+    ({ 1: () => { b = pick([2, 5, 10]); q = rnd(1, 10); }, 2: () => { b = rnd(2, 10); q = rnd(2, 10); }, 3: () => { b = rnd(2, 12); q = rnd(2, 12); },
+      4: () => { b = rnd(3, 9); q = rnd(11, 20); }, 5: () => { b = rnd(3, 9); q = rnd(21, 99); }, 6: () => { b = rnd(11, 25); q = rnd(2, 20); },
+      7: () => { b = rnd(3, 9); q = rnd(150, 999); }, 8: () => { b = pick([10, 100]); q = rnd(12, 999) / (b === 10 ? 1 : 10); } })[L]();
+    a = +(b * q).toFixed(2); ans = q;
+  }
+  const fix = n => +(+n).toFixed(2);
+  return { a: fix(a), b: fix(b), op, ans: fix(ans), text: `${bzFmt(fix(a))} ${op} ${bzFmt(fix(b))}` };
+}
+const bzFmt = n => Number.isInteger(n) ? n.toLocaleString('en-AU') : String(n);
+
+/* spoken numbers → value ("forty two", "one hundred and five", "3 point 5", "1,200") */
+const NUMW = { zero: 0, oh: 0, nought: 0, one: 1, won: 1, two: 2, to: 2, too: 2, three: 3, four: 4, for: 4, fore: 4, five: 5, six: 6, seven: 7, eight: 8, ate: 8, nine: 9, ten: 10,
+  eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fourty: 40,
+  fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+function parseSpoken(t) {
+  t = String(t).toLowerCase().replace(/(\d),(\d)/g, '$1$2').replace(/-/g, ' ').replace(/[^a-z0-9. ]/g, ' ').trim();
+  const nums = t.match(/\d+(\.\d+)?/g);
+  if (nums) return parseFloat(nums[nums.length - 1]); // digits recognised directly: take the last number said
+  const words = t.split(/\s+/).filter(w => w && w !== 'and' && w !== 'a' && w !== 'is' && w !== 'equals' && w !== 'it\'s' && w !== 'its' && w !== 'um');
+  let total = 0, cur = 0, seen = false, dec = null;
+  for (const w of words) {
+    if (w === 'point') { dec = ''; continue; }
+    if (dec !== null) { if (w in NUMW && NUMW[w] < 10) dec += NUMW[w]; continue; }
+    if (w in NUMW) { cur += NUMW[w]; seen = true; }
+    else if (w === 'hundred') { cur = (cur || 1) * 100; seen = true; }
+    else if (w === 'thousand') { total += (cur || 1) * 1000; cur = 0; seen = true; }
+  }
+  if (!seen) return null;
+  const v = total + cur;
+  return dec ? parseFloat(v + '.' + dec) : v;
+}
+
+/* ---------- spelling (Australian English) ---------- */
+const SPELL = {
+  // Level 1 sits around the Junior Spelling Bee's Level 3; level 2 around its Level 4 (where "ferocity" is); then harder.
+  1: [['conscience', 'Her conscience told her to own up.'], ['rhythm', 'The drummer kept a steady rhythm.'], ['awkward', 'There was an awkward pause.'], ['bruise', 'He had a bruise on his knee.'],
+    ['cemetery', 'The old cemetery is on the hill.'], ['colleague', 'Mum went to lunch with a colleague.'], ['definite', 'We need a definite answer by Friday.'], ['desperate', 'The thirsty dog was desperate for water.'],
+    ['exaggerate', 'Don\'t exaggerate how big the fish was.'], ['February', 'February is the shortest month.'], ['guarantee', 'The fridge has a two-year guarantee.'], ['harass', 'The seagulls began to harass us for chips.'],
+    ['hindrance', 'The wind was a hindrance in the race.'], ['interrupt', 'Please don\'t interrupt the speaker.'], ['leisure', 'Reading is my favourite leisure activity.'], ['lightning', 'Lightning lit up the sky.'],
+    ['mischievous', 'The mischievous puppy hid my sock.'], ['nuisance', 'The flies were a real nuisance.'], ['occurrence', 'Snow is a rare occurrence in Sydney.'], ['parliament', 'Parliament passed the new law.'],
+    ['privilege', 'It is a privilege to be captain.'], ['pronunciation', 'Check the pronunciation in the dictionary.'], ['queue', 'We waited in a long queue.'], ['sacrifice', 'She made a sacrifice for her team.'],
+    ['sincerely', 'I sincerely hope you feel better.'], ['twelfth', 'Today is my twelfth birthday.']],
+  2: [['ferocity', 'The storm hit with great ferocity.'], ['velocity', 'The rocket reached a huge velocity.'], ['curiosity', 'Curiosity made him open the box.'], ['generosity', 'We thanked them for their generosity.'],
+    ['audacity', 'He had the audacity to cut in line.'], ['tenacity', 'Her tenacity won her the match.'], ['voracious', 'He is a voracious reader.'], ['precocious', 'The precocious child read at three.'],
+    ['meticulous', 'She kept meticulous notes.'], ['ambiguous', 'The question was ambiguous.'], ['anonymous', 'The gift came from an anonymous donor.'], ['judicious', 'Make a judicious choice.'],
+    ['malicious', 'The rumour was malicious and untrue.'], ['ominous', 'Dark, ominous clouds gathered.'], ['treacherous', 'The mountain path was treacherous.'], ['siege', 'The castle was under siege.'],
+    ['seize', 'Seize the chance while you can.'], ['weird', 'We heard a weird noise.'], ['sieve', 'Pour the pasta through a sieve.'], ['rehearsal', 'The play\'s rehearsal ran late.'],
+    ['occasionally', 'We occasionally eat out.'], ['vengeance', 'The villain swore vengeance.'], ['sovereign', 'The sovereign ruled the land.'], ['camouflage', 'The lizard\'s camouflage hid it well.'],
+    ['controversial', 'The decision was controversial.'], ['hypocrisy', 'Saying one thing and doing another is hypocrisy.']],
+  3: [['acquiesce', 'Eventually she had to acquiesce.'], ['buoyant', 'The life jacket kept him buoyant.'], ['catastrophe', 'The flood was a catastrophe for the town.'], ['chrysalis', 'The butterfly broke out of its chrysalis.'],
+    ['connoisseur', 'He is a connoisseur of cheese.'], ['dilemma', 'She faced a difficult dilemma.'], ['embarrassment', 'His face went red with embarrassment.'], ['exhilarate', 'The roller coaster will exhilarate you.'],
+    ['fluorescent', 'He wore a fluorescent vest.'], ['gauge', 'The fuel gauge showed empty.'], ['hierarchy', 'There is a hierarchy in a wolf pack.'], ['idiosyncrasy', 'Humming while he works is his idiosyncrasy.'],
+    ['liaison', 'She is the liaison between the two schools.'], ['maintenance', 'The lift is closed for maintenance.'], ['manoeuvre', 'It took skill to manoeuvre the boat.'], ['millennium', 'A millennium is a thousand years.'],
+    ['minuscule', 'There was a minuscule crack in the glass.'], ['mnemonic', 'A mnemonic helps you remember.'], ['onomatopoeia', 'Buzz is an example of onomatopoeia.'], ['pharaoh', 'The pharaoh was buried in a pyramid.'],
+    ['playwright', 'The playwright wrote a new play.'], ['rhinoceros', 'A rhinoceros charged across the plain.'], ['silhouette', 'We saw his silhouette at the window.'], ['surveillance', 'The bank is under surveillance.'],
+    ['vacuum', 'Please vacuum the lounge room.'], ['questionnaire', 'Fill in the questionnaire.']],
+  4: [['aesthetic', 'The building has a modern aesthetic.'], ['bureaucracy', 'The form was lost in the bureaucracy.'], ['chauffeur', 'A chauffeur drove the car.'], ['choreography', 'The dance had clever choreography.'],
+    ['cylindrical', 'The tank is cylindrical.'], ['effervescent', 'The drink was cold and effervescent.'], ['entrepreneur', 'The entrepreneur started three companies.'], ['euphemism', '"Passed away" is a euphemism.'],
+    ['hypothesis', 'Test your hypothesis with an experiment.'], ['iridescent', 'The beetle\'s shell was iridescent.'], ['kaleidoscope', 'Colours shifted in the kaleidoscope.'], ['labyrinth', 'They got lost in the labyrinth.'],
+    ['lieutenant', 'The lieutenant gave the order.'], ['mayonnaise', 'Add mayonnaise to the sandwich.'], ['obsequious', 'The obsequious waiter bowed again.'], ['paraphernalia', 'Fishing paraphernalia filled the boot.'],
+    ['perseverance', 'Perseverance helped her finish the race.'], ['quarantine', 'The new puppy went into quarantine.'], ['reconnaissance', 'The scouts went on a reconnaissance mission.'], ['rendezvous', 'We will rendezvous at noon.'],
+    ['sacrilegious', 'Some thought the joke was sacrilegious.'], ['susceptible', 'Babies are susceptible to colds.'], ['unanimous', 'The vote was unanimous.'], ['xylophone', 'He played a tune on the xylophone.'],
+    ['ubiquitous', 'Phones are ubiquitous these days.'], ['conscientious', 'She is a conscientious student.']],
+  5: [['archipelago', 'Indonesia is a huge archipelago.'], ['bougainvillea', 'Pink bougainvillea covered the fence.'], ['cappuccino', 'Dad ordered a cappuccino.'], ['chrysanthemum', 'She gave Mum a chrysanthemum.'],
+    ['diphthong', 'The "oi" in coin is a diphthong.'], ['gnocchi', 'We had gnocchi for dinner.'], ['haemoglobin', 'Haemoglobin carries oxygen in blood.'], ['idiosyncratic', 'His style was idiosyncratic.'],
+    ['liquorice', 'Liquorice is black and chewy.'], ['pneumonia', 'He was in hospital with pneumonia.'], ['psychology', 'She studies psychology.'], ['pterodactyl', 'A pterodactyl was a flying reptile.'],
+    ['rhododendron', 'The rhododendron flowered in spring.'], ['subpoena', 'The witness received a subpoena.'], ['synonymous', 'His name is synonymous with courage.'], ['vacillate', 'Don\'t vacillate; choose one.'],
+    ['zucchini', 'Grate the zucchini into the batter.'], ['bouquet', 'The bride carried a bouquet.'], ['eucalyptus', 'Koalas eat eucalyptus leaves.'], ['ingenious', 'What an ingenious idea.'],
+    ['sesquipedalian', 'A sesquipedalian word is a very long one.'], ['onomatopoeic', '"Splash" is an onomatopoeic word.'], ['phosphorescent', 'The waves were phosphorescent at night.'], ['acquaintance', 'He is an acquaintance from football.'],
+    ['mischievousness', 'Her mischievousness got her in trouble.'], ['entrepreneurial', 'She has an entrepreneurial spirit.']]
+};
+
+/* ---------- speech ---------- */
+let bzVoice = null;
+function pickVoice() {
+  const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+  bzVoice = vs.find(v => /en-AU/i.test(v.lang) && /natural/i.test(v.name)) || vs.find(v => /en-AU/i.test(v.lang)) || vs.find(v => /en-GB/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
+}
+if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function bzSay(text, rate = 0.9) {
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); if (bzVoice) u.voice = bzVoice; u.lang = (bzVoice && bzVoice.lang) || 'en-AU'; u.rate = rate;
+  if (bz) bz.speaking = true;
+  u.onend = u.onerror = () => { if (bz) { bz.speaking = false; const h = $('#bzheard'); if (h) h.textContent = ''; } };
+  speechSynthesis.speak(u);
+}
+const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, recOn = false;
+function micStart(onHeard, onState) {
+  if (!Rec) { onState('none'); return; }
+  micStop();
+  rec = new Rec(); rec.lang = 'en-AU'; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 3;
+  rec.onresult = e => {
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const r = e.results[i], alts = [...r].map(x => x.transcript);
+      onHeard(alts, r.isFinal);
+    }
+  };
+  rec.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { recOn = false; onState('blocked'); } else if (e.error === 'network') { recOn = false; onState('offline'); } };
+  rec.onend = () => { if (recOn) { try { rec.start(); } catch (x) {} } }; // keep listening for the whole Blitz
+  recOn = true; try { rec.start(); onState('on'); } catch (x) { onState('none'); }
+}
+function micStop() { recOn = false; if (rec) { try { rec.abort(); } catch (x) {} rec = null; } }
+
+/* ---------- state ---------- */
+function bzState() {
+  S.blitz = S.blitz || {};
+  const b = S.blitz;
+  b.arith = b.arith || { level: 3 }; // starts at level 3: his Year 3 report has addition and multiplication 'working beyond'
+  b.spell = b.spell || { level: 1, missed: {}, right: {} };
+  b.log = b.log || [];
+  if (b.voice === undefined) b.voice = true;
+  if (b.voiceSpell === undefined) b.voiceSpell = false;
+  return b;
+}
+
+/* ---------- running a Blitz ---------- */
+let bz = null;
+function startBlitz(kind, mins = BLITZ_MINS) {
+  const st = bzState();
+  bz = { kind, start: Date.now(), dur: mins * 60000, inDay: !!(typeof day !== 'undefined' && day), n: 0, ok: 0, level: kind === 'arith' ? st.arith.level : st.spell.level, recent: [], misses: [], heard: '' };
+  session = { kind: 'blitz' };
+  view = { name: 'blitz' };
+  if (kind === 'arith') { bz.q = bzQuestion(bz.level); bz.t0 = Date.now(); }
+  else { bz.used = new Set(); bz.q = nextWord(); }
+  renderBlitz();
+  if (kind === 'arith' && st.voice) micStart(onHeard, micState);
+  if (kind === 'spell' && st.voiceSpell) micStart(onHeardSpell, micState);
+  if (kind === 'spell') setTimeout(() => sayWord(), 300);
+  tickBlitz();
+}
+function micState(s) { bz && (bz.mic = s); const el = $('#bzmic'); if (el) el.innerHTML = micLabel(); }
+function micLabel() {
+  if (!bz) return '';
+  const s = bz.mic;
+  return s === 'on' ? (bz.kind === 'spell' ? '🎤 Listening: spell it out letter by letter' : '🎤 Listening: say the answer') : s === 'blocked' ? 'The microphone is blocked. Type your answers.' : s === 'offline' ? 'Voice answers aren\'t working right now. Type your answers.' : s === 'none' ? 'Voice answers don\'t work in this browser. Type your answers.' : '';
+}
+function tickBlitz() {
+  if (!bz || view.name !== 'blitz') return;
+  const left = Math.max(0, bz.dur - (Date.now() - bz.start));
+  const el = $('#bzleft'); if (el) el.textContent = Math.floor(left / 60000) + ':' + String(Math.floor(left / 1000) % 60).padStart(2, '0');
+  if (left <= 0) { endBlitz(); return; }
+  setTimeout(tickBlitz, 250);
+}
+function renderBlitz() {
+  const st = bzState(), arith = bz.kind === 'arith';
+  $('#app').innerHTML = `<div class="mental blitz"><div class="qhead"><span><b>${arith ? 'Arithmetic' : 'Spelling'} Blitz</b> <span class="mute">· level ${bz.level}</span></span><span><b id="bzleft">${Math.floor(bz.dur / 60000)}:00</b> left · <b id="bzscore">${bz.ok}</b> right</span></div>
+  ${arith ? `<form id="bzform"><div class="mq" id="bzq">${esc(bz.q.text)} =</div><input id="bzans" autocomplete="off" inputmode="decimal" aria-label="Your answer"><button>Enter</button></form>
+    <p class="mute" id="bzmic" aria-live="polite">${micLabel()}</p><p class="mute" id="bzheard"></p>
+    <div class="toolbar"><button class="ghost" data-act="bz-pass">Pass</button><button class="ghost" data-act="bz-voice">${st.voice ? 'Turn voice off' : 'Answer by voice'}</button></div>`
+    : `<form id="bzform"><p class="mute" id="bzsent">${esc(blankSentence(bz.q))}</p><input id="bzans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type the word"><button>Enter</button></form>
+    <p class="mute" id="bzmic" aria-live="polite">${st.voiceSpell ? micLabel() : ''}</p><p class="mute" id="bzheard"></p>
+    <div class="toolbar"><button class="ghost" data-act="bz-say">Hear it again</button><button class="ghost" data-act="bz-pass">Pass</button><button class="ghost" data-act="bz-voice">${st.voiceSpell ? 'Turn voice off' : 'Spell out loud'}</button></div>`}
+  <div id="bzfb" class="flash" aria-live="polite">${bz.lastFb || ''}</div></div>`;
+  const inp = $('#bzans'); inp && inp.focus();
+}
+function blankSentence(w) { return w[1].replace(new RegExp('\\b' + w[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i'), '_____'); }
+function onHeard(alts, final) {
+  if (!bz || bz.kind !== 'arith') return;
+  const el = $('#bzheard'); if (el) el.textContent = 'Heard: ' + alts[0];
+  for (const t of alts) { const v = parseSpoken(t); if (v !== null && Math.abs(v - bz.q.ans) < 1e-9) { answerArith(v, true); return; } }
+  // not the right answer: put what was heard in the box, so a mishearing never counts against him
+  if (final) { const v = parseSpoken(alts[0]); const i = $('#bzans'); if (v !== null && i) { i.value = bzFmt(v).replace(/,/g, ''); if (el) el.textContent = `Heard ${bzFmt(v)}. Press Enter if that's your answer, or say it again.`; i.focus(); } }
+}
+/* spelled-out letters ("f e r o c i t y", "eff ee are oh...", "double r") */
+const LETTER_WORDS = { a: 'a', ay: 'a', b: 'b', bee: 'b', be: 'b', c: 'c', see: 'c', sea: 'c', d: 'd', dee: 'd', e: 'e', ee: 'e', eh: 'e', f: 'f', eff: 'f', ef: 'f', g: 'g', gee: 'g', h: 'h', aitch: 'h', haitch: 'h',
+  i: 'i', eye: 'i', j: 'j', jay: 'j', k: 'k', kay: 'k', l: 'l', el: 'l', ell: 'l', m: 'm', em: 'm', n: 'n', en: 'n', o: 'o', oh: 'o', owe: 'o', p: 'p', pee: 'p', pea: 'p', q: 'q', queue: 'q', cue: 'q',
+  r: 'r', are: 'r', ar: 'r', s: 's', es: 's', ess: 's', t: 't', tea: 't', tee: 't', u: 'u', you: 'u', v: 'v', vee: 'v', w: 'w', x: 'x', ex: 'x', y: 'y', why: 'y', z: 'z', zed: 'z', zee: 'z' };
+function parseLetters(t) {
+  const w = String(t).toLowerCase().replace(/[^a-z ]/g, ' ').split(/\s+/).filter(Boolean);
+  let out = '';
+  for (let i = 0; i < w.length; i++) {
+    if (w[i] === 'double' && i + 1 < w.length) { const nx = LETTER_WORDS[w[i + 1]]; if (nx === 'u') out += 'w'; else if (nx) out += nx + nx; i++; continue; }
+    if (LETTER_WORDS[w[i]]) out += LETTER_WORDS[w[i]];
+    else if (/^[a-z]+$/.test(w[i]) && w[i].length > 1 && w.length === 1) return null; // he said a whole word, not letters
+  }
+  return out || null;
+}
+function onHeardSpell(alts, final) {
+  if (!bz || bz.kind !== 'spell' || bz.speaking) return;
+  const el = $('#bzheard'), word = bz.q[0].toLowerCase();
+  const parsed = alts.map(parseLetters).filter(Boolean);
+  if (el) el.textContent = parsed.length ? 'Heard: ' + parsed[0].split('').join(' ') : '';
+  if (parsed.some(x => x === word)) { answerSpell(bz.q[0]); return; }
+  if (final && parsed[0]) { const i = $('#bzans'); if (i) { i.value = parsed[0]; i.focus(); if (el) el.textContent = 'Heard: ' + parsed[0].split('').join(' ') + '. Fix it if needed, then press Enter.'; } }
+}
+function answerArith(v, byVoice) {
+  const q = bz.q, secs = (Date.now() - bz.t0) / 1000, ok = Math.abs(v - q.ans) < 1e-9;
+  bz.n++; if (ok) bz.ok++;
+  bz.recent.push({ ok, secs });
+  if (!ok) bz.misses.push(`${q.text} = ${bzFmt(q.ans)}`);
+  bz.lastFb = ok ? (secs < 4 ? 'Correct, and quick!' : 'Correct.') : `${esc(q.text)} = <b>${esc(bzFmt(q.ans))}</b>${byVoice ? ` (heard ${esc(bzFmt(v))})` : ''}`;
+  adapt(BZ_LEVELS, 6, [0, 4, 5, 6, 8, 10, 12, 14, 16][bz.level] || 10);
+  bz.q = bzQuestion(bz.level); bz.t0 = Date.now();
+  const qel = $('#bzq'); if (qel) { qel.textContent = bz.q.text + ' ='; $('#bzscore').textContent = bz.ok; $('#bzfb').innerHTML = bz.lastFb; const i = $('#bzans'); i.value = ''; i.focus(); const h = $('#bzheard'); if (h) h.textContent = ''; }
+  else renderBlitz();
+}
+// every few answers: move up if accurate and quick, down if struggling
+function adapt(max, every, fastSecs) {
+  if (bz.recent.length < every) return;
+  const r = bz.recent.splice(0), acc = r.filter(x => x.ok).length / r.length, avg = r.reduce((s, x) => s + x.secs, 0) / r.length;
+  if (acc >= 0.85 && (!fastSecs || avg <= fastSecs) && bz.level < max) { bz.level++; bz.lastFb += ' <b>Level up!</b>'; }
+  else if (acc < 0.6 && bz.level > 1) bz.level--;
+}
+function nextWord() {
+  const st = bzState().spell;
+  const due = Object.keys(st.missed).filter(w => !bz.used.has(w));
+  let w = null;
+  if (due.length && Math.random() < 0.5) { const word = pick(due); for (const L in SPELL) { const f = SPELL[L].find(x => x[0] === word); if (f) { w = f; break; } } }
+  if (!w) {
+    const pool = SPELL[bz.level].filter(x => !bz.used.has(x[0]) && (st.right[x[0]] || 0) < 2);
+    w = pick(pool.length ? pool : SPELL[bz.level].filter(x => !bz.used.has(x[0])).concat(SPELL[bz.level]).slice(0, 24));
+  }
+  bz.used.add(w[0]); bz.t0 = Date.now(); return w;
+}
+function sayWord() { if (bz && bz.kind === 'spell') bzSay(`${bz.q[0]}. ${bz.q[1]} ${bz.q[0]}.`); }
+function answerSpell(raw) {
+  const w = bz.q, st = bzState().spell, secs = (Date.now() - bz.t0) / 1000;
+  const ok = raw.trim().toLowerCase() === w[0].toLowerCase();
+  bz.n++; if (ok) bz.ok++;
+  bz.recent.push({ ok, secs });
+  if (ok) { st.right[w[0]] = (st.right[w[0]] || 0) + 1; if (st.missed[w[0]] && st.right[w[0]] >= 2) delete st.missed[w[0]]; }
+  else { st.missed[w[0]] = (st.missed[w[0]] || 0) + 1; st.right[w[0]] = 0; bz.misses.push(w[0]); }
+  bz.lastFb = ok ? 'Correct.' : `It's spelled <b>${esc(w[0])}</b>${raw.trim() ? ` (you wrote ${esc(raw.trim())})` : ''}.`;
+  adapt(SP_LEVELS, 8, 0);
+  bz.q = nextWord(); renderBlitz(); setTimeout(sayWord, ok ? 150 : 1200);
+}
+function endBlitz() {
+  if (!bz) return;
+  micStop(); if (window.speechSynthesis) speechSynthesis.cancel();
+  const b = bz, st = bzState(), mins = Math.max(1, Math.round((Date.now() - b.start) / 60000));
+  if (b.kind === 'arith') st.arith.level = b.level; else st.spell.level = b.level;
+  if (b.n) st.log.push({ d: today(), kind: b.kind, n: b.n, ok: b.ok, secs: Math.round((Date.now() - b.start) / 1000), level: b.level, miss: b.misses.slice(0, 20) });
+  if (st.log.length > 400) st.log = st.log.slice(-400);
+  logSecs((Date.now() - b.start) / 1000); save();
+  bz = null; session = null; view = { name: 'done' };
+  $('#app').innerHTML = `<div class="res"><h2>${b.ok} right out of ${b.n}</h2><p>${b.kind === 'arith' ? 'Arithmetic' : 'Spelling'} Blitz, level ${b.level}. ${b.n ? Math.round(b.ok / b.n * 100) + '% correct.' : ''}</p>
+    ${b.misses.length ? `<p class="mute">${b.kind === 'arith' ? 'To practise' : 'Words to practise'}: ${b.misses.slice(0, 8).map(esc).join(', ')}</p>` : ''}
+    <div class="toolbar">${b.inDay && day ? dayNextButton() : '<button data-act="home">Home</button>'}</div></div>`;
+}
+function stopBlitz() { if (bz) { bz.dur = 0; endBlitz(); } }
+
+/* parents page */
+function blitzParentsHTML() {
+  const st = bzState(), recent = st.log.slice(-10).reverse();
+  const missed = Object.entries(st.spell.missed).sort((a, b) => b[1] - a[1]).slice(0, 15).map(x => x[0]);
+  return `<h3>Blitz</h3><p class="mute">Arithmetic level ${st.arith.level} of ${BZ_LEVELS} · Spelling level ${st.spell.level} of ${SP_LEVELS}</p>
+  ${recent.length ? `<table class="stack"><thead><tr><th>Day</th><th>Blitz</th><th>Level</th><th>Right</th><th>Per minute</th></tr></thead><tbody>${recent.map(r => `<tr><td>${esc(r.d)}</td><td>${r.kind === 'arith' ? 'Arithmetic' : 'Spelling'}</td><td>${r.level}</td><td>${r.ok}/${r.n}</td><td>${(r.ok / Math.max(1, r.secs / 60)).toFixed(1)}</td></tr>`).join('')}</tbody></table>` : '<p class="mute">No Blitzes yet.</p>'}
+  ${missed.length ? `<p>Spelling words to practise: ${missed.map(esc).join(', ')}</p>` : ''}`;
+}
+
+/* events (wired from app.js) */
+document.addEventListener('submit', e => {
+  if (!bz || e.target.id !== 'bzform') return;
+  e.preventDefault();
+  const v = $('#bzans').value;
+  if (bz.kind === 'arith') { if (v.trim() === '') return; const n = parseSpoken(v); answerArith(n === null ? NaN : n, false); }
+  else { if (v.trim() === '') return; answerSpell(v); }
+});
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act]'); if (!t || !bz) return;
+  const a = t.dataset.act;
+  if (a === 'bz-pass') { if (bz.kind === 'arith') answerArith(NaN, false); else answerSpell(''); }
+  else if (a === 'bz-say') { sayWord(); $('#bzans') && $('#bzans').focus(); }
+  else if (a === 'bz-voice') {
+    const st = bzState(), k = bz.kind === 'spell' ? 'voiceSpell' : 'voice'; st[k] = !st[k]; save();
+    if (st[k]) micStart(bz.kind === 'spell' ? onHeardSpell : onHeard, micState); else { micStop(); bz.mic = ''; }
+    renderBlitz();
+  }
+});
+
 /* ---------- today's session ---------- */
 let day = null;
 const sessionMins = () => S.sessionMins || 40;
@@ -221,6 +529,11 @@ function dayBlocks() {
     if (a) blocks.push({ kind: 'skill', skill: a.id, mins: half, label: `${SECTIONS[a.section].name}: ${a.kidName || a.name}` });
     if (b) blocks.push({ kind: 'skill', skill: b.id, mins: main - half, label: `${SECTIONS[b.section].name}: ${b.kidName || b.name}` });
   }
+  // Blitz: 4 fast minutes added on top of the session, in a break between sections
+  // spelling in the first break, arithmetic in the second (on reading days, which have one break, arithmetic goes at the end)
+  const spell = { kind: 'blitz', bz: 'spell', mins: BLITZ_MINS, label: 'Spelling Blitz' }, arith = { kind: 'blitz', bz: 'arith', mins: BLITZ_MINS, label: 'Arithmetic Blitz' };
+  blocks.splice(1, 0, spell);
+  if (blocks.length >= 4) blocks.splice(3, 0, arith); else blocks.push(arith);
   return blocks;
 }
 function startDay() { day = { blocks: dayBlocks(), i: -1, start: Date.now() }; nextBlock(); tickDay(); }
@@ -232,6 +545,7 @@ function nextBlock() {
   updateDayBar();
   if (b.kind === 'mental') startMental(b.mins);
   else if (b.kind === 'skill') startPractice(b.skill, { max: 999, until: b.until });
+  else if (b.kind === 'blitz') startBlitz(b.bz, b.mins);
   else nextSetForToday();
 }
 const blockLeft = () => { const b = curBlock(); return b ? Math.max(0, b.until - Date.now()) : 0; };
@@ -244,7 +558,7 @@ function endDay() {
 function updateDayBar() {
   const el = $('#daybar'); if (!el) return;
   if (!day || !curBlock()) { el.hidden = true; return; }
-  const total = Math.max(0, day.start + sessionMins() * 60000 - Date.now()), left = blockLeft();
+  const total = Math.max(0, day.start + day.blocks.reduce((t, x) => t + x.mins, 0) * 60000 - Date.now()), left = blockLeft();
   el.hidden = false; el.innerHTML = `<span>Today's session · block ${day.i + 1} of ${day.blocks.length}: <b>${esc(curBlock().label)}</b></span><span>${Math.ceil(left / 60000)} min left in this block · ${Math.ceil(total / 60000)} min left today</span>`;
 }
 function tickDay() { if (!day) { updateDayBar(); return; } updateDayBar(); setTimeout(tickDay, 1000); }
@@ -451,6 +765,7 @@ function parentsHTML() {
   <div class="toolbar" style="flex-wrap:wrap;gap:6px;align-items:center"><input type="date" id="of-d" value="${today()}" aria-label="Date"><select id="of-t" aria-label="Test">${['Practice Test 1', 'Practice Test 2', 'Practice Test 3', 'Practice Test 4', 'Other'].map(x => `<option>${x}</option>`).join('')}</select><select id="of-s" aria-label="Section">${Object.entries(SECTIONS).map(([k, v]) => `<option value="${k}">${esc(v.long)}</option>`).join('')}</select><input id="of-score" type="number" min="0" placeholder="Score" aria-label="Score" style="width:5.5em"> out of <input id="of-out" type="number" min="1" placeholder="Out of" aria-label="Out of" style="width:5.5em"><input id="of-min" type="number" min="0" placeholder="Minutes" aria-label="Minutes taken" style="width:6.5em"><button class="sm" data-act="add-official">Add</button></div><p class="flash" id="of-msg"></p>
   ${(S.official || []).length ? `<table><thead><tr><th>Date</th><th>Test</th><th>Section</th><th class="n">Score</th><th class="n">Minutes</th><th></th></tr></thead><tbody>${S.official.map((o, i) => `<tr><td>${esc(o.d)}</td><td>${esc(o.test)}</td><td>${esc(SECTIONS[o.section]?.long || o.section)}</td><td class="n">${o.score}/${o.out} (${Math.round(o.score / o.out * 100)}%)</td><td class="n">${o.mins ?? ''}</td><td><button class="ghost sm" data-act="del-official" data-i="${i}" aria-label="Delete this score">Delete</button></td></tr>`).join('')}</tbody></table>` : '<p class="mute">None yet.</p>'}
   <p><a class="btnlink" href="${TYPING_URL}" target="_blank" rel="noopener">Typing progress</a></p></section>
+  <section class="card">${blitzParentsHTML()}</section>
   <section><h3>Session length</h3><div class="toolbar" style="margin-top:4px">${[30, 40, 50, 60].map(m => `<button class="sm ${sessionMins() === m ? '' : 'ghost'}" data-act="set-mins" data-m="${m}">${m} min</button>`).join('')}</div>${rows}<div class="toolbar" style="margin-top:16px"><button class="ghost" data-act="lock">Lock</button></div>${backupHTML()}${signOutHTML()}</section></div>`;
 }
 
@@ -458,7 +773,7 @@ function parentsHTML() {
 function confirmLeave(t) { if (t.dataset.sure) return true; t.dataset.sure = '1'; const old = t.textContent; t.textContent = 'Leave session?'; setTimeout(() => { t.textContent = old; delete t.dataset.sure; }, 3000); return false; }
 document.addEventListener('click', e => {
   const t = e.target.closest('button,[data-act]'); if (!t) return;
-  if (t.dataset.v) { session = null; if (day && !confirmLeave(t)) return; day = null; updateDayBar(); go(t.dataset.v); return; }
+  if (t.dataset.v) { if (day && !confirmLeave(t)) return; if (bz) { micStop(); if (window.speechSynthesis) speechSynthesis.cancel(); bz = null; } session = null; day = null; updateDayBar(); go(t.dataset.v); return; }
   const a = t.dataset.act; if (!a) return; const s = session;
   switch (a) {
     case 'home': session = null; go('home'); break;
@@ -476,8 +791,10 @@ document.addEventListener('click', e => {
     case 'report': reportCurrent(); break;
     case 'mental': startMental(5); break;
     case 'day-start': startDay(); break;
+    case 'blitz-arith': startBlitz('arith'); break;
+    case 'blitz-spell': startBlitz('spell'); break;
     case 'day-next': nextBlock(); break;
-    case 'day-resume': { const b = curBlock(); if (!b) { day = null; go('home'); } else if (b.kind === 'skill') startPractice(b.skill, { max: 999, until: b.until }); else if (b.kind === 'reading') nextSetForToday(); else nextBlock(); break; }
+    case 'day-resume': { const b = curBlock(); if (!b) { day = null; go('home'); } else if (b.kind === 'skill') startPractice(b.skill, { max: 999, until: b.until }); else if (b.kind === 'reading') nextSetForToday(); else if (b.kind === 'blitz') startBlitz(b.bz, Math.max(1, Math.ceil(blockLeft() / 60000))); else nextBlock(); break; }
     case 'day-quit': endDay(); break;
     case 'mental-stop': endMental(); break;
     case 'set': startSet(t.dataset.set); break;
@@ -590,4 +907,5 @@ document.addEventListener('click', e => {
   else if (k === 'cancel') { bkPending = null; bkMsg(''); }
 });
 document.addEventListener('change', e => { if (e.target.id !== 'bkfile' || !e.target.files || !e.target.files[0]) return; e.target.files[0].text().then(bkStage); e.target.value = ''; });
+window.__oc = { get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), startDay: () => startDay(), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
 }
