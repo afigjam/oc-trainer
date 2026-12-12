@@ -6,7 +6,7 @@ service cloud.firestore {
     function signedIn() { return request.auth != null; }
     function me() { return request.auth.uid; }
     function isKid() { return signedIn() && me() == 'bdzHzEab5FeJE8XUXJoAkN7g3wX2'; }
-    function isParent() { return signedIn() && me() in ['od2EkmHyBIUNAkgyCZuIlVdGPR33']; }
+    function isParent() { return signedIn() && me() in ['od2EkmHyBIUNAkgyCZuIlVdGPR33', '4eYdFJTJbDU3JAp2x0dgUu8fgjl2']; }
     function isContact(u) { return exists(/databases/$(database)/documents/families/joe/contacts/$(u)); }
     // Joe, or someone a parent has added to Joe's contacts
     function member() { return isKid() || (signedIn() && isContact(me())); }
@@ -14,7 +14,7 @@ service cloud.firestore {
     // Joe's progress. Only Joe's login and the parents' logins can read or write it.
     match /families/joe/{app}/{docId} {
       function allowed() {
-        return signedIn() && me() in ['bdzHzEab5FeJE8XUXJoAkN7g3wX2', 'od2EkmHyBIUNAkgyCZuIlVdGPR33'] && app in ['trainer', 'typing'];
+        return signedIn() && me() in ['bdzHzEab5FeJE8XUXJoAkN7g3wX2', 'od2EkmHyBIUNAkgyCZuIlVdGPR33', '4eYdFJTJbDU3JAp2x0dgUu8fgjl2'] && app in ['trainer', 'typing'];
       }
       allow read: if allowed();
       allow create, update: if allowed()
