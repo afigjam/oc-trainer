@@ -696,7 +696,37 @@ function updateDayBar() {
   const el = $('#daybar'); if (!el) return;
   if (!day || !curBlock()) { el.hidden = true; return; }
   const total = Math.max(0, day.start + day.blocks.reduce((t, x) => t + x.mins, 0) * 60000 - Date.now()), left = blockLeft();
-  el.hidden = false; el.innerHTML = `<span>Today's session · block ${day.i + 1} of ${day.blocks.length}: <b>${esc(curBlock().label)}</b></span><span>${Math.ceil(left / 60000)} min left in this block · ${Math.ceil(total / 60000)} min left today</span>`;
+  el.hidden = false; el.innerHTML = `<span>Today's session · block ${day.i + 1} of ${day.blocks.length}: <b>${esc(curBlock().label)}</b></span><span>${Math.ceil(left / 60000)} min left in this block · ${Math.ceil(total / 60000)} min left today <button class="link small" data-ovr="open" title="For parents: move past this block">Parent: move on</button></span>`;
+}
+/* ---------- parent override: move past a stuck block (webcam, mic, a trainer fault) ---------- */
+function openOverride() {
+  if (!day || !curBlock() || $('#override')) return;
+  const el = document.createElement('div'); el.id = 'override'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Parent override');
+  const nb = day.blocks[day.i + 1];
+  el.innerHTML = `<form id="ovform" class="card"><h3>Parent override</h3><p>Move past <b>${esc(curBlock().label)}</b> to ${nb ? '<b>' + esc(nb.label) + '</b>' : 'the end of the session'}. It's noted on the parents page.</p>
+    <input id="ovpin" type="password" inputmode="numeric" autocomplete="off" placeholder="Parent PIN" aria-label="Parent PIN">
+    <input id="ovwhy" autocomplete="off" placeholder="Reason (optional), e.g. no webcam yet" aria-label="Reason" maxlength="80">
+    <p id="ovmsg" class="bad"></p><div class="toolbar"><button>Move on</button><button type="button" class="ghost" data-ovr="close">Cancel</button></div></form>`;
+  document.body.appendChild(el); $('#ovpin').focus();
+}
+async function doOverride() {
+  const pin = $('#ovpin').value.trim(), msg = $('#ovmsg');
+  const ok = pin && ((S.pinHash && (await hashPin(pin)) === S.pinHash) || (await resetCodeOk(pin)));
+  if (!ok) { msg.textContent = 'That PIN is not right.'; $('#ovpin').value = ''; $('#ovpin').focus(); return; }
+  const b = curBlock(), why = $('#ovwhy').value.trim().slice(0, 80);
+  $('#override').remove();
+  if (!day || !b) return;
+  S.overrides = (S.overrides || []).concat([{ d: today(), t: new Date().toTimeString().slice(0, 5), block: b.label, why }]).slice(-50); save();
+  if (bz) stopBlitz();
+  micStop(); if (window.speechSynthesis) speechSynthesis.cancel();
+  nextBlock();
+}
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-ovr]'); if (!t) return; e.preventDefault(); if (t.dataset.ovr === 'open') openOverride(); else { const o = $('#override'); if (o) o.remove(); } });
+document.addEventListener('submit', e => { if (e.target.id === 'ovform') { e.preventDefault(); doOverride(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#override')) $('#override').remove(); });
+function overridesHTML() {
+  const L = (S.overrides || []).slice(-10).reverse();
+  return L.length ? `<h3>Parent overrides</h3><table class="stack"><tr><th>Day</th><th>Time</th><th>Block skipped</th><th>Reason</th></tr>${L.map(r => `<tr><td>${esc(r.d)}</td><td>${esc(r.t)}</td><td>${esc(r.block)}</td><td>${esc(r.why || '–')}</td></tr>`).join('')}</table>` : '';
 }
 function tickDay() { if (!day) { updateDayBar(); return; } updateDayBar(); setTimeout(tickDay, 1000); }
 
@@ -905,7 +935,7 @@ function parentsHTML() {
   ${(S.official || []).length ? `<table><thead><tr><th>Date</th><th>Test</th><th>Section</th><th class="n">Score</th><th class="n">Minutes</th><th></th></tr></thead><tbody>${S.official.map((o, i) => `<tr><td>${esc(o.d)}</td><td>${esc(o.test)}</td><td>${esc(SECTIONS[o.section]?.long || o.section)}</td><td class="n">${o.score}/${o.out} (${Math.round(o.score / o.out * 100)}%)</td><td class="n">${o.mins ?? ''}</td><td><button class="ghost sm" data-act="del-official" data-i="${i}" aria-label="Delete this score">Delete</button></td></tr>`).join('')}</tbody></table>` : '<p class="mute">None yet.</p>'}
   <p><a class="btnlink" href="${TYPING_URL}" target="_blank" rel="noopener">Typing progress</a></p></section>
   <section class="card">${blitzParentsHTML()}</section>
-  <section class="card">${tutorParentsHTML()}</section>
+  <section class="card">${tutorParentsHTML()}${overridesHTML()}</section>
   <section><h3>Session length</h3><div class="toolbar" style="margin-top:4px">${[30, 40, 50, 60].map(m => `<button class="sm ${sessionMins() === m ? '' : 'ghost'}" data-act="set-mins" data-m="${m}">${m} min</button>`).join('')}</div>${rows}<div class="toolbar" style="margin-top:16px"><button class="ghost" data-act="lock">Lock</button></div>${backupHTML()}${signOutHTML()}</section></div>`;
 }
 
@@ -989,7 +1019,7 @@ document.addEventListener('submit', async e => {
   }
 });
 document.addEventListener('keydown', e => {
-  if (e.target && e.target.closest && e.target.closest('#tutor')) return; // typing to the tutor never answers the question
+  if (e.target && e.target.closest && e.target.closest('#tutor, #override')) return; // typing to the tutor or the override box never answers the question
   if (view.name === 'item' && session && !e.ctrlKey && !e.metaKey) {
     const k = e.key.toUpperCase(), i = LETTERS.indexOf(k);
     if (!session.checked && i >= 0 && i < session.item.options.length && e.target.tagName !== 'INPUT') { session.picked = i; renderItem(); }
@@ -1048,5 +1078,5 @@ document.addEventListener('click', e => {
   else if (k === 'cancel') { bkPending = null; bkMsg(''); }
 });
 document.addEventListener('change', e => { if (e.target.id !== 'bkfile' || !e.target.files || !e.target.files[0]) return; e.target.files[0].text().then(bkStage); e.target.value = ''; });
-window.__oc = { tutorParentsHTML: () => tutorParentsHTML(), get tutor() { return tutor; }, spellPool: l => spellPool(l), setBee: d => { BEE = d; }, startPractice: id => startPractice(id), get session() { return session; }, get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), startDay: () => startDay(), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
+window.__oc = { overridesHTML: () => overridesHTML(), tutorParentsHTML: () => tutorParentsHTML(), get tutor() { return tutor; }, spellPool: l => spellPool(l), setBee: d => { BEE = d; }, startPractice: id => startPractice(id), get session() { return session; }, get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), startDay: () => startDay(), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
 }
