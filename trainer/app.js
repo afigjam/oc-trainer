@@ -546,16 +546,17 @@ function openTutor(i) {
   tutor.msgs.push({ role: 'user', content: 'I want another look at ' + r.topic + '.' });
   renderTutor(); tutorSend(null);
 }
-function tutorSay(text) { if (S.tutorSpeak) bzSay(text, 1); }
+function tfmt(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+function tutorSay(text) { if (S.tutorSpeak) bzSay(String(text).replace(/\*\*/g, ''), 1); }
 function renderTutor() {
   let el = $('#tutor'); if (!tutor) { if (el) el.remove(); micStop(); return; }
   if (!el) { el = document.createElement('div'); el.id = 'tutor'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Tutor'); document.body.appendChild(el); }
   const t = tutor, q = t.quiz && t.quiz[t.qi];
-  const log = t.msgs.slice(1).map(m => `<div class="tm ${m.role === 'user' ? 'tme' : 'tai'}">${esc(m.content)}</div>`).join('') + (t.busy ? '<div class="tm tai mute">…</div>' : '');
+  const log = t.msgs.slice(1).map(m => `<div class="tm ${m.role === 'user' ? 'tme' : 'tai'}">${tfmt(m.content)}</div>`).join('') + (t.busy ? '<div class="tm tai mute">…</div>' : '');
   const quizDone = t.quiz && t.qi >= t.quiz.length;
   let body;
   if (t.quiz && !quizDone) {
-    body = `<div class="tquiz"><p class="mute">Question ${t.qi + 1} of ${t.quiz.length}</p><p class="tq">${esc(q.q)}</p>${t.fb ? `<p class="${t.fb.ok ? 'good' : 'bad'}">${t.fb.ok ? 'Correct!' : 'Not quite. The answer is ' + esc(q.answer) + '.'}</p><div class="toolbar"><button data-tutor="qnext">${t.qi + 1 < t.quiz.length ? 'Next question' : 'Finish'}</button></div>`
+    body = `<div class="tquiz"><p class="mute">Question ${t.qi + 1} of ${t.quiz.length}</p><p class="tq">${tfmt(q.q)}</p>${t.fb ? `<p class="${t.fb.ok ? 'good' : 'bad'}">${t.fb.ok ? 'Correct!' : 'Not quite. The answer is ' + esc(q.answer) + '.'}</p><div class="toolbar"><button data-tutor="qnext">${t.qi + 1 < t.quiz.length ? 'Next question' : 'Finish'}</button></div>`
       : `<form id="tform" class="tin"><input id="tinput" autocomplete="off" placeholder="Your answer" aria-label="Your answer"><button type="button" class="ghost" data-tutor="mic" title="Say it">🎤</button><button>Check</button></form>`}</div>`;
   } else if (quizDone) {
     body = `<div class="tquiz"><h3>${t.qok.filter(Boolean).length} out of ${t.quiz.length}</h3><div class="toolbar"><button data-tutor="close">Done</button></div></div>`;
