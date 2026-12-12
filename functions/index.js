@@ -89,9 +89,9 @@ exports._test = { ring, keys, sendAll };
 const { onCall, HttpsError } = require('firebase-functions/v2/https');
 const { defineSecret } = require('firebase-functions/params');
 const ANTHROPIC_KEY = defineSecret('ANTHROPIC_KEY');
-const TUTOR_MODEL = process.env.TUTOR_MODEL || 'claude-sonnet-5-5';
+const TUTOR_MODEL = process.env.TUTOR_MODEL || 'claude-fable-5-2';
 const DAILY_USD = Number(process.env.TUTOR_DAILY_USD || 2);
-const PRICE_IN = Number(process.env.TUTOR_PRICE_IN || 3) / 1e6, PRICE_OUT = Number(process.env.TUTOR_PRICE_OUT || 15) / 1e6;
+const PRICE_IN = Number(process.env.TUTOR_PRICE_IN || 8) / 1e6, PRICE_OUT = Number(process.env.TUTOR_PRICE_OUT || 40) / 1e6; // US$ per token
 const sydneyDay = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date());
 
 const TUTOR_BASE = `You are Joe's tutor inside his practice app for the NSW Opportunity Class (OC) test.
@@ -100,23 +100,22 @@ Use Australian spelling. Keep each reply short: two to five sentences, one idea 
 Write maths simply (3 × 4 = 12, 3/4). Stay on the topic in front of you; if he drifts, steer him back in one sentence.`;
 
 function tutorSystem(mode, c) {
-  const q = c && c.question;
-  const qText = q ? `\n\nThe question:\n${q.stem}\n${(q.options || []).map((o, i) => `${'ABCDE'[i]}) ${o}`).join('\n')}` : '';
-  if (mode === 'help') {
-    return TUTOR_BASE + qText + (q && q.answered
-      ? `\n\nHe answered ${q.picked != null ? 'ABCDE'[q.picked] : 'nothing'}; the correct answer is ${'ABCDE'[q.answer]}.${q.explain ? ' The worked method: ' + q.explain : ''}
-Explain why the correct answer is right and, gently, where his choice went wrong. Show one quick method. Then check he's got it with one short question.`
-      : `\n\nHe has NOT answered yet. Never tell him the answer or which option is right, even if he asks or insists.
-Help him think: ask one guiding question or give one small hint at a time, and let him do the working.`);
-  }
+  const miss = (c && Array.isArray(c.misses) ? c.misses : []).slice(0, 6).map((q, k) => {
+    const opts = (q.options || []).map((o, i) => `${'ABCDE'[i]}) ${o}`).join('  ');
+    const ans = typeof q.answer === 'number' ? 'ABCDE'[q.answer] : q.answer, his = q.picked == null ? 'no answer' : (typeof q.picked === 'number' ? 'ABCDE'[q.picked] : q.picked);
+    return `${k + 1}. ${q.title ? '[' + q.title + '] ' : ''}${q.stem}\n${opts}\nHe chose ${his}; correct: ${ans}.${q.explain ? ' Method: ' + q.explain : ''}`;
+  }).join('\n\n');
+  const missText = miss ? `\n\nQuestions he got wrong today in this section:\n${miss}` : '';
   if (mode === 'deeper') {
-    return TUTOR_BASE + `\n\nHe wants to go deeper on: ${c.topic || 'this topic'}.${c.summary ? ' What he has learnt so far: ' + c.summary : ''}${qText}
-Teach one step at a time with a fresh example, a little beyond what he has seen. After each step, ask him one quick question to check. Keep it moving.`;
+    return TUTOR_BASE + `\n\nThis is a planned "another look" at: ${c.topic || 'this topic'}, at the end of his practice session.${missText}
+Work out the misunderstanding behind his mistakes and fix it. Start straight away with the idea he most needs, in plain words, using a fresh example (not one of the questions above).
+Teach one step at a time. After each step, ask him one quick question and wait for his answer; if he's wrong, show why and try a simpler step.
+Push a little beyond his mistakes once he has it. Don't just give answers to questions he brings from elsewhere: make him do the thinking.`;
   }
-  // quiz: three questions to finish a deeper dive
+  // quiz: three questions to finish the dive
   return `You write practice questions for a 10-year-old preparing for the NSW OC test, in Australian English.
-Topic: ${c.topic || 'the topic discussed'}. Base them on the conversation below. Write exactly 3 questions, each a little harder than the last,
-each with a short answer: a number, a word or a letter. Respond with JSON only, no other text:
+Topic: ${c.topic || 'the topic discussed'}. Base them on the misunderstanding worked on in the conversation below.${missText}
+Write exactly 3 new questions (not copies of the ones above), each a little harder than the last, each with a short answer: a number, a word or a letter. Respond with JSON only, no other text:
 {"questions":[{"q":"question text","answer":"main answer","accept":["other accepted forms"]}]}`;
 }
 
@@ -124,7 +123,7 @@ exports.tutor = onCall({ region: REGION, secrets: [ANTHROPIC_KEY], timeoutSecond
   const allowed = (process.env.TUTOR_UIDS || '').split(',').map(s => s.trim()).filter(Boolean);
   if (!req.auth || !allowed.includes(req.auth.uid)) throw new HttpsError('permission-denied', 'This login can\'t use the tutor.');
   const { mode, context, messages } = req.data || {};
-  if (!['help', 'deeper', 'quiz'].includes(mode)) throw new HttpsError('invalid-argument', 'Unknown mode.');
+  if (!['deeper', 'quiz'].includes(mode)) throw new HttpsError('invalid-argument', 'Unknown mode.');
   if (!Array.isArray(messages) || messages.length > 40) throw new HttpsError('invalid-argument', 'Bad messages.');
   const msgs = messages.map(m => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.content || '').slice(0, 2000) })).filter(m => m.content);
   if (mode === 'quiz') msgs.push({ role: 'user', content: 'Now write the 3 questions as JSON.' });
@@ -137,7 +136,7 @@ exports.tutor = onCall({ region: REGION, secrets: [ANTHROPIC_KEY], timeoutSecond
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': ANTHROPIC_KEY.value(), 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: TUTOR_MODEL, max_tokens: mode === 'quiz' ? 700 : 500, system: tutorSystem(mode, context || {}), messages: msgs })
+    body: JSON.stringify({ model: TUTOR_MODEL, max_tokens: mode === 'quiz' ? 800 : 600, system: tutorSystem(mode, context || {}), messages: msgs })
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) { console.error('anthropic', r.status, JSON.stringify(j).slice(0, 500)); throw new HttpsError('unavailable', 'The tutor couldn\'t answer just now. Try again in a minute.'); }

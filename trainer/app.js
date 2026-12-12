@@ -173,7 +173,7 @@ function homeHTML() {
   const plan = blocks.map(b => `<li><b>${esc(b.label)}</b> · ${b.mins} minutes</li>`).join('') + `<li><b>Touch typing</b> · separate, 10 to 15 minutes <a class="btnlink sm" href="${TYPING_URL}" target="_blank" rel="noopener">Open</a></li>`;
   return `<section class="hero"><div><h2>${diagLeft.length ? 'First, a quick check-in' : "Today's plan"}</h2>
   ${diagLeft.length ? `<p>A short check-in for each section shows where to start, so nothing is too easy or too hard. It isn't a test, and nobody is counting.</p><div class="toolbar">${diagLeft.map(s => `<button data-act="diag" data-section="${s}" style="--sc:${SECTIONS[s].col}">${esc(SECTIONS[s].long)} check-in</button>`).join('')}</div>` : ''}
-  <ol class="plan">${plan}</ol>${day ? `<div class="toolbar"><button data-act="day-resume">Carry on with today's session</button></div>` : `<div class="toolbar"><button class="go" data-act="day-start">Start today's session · ${dayBlocks().reduce((t, x) => t + x.mins, 0)} minutes</button></div>`}</div>
+  ${revisitHTML()}<ol class="plan">${plan}</ol>${day ? `<div class="toolbar"><button data-act="day-resume">Carry on with today's session</button></div>` : `<div class="toolbar"><button class="go" data-act="day-start">Start today's session · ${dayBlocks().reduce((t, x) => t + x.mins, 0)} minutes</button></div>`}</div>
   <aside class="card"><div class="big">${dayMinutes()}<span class="mute" style="font-size:18px"> min today</span></div>
   <p class="mute note">One focused ${sessionMins()}-minute session a day, the same length as a real test section, plus two ${BLITZ_MINS}-minute Blitzes.</p></aside></section>
   <p class="mute" style="margin:22px 0 8px">Or practise one section yourself:</p>
@@ -533,28 +533,32 @@ function itemContext(it, s) {
     explain: (it.methods || []).map(m => (m.name ? m.name + ': ' : '') + (m.steps || []).map(plain).join(' ')).join(' / ').slice(0, 1500)
   };
 }
-function openTutor(mode) {
+function revisitHTML() {
+  if (day) return '';
+  const open = (S.revisit || []).map((r, i) => ({ r, i })).filter(x => !x.r.done && x.r.d >= addDays(today(), -2));
+  if (!open.length) return '';
+  return `<div class="card revisitcard"><h3>Another look</h3><p>We said we'd come back to ${open.length === 1 ? 'this' : 'these'}. A short deeper dive with the tutor, then 3 questions.</p><div class="toolbar">${open.map(x => `<button data-tutor="revisit" data-i="${x.i}">${esc(x.r.topic)}</button>`).join('')}</div></div>`;
+}
+function openTutor(i) {
   if (!window.claude || !window.claude.tutor) { alert('The tutor needs the internet and a sign-in.'); return; }
-  const s = session, it = s && s.item, sk = BANK.skills[(it && it.skill) || (s && s.skill)];
-  const topic = (sk && (sk.kidName || sk.name)) || 'this topic';
-  tutor = { item: it, mode, topic, ctx: { topic, question: mode === 'help' || (it && s.checked) ? itemContext(it, s) : null }, msgs: [], turns: 0, busy: false, quiz: null, qi: 0, qok: [], t0: Date.now() };
-  if (mode === 'help') tutor.msgs.push({ role: 'assistant', content: s && s.checked ? 'Ask me about this one: why the answer is right, or what tripped you up.' : 'Stuck? Tell me what you\'ve tried so far, or ask for a hint. (I won\'t give the answer away.)' });
-  else tutor.msgs.push({ role: 'assistant', content: `Let's go deeper on ${topic}. What would you like to get better at? When you're done, press Finish and answer 3 quick questions.` });
-  renderTutor();
+  const r = (S.revisit || [])[i]; if (!r || day) return;
+  tutor = { ri: i, mode: 'deeper', topic: r.topic, ctx: { topic: r.topic, misses: r.misses }, msgs: [], turns: 0, busy: false, quiz: null, qi: 0, qok: [], t0: Date.now() };
+  tutor.msgs.push({ role: 'user', content: 'I want another look at ' + r.topic + '.' });
+  renderTutor(); tutorSend(null);
 }
 function tutorSay(text) { if (S.tutorSpeak) bzSay(text, 1); }
 function renderTutor() {
   let el = $('#tutor'); if (!tutor) { if (el) el.remove(); micStop(); return; }
   if (!el) { el = document.createElement('div'); el.id = 'tutor'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Tutor'); document.body.appendChild(el); }
   const t = tutor, q = t.quiz && t.quiz[t.qi];
-  const log = t.msgs.map(m => `<div class="tm ${m.role === 'user' ? 'tme' : 'tai'}">${esc(m.content)}</div>`).join('') + (t.busy ? '<div class="tm tai mute">…</div>' : '');
+  const log = t.msgs.slice(1).map(m => `<div class="tm ${m.role === 'user' ? 'tme' : 'tai'}">${esc(m.content)}</div>`).join('') + (t.busy ? '<div class="tm tai mute">…</div>' : '');
   const quizDone = t.quiz && t.qi >= t.quiz.length;
   let body;
   if (t.quiz && !quizDone) {
     body = `<div class="tquiz"><p class="mute">Question ${t.qi + 1} of ${t.quiz.length}</p><p class="tq">${esc(q.q)}</p>${t.fb ? `<p class="${t.fb.ok ? 'good' : 'bad'}">${t.fb.ok ? 'Correct!' : 'Not quite. The answer is ' + esc(q.answer) + '.'}</p><div class="toolbar"><button data-tutor="qnext">${t.qi + 1 < t.quiz.length ? 'Next question' : 'Finish'}</button></div>`
       : `<form id="tform" class="tin"><input id="tinput" autocomplete="off" placeholder="Your answer" aria-label="Your answer"><button type="button" class="ghost" data-tutor="mic" title="Say it">🎤</button><button>Check</button></form>`}</div>`;
   } else if (quizDone) {
-    body = `<div class="tquiz"><h3>${t.qok.filter(Boolean).length} out of ${t.quiz.length}</h3><div class="toolbar"><button data-tutor="close">Back to practice</button></div></div>`;
+    body = `<div class="tquiz"><h3>${t.qok.filter(Boolean).length} out of ${t.quiz.length}</h3><div class="toolbar"><button data-tutor="close">Done</button></div></div>`;
   } else {
     const capped = t.mode === 'deeper' && t.turns >= TUTOR_MAX_TURNS;
     body = `<div class="tlog" id="tlog">${log}</div>${capped ? '<p class="mute">Time to show what you\'ve learnt.</p>' : `<form id="tform" class="tin"><input id="tinput" autocomplete="off" placeholder="Type or press 🎤 and talk" aria-label="Message the tutor" ${t.busy ? 'disabled' : ''}><button type="button" class="ghost" data-tutor="mic" title="Talk instead of typing" ${t.busy ? 'disabled' : ''}>🎤</button><button ${t.busy ? 'disabled' : ''}>Send</button></form>`}
@@ -567,10 +571,11 @@ function renderTutor() {
   const inp = $('#tinput'); if (inp && !t.busy) inp.focus();
 }
 async function tutorSend(text) {
-  const t = tutor; if (!t || t.busy || !text.trim()) return;
-  t.msgs.push({ role: 'user', content: text.trim().slice(0, 1000) }); t.busy = true; renderTutor();
+  const t = tutor; if (!t || t.busy || (text !== null && !String(text).trim())) return;
+  if (text !== null) t.msgs.push({ role: 'user', content: String(text).trim().slice(0, 1000) });
+  t.busy = true; renderTutor();
   try {
-    const r = await window.claude.tutor(t.mode, t.ctx, t.msgs.filter((m, i) => i > 0 || m.role === 'user'));
+    const r = await window.claude.tutor(t.mode, t.ctx, t.msgs);
     if (tutor !== t) return;
     t.msgs.push({ role: 'assistant', content: r.text }); t.turns++; tutorSay(r.text);
     if (t.mode === 'deeper' && t.turns >= TUTOR_MAX_TURNS) { t.busy = false; renderTutor(); return tutorQuiz(); }
@@ -581,7 +586,7 @@ async function tutorQuiz() {
   const t = tutor; if (!t || t.busy) return;
   t.busy = true; renderTutor();
   try {
-    const r = await window.claude.tutor('quiz', t.ctx, t.msgs.filter((m, i) => i > 0 || m.role === 'user'));
+    const r = await window.claude.tutor('quiz', t.ctx, t.msgs);
     if (tutor !== t) return;
     t.quiz = r.quiz; t.qi = 0; t.fb = null; tutorSay(t.quiz[0].q);
   } catch (e) { if (tutor === t) t.msgs.push({ role: 'assistant', content: 'I couldn\'t write the questions just then. Press Finish to try again.' }); }
@@ -597,12 +602,13 @@ function tutorCheck(raw) {
 }
 function tutorLog() {
   const t = tutor; if (!t) return;
+  if (t.quiz && t.qi >= t.quiz.length && S.revisit && S.revisit[t.ri]) S.revisit[t.ri].done = true;
   if (t.turns || t.quiz) {
-    S.tutor = (S.tutor || []).concat([{ d: today(), m: t.mode, topic: t.topic, turns: t.turns, mins: Math.round((Date.now() - t.t0) / 60000), q: t.quiz ? t.qok.filter(Boolean).length + '/' + t.quiz.length : '' }]).slice(-80);
+    S.tutor = (S.tutor || []).concat([{ d: today(), m: 'revisit', topic: t.topic, turns: t.turns, mins: Math.round((Date.now() - t.t0) / 60000), q: t.quiz ? t.qok.filter(Boolean).length + '/' + t.quiz.length : '' }]).slice(-80);
     save();
   }
 }
-function closeTutor() { tutorLog(); tutor = null; if (window.speechSynthesis) speechSynthesis.cancel(); renderTutor(); }
+function closeTutor() { tutorLog(); tutor = null; if (window.speechSynthesis) speechSynthesis.cancel(); renderTutor(); document.querySelectorAll('.revisitcard').forEach(el => { const h = revisitHTML(); if (h) el.outerHTML = h; else el.remove(); }); }
 function tutorMic() {
   const btn = document.querySelector('[data-tutor=mic]'), h = $('#theard'), inp = $('#tinput');
   if (window.speechSynthesis) speechSynthesis.cancel();
@@ -619,7 +625,7 @@ function tutorMic() {
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('[data-tutor]'); if (!b) return;
   const k = b.dataset.tutor;
-  if (k === 'help' || k === 'deeper') { e.preventDefault(); openTutor(k); }
+  if (k === 'revisit') { e.preventDefault(); openTutor(+b.dataset.i); }
   else if (k === 'close') closeTutor();
   else if (k === 'finish') tutorQuiz();
   else if (k === 'mic') tutorMic();
@@ -633,7 +639,7 @@ document.addEventListener('submit', e => {
 });
 function tutorParentsHTML() {
   const L = (S.tutor || []).slice(-12).reverse();
-  return `<h2>Tutor</h2>${L.length ? `<table class="stack"><tr><th>Day</th><th>Kind</th><th>Topic</th><th>Replies</th><th>Minutes</th><th>End quiz</th></tr>${L.map(r => `<tr><td>${esc(r.d)}</td><td>${r.m === 'help' ? 'Help' : 'Deeper'}</td><td>${esc(r.topic)}</td><td>${r.turns}</td><td>${r.mins}</td><td>${esc(r.q || '–')}</td></tr>`).join('')}</table>` : '<p class="mute">Not used yet.</p>'}<p class="mute note">Spending stops for the day at a set limit.</p>`;
+  return `<h2>Tutor</h2>${L.length ? `<table class="stack"><tr><th>Day</th><th>Kind</th><th>Topic</th><th>Replies</th><th>Minutes</th><th>End quiz</th></tr>${L.map(r => `<tr><td>${esc(r.d)}</td><td>${r.m === 'help' ? 'Help' : 'Another look'}</td><td>${esc(r.topic)}</td><td>${r.turns}</td><td>${r.mins}</td><td>${esc(r.q || '–')}</td></tr>`).join('')}</table>` : '<p class="mute">Not used yet.</p>'}<p class="mute note">Spending stops for the day at a set limit.</p>`;
 }
 
 /* The Premier's Spelling Bee list is stored privately (it's copyright), not in the site files: it loads after sign-in
@@ -676,10 +682,13 @@ function nextBlock() {
   else nextSetForToday();
 }
 const blockLeft = () => { const b = curBlock(); return b ? Math.max(0, b.until - Date.now()) : 0; };
-function dayNextButton() { if (!day) return ''; const nb = day.blocks[day.i + 1]; return `<button data-act="day-next">${nb ? 'Next: ' + esc(nb.label) : 'Finish today\'s session'}</button>`; }
+function dayNextButton() { if (!day) return ''; const nb = day.blocks[day.i + 1], b = curBlock(); const note = b && b.misses && b.misses.length && (b.kind === 'skill' || b.kind === 'reading') ? `<p class="revisit">I think we should come back to <b>${esc(blockTopic(b))}</b> for another look after you finish the other sections.</p>` : ''; return `${note}<button data-act="day-next">${nb ? 'Next: ' + esc(nb.label) : 'Finish today\'s session'}</button>`; }
+function blockTopic(b) { if (b.kind === 'reading') return 'the reading questions'; const sk = BANK.skills[b.skill]; return (sk && (sk.kidName || sk.name)) || 'this topic'; }
 function endDay() {
-  const mins = Math.round((Date.now() - day.start) / 60000); const done = day.blocks.length; day = null; session = null; updateDayBar();
-  $('#app').innerHTML = `<div class="res"><h2>Session done!</h2><p>${mins} minute${mins === 1 ? '' : 's'} of focused practice across ${done} blocks. Well done.</p><p class="mute">Don't forget a few minutes of touch typing.</p><div class="toolbar"><a class="btnlink" href="${TYPING_URL}" target="_blank" rel="noopener">Open typing</a><button class="ghost" data-act="home">Home</button></div></div>`;
+  const mins = Math.round((Date.now() - day.start) / 60000); const done = day.blocks.length;
+  day.blocks.filter(b => b.misses && b.misses.length && (b.kind === 'skill' || b.kind === 'reading')).forEach(b => { S.revisit = (S.revisit || []).filter(r => !(r.d === today() && r.topic === blockTopic(b))).concat([{ d: today(), topic: blockTopic(b), skill: b.skill || 'reading', misses: b.misses.slice(-6), done: false }]).slice(-20); });
+  save(); day = null; session = null; updateDayBar();
+  $('#app').innerHTML = `<div class="res"><h2>Session done!</h2><p>${mins} minute${mins === 1 ? '' : 's'} of focused practice across ${done} blocks. Well done.</p>${revisitHTML()}<p class="mute">Don't forget a few minutes of touch typing.</p><div class="toolbar"><a class="btnlink" href="${TYPING_URL}" target="_blank" rel="noopener">Open typing</a><button class="ghost" data-act="home">Home</button></div></div>`;
   view = { name: 'done' };
 }
 function updateDayBar() {
@@ -713,16 +722,14 @@ function optHTML(o, i, s) {
   return `<button class="opt${cls}" data-act="pick" data-i="${i}" ${s.checked ? 'disabled' : ''}><span class="ol">${LETTERS[i]}</span><span class="ot">${isSvg ? safeSVG(o.svg) : rich(o)}</span></button>`;
 }
 function renderItem() {
-  if (tutor && tutor.mode === 'help' && tutor.item !== session.item) closeTutor();
-  if (tutor && tutor.item === session.item && session.checked && tutor.ctx.question && !tutor.ctx.question.answered) tutor.ctx.question = itemContext(session.item, session);
   const s = session, it = s.item, st = skillState(it.skill), sk = BANK.skills[it.skill];
   const fb = s.checked ? `<div class="fb ${s.picked === it.answer ? 'fb-good' : 'fb-bad'}"><h3>${s.picked === it.answer ? pick(['Correct!', 'Yes, that\'s it.', 'Spot on.', 'Nailed it.']) : `Not this time. The answer is ${LETTERS[it.answer]}.`}</h3>
     ${methodsHTML(it.methods)}${it.trap ? `<p class="watch"><b>Trap:</b> ${inl(it.trap)}</p>` : ''}
-    <div class="toolbar"><button data-act="next">Next question</button>${sk?.lesson && s.picked !== it.answer ? `<button class="ghost" data-act="lesson" data-skill="${esc(it.skill)}">Learn this</button>` : ''}<button class="ghost" data-tutor="help">Ask the tutor</button><button class="ghost" data-tutor="deeper">Go deeper</button><button class="link" data-act="report">Think this question is wrong? Tell us</button></div></div>` : '';
+    <div class="toolbar"><button data-act="next">Next question</button>${sk?.lesson && s.picked !== it.answer ? `<button class="ghost" data-act="lesson" data-skill="${esc(it.skill)}">Learn this</button>` : ''}<button class="link" data-act="report">Think this question is wrong? Tell us</button></div></div>` : '';
   $('#app').innerHTML = `<div class="qhead"><span class="mute">${esc(sk?.kidName || sk?.name || it.skill)} · ${it.secondLook ? 'Second look' : esc(TIER_NAME[it.tier] || '')}</span><span class="mute">Question ${s.n}${s.max < 99 ? ' of ' + s.max : ''}</span></div>
   <div class="q">${stemHTML(it)}${it.figure ? `<div class="fig">${safeSVG(it.figure)}</div>` : ''}${it.needsSketch ? '<p class="mute note">Tip: sketch this on paper.</p>' : ''}</div>
   <div class="opts${it.options.some(o => typeof o === 'object') ? ' svgopts' : ''}">${it.options.map((o, i) => optHTML(o, i, s)).join('')}</div>
-  ${s.checked ? fb : `<div class="toolbar"><button data-act="check" ${s.picked == null ? 'disabled' : ''}>Check</button><button class="ghost" data-act="quit">Stop</button><button class="link" data-tutor="help">Stuck? Ask the tutor</button></div>`}`;
+  ${s.checked ? fb : `<div class="toolbar"><button data-act="check" ${s.picked == null ? 'disabled' : ''}>Check</button><button class="ghost" data-act="quit">Stop</button></div>`}`;
 }
 function checkItem() {
   const s = session, it = s.item, ok = s.picked === it.answer, secs = Math.round((Date.now() - s.t0) / 1000);
@@ -740,6 +747,7 @@ function checkItem() {
     if (ok) { st.miss = 0; st.run++; if (st.run >= 3 && st.tier < 3) { st.tier++; st.run = 0; s.levelUp = TIERS[st.tier]; } }
     else { st.run = 0; st.miss++; if (st.miss >= 2 && st.tier > 0) { st.tier--; st.miss = 0; s.levelDown = TIERS[st.tier]; } }
   }
+  if (!ok && day && curBlock() && curBlock().kind === 'skill') { const b = curBlock(); (b.misses = b.misses || []).push(itemContext(it, s)); }
   save(); renderItem();
 }
 function summaryHTML() {
@@ -811,6 +819,7 @@ function checkSet() {
   set.items.forEach(it => { const ok = isRight(set, it, s.ans[it.id]); const st = skillState(it.skill || 'R'); st.n++; if (ok) st.ok++; S.attempts.push({ d: today(), sk: it.skill || 'R', id: it.id, t: set.tier, ok: ok ? 1 : 0, s: 0, tg: it.targetSeconds || 0 }); });
   const st = S.skills['set:' + set.id] || (S.skills['set:' + set.id] = { best: 0, n: 0 }); st.best = Math.max(st.best || 0, pct); st.n = (st.n || 0) + 1;
   const ti = TIERS.indexOf(set.tier); if (pct >= 85 && ti >= (S.readingTier || 0)) S.readingTier = Math.min(3, ti + 1); else if (pct < 50 && ti <= (S.readingTier || 0)) S.readingTier = Math.max(0, ti - 1);
+  if (day && curBlock() && curBlock().kind === 'reading') { const b = curBlock(); set.items.forEach(it => { if (!isRight(set, it, s.ans[it.id])) (b.misses = b.misses || []).push({ stem: plain(it.stem), options: (it.options || []).map(plain), answer: it.answer, picked: s.ans[it.id] ?? null, answered: true, explain: plain(it.explain || '').slice(0, 600), part: set.part, title: plain(set.title || '') }); }); }
   logSecs((Date.now() - s.start) / 1000); save(); renderSet(); window.scrollTo(0, 0);
 }
 
