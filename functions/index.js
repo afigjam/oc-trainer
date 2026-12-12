@@ -136,7 +136,7 @@ exports.tutor = onCall({ region: REGION, secrets: [ANTHROPIC_KEY], timeoutSecond
 
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-api-key': ANTHROPIC_KEY.value(), 'anthropic-version': '2023-06-01' },
+    headers: { 'content-type': 'application/json', 'x-api-key': String(ANTHROPIC_KEY.value() || '').trim(), 'anthropic-version': '2023-06-01' },
     body: JSON.stringify({ model: TUTOR_MODEL, max_tokens: mode === 'quiz' ? 8000 : 6000, output_config: { effort: TUTOR_EFFORT }, system: tutorSystem(mode, context || {}), messages: msgs })
   });
   const j = await r.json().catch(() => ({}));
