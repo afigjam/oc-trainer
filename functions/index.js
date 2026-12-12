@@ -89,9 +89,10 @@ exports._test = { ring, keys, sendAll };
 const { onCall, HttpsError } = require('firebase-functions/v2/https');
 const { defineSecret } = require('firebase-functions/params');
 const ANTHROPIC_KEY = defineSecret('ANTHROPIC_KEY');
-const TUTOR_MODEL = process.env.TUTOR_MODEL || 'claude-fable-5-2';
+const TUTOR_MODEL = process.env.TUTOR_MODEL || 'claude-opus-5-5';
+const TUTOR_EFFORT = process.env.TUTOR_EFFORT || 'medium'; // low, medium, high, xhigh, max
 const DAILY_USD = Number(process.env.TUTOR_DAILY_USD || 2);
-const PRICE_IN = Number(process.env.TUTOR_PRICE_IN || 8) / 1e6, PRICE_OUT = Number(process.env.TUTOR_PRICE_OUT || 40) / 1e6; // US$ per token
+const PRICE_IN = Number(process.env.TUTOR_PRICE_IN || 4) / 1e6, PRICE_OUT = Number(process.env.TUTOR_PRICE_OUT || 20) / 1e6; // US$ per token
 const sydneyDay = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date());
 
 const TUTOR_BASE = `You are Joe's tutor inside his practice app for the NSW Opportunity Class (OC) test.
@@ -119,7 +120,7 @@ Write exactly 3 new questions (not copies of the ones above), each a little hard
 {"questions":[{"q":"question text","answer":"main answer","accept":["other accepted forms"]}]}`;
 }
 
-exports.tutor = onCall({ region: REGION, secrets: [ANTHROPIC_KEY], timeoutSeconds: 60, memory: '256MiB' }, async req => {
+exports.tutor = onCall({ region: REGION, secrets: [ANTHROPIC_KEY], timeoutSeconds: 120, memory: '256MiB' }, async req => {
   const allowed = (process.env.TUTOR_UIDS || '').split(',').map(s => s.trim()).filter(Boolean);
   if (!req.auth || !allowed.includes(req.auth.uid)) throw new HttpsError('permission-denied', 'This login can\'t use the tutor.');
   const { mode, context, messages } = req.data || {};
@@ -136,7 +137,7 @@ exports.tutor = onCall({ region: REGION, secrets: [ANTHROPIC_KEY], timeoutSecond
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': ANTHROPIC_KEY.value(), 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: TUTOR_MODEL, max_tokens: mode === 'quiz' ? 800 : 600, system: tutorSystem(mode, context || {}), messages: msgs })
+    body: JSON.stringify({ model: TUTOR_MODEL, max_tokens: mode === 'quiz' ? 8000 : 6000, output_config: { effort: TUTOR_EFFORT }, system: tutorSystem(mode, context || {}), messages: msgs })
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) { console.error('anthropic', r.status, JSON.stringify(j).slice(0, 500)); throw new HttpsError('unavailable', 'The tutor couldn\'t answer just now. Try again in a minute.'); }
