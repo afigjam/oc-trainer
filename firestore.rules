@@ -41,10 +41,13 @@ service cloud.firestore {
       allow create: if member()
                     && request.resource.data.from == me()
                     && request.resource.data.status == 'ringing'
-                    && request.resource.data.keys().hasOnly(['from', 'to', 'fromName', 'toName', 'status', 'at', 'offer'])
+                    && request.resource.data.keys().hasOnly(['from', 'to', 'fromName', 'toName', 'status', 'at', 'offer', 'kind'])
                     && request.resource.data.fromName is string && request.resource.data.fromName.size() <= 40
                     && request.resource.data.toName is string && request.resource.data.toName.size() <= 40
                     && request.resource.data.at is number
+                    // live view ('watch'): only a parent, and only of Joe
+                    && (!('kind' in request.resource.data) || request.resource.data.kind == 'call'
+                        || (request.resource.data.kind == 'watch' && isParent() && request.resource.data.to == 'bdzHzEab5FeJE8XUXJoAkN7g3wX2'))
                     && ((isKid() && isContact(request.resource.data.to))
                         || (!isKid() && request.resource.data.to == 'bdzHzEab5FeJE8XUXJoAkN7g3wX2'));
       allow update: if member() && party(resource.data)
