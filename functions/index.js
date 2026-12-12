@@ -81,3 +81,77 @@ exports.keys = onDocumentWritten({ document: 'families/{fam}/contacts/{uid}', re
   ev => keys(ev.params.fam).then(() => null));
 
 exports._test = { ring, keys, sendAll };
+
+/* ---------------- Tutor ----------------
+   Joe asks for help on a question, or goes deeper on a topic. The Anthropic key lives in Secret Manager
+   (ANTHROPIC_KEY) and never reaches a browser. Only the logins in TUTOR_UIDS may use it, and spending stops
+   for the day at TUTOR_DAILY_USD. */
+const { onCall, HttpsError } = require('firebase-functions/v2/https');
+const { defineSecret } = require('firebase-functions/params');
+const ANTHROPIC_KEY = defineSecret('ANTHROPIC_KEY');
+const TUTOR_MODEL = process.env.TUTOR_MODEL || 'claude-sonnet-5-5';
+const DAILY_USD = Number(process.env.TUTOR_DAILY_USD || 2);
+const PRICE_IN = Number(process.env.TUTOR_PRICE_IN || 3) / 1e6, PRICE_OUT = Number(process.env.TUTOR_PRICE_OUT || 15) / 1e6;
+const sydneyDay = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date());
+
+const TUTOR_BASE = `You are Joe's tutor inside his practice app for the NSW Opportunity Class (OC) test.
+Joe is 10, in Year 3, working above his year level, and reads widely. Be warm, brisk and encouraging, never gushing.
+Use Australian spelling. Keep each reply short: two to five sentences, one idea at a time, plain words, no headings or tables.
+Write maths simply (3 × 4 = 12, 3/4). Stay on the topic in front of you; if he drifts, steer him back in one sentence.`;
+
+function tutorSystem(mode, c) {
+  const q = c && c.question;
+  const qText = q ? `\n\nThe question:\n${q.stem}\n${(q.options || []).map((o, i) => `${'ABCDE'[i]}) ${o}`).join('\n')}` : '';
+  if (mode === 'help') {
+    return TUTOR_BASE + qText + (q && q.answered
+      ? `\n\nHe answered ${q.picked != null ? 'ABCDE'[q.picked] : 'nothing'}; the correct answer is ${'ABCDE'[q.answer]}.${q.explain ? ' The worked method: ' + q.explain : ''}
+Explain why the correct answer is right and, gently, where his choice went wrong. Show one quick method. Then check he's got it with one short question.`
+      : `\n\nHe has NOT answered yet. Never tell him the answer or which option is right, even if he asks or insists.
+Help him think: ask one guiding question or give one small hint at a time, and let him do the working.`);
+  }
+  if (mode === 'deeper') {
+    return TUTOR_BASE + `\n\nHe wants to go deeper on: ${c.topic || 'this topic'}.${c.summary ? ' What he has learnt so far: ' + c.summary : ''}${qText}
+Teach one step at a time with a fresh example, a little beyond what he has seen. After each step, ask him one quick question to check. Keep it moving.`;
+  }
+  // quiz: three questions to finish a deeper dive
+  return `You write practice questions for a 10-year-old preparing for the NSW OC test, in Australian English.
+Topic: ${c.topic || 'the topic discussed'}. Base them on the conversation below. Write exactly 3 questions, each a little harder than the last,
+each with a short answer: a number, a word or a letter. Respond with JSON only, no other text:
+{"questions":[{"q":"question text","answer":"main answer","accept":["other accepted forms"]}]}`;
+}
+
+exports.tutor = onCall({ region: REGION, secrets: [ANTHROPIC_KEY], timeoutSeconds: 60, memory: '256MiB' }, async req => {
+  const allowed = (process.env.TUTOR_UIDS || '').split(',').map(s => s.trim()).filter(Boolean);
+  if (!req.auth || !allowed.includes(req.auth.uid)) throw new HttpsError('permission-denied', 'This login can\'t use the tutor.');
+  const { mode, context, messages } = req.data || {};
+  if (!['help', 'deeper', 'quiz'].includes(mode)) throw new HttpsError('invalid-argument', 'Unknown mode.');
+  if (!Array.isArray(messages) || messages.length > 40) throw new HttpsError('invalid-argument', 'Bad messages.');
+  const msgs = messages.map(m => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.content || '').slice(0, 2000) })).filter(m => m.content);
+  if (mode === 'quiz') msgs.push({ role: 'user', content: 'Now write the 3 questions as JSON.' });
+  if (!msgs.length || msgs[0].role !== 'user') msgs.unshift({ role: 'user', content: 'Hi.' });
+
+  const day = db.doc(`families/joe/tutor/day-${sydneyDay()}`);
+  const used = ((await day.get()).data() || {}).usd || 0;
+  if (used >= DAILY_USD) throw new HttpsError('resource-exhausted', 'The tutor is resting until tomorrow.');
+
+  const r = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-api-key': ANTHROPIC_KEY.value(), 'anthropic-version': '2023-06-01' },
+    body: JSON.stringify({ model: TUTOR_MODEL, max_tokens: mode === 'quiz' ? 700 : 500, system: tutorSystem(mode, context || {}), messages: msgs })
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { console.error('anthropic', r.status, JSON.stringify(j).slice(0, 500)); throw new HttpsError('unavailable', 'The tutor couldn\'t answer just now. Try again in a minute.'); }
+  const text = (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('').trim();
+  const usd = (j.usage ? j.usage.input_tokens * PRICE_IN + j.usage.output_tokens * PRICE_OUT : 0);
+  await day.set({ usd: FieldValue.increment(usd), calls: FieldValue.increment(1) }, { merge: true });
+  if (mode === 'quiz') {
+    const m = text.match(/\{[\s\S]*\}/);
+    let quiz = null; try { quiz = JSON.parse(m ? m[0] : text); } catch (e) {}
+    const qs = quiz && Array.isArray(quiz.questions) ? quiz.questions.filter(x => x && x.q && x.answer != null).slice(0, 3) : [];
+    if (qs.length < 3) throw new HttpsError('unavailable', 'The tutor couldn\'t write the questions. Try again.');
+    return { quiz: qs.map(x => ({ q: String(x.q), answer: String(x.answer), accept: (x.accept || []).map(String) })) };
+  }
+  return { text };
+});
+
+exports._test.tutorSystem = tutorSystem;

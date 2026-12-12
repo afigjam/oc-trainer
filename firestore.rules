@@ -25,6 +25,13 @@ service cloud.firestore {
                    && (resource == null || request.resource.data.updatedAt >= resource.data.updatedAt);
     }
 
+    // Private word lists (the Spelling Bee list is copyright, so it lives here, not on the public site).
+    match /families/joe/lists/{id} {
+      allow read: if isKid() || isParent();
+      allow write: if isParent() && request.resource.data.keys().hasOnly(['json', 'updatedAt'])
+                   && request.resource.data.json is string && request.resource.data.json.size() < 900000;
+    }
+
     // Who Joe can call and be called by. Only a parent can change the list; Joe can't add anyone.
     match /families/joe/contacts/{u} {
       allow read: if member() || isParent();

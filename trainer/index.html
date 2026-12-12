@@ -100,6 +100,13 @@ button.go{background:var(--ok);border-color:var(--ok);color:#fff;font-size:18px;
 @media(max-width:860px){.texts{position:static;max-height:none;overflow:visible;padding-right:0}.morehint{display:none}.hero,.split,.grid2{grid-template-columns:minmax(0,1fr)}.secgrid{grid-template-columns:minmax(0,1fr)}.skill{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){h2{font-size:26px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:2px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#tutor{position:fixed;right:16px;bottom:16px;width:min(440px,calc(100vw - 32px));max-height:min(78vh,640px);display:flex;flex-direction:column;gap:8px;background:var(--bg);border:2px solid var(--ink);border-radius:18px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.25);z-index:50}
+#tutor .thead{display:flex;flex-wrap:wrap;align-items:center;gap:8px}#tutor .thead b{font-size:18px}#tutor .thead .tspk{margin-left:auto;font-size:14px;display:flex;gap:4px;align-items:center}
+#tutor button.small{padding:6px 12px;min-height:36px;font-size:14px}
+#tutor .tlog{overflow-y:auto;display:flex;flex-direction:column;gap:8px;min-height:120px;flex:1}
+#tutor .tm{padding:8px 12px;border-radius:14px;max-width:88%;white-space:pre-wrap}#tutor .tai{background:var(--card);align-self:flex-start}#tutor .tme{background:var(--ink);color:var(--bg);align-self:flex-end}
+#tutor .tin{display:flex;gap:6px}#tutor .tin input{flex:1;min-width:0}#tutor [data-tutor=mic].on{border-color:#c0392b;background:#c0392b;color:#fff}
+#tutor .tq{font-size:20px;font-weight:600}
 </style>
 </head>
 <body>
@@ -108,9 +115,9 @@ button.go{background:var(--ok);border-color:var(--ok);color:#fff;font-size:18px;
 <div id="daybar" hidden></div>
 <main id="app"></main>
 <script>window.CLOUD_APP = 'trainer';</script>
-<script src="../shared/firebase-config.js?v=202612122051"></script>
-<script src="../shared/cloud.js?v=202612122051"></script>
-<script src="gen.js?v=202612122051"></script>
-<script src="app.js?v=202612122051"></script>
+<script src="../shared/firebase-config.js?v=202612122106"></script>
+<script src="../shared/cloud.js?v=202612122106"></script>
+<script src="gen.js?v=202612122106"></script>
+<script src="app.js?v=202612122106"></script>
 </body>
 </html>

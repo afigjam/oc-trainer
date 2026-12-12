@@ -363,7 +363,7 @@ function bzState() {
 
 /* ---------- running a Blitz ---------- */
 let bz = null;
-function startBlitz(kind, mins = BLITZ_MINS) {
+function startBlitz(kind, mins = BLITZ_MINS) { if (tutor) closeTutor();
   const st = bzState();
   bz = { kind, start: Date.now(), dur: mins * 60000, inDay: !!(typeof day !== 'undefined' && day), n: 0, ok: 0, level: kind === 'arith' ? st.arith.level : st.spell.level, recent: [], misses: [], heard: '' };
   session = { kind: 'blitz' };
@@ -397,7 +397,7 @@ function renderBlitz() {
     <div class="toolbar"><button class="ghost" data-act="bz-pass">Pass</button><button class="ghost" data-act="bz-voice">${st.voice ? 'Turn voice off' : 'Answer by voice'}</button></div>`
     : `<form id="bzform"><p class="mute" id="bzsent">${esc(blankSentence(bz.q))}</p><input id="bzans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type the word"><button>Enter</button></form>
     <p class="mute" id="bzmic" aria-live="polite">${st.voiceSpell ? micLabel() : ''}</p><p class="mute" id="bzheard"></p>
-    <div class="toolbar"><button class="ghost" data-act="bz-say">Hear it again</button><button class="ghost" data-act="bz-pass">Pass</button><button class="ghost" data-act="bz-voice">${st.voiceSpell ? 'Turn voice off' : 'Spell out loud'}</button></div>`}
+    <div class="toolbar"><button class="ghost" data-act="bz-say">Hear it again</button>${bz.q[2] ? '<button class="ghost" data-act="bz-mean">Meaning</button>' : ''}<button class="ghost" data-act="bz-pass">Pass</button><button class="ghost" data-act="bz-voice">${st.voiceSpell ? 'Turn voice off' : 'Spell out loud'}</button></div>`}
   <div id="bzfb" class="flash" aria-live="polite">${bz.lastFb || ''}</div></div>`;
   const inp = $('#bzans'); inp && inp.focus();
 }
@@ -453,14 +453,15 @@ function nextWord() {
   const st = bzState().spell;
   const due = Object.keys(st.missed).filter(w => !bz.used.has(w));
   let w = null;
-  if (due.length && Math.random() < 0.5) { const word = pick(due); for (const L in SPELL) { const f = SPELL[L].find(x => x[0] === word); if (f) { w = f; break; } } }
+  if (due.length && Math.random() < 0.5) w = findWord(pick(due));
   if (!w) {
-    const pool = SPELL[bz.level].filter(x => !bz.used.has(x[0]) && (st.right[x[0]] || 0) < 2);
-    w = pick(pool.length ? pool : SPELL[bz.level].filter(x => !bz.used.has(x[0])).concat(SPELL[bz.level]).slice(0, 24));
+    const all = spellPool(bz.level), pool = all.filter(x => !bz.used.has(x[0]) && (st.right[x[0]] || 0) < 2);
+    w = pick(pool.length ? pool : all.filter(x => !bz.used.has(x[0])).concat(all).slice(0, 24));
   }
   bz.used.add(w[0]); bz.t0 = Date.now(); return w;
 }
 function sayWord() { if (bz && bz.kind === 'spell') bzSay(`${bz.q[0]}. ${bz.q[1]} ${bz.q[0]}.`); }
+function sayMeaning() { if (bz && bz.kind === 'spell' && bz.q[2]) bzSay(`${bz.q[0]}. ${bz.q[2]}.`); }
 function answerSpell(raw) {
   const w = bz.q, st = bzState().spell, secs = (Date.now() - bz.t0) / 1000;
   const ok = raw.trim().toLowerCase() === w[0].toLowerCase();
@@ -509,12 +510,138 @@ document.addEventListener('click', e => {
   const a = t.dataset.act;
   if (a === 'bz-pass') { if (bz.kind === 'arith') answerArith(NaN, false); else answerSpell(''); }
   else if (a === 'bz-say') { sayWord(); $('#bzans') && $('#bzans').focus(); }
+  else if (a === 'bz-mean') { sayMeaning(); $('#bzans') && $('#bzans').focus(); }
   else if (a === 'bz-voice') {
     const st = bzState(), k = bz.kind === 'spell' ? 'voiceSpell' : 'voice'; st[k] = !st[k]; save();
     if (st[k]) micStart(bz.kind === 'spell' ? onHeardSpell : onHeard, micState); else { micStop(); bz.mic = ''; }
     renderBlitz();
   }
 });
+
+/* ================= Tutor ================= */
+/* "Ask the tutor" on a question (hints only until he has answered), and "Go deeper" on a topic, which always ends with
+   three questions he has to answer before the panel closes. Answers can be typed or spoken (press the mic, talk). */
+const TUTOR_MAX_TURNS = 8;
+let tutor = null;
+function plain(t) { return String(t || '').replace(/\*\*/g, '').replace(/\|/g, ' ').replace(/\s+/g, ' ').trim(); }
+function itemContext(it, s) {
+  if (!it) return null;
+  return {
+    stem: plain(it.stem) + (it.box ? ' [box: ' + plain(it.box) + ']' : '') + (it.figure ? ' (There is a picture with this question.)' : ''),
+    options: (it.options || []).map(o => typeof o === 'string' ? plain(o) : '(a picture)'),
+    answer: it.answer, picked: s ? s.picked : null, answered: !!(s && s.checked),
+    explain: (it.methods || []).map(m => (m.name ? m.name + ': ' : '') + (m.steps || []).map(plain).join(' ')).join(' / ').slice(0, 1500)
+  };
+}
+function openTutor(mode) {
+  if (!window.claude || !window.claude.tutor) { alert('The tutor needs the internet and a sign-in.'); return; }
+  const s = session, it = s && s.item, sk = BANK.skills[(it && it.skill) || (s && s.skill)];
+  const topic = (sk && (sk.kidName || sk.name)) || 'this topic';
+  tutor = { item: it, mode, topic, ctx: { topic, question: mode === 'help' || (it && s.checked) ? itemContext(it, s) : null }, msgs: [], turns: 0, busy: false, quiz: null, qi: 0, qok: [], t0: Date.now() };
+  if (mode === 'help') tutor.msgs.push({ role: 'assistant', content: s && s.checked ? 'Ask me about this one: why the answer is right, or what tripped you up.' : 'Stuck? Tell me what you\'ve tried so far, or ask for a hint. (I won\'t give the answer away.)' });
+  else tutor.msgs.push({ role: 'assistant', content: `Let's go deeper on ${topic}. What would you like to get better at? When you're done, press Finish and answer 3 quick questions.` });
+  renderTutor();
+}
+function tutorSay(text) { if (S.tutorSpeak) bzSay(text, 1); }
+function renderTutor() {
+  let el = $('#tutor'); if (!tutor) { if (el) el.remove(); micStop(); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'tutor'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Tutor'); document.body.appendChild(el); }
+  const t = tutor, q = t.quiz && t.quiz[t.qi];
+  const log = t.msgs.map(m => `<div class="tm ${m.role === 'user' ? 'tme' : 'tai'}">${esc(m.content)}</div>`).join('') + (t.busy ? '<div class="tm tai mute">…</div>' : '');
+  const quizDone = t.quiz && t.qi >= t.quiz.length;
+  let body;
+  if (t.quiz && !quizDone) {
+    body = `<div class="tquiz"><p class="mute">Question ${t.qi + 1} of ${t.quiz.length}</p><p class="tq">${esc(q.q)}</p>${t.fb ? `<p class="${t.fb.ok ? 'good' : 'bad'}">${t.fb.ok ? 'Correct!' : 'Not quite. The answer is ' + esc(q.answer) + '.'}</p><div class="toolbar"><button data-tutor="qnext">${t.qi + 1 < t.quiz.length ? 'Next question' : 'Finish'}</button></div>`
+      : `<form id="tform" class="tin"><input id="tinput" autocomplete="off" placeholder="Your answer" aria-label="Your answer"><button type="button" class="ghost" data-tutor="mic" title="Say it">🎤</button><button>Check</button></form>`}</div>`;
+  } else if (quizDone) {
+    body = `<div class="tquiz"><h3>${t.qok.filter(Boolean).length} out of ${t.quiz.length}</h3><div class="toolbar"><button data-tutor="close">Back to practice</button></div></div>`;
+  } else {
+    const capped = t.mode === 'deeper' && t.turns >= TUTOR_MAX_TURNS;
+    body = `<div class="tlog" id="tlog">${log}</div>${capped ? '<p class="mute">Time to show what you\'ve learnt.</p>' : `<form id="tform" class="tin"><input id="tinput" autocomplete="off" placeholder="Type or press 🎤 and talk" aria-label="Message the tutor" ${t.busy ? 'disabled' : ''}><button type="button" class="ghost" data-tutor="mic" title="Talk instead of typing" ${t.busy ? 'disabled' : ''}>🎤</button><button ${t.busy ? 'disabled' : ''}>Send</button></form>`}
+      <p id="theard" class="mute note"></p>`;
+  }
+  const deep = t.mode === 'deeper' && !t.quiz, canLeave = !deep || t.turns < 2;
+  el.innerHTML = `<div class="thead"><b>Tutor</b><span class="mute"> · ${esc(t.topic)}</span><label class="tspk"><input type="checkbox" data-tutor="speak" ${S.tutorSpeak ? 'checked' : ''}> Read aloud</label>
+    ${deep ? `<button class="small" data-tutor="finish" ${t.busy || t.turns < 1 ? 'disabled' : ''}>Finish · 3 questions</button>` : ''}${canLeave && !(t.quiz && !quizDone) ? '<button class="ghost small" data-tutor="close" aria-label="Close">✕</button>' : ''}</div>${body}`;
+  const lg = $('#tlog'); if (lg) lg.scrollTop = lg.scrollHeight;
+  const inp = $('#tinput'); if (inp && !t.busy) inp.focus();
+}
+async function tutorSend(text) {
+  const t = tutor; if (!t || t.busy || !text.trim()) return;
+  t.msgs.push({ role: 'user', content: text.trim().slice(0, 1000) }); t.busy = true; renderTutor();
+  try {
+    const r = await window.claude.tutor(t.mode, t.ctx, t.msgs.filter((m, i) => i > 0 || m.role === 'user'));
+    if (tutor !== t) return;
+    t.msgs.push({ role: 'assistant', content: r.text }); t.turns++; tutorSay(r.text);
+    if (t.mode === 'deeper' && t.turns >= TUTOR_MAX_TURNS) { t.busy = false; renderTutor(); return tutorQuiz(); }
+  } catch (e) { if (tutor === t) t.msgs.push({ role: 'assistant', content: (e && e.message) || 'The tutor couldn\'t answer just now.' }); }
+  if (tutor === t) { t.busy = false; renderTutor(); }
+}
+async function tutorQuiz() {
+  const t = tutor; if (!t || t.busy) return;
+  t.busy = true; renderTutor();
+  try {
+    const r = await window.claude.tutor('quiz', t.ctx, t.msgs.filter((m, i) => i > 0 || m.role === 'user'));
+    if (tutor !== t) return;
+    t.quiz = r.quiz; t.qi = 0; t.fb = null; tutorSay(t.quiz[0].q);
+  } catch (e) { if (tutor === t) t.msgs.push({ role: 'assistant', content: 'I couldn\'t write the questions just then. Press Finish to try again.' }); }
+  if (tutor === t) { t.busy = false; renderTutor(); }
+}
+function normAns(x) { return String(x || '').toLowerCase().replace(/^(the answer is|it's|it is|answer)\s+/, '').replace(/[^a-z0-9./-]+/g, ' ').trim().replace(/\.$/, ''); }
+function tutorCheck(raw) {
+  const t = tutor, q = t.quiz[t.qi]; if (!raw.trim()) return;
+  const a = normAns(raw), wants = [q.answer].concat(q.accept || []).map(normAns);
+  const num = parseSpoken(raw);
+  const ok = wants.includes(a) || wants.some(w => w.length > 2 && a.split(' ').includes(w)) || (num !== null && wants.some(w => w !== '' && !isNaN(+w) && Math.abs(+w - num) < 1e-9));
+  t.qok.push(ok); t.fb = { ok }; micStop(); renderTutor();
+}
+function tutorLog() {
+  const t = tutor; if (!t) return;
+  if (t.turns || t.quiz) {
+    S.tutor = (S.tutor || []).concat([{ d: today(), m: t.mode, topic: t.topic, turns: t.turns, mins: Math.round((Date.now() - t.t0) / 60000), q: t.quiz ? t.qok.filter(Boolean).length + '/' + t.quiz.length : '' }]).slice(-80);
+    save();
+  }
+}
+function closeTutor() { tutorLog(); tutor = null; if (window.speechSynthesis) speechSynthesis.cancel(); renderTutor(); }
+function tutorMic() {
+  const btn = document.querySelector('[data-tutor=mic]'), h = $('#theard'), inp = $('#tinput');
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  if (recOn) { micStop(); if (btn) btn.classList.remove('on'); return; }
+  micStart((alts, final) => {
+    if (inp) inp.value = alts[0];
+    if (h) h.textContent = final ? '' : 'Listening…';
+    if (final) {
+      micStop(); if (btn) btn.classList.remove('on');
+      if (tutor && tutor.quiz && tutor.qi < tutor.quiz.length && !tutor.fb) tutorCheck(alts[0]); else tutorSend(alts[0]);
+    }
+  }, st => { if (h) h.textContent = st === 'on' ? 'Listening… talk now.' : st === 'blocked' ? 'The microphone is blocked.' : st === 'offline' ? 'Voice needs the internet.' : 'Voice isn\'t available here: type instead.'; if (st === 'on' && btn) btn.classList.add('on'); });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-tutor]'); if (!b) return;
+  const k = b.dataset.tutor;
+  if (k === 'help' || k === 'deeper') { e.preventDefault(); openTutor(k); }
+  else if (k === 'close') closeTutor();
+  else if (k === 'finish') tutorQuiz();
+  else if (k === 'mic') tutorMic();
+  else if (k === 'qnext') { tutor.qi++; tutor.fb = null; if (tutor.qi < tutor.quiz.length) tutorSay(tutor.quiz[tutor.qi].q); renderTutor(); }
+});
+document.addEventListener('change', e => { if (e.target.matches && e.target.matches('[data-tutor=speak]')) { S.tutorSpeak = e.target.checked; save(); if (!S.tutorSpeak && window.speechSynthesis) speechSynthesis.cancel(); } });
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'tform') return; e.preventDefault();
+  const v = $('#tinput').value; if (!tutor) return;
+  if (tutor.quiz && tutor.qi < tutor.quiz.length) tutorCheck(v); else tutorSend(v);
+});
+function tutorParentsHTML() {
+  const L = (S.tutor || []).slice(-12).reverse();
+  return `<h2>Tutor</h2>${L.length ? `<table class="stack"><tr><th>Day</th><th>Kind</th><th>Topic</th><th>Replies</th><th>Minutes</th><th>End quiz</th></tr>${L.map(r => `<tr><td>${esc(r.d)}</td><td>${r.m === 'help' ? 'Help' : 'Deeper'}</td><td>${esc(r.topic)}</td><td>${r.turns}</td><td>${r.mins}</td><td>${esc(r.q || '–')}</td></tr>`).join('')}</table>` : '<p class="mute">Not used yet.</p>'}<p class="mute note">Spending stops for the day at a set limit.</p>`;
+}
+
+/* The Premier's Spelling Bee list is stored privately (it's copyright), not in the site files: it loads after sign-in
+   and joins the Blitz levels: Bee Level 3 with level 1, Level 4 with level 2, Level 5 with level 3. */
+let BEE = null;
+setTimeout(() => { if (window.claude && window.claude.list) window.claude.list('bee').then(d => { if (d) BEE = d; }); }, 1500);
+function spellPool(level) { const b = BEE && BEE[String(+level + 2)]; return b && +level <= 3 ? SPELL[level].concat(b) : SPELL[level]; }
+function findWord(word) { for (let L = 1; L <= SP_LEVELS; L++) { const f = spellPool(L).find(x => x[0] === word); if (f) return f; } return null; }
 
 /* ---------- today's session ---------- */
 let day = null;
@@ -586,14 +713,16 @@ function optHTML(o, i, s) {
   return `<button class="opt${cls}" data-act="pick" data-i="${i}" ${s.checked ? 'disabled' : ''}><span class="ol">${LETTERS[i]}</span><span class="ot">${isSvg ? safeSVG(o.svg) : rich(o)}</span></button>`;
 }
 function renderItem() {
+  if (tutor && tutor.mode === 'help' && tutor.item !== session.item) closeTutor();
+  if (tutor && tutor.item === session.item && session.checked && tutor.ctx.question && !tutor.ctx.question.answered) tutor.ctx.question = itemContext(session.item, session);
   const s = session, it = s.item, st = skillState(it.skill), sk = BANK.skills[it.skill];
   const fb = s.checked ? `<div class="fb ${s.picked === it.answer ? 'fb-good' : 'fb-bad'}"><h3>${s.picked === it.answer ? pick(['Correct!', 'Yes, that\'s it.', 'Spot on.', 'Nailed it.']) : `Not this time. The answer is ${LETTERS[it.answer]}.`}</h3>
     ${methodsHTML(it.methods)}${it.trap ? `<p class="watch"><b>Trap:</b> ${inl(it.trap)}</p>` : ''}
-    <div class="toolbar"><button data-act="next">Next question</button>${sk?.lesson && s.picked !== it.answer ? `<button class="ghost" data-act="lesson" data-skill="${esc(it.skill)}">Learn this</button>` : ''}<button class="link" data-act="report">Think this question is wrong? Tell us</button></div></div>` : '';
+    <div class="toolbar"><button data-act="next">Next question</button>${sk?.lesson && s.picked !== it.answer ? `<button class="ghost" data-act="lesson" data-skill="${esc(it.skill)}">Learn this</button>` : ''}<button class="ghost" data-tutor="help">Ask the tutor</button><button class="ghost" data-tutor="deeper">Go deeper</button><button class="link" data-act="report">Think this question is wrong? Tell us</button></div></div>` : '';
   $('#app').innerHTML = `<div class="qhead"><span class="mute">${esc(sk?.kidName || sk?.name || it.skill)} · ${it.secondLook ? 'Second look' : esc(TIER_NAME[it.tier] || '')}</span><span class="mute">Question ${s.n}${s.max < 99 ? ' of ' + s.max : ''}</span></div>
   <div class="q">${stemHTML(it)}${it.figure ? `<div class="fig">${safeSVG(it.figure)}</div>` : ''}${it.needsSketch ? '<p class="mute note">Tip: sketch this on paper.</p>' : ''}</div>
   <div class="opts${it.options.some(o => typeof o === 'object') ? ' svgopts' : ''}">${it.options.map((o, i) => optHTML(o, i, s)).join('')}</div>
-  ${s.checked ? fb : `<div class="toolbar"><button data-act="check" ${s.picked == null ? 'disabled' : ''}>Check</button><button class="ghost" data-act="quit">Stop</button></div>`}`;
+  ${s.checked ? fb : `<div class="toolbar"><button data-act="check" ${s.picked == null ? 'disabled' : ''}>Check</button><button class="ghost" data-act="quit">Stop</button><button class="link" data-tutor="help">Stuck? Ask the tutor</button></div>`}`;
 }
 function checkItem() {
   const s = session, it = s.item, ok = s.picked === it.answer, secs = Math.round((Date.now() - s.t0) / 1000);
@@ -766,6 +895,7 @@ function parentsHTML() {
   ${(S.official || []).length ? `<table><thead><tr><th>Date</th><th>Test</th><th>Section</th><th class="n">Score</th><th class="n">Minutes</th><th></th></tr></thead><tbody>${S.official.map((o, i) => `<tr><td>${esc(o.d)}</td><td>${esc(o.test)}</td><td>${esc(SECTIONS[o.section]?.long || o.section)}</td><td class="n">${o.score}/${o.out} (${Math.round(o.score / o.out * 100)}%)</td><td class="n">${o.mins ?? ''}</td><td><button class="ghost sm" data-act="del-official" data-i="${i}" aria-label="Delete this score">Delete</button></td></tr>`).join('')}</tbody></table>` : '<p class="mute">None yet.</p>'}
   <p><a class="btnlink" href="${TYPING_URL}" target="_blank" rel="noopener">Typing progress</a></p></section>
   <section class="card">${blitzParentsHTML()}</section>
+  <section class="card">${tutorParentsHTML()}</section>
   <section><h3>Session length</h3><div class="toolbar" style="margin-top:4px">${[30, 40, 50, 60].map(m => `<button class="sm ${sessionMins() === m ? '' : 'ghost'}" data-act="set-mins" data-m="${m}">${m} min</button>`).join('')}</div>${rows}<div class="toolbar" style="margin-top:16px"><button class="ghost" data-act="lock">Lock</button></div>${backupHTML()}${signOutHTML()}</section></div>`;
 }
 
@@ -849,6 +979,7 @@ document.addEventListener('submit', async e => {
   }
 });
 document.addEventListener('keydown', e => {
+  if (e.target && e.target.closest && e.target.closest('#tutor')) return; // typing to the tutor never answers the question
   if (view.name === 'item' && session && !e.ctrlKey && !e.metaKey) {
     const k = e.key.toUpperCase(), i = LETTERS.indexOf(k);
     if (!session.checked && i >= 0 && i < session.item.options.length && e.target.tagName !== 'INPUT') { session.picked = i; renderItem(); }
@@ -907,5 +1038,5 @@ document.addEventListener('click', e => {
   else if (k === 'cancel') { bkPending = null; bkMsg(''); }
 });
 document.addEventListener('change', e => { if (e.target.id !== 'bkfile' || !e.target.files || !e.target.files[0]) return; e.target.files[0].text().then(bkStage); e.target.value = ''; });
-window.__oc = { get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), startDay: () => startDay(), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
+window.__oc = { tutorParentsHTML: () => tutorParentsHTML(), get tutor() { return tutor; }, spellPool: l => spellPool(l), setBee: d => { BEE = d; }, startPractice: id => startPractice(id), get session() { return session; }, get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), startDay: () => startDay(), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
 }
