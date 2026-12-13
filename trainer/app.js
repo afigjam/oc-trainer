@@ -545,8 +545,8 @@ function itemContext(it, s) {
   if (!it) return null;
   return {
     stem: plain(it.stem) + (it.box ? ' [box: ' + plain(it.box) + ']' : '') + (it.figure ? ' (There is a picture with this question.)' : ''),
-    options: (it.options || []).map(o => typeof o === 'string' ? plain(o) : '(a picture)'),
-    answer: it.answer, picked: s ? s.picked : null, answered: !!(s && s.checked),
+    ...(s && s.typedMode ? { options: [], answer: plain(it.options[it.answer]), picked: s.typed ? `"${s.typed}" (typed)` : null } : { options: (it.options || []).map(o => typeof o === 'string' ? plain(o) : '(a picture)'), answer: it.answer, picked: s ? s.picked : null }),
+    answered: !!(s && s.checked),
     explain: (it.methods || []).map(m => (m.name ? m.name + ': ' : '') + (m.steps || []).map(plain).join(' ')).join(' / ').slice(0, 1500)
   };
 }
@@ -808,9 +808,59 @@ function nextPractice() {
     if (nx && s.until && day && curBlock()) { s.skill = nx.id; const b = curBlock(); b.skill = nx.id; b.label = `${SECTIONS[sec].name}: ${nx.kidName || nx.name}`; updateDayBar(); return nextPractice(); }
     s.doneForNow = !s.queue; s.max = s.n; return nextPractice();
   }
-  s.item = it; s.picked = null; s.checked = false; s.t0 = Date.now(); s.n++;
+  s.item = it; s.picked = null; s.typed = ''; s.checked = false; s.t0 = Date.now(); s.n++;
   go({ name: 'item', section: it.section });
 }
+/* ---------- typed answers (maths and thinking practice) ----------
+   A question is answered by typing, with no choices on screen, when every choice is short (a number, fraction, time,
+   amount, grid square, or a word or two) and the wording doesn't depend on seeing the choices ("which of these…").
+   Lessons, statement answers and picture answers stay as choices. Mock and official tests keep the real test format. */
+const TYPED_SECTIONS = ['maths', 'thinking'];
+const tnorm = x => plain(String(x == null ? '' : x).replace(/<[^>]*>/g, ' ')).toLowerCase().replace(/[−–—]/g, '-').replace(/\$/g, '').replace(/(\d),(?=\d{3}\b)/g, '$1').replace(/\s*\/\s*/g, '/').replace(/\.$/, '').trim();
+function shortChoice(o) {
+  if (typeof o !== 'string') return false;
+  const t = tnorm(o), w = t.split(' ');
+  if (!t || t.length > 18 || /\b(and|or|only|both|neither|nor|not)\b/.test(t) || t.includes(',')) return false;
+  return w.length <= 2 || (w.length === 3 && /^-?\d/.test(w[0]));
+}
+function typedItem(it) {
+  if (!it || it.tier === 'lesson' || !TYPED_SECTIONS.includes(it.section) || !Array.isArray(it.options) || it.options.length < 2) return false;
+  if (/\b(of these|of the following|closest|options?|choices?|listed|below)\b/i.test(plain(it.stem || ''))) return false;
+  return it.options.every(shortChoice);
+}
+const UNIT = { mins: 'min', minute: 'min', minutes: 'min', hr: 'h', hrs: 'h', hour: 'h', hours: 'h', sec: 's', secs: 's', second: 's', seconds: 's', cent: 'c', cents: 'c', litre: 'l', litres: 'l', liter: 'l', liters: 'l', metre: 'm', metres: 'm', meter: 'm', meters: 'm', gram: 'g', grams: 'g', kilogram: 'kg', kilograms: 'kg', days: 'day', weeks: 'week', years: 'year', months: 'month', dollars: 'dollar', degrees: '°', degree: '°' };
+function numVal(t) {
+  let m = t.match(/^-?\d*\.?\d+$/); if (m) return +t;
+  m = t.match(/^(-?\d+) (\d+)\/(\d+)$/); if (m && +m[3]) return (+m[1] < 0 ? -1 : 1) * (Math.abs(+m[1]) + m[2] / m[3]);
+  m = t.match(/^(-?\d+)\/(\d+)$/); if (m && +m[2]) return m[1] / m[2];
+  return null;
+}
+function splitAmount(t) { // "12 cm" -> ["12", "cm"], "1 3/4 hours" -> ["1 3/4", "h"]
+  const m = t.match(/^(-?(?:\d+ \d+\/\d+|\d+\/\d+|\d*\.?\d+))\s*([a-z°%²³][a-z°%²³ ]*)?$/);
+  if (!m) return null; const u = (m[2] || '').trim(); return [m[1], UNIT[u] || u];
+}
+const clock = t => { const m = t.replace(/\s+/g, '').match(/^(\d{1,2})[:.](\d{2})(am|pm)?$/); return m ? { hm: +m[1] + ':' + m[2], ap: m[3] || '' } : null; };
+function typedMatch(it, typed) { // index of the choice the typed answer means, or -1
+  const O = it.options.map(tnorm), T0 = tnorm(typed); if (!T0) return -1;
+  const first = O.map(o => o.split(' ')[0]), pre = /^[a-z]+$/.test(first[0]) && O.every(o => o.includes(' ') && first[0] === o.split(' ')[0]) ? first[0] : ''; // "picture 4", "clue 2"
+  const cut = x => (pre && x.startsWith(pre + ' ') ? x.slice(pre.length + 1) : x), T = cut(T0), C = O.map(cut);
+  let i = C.indexOf(T); if (i >= 0) return i;
+  const tc = C.some(c => /\d:\d\d/.test(c)) && clock(T); // a time only when the choices are times ('15.00' is fifteen dollars elsewhere)
+  if (tc) { const hits = C.map((c, k) => [clock(c), k]).filter(([c]) => c && c.hm === tc.hm && (!tc.ap || !c.ap || c.ap === tc.ap)); return hits.length === 1 ? hits[0][1] : -1; }
+  const ta = splitAmount(T); if (!ta) return -1;
+  const tv = numVal(ta[0]); if (tv == null) return -1;
+  const hits = C.map((c, k) => [splitAmount(c), k]).filter(([c]) => c && numVal(c[0]) != null && Math.abs(numVal(c[0]) - tv) < 1e-9 && (!ta[1] || !c[1] || ta[1] === c[1]));
+  if (hits.length === 1) return hits[0][1];
+  return hits.length ? (hits.find(([c]) => c[0] === ta[0]) || [null, -1])[1] : -1; // two forms of the same number on offer: the form matters
+}
+function typedHTML(s, it) {
+  if (!s.checked) return `<div class="typed"><input id="typed" autocomplete="off" spellcheck="false" placeholder="Type your answer" aria-label="Your answer" value="${esc(s.typed || '')}"></div>`;
+  const ok = s.picked === it.answer;
+  return `<div class="typed"><p class="${ok ? 'right' : 'wrong'}">Your answer: <b>${esc(s.typed)}</b></p>${ok ? '' : `<p>The answer: <b>${inl(it.options[it.answer])}</b></p>`}</div>`;
+}
+// explanations name wrong choices as "D (7/10)"; with typed answers there are no letters, so keep just the value
+const deLetter = t => typeof t === 'string' ? t.replace(/(^|[\s.;:(])([A-E]) \(([^()]*)\)/g, '$1$3') : t;
+const deLetterMethods = ms => (ms || []).map(m => Object.assign({}, m, { steps: (m.steps || []).map(deLetter) }));
 function optHTML(o, i, s) {
   const isSvg = typeof o === 'object' && o && o.svg;
   const cls = s.checked ? (i === s.item.answer ? ' right' : i === s.picked ? ' wrong' : '') : (i === s.picked ? ' sel' : '');
@@ -818,15 +868,20 @@ function optHTML(o, i, s) {
 }
 function renderItem() {
   const s = session, it = s.item, st = skillState(it.skill), sk = BANK.skills[it.skill];
-  const fb = s.checked ? `<div class="fb ${s.picked === it.answer ? 'fb-good' : 'fb-bad'}"><h3>${s.picked === it.answer ? pick(['Correct!', 'Yes, that\'s it.', 'Spot on.', 'Nailed it.']) : `Not this time. The answer is ${LETTERS[it.answer]}.`}</h3>
-    ${methodsHTML(it.methods)}${it.trap ? `<p class="watch"><b>Trap:</b> ${inl(it.trap)}</p>` : ''}
+  const typed = s.typedMode = typedItem(it);
+  const fb = s.checked ? `<div class="fb ${s.picked === it.answer ? 'fb-good' : 'fb-bad'}"><h3>${s.picked === it.answer ? pick(['Correct!', 'Yes, that\'s it.', 'Spot on.', 'Nailed it.']) : typed ? 'Not this time.' : `Not this time. The answer is ${LETTERS[it.answer]}.`}</h3>
+    ${methodsHTML(typed ? deLetterMethods(it.methods) : it.methods)}${it.trap ? `<p class="watch"><b>Trap:</b> ${inl(typed ? deLetter(it.trap) : it.trap)}</p>` : ''}
     <div class="toolbar"><button data-act="next">Next question</button>${sk?.lesson && s.picked !== it.answer ? `<button class="ghost" data-act="lesson" data-skill="${esc(it.skill)}">Learn this</button>` : ''}<button class="link" data-act="report">Think this question is wrong? Tell us</button></div></div>` : '';
   $('#app').innerHTML = `<div class="qhead"><span class="mute">${esc(sk?.kidName || sk?.name || it.skill)} · ${it.secondLook ? 'Second look' : esc(TIER_NAME[it.tier] || '')}</span><span class="mute">Question ${s.n}${s.max < 99 ? ' of ' + s.max : ''}</span></div>
-  <div class="q">${stemHTML(it)}${it.figure ? `<div class="fig">${safeSVG(it.figure)}</div>` : ''}${it.needsSketch ? '<p class="mute note">Tip: sketch this on paper.</p>' : ''}</div>
-  <div class="opts${it.options.some(o => typeof o === 'object') ? ' svgopts' : ''}">${it.options.map((o, i) => optHTML(o, i, s)).join('')}</div>
-  ${s.checked ? fb : `<div class="toolbar"><button data-act="check" ${s.picked == null ? 'disabled' : ''}>Check</button><button class="ghost" data-act="quit">Stop</button></div>`}`;
+  <div class="q">${stemHTML(it)}${it.figure ? `<div class="fig">${safeSVG(it.figure)}</div>` : ''}${it.needsSketch && !typed ? '<p class="mute note">Tip: sketch this on paper.</p>' : ''}</div>
+  ${typed ? typedHTML(s, it) : `<div class="opts${it.options.some(o => typeof o === 'object') ? ' svgopts' : ''}">${it.options.map((o, i) => optHTML(o, i, s)).join('')}</div>`}
+  ${s.checked ? fb : `<div class="toolbar"><button data-act="check" ${(typed ? !(s.typed || '').trim() : s.picked == null) ? 'disabled' : ''}>Check</button><button class="ghost" data-act="quit">Stop</button></div>`}`;
+  const inp = !s.checked && $('#typed');
+  if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); inp.addEventListener('input', () => { s.typed = inp.value; const c = $('[data-act=check]'); if (c) c.disabled = !inp.value.trim(); }); }
 }
 function checkItem() {
+  const s0 = session;
+  if (s0.typedMode) { if (!(s0.typed || '').trim()) return; s0.picked = typedMatch(s0.item, s0.typed); }
   const s = session, it = s.item, ok = s.picked === it.answer, secs = Math.round((Date.now() - s.t0) / 1000);
   s.checked = true; if (ok) s.ok++;
   const st = ensureHistory(it.skill);
@@ -1086,8 +1141,8 @@ document.addEventListener('keydown', e => {
   if (e.target && e.target.closest && e.target.closest('#tutor, #override')) return; // typing to the tutor or the override box never answers the question
   if (view.name === 'item' && session && !e.ctrlKey && !e.metaKey) {
     const k = e.key.toUpperCase(), i = LETTERS.indexOf(k);
-    if (!session.checked && i >= 0 && i < session.item.options.length && e.target.tagName !== 'INPUT') { session.picked = i; renderItem(); }
-    else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { if (!session.checked && session.picked != null) checkItem(); else if (session.checked) nextPractice(); }
+    if (!session.checked && !session.typedMode && i >= 0 && i < session.item.options.length && e.target.tagName !== 'INPUT') { session.picked = i; renderItem(); }
+    else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); if (!session.checked && (session.typedMode ? (session.typed || '').trim() : session.picked != null)) checkItem(); else if (session.checked) nextPractice(); }
   }
 });
 
@@ -1142,5 +1197,5 @@ document.addEventListener('click', e => {
   else if (k === 'cancel') { bkPending = null; bkMsg(''); }
 });
 document.addEventListener('change', e => { if (e.target.id !== 'bkfile' || !e.target.files || !e.target.files[0]) return; e.target.files[0].text().then(bkStage); e.target.value = ''; });
-window.__oc = { get live() { return S.live; }, overridesHTML: () => overridesHTML(), tutorParentsHTML: () => tutorParentsHTML(), get tutor() { return tutor; }, spellPool: l => spellPool(l), setBee: d => { BEE = d; }, setBeeSr: d => { BEE_SR = d; }, startPractice: id => startPractice(id), get session() { return session; }, get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), startDay: () => startDay(), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
+window.__oc = { typedItem: it => typedItem(it), typedMatch: (it, t) => typedMatch(it, t), bank: () => BANK, get live() { return S.live; }, overridesHTML: () => overridesHTML(), tutorParentsHTML: () => tutorParentsHTML(), get tutor() { return tutor; }, spellPool: l => spellPool(l), setBee: d => { BEE = d; }, setBeeSr: d => { BEE_SR = d; }, startPractice: id => startPractice(id), get session() { return session; }, get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), startDay: () => startDay(), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
 }
