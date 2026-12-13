@@ -53,10 +53,10 @@ async function initDb() {
   } catch (e) { dbRef = null; }
 }
 /* one-off resets a parent asked for; each runs once, on Joe's own login, after his saved progress has loaded */
-const SP_RESET = '2026-12-13b'; // Spelling Blitz progress reset once the webcam arrived; restarts at level 3 (a parent's choice)
+const SP_RESET = '2026-12-13c'; // Spelling Blitz progress reset once the webcam arrived; back to the original start, level 1
 function applyResets() {
   const b = bzState(); if (b.spReset === SP_RESET) return false;
-  b.spell = { level: 3, missed: {}, right: {} };
+  b.spell = { level: 1, missed: {}, right: {} };
   b.log = b.log.filter(x => x.kind !== 'spell');
   b.spReset = SP_RESET; return true;
 }
