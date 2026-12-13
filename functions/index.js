@@ -154,4 +154,27 @@ exports.tutor = onCall({ region: REGION, secrets: [ANTHROPIC_KEY], timeoutSecond
   return { text };
 });
 
+/* ---------------- Call relay (TURN) ----------------
+   Phones on mobile data sit behind the carrier's shared addresses, which block direct calls. Cloudflare's relay carries
+   those calls; this hands a signed-in family member a short-lived relay login. The long-term key stays here. */
+const CF_TURN_TOKEN = defineSecret('CF_TURN_TOKEN');
+exports.ice = onCall({ region: REGION, secrets: [CF_TURN_TOKEN], timeoutSeconds: 15, memory: '256MiB' }, async req => {
+  if (!req.auth) throw new HttpsError('unauthenticated', 'Sign in first.');
+  const uid = req.auth.uid;
+  const family = (process.env.TUTOR_UIDS || '').split(',').map(x => x.trim()).filter(Boolean);
+  const ok = family.includes(uid) || (await db.doc(`families/joe/contacts/${uid}`).get()).exists;
+  if (!ok) throw new HttpsError('permission-denied', 'Not on the call list.');
+  const keyId = process.env.CF_TURN_KEY_ID;
+  if (!keyId) return { iceServers: [] };
+  const r = await fetch(`https://rtc.live.cloudflare.com/v1/turn/keys/${keyId}/credentials/generate-ice-servers`, {
+    method: 'POST', headers: { Authorization: 'Bearer ' + String(CF_TURN_TOKEN.value() || '').trim(), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ttl: 86400 })
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { console.error('turn', r.status, JSON.stringify(j).slice(0, 300)); return { iceServers: [] }; }
+  // browsers block port 53, and waiting on it only slows the call down
+  const servers = (j.iceServers || []).map(sv => Object.assign({}, sv, { urls: [].concat(sv.urls || []).filter(u => !/:53(\?|$)/.test(u)) })).filter(sv => sv.urls.length);
+  return { iceServers: servers };
+});
+
 exports._test.tutorSystem = tutorSystem;

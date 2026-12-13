@@ -219,7 +219,7 @@ function lessonHTML(id) {
    Uses app.js globals at call time: S, save, esc, $, day, dayNextButton, logSecs, today, view. */
 
 const BLITZ_MINS = 4;
-const BZ_LEVELS = 8, SP_LEVELS = 5;
+const BZ_LEVELS = 8, SP_LEVELS = 7;
 
 /* ---------- arithmetic ---------- */
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -647,9 +647,16 @@ function tutorParentsHTML() {
 
 /* The Premier's Spelling Bee list is stored privately (it's copyright), not in the site files: it loads after sign-in
    and joins the Blitz levels: Bee Level 3 with level 1, Level 4 with level 2, Level 5 with level 3. */
-let BEE = null;
-setTimeout(() => { if (window.claude && window.claude.list) window.claude.list('bee').then(d => { if (d) BEE = d; }); }, 1500);
-function spellPool(level) { const b = BEE && BEE[String(+level + 2)]; return b && +level <= 3 ? SPELL[level].concat(b) : SPELL[level]; }
+let BEE = null, BEE_SR = null;
+setTimeout(() => { if (window.claude && window.claude.list) { window.claude.list('bee').then(d => { if (d) BEE = d; }); window.claude.list('beeSenior').then(d => { if (d) BEE_SR = d; }); } }, 1500);
+/* Levels: 1 = own words + Bee Junior L3, 2 = + Junior L4, 3 = + Junior L5, 4 = own + Senior L3, 5 = own + Senior L4,
+   6 = Senior L5, 7 = Senior L6. Without the private lists (offline, signed out) the own words stand in. */
+function spellPool(level) {
+  const L = Math.max(1, Math.min(SP_LEVELS, +level || 1)), own = SPELL[Math.min(L, 5)];
+  const jr = BEE && L <= 3 && BEE[String(L + 2)], sr = BEE_SR && L >= 4 && BEE_SR[String(L - 1)];
+  if (L >= 6) return (sr && sr.length) ? sr : own;
+  return own.concat(jr || [], sr || []);
+}
 function findWord(word) { for (let L = 1; L <= SP_LEVELS; L++) { const f = spellPool(L).find(x => x[0] === word); if (f) return f; } return null; }
 
 /* ---------- today's session ---------- */
@@ -1102,5 +1109,5 @@ document.addEventListener('click', e => {
   else if (k === 'cancel') { bkPending = null; bkMsg(''); }
 });
 document.addEventListener('change', e => { if (e.target.id !== 'bkfile' || !e.target.files || !e.target.files[0]) return; e.target.files[0].text().then(bkStage); e.target.value = ''; });
-window.__oc = { get live() { return S.live; }, overridesHTML: () => overridesHTML(), tutorParentsHTML: () => tutorParentsHTML(), get tutor() { return tutor; }, spellPool: l => spellPool(l), setBee: d => { BEE = d; }, startPractice: id => startPractice(id), get session() { return session; }, get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), startDay: () => startDay(), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
+window.__oc = { get live() { return S.live; }, overridesHTML: () => overridesHTML(), tutorParentsHTML: () => tutorParentsHTML(), get tutor() { return tutor; }, spellPool: l => spellPool(l), setBee: d => { BEE = d; }, setBeeSr: d => { BEE_SR = d; }, startPractice: id => startPractice(id), get session() { return session; }, get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), startDay: () => startDay(), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
 }
