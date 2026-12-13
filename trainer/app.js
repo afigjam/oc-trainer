@@ -49,7 +49,16 @@ async function initDb() {
     const remote = snap.exists ? snap.data() : null;
     if (remote && (remote.updatedAt || 0) > (S.updatedAt || 0)) { S = Object.assign(blank(), JSON.parse(JSON.stringify(remote))); try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} render(); }
     else { if ((S.updatedAt || 0) > ((remote && remote.updatedAt) || 0)) save(); render(); }
+    if (window.CLOUD_ROLE === 'kid' && applyResets()) { save(); render(); }
   } catch (e) { dbRef = null; }
+}
+/* one-off resets a parent asked for; each runs once, on Joe's own login, after his saved progress has loaded */
+const SP_RESET = '2026-12-13'; // Spelling Blitz progress reset once the webcam arrived
+function applyResets() {
+  const b = bzState(); if (b.spReset === SP_RESET) return false;
+  b.spell = { level: 1, missed: {}, right: {} };
+  b.log = b.log.filter(x => x.kind !== 'spell');
+  b.spReset = SP_RESET; return true;
 }
 function skillState(id) { return S.skills[id] || (S.skills[id] = { tier: 0, run: 0, miss: 0, seen: [], lessonDone: false, n: 0, ok: 0 }); }
 function logSecs(secs) { const d = today(); S.days[d] = (S.days[d] || 0) + Math.round(secs); }
@@ -1095,7 +1104,7 @@ function bkData() { const d = JSON.parse(JSON.stringify(S)); delete d.pinHash; r
 function bkMsg(html) { const m = document.getElementById('bkmsg'); if (m) m.innerHTML = html; }
 function bkStage(text) {
   let o; try { o = JSON.parse(text); } catch (e) { bkMsg('That isn\'t a backup.'); return; }
-  if (!o || o.app !== 'oc-trainer' || !o.data || typeof o.data !== 'object') { bkMsg('That isn\'t a backup for the OC trainer.'); return; }
+  if (!o || o.app !== 'oc-trainer' || !o.data || typeof o.data !== 'object') { bkMsg('That isn\'t a backup for Joseph\'s Trainer.'); return; }
   bkPending = o;
   bkMsg(`Backup from ${esc(String(o.exportedAt || '').slice(0, 10))}. Restoring replaces the progress saved here. <button class="sm" data-bk="confirm">Restore it</button> <button class="ghost sm" data-bk="cancel">Cancel</button>`);
 }
