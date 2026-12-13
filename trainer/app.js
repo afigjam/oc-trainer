@@ -174,7 +174,13 @@ function renderInner() {
 /* ---------- home ---------- */
 function mastery(id) { const st = S.skills[id]; if (!st) return 0; return Math.min(1, (st.tier + Math.min(st.run, 3) / 3) / 4); }
 function dayMinutes(d = today()) { return Math.round((S.days[d] || 0) / 60); }
-function todaySection() { const order = ['maths', 'thinking', 'reading']; const n = Math.floor(Date.now() / 86400000); return order[n % 3]; }
+/* Sections take turns by session, not by calendar day: two sessions in a day get different sections, and a missed day
+   doesn't skip one. Only a finished session moves the turn on. Before any finished session, the calendar day decides. */
+function todaySection() {
+  const order = ['maths', 'thinking', 'reading'], last = (S.plan || []).slice(-1)[0];
+  if (last && order.includes(last.sec)) return order[(order.indexOf(last.sec) + 1) % 3];
+  const d = new Date(), n = Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); return order[n % 3];
+}
 function weakestSkill(section) { const all = skillsIn(section).filter(hasLadder), open = all.filter(x => !isDone(x.id)), sk = open.length ? open : all; if (!sk.length) return null; return sk.slice().sort((a, b) => mastery(a.id) - mastery(b.id) || (S.skills[a.id]?.n || 0) - (S.skills[b.id]?.n || 0))[0]; }
 function homeHTML() {
   restoreDay();
@@ -676,10 +682,15 @@ function dayBlocks() {
   if (sec === 'reading' && BANK.sets.some(x => x.section === 'reading')) blocks.push({ kind: 'reading', mins: main, label: 'Reading passages' });
   else {
     const pool = skillsIn(sec === 'reading' ? 'maths' : sec).filter(hasLadder), open = pool.filter(x => !isDone(x.id));
-    const sk = (open.length ? open : pool).sort((a, b) => mastery(a.id) - mastery(b.id) || (S.skills[a.id]?.n || 0) - (S.skills[b.id]?.n || 0));
-    const a = sk[0], b = sk[1] || sk[0], half = Math.round(main / 2);
+    const rank = (open.length ? open : pool).sort((a, b) => mastery(a.id) - mastery(b.id) || (S.skills[a.id]?.n || 0) - (S.skills[b.id]?.n || 0));
+    // weakest first, but a skill that was in each of this section's last MAX_RUN sessions sits this one out
+    const rest = restingSkills(sec), fresh = rank.filter(x => !rest.has(x.id)), sk = fresh.length >= 2 ? fresh : fresh.concat(rank.filter(x => rest.has(x.id)));
+    const a = sk[0], b = sk[1] || sk[0];
+    // and a short look back at a skill he is already strong in, the one he has practised least recently
+    const rv = reviewSkill(sec, [a && a.id, b && b.id]), rvMins = rv ? REVIEW_MINS : 0, work = main - rvMins, half = Math.round(work / 2);
     if (a) blocks.push({ kind: 'skill', skill: a.id, mins: half, label: `${SECTIONS[a.section].name}: ${a.kidName || a.name}` });
-    if (b) blocks.push({ kind: 'skill', skill: b.id, mins: main - half, label: `${SECTIONS[b.section].name}: ${b.kidName || b.name}` });
+    if (b) blocks.push({ kind: 'skill', skill: b.id, mins: work - half, label: `${SECTIONS[b.section].name}: ${b.kidName || b.name}` });
+    if (rv) blocks.push({ kind: 'skill', skill: rv.id, mins: rvMins, review: true, label: `Review: ${rv.kidName || rv.name}` });
   }
   // Blitz: 4 fast minutes added on top of the session, in a break between sections
   // spelling in the first break, arithmetic in the second (on reading days, which have one break, arithmetic goes at the end)
@@ -688,7 +699,20 @@ function dayBlocks() {
   if (blocks.length >= 4) blocks.splice(3, 0, arith); else blocks.push(arith);
   return blocks;
 }
-function startDay() { day = { blocks: dayBlocks(), i: -1, start: Date.now() }; nextBlock(); tickDay(); }
+const MAX_RUN = 2, REVIEW_MINS = 5;
+function restingSkills(sec) {
+  const last = (S.plan || []).filter(p => p.sec === sec).slice(-MAX_RUN);
+  if (last.length < MAX_RUN) return new Set();
+  return new Set(last[0].skills.filter(id => last.every(p => p.skills.includes(id))));
+}
+function lastPractised() { const m = {}; for (const a of S.attempts) if (!m[a.sk] || a.d > m[a.sk]) m[a.sk] = a.d; return m; }
+function reviewSkill(sec, exclude) {
+  const lp = lastPractised();
+  const c = skillsIn(sec).filter(hasLadder).filter(x => !exclude.includes(x.id) && !isDone(x.id) && (S.skills[x.id]?.n || 0) >= 5 && mastery(x.id) >= 0.5);
+  return c.sort((a, b) => (lp[a.id] || '').localeCompare(lp[b.id] || '') || mastery(b.id) - mastery(a.id))[0] || null;
+}
+function startDay() { day = { blocks: dayBlocks(), sec: todaySection(), i: -1, start: Date.now() }; nextBlock(); tickDay(); }
+function logPlan(d) { S.plan = (S.plan || []).concat([{ d: today(), sec: d.sec || todaySection(), skills: d.blocks.filter(b => b.kind === 'skill' && !b.review).map(b => b.skill) }]).slice(-40); }
 function curBlock() { return day && day.blocks[day.i]; }
 /* Today's session survives a refresh, a closed tab or a crash: its place (block and time left) is saved with his
    progress, and comes back as "Carry on with today's session", frozen at the time it had left. */
@@ -696,12 +720,12 @@ function snapDay() {
   try { day; } catch (e) { return; } // save() can run before the session code has loaded
   if (!day || !curBlock()) { if (S.live) delete S.live; return; }
   const left = day.paused ? day.left : Math.max(0, curBlock().until - Date.now());
-  S.live = { d: today(), blocks: day.blocks, i: day.i, left, done: day.done || 0 };
+  S.live = { d: today(), blocks: day.blocks, sec: day.sec, i: day.i, left, done: day.done || 0 };
 }
 function restoreDay() {
   const L = S.live;
   if (day || !L || L.d !== today() || !Array.isArray(L.blocks) || !L.blocks[L.i]) { if (L && L.d !== today()) delete S.live; return; }
-  day = { blocks: L.blocks, i: L.i, start: Date.now(), paused: true, left: Math.max(0, L.left || 0), done: L.done || 0 };
+  day = { blocks: L.blocks, sec: L.sec, i: L.i, start: Date.now(), paused: true, left: Math.max(0, L.left || 0), done: L.done || 0 };
 }
 window.addEventListener('pagehide', () => { if (day && !day.paused) save(); });
 function unpauseDay() {
@@ -728,7 +752,7 @@ function blockTopic(b) { if (b.kind === 'reading') return 'the reading questions
 function endDay() {
   const mins = Math.round((Date.now() - day.start) / 60000); const done = day.blocks.length;
   day.blocks.filter(b => b.misses && b.misses.length && (b.kind === 'skill' || b.kind === 'reading')).forEach(b => { S.revisit = (S.revisit || []).filter(r => !(r.d === today() && r.topic === blockTopic(b))).concat([{ d: today(), topic: blockTopic(b), skill: b.skill || 'reading', misses: b.misses.slice(-6), done: false }]).slice(-20); });
-  day = null; save(); session = null; updateDayBar();
+  logPlan(day); day = null; save(); session = null; updateDayBar();
   $('#app').innerHTML = `<div class="res"><h2>Session done!</h2><p>${mins} minute${mins === 1 ? '' : 's'} of focused practice across ${done} blocks. Well done.</p>${revisitHTML()}<p class="mute">Don't forget a few minutes of touch typing.</p><div class="toolbar"><a class="btnlink" href="${TYPING_URL}" target="_blank" rel="noopener">Open typing</a><button class="ghost" data-act="home">Home</button></div></div>`;
   view = { name: 'done' };
 }
