@@ -178,3 +178,28 @@ exports.ice = onCall({ region: REGION, secrets: [CF_TURN_TOKEN], timeoutSeconds:
 });
 
 exports._test.tutorSystem = tutorSystem;
+
+// Question reports: when Joe flags a question as wrong, file it in a private GitHub repo, where Claude's nightly
+// check picks it up, fixes the question and reports back. One file per report; a re-run never files it twice.
+const GH_REPORTS_TOKEN = defineSecret('GH_REPORTS_TOKEN');
+function newReports(before, after) {
+  const parse = d => { try { return JSON.parse((d && d.json) || 'null') || {}; } catch (e) { return {}; } };
+  const key = r => JSON.stringify([r.d, r.id, r.picked, r.note || '']);
+  const had = new Set((parse(before).reports || []).map(key));
+  return (parse(after).reports || []).filter(r => !had.has(key(r)));
+}
+async function fileReport(r, repo, token, doFetch = fetch) {
+  const h = require('crypto').createHash('sha1').update(JSON.stringify(r)).digest('hex').slice(0, 10);
+  const path = `reports/${r.d || 'undated'}_${String(r.id || 'item').replace(/[^\w.-]+/g, '-')}_${h}.json`;
+  const body = { message: `Report: ${r.id} (${r.d})`, content: Buffer.from(JSON.stringify(Object.assign({ filed: new Date().toISOString() }, r), null, 1)).toString('base64') };
+  const res = await doFetch(`https://api.github.com/repos/${repo}/contents/${path}`, { method: 'PUT', headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'oc-trainer-reports', 'X-GitHub-Api-Version': '2022-11-28' }, body: JSON.stringify(body) });
+  if (res.status === 422) return 'exists'; // already filed (a retried trigger)
+  if (!res.ok) throw new Error(`GitHub ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  return path;
+}
+exports.reports = onDocumentWritten({ document: 'families/{fam}/trainer/{doc}', region: REGION, secrets: [GH_REPORTS_TOKEN], timeoutSeconds: 60, memory: '256MiB' }, async ev => {
+  const repo = process.env.GH_REPORTS_REPO; if (!repo) return;
+  const fresh = newReports(ev.data.before && ev.data.before.data(), ev.data.after && ev.data.after.data());
+  for (const r of fresh.slice(0, 20)) console.log('report filed', await fileReport(r, repo, GH_REPORTS_TOKEN.value().trim()));
+});
+exports._test.newReports = newReports; exports._test.fileReport = fileReport;

@@ -1015,9 +1015,10 @@ function testResultHTML() {
 /* ---------- reports ---------- */
 function reportCurrent() {
   const s = session; const id = s?.item?.id || s?.set?.id; if (!id) return;
-  const note = s.item?.generated ? JSON.stringify({ stem: s.item.stem, options: s.item.options.map(o => typeof o === 'string' ? o : '[picture]'), answer: s.item.answer }).slice(0, 600) : '';
-  S.reports.push({ d: today(), id, picked: s.picked ?? null, note }); save();
-  const b = document.querySelector('[data-act=report]'); if (b) { b.textContent = 'Thanks. A grown-up will check it.'; b.disabled = true; }
+  // generated questions exist nowhere else, so keep enough to rebuild exactly what he saw (layout, each option's grid)
+  const note = s.item?.generated ? JSON.stringify({ stem: s.item.stem, options: s.item.options.map(o => typeof o === 'string' ? o : '[picture]'), answer: s.item.answer, data: s.item.data || null }).slice(0, 3000) : '';
+  S.reports.push({ d: today(), t: new Date().toTimeString().slice(0, 5), id, skill: s.item?.skill || null, tier: s.item?.tier || null, picked: s.picked ?? null, typed: s.typedMode ? (s.typed || '') : undefined, note }); save();
+  const b = document.querySelector('[data-act=report]'); if (b) { b.textContent = 'Thanks. Sent for checking tonight.'; b.disabled = true; }
 }
 
 /* ---------- parents ---------- */

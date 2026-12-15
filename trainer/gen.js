@@ -95,13 +95,13 @@ function frontView(h) { const cols = h[0].length, maxH = Math.max(...h.flat()); 
 function cubeStack(tier = 'test') {
   const L = lvl(tier), rows = [2, 3, 3, 3][L], cols = [2, 3, 3, 4][L], maxH = [2, 3, 3, 4][L];
   const h = stackHeights(rows, cols, maxH, [3, 6, 8, 10][L]);
-  const total = h.flat().reduce((a, b) => a + b, 0), fig = isoSVG(h);
+  const total = h.flat().reduce((a, b) => a + b, 0), fig = isoSVG(h), data = { h }; // layout kept so a reported question can be rebuilt
   const kind = pick(L === 0 ? ['count', 'count', 'top'] : L === 1 ? ['count', 'top', 'front', 'complete'] : ['count', 'front', 'complete', 'complete']);
   const note = 'All the cubes are the same size. Every cube sits on the table or on another cube, with no gaps hidden at the back.';
   if (kind === 'count') {
     const cols2 = h[0].length, visibleOnly = h.flat().filter(x => x > 0).length;
     const { options, answer } = numOptions(total, [visibleOnly, total + h.length, total - rows, total + 2]);
-    return { skill: 'G3', tier, gen: 'cubes-count', stem: `How many cubes are in this stack?\n${note}`, figure: fig, options, answer, targetSeconds: 45 + 15 * L,
+    return { skill: 'G3', tier, gen: 'cubes-count', data, stem: `How many cubes are in this stack?\n${note}`, figure: fig, options, answer, targetSeconds: 45 + 15 * L,
       methods: [{ name: 'Count each column', steps: [`Look down on each column and count how tall it is: ${h.map(r => r.join(' + ')).join(' + ')}.`, `Add the columns: ${total}.`] }, { name: 'Count by layers', steps: [`Bottom layer: ${h.flat().filter(x => x >= 1).length} cubes.`, ...[2, 3, 4].filter(z => z <= Math.max(...h.flat())).map(z => `Layer ${z}: ${h.flat().filter(x => x >= z).length} cubes.`), `Total ${total}.`] }],
       trap: `${visibleOnly} is the number of tops you can see. Remember the cubes underneath.` };
   }
@@ -114,15 +114,18 @@ function cubeStack(tier = 'test') {
     if (JSON.stringify(flipLR) !== JSON.stringify(correctCells)) wrong.push(gridSVG(flipLR, correctCells.length, cols2));
     const other = kind === 'top' ? frontView(h) : h.map(r => r.map(x => x > 0));
     if (JSON.stringify(other) !== JSON.stringify(correctCells)) wrong.push(gridSVG(other, other.length, other[0].length));
-    while (wrong.length < 3) { const m = correctCells.map(r => r.slice()); const rr = R(0, m.length - 1), cc = R(0, cols2 - 1); m[rr][cc] = !m[rr][cc]; const sv = gridSVG(m, m.length, cols2); if (!m.flat().some(Boolean) || sv === correct || wrong.includes(sv)) continue; wrong.push(sv); }
+    const toggled = [];
+    while (wrong.length < 3) { const m = correctCells.map(r => r.slice()); const rr = R(0, m.length - 1), cc = R(0, cols2 - 1); m[rr][cc] = !m[rr][cc]; const sv = gridSVG(m, m.length, cols2); if (!m.flat().some(Boolean) || sv === correct || wrong.includes(sv)) continue; wrong.push(sv); toggled.push([sv, m]); }
     const { options, answer } = svgOptions(correct, wrong.slice(0, 3));
-    return { skill: 'G3', tier, gen: 'cubes-' + kind, stem: `Which picture shows the ${kind === 'top' ? 'view from directly above (the top view), with the front at the bottom' : 'view from the front'}?\nThe front is the side with the darker faces.\n${note}`, figure: fig, options, answer, targetSeconds: 50 + 15 * L,
+    const cellsOf = new Map([[gridSVG(other, other.length, other[0].length), other], [gridSVG(flipLR, correctCells.length, cols2), flipLR], ...toggled, [correct, correctCells]]);
+    data.options = options.map(o => (cellsOf.get(o.svg) || []).map(r => r.map(x => (x ? 1 : 0)).join(''))); // each option's grid, top row first
+    return { skill: 'G3', tier, gen: 'cubes-' + kind, data, stem: `Which picture shows the ${kind === 'top' ? 'view from directly above (the top view), with the front at the bottom' : 'view from the front'}?\nThe front is the side with the darker faces.\n${note}`, figure: fig, options, answer, targetSeconds: 50 + 15 * L,
       methods: kind === 'top' ? [{ name: 'Look down', steps: ['From above you see one square for every column that has at least one cube, however tall it is.', 'Match the pattern of columns, row by row from the back.'] }] : [{ name: 'Tallest in each line', steps: ['From the front, each column of the picture shows the tallest stack in that line going back.', `Tallest in each line from left to right: ${h[0].map((_, c) => Math.max(...h.map(r => r[c]))).join(', ')}.`] }],
       trap: 'One option is the mirror image. Check which side is left.' };
   }
   const W = h[0].length, D = h.length, Hh = Math.max(...h.flat()), box = W * D * Hh;
   const { options, answer } = numOptions(box - total, [box, total, W * D * (Hh + 1) - total, box - total + W]);
-  return { skill: 'G3', tier, gen: 'cubes-complete', stem: `How many more cubes are needed to fill this stack up into a solid box ${W} cubes wide, ${D} cubes deep and ${Hh} cubes tall?\n${note}`, figure: fig, options, answer, targetSeconds: 70 + 15 * L,
+  return { skill: 'G3', tier, gen: 'cubes-complete', data, stem: `How many more cubes are needed to fill this stack up into a solid box ${W} cubes wide, ${D} cubes deep and ${Hh} cubes tall?\n${note}`, figure: fig, options, answer, targetSeconds: 70 + 15 * L,
     methods: [{ name: 'Box minus what is there', steps: [`A full box holds ${W} × ${D} × ${Hh} = ${box} cubes.`, `The stack has ${total}.`, `${box} − ${total} = ${box - total}.`] }, { name: 'Count the gaps in each column', steps: [`Each column needs ${Hh} cubes. Missing: ${h.map(r => r.map(x => Hh - x).join(' + ')).join(' + ')} = ${box - total}.`] }],
     trap: `${total} is how many are already there, not how many more are needed.` };
 }
