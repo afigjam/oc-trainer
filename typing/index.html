@@ -92,8 +92,8 @@ textarea{width:100%;min-height:240px;font:20px/1.6 Arial,Helvetica,sans-serif;pa
 </header>
 <main id="app"></main>
 <script>window.CLOUD_APP = 'typing';</script>
-<script src="../shared/firebase-config.js?v=202612161154"></script>
-<script src="../shared/cloud.js?v=202612161154"></script>
+<script src="../shared/firebase-config.js?v=202612161206"></script>
+<script src="../shared/cloud.js?v=202612161206"></script>
 <script>
 // Content for the typing module. Kept separate so it can move into the trainer / Lessons app later.
 const WORDS = `a as ad add ads all fall falls lad lads sad dad dads ask asks flask salad salads glad flag flags gas has had hall halls half shall dash flash lash ash gall glass
@@ -422,6 +422,7 @@ function hint(force) {
   if (needsShift(ch)) { const s = document.querySelector(`.k[data-k="${shiftFor(ch)}"]`); if (s) s.classList.add('on'); const sf = document.querySelector(`.fg[data-f="${shiftFor(ch) === 'ShiftL' ? 0 : 9}"]`); if (sf) sf.classList.add('on'); }
 }
 function onKey(e) {
+  if (e.target && e.target.closest && e.target.closest('#cmsg')) return; // typing a message isn't typing practice
   if (view !== 'run' || !run) return;
   if (e.key === 'Escape') { finishRun(true); return; }
   if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;

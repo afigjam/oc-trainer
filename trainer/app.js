@@ -1147,7 +1147,7 @@ document.addEventListener('submit', async e => {
   }
 });
 document.addEventListener('keydown', e => {
-  if (e.target && e.target.closest && e.target.closest('#tutor, #override')) return; // typing to the tutor or the override box never answers the question
+  if (e.target && e.target.closest && e.target.closest('#tutor, #override, #cmsg')) return; // typing to the tutor or the override box never answers the question
   if (view.name === 'item' && session && !e.ctrlKey && !e.metaKey) {
     const k = e.key.toUpperCase(), i = LETTERS.indexOf(k);
     if (!session.checked && !session.typedMode && i >= 0 && i < session.item.options.length && e.target.tagName !== 'INPUT') { session.picked = i; renderItem(); }

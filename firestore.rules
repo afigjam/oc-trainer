@@ -71,6 +71,25 @@ service cloud.firestore {
       }
     }
 
+    // Messages: Joe and his parents only. Text up to 500 characters. Both parents read everything; Joe reads his own
+    // (all of them involve him). Only the recipient can mark a message read; nobody edits or deletes.
+    match /families/joe/messages/{id} {
+      function parentUid(u) { return u in ['od2EkmHyBIUNAkgyCZuIlVdGPR33', '4eYdFJTJbDU3JAp2x0dgUu8fgjl2']; }
+      allow read: if isKid() || isParent();
+      allow create: if (isKid() || isParent())
+                    && request.resource.data.from == me()
+                    && request.resource.data.keys().hasOnly(['from', 'to', 'fromName', 'text', 'at'])
+                    && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 500
+                    && request.resource.data.fromName is string && request.resource.data.fromName.size() <= 40
+                    && request.resource.data.at is number
+                    && ((isKid() && parentUid(request.resource.data.to))
+                        || (isParent() && request.resource.data.to == 'bdzHzEab5FeJE8XUXJoAkN7g3wX2'));
+      allow update: if me() == resource.data.to
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read'])
+                    && request.resource.data.read == true;
+      allow delete: if false;
+    }
+
     // Where each person's call alerts go. Only they can write their own; only the Cloud Function reads them.
     match /families/joe/push/{u} {
       allow create, update: if member() && u == me() && request.resource.data.keys().hasOnly(['subs']);

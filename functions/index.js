@@ -76,6 +76,14 @@ async function ring(fam, id, ref, d) {
 exports.ring = onDocumentCreated({ document: 'families/{fam}/calls/{id}', region: REGION, timeoutSeconds: 120, memory: '256MiB' },
   ev => ring(ev.params.fam, ev.params.id, ev.data.ref, ev.data.data()));
 
+// A message to a parent: alert their phone (Joe sees new messages on his screen, so he gets no push).
+exports.message = onDocumentCreated({ document: 'families/{fam}/messages/{id}', region: REGION, memory: '256MiB' }, async ev => {
+  const d = ev.data && ev.data.data(); if (!d || !d.to || d.to === process.env.KID_UID) return;
+  const k = await keys(ev.params.fam);
+  const text = String(d.text || ''); 
+  await sendAll(ev.params.fam, d.to, k, { kind: 'msg', msgId: ev.params.id, title: `Message from ${d.fromName || 'Joe'}`, body: text.length > 140 ? text.slice(0, 140) + '…' : text }, 86400);
+});
+
 // When a parent adds someone, make sure the alert keys exist so that person can turn alerts on straight away.
 exports.keys = onDocumentWritten({ document: 'families/{fam}/contacts/{uid}', region: REGION },
   ev => keys(ev.params.fam).then(() => null));
