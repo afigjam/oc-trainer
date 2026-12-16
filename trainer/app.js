@@ -83,7 +83,15 @@ async function loadBank() {
 const hasLadder = sk => !!(GEN_SKILLS[sk.id] || sk.items.some(i => TIERS.includes(i.tier) || i.tier === 'beyond'));
 const skillsIn = section => Object.values(BANK.skills).filter(s => s.section === section && (s.items.length || GEN_SKILLS[s.id] || (s.lesson && section === 'reading')));
 function itemById(id) { for (const s of Object.values(BANK.skills)) { const it = s.items.find(i => i.id === id); if (it) return it; } return null; }
-function genItem(skill, tier) {
+/* Generated questions are seeded: the seed is saved with every answer, so any question he was given can be rebuilt
+   exactly with genItem(skill, tier, seed) — using the trainer code as it was that day (the site's git history). */
+function mulberry32(a) { return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function genItem(skill, tier, seed) {
+  if (seed == null) seed = (Math.random() * 4294967296) >>> 0;
+  const real = Math.random; Math.random = mulberry32(seed); // gen.js draws from Math.random; this makes the draw repeatable
+  try { const q = genItemRaw(skill, tier); q.seed = seed; return q; } finally { Math.random = real; }
+}
+function genItemRaw(skill, tier) {
   const g = pick(GEN_SKILLS[skill]); let q;
   if (g === 'cubes') { q = OCGen.cubeStack(tier); if (skill === 'SV2') { let k = 0; while (!/top|front/.test(q.gen) && k++ < 20) q = OCGen.cubeStack(tier); q.skill = 'SV2'; if (q.options.length > 4) { /* thinking uses 4 options */ } } }
   else if (g === 'scale') q = OCGen.scale(tier);
@@ -886,7 +894,7 @@ function checkItem() {
   s.checked = true; if (ok) s.ok++;
   const st = ensureHistory(it.skill);
   if (!it.generated) { st.seen.push(it.id); if (st.seen.length > 60) st.seen = st.seen.slice(-60); }
-  S.attempts.push({ d: today(), sk: it.skill, id: it.id, t: it.tier, ok: ok ? 1 : 0, s: secs, tg: it.targetSeconds || 0, ...(it.secondLook ? { sl: 1 } : {}) });
+  S.attempts.push({ d: today(), sk: it.skill, id: it.id, t: it.tier, ok: ok ? 1 : 0, s: secs, tg: it.targetSeconds || 0, ...(it.secondLook ? { sl: 1 } : {}), ...(it.seed != null ? { sd: it.seed } : {}), ...(s.picked != null ? { p: s.picked } : {}), ...(s.typedMode ? { ty: String(s.typed || '').slice(0, 16) } : {}) }); // sd/p/ty: rebuild the question and his answer
   if (!it.generated && it.tier !== 'lesson') {
     if (it.secondLook || ok) { if (!st.retired.includes(it.id)) st.retired.push(it.id); delete st.second[it.id]; }
     else st.second[it.id] = addDays(today(), 3);
@@ -1016,7 +1024,7 @@ function testResultHTML() {
 function reportCurrent() {
   const s = session; const id = s?.item?.id || s?.set?.id; if (!id) return;
   // generated questions exist nowhere else, so keep enough to rebuild exactly what he saw (layout, each option's grid)
-  const note = s.item?.generated ? JSON.stringify({ stem: s.item.stem, options: s.item.options.map(o => typeof o === 'string' ? o : '[picture]'), answer: s.item.answer, data: s.item.data || null }).slice(0, 3000) : '';
+  const note = s.item?.generated ? JSON.stringify({ stem: s.item.stem, options: s.item.options.map(o => typeof o === 'string' ? o : '[picture]'), answer: s.item.answer, data: s.item.data || null, seed: s.item.seed }).slice(0, 3000) : '';
   S.reports.push({ d: today(), t: new Date().toTimeString().slice(0, 5), id, skill: s.item?.skill || null, tier: s.item?.tier || null, picked: s.picked ?? null, typed: s.typedMode ? (s.typed || '') : undefined, note }); save();
   const b = document.querySelector('[data-act=report]'); if (b) { b.textContent = 'Thanks. Sent for checking tonight.'; b.disabled = true; }
 }
@@ -1198,5 +1206,5 @@ document.addEventListener('click', e => {
   else if (k === 'cancel') { bkPending = null; bkMsg(''); }
 });
 document.addEventListener('change', e => { if (e.target.id !== 'bkfile' || !e.target.files || !e.target.files[0]) return; e.target.files[0].text().then(bkStage); e.target.value = ''; });
-window.__oc = { typedItem: it => typedItem(it), typedMatch: (it, t) => typedMatch(it, t), bank: () => BANK, get live() { return S.live; }, overridesHTML: () => overridesHTML(), tutorParentsHTML: () => tutorParentsHTML(), get tutor() { return tutor; }, spellPool: l => spellPool(l), setBee: d => { BEE = d; }, setBeeSr: d => { BEE_SR = d; }, startPractice: id => startPractice(id), get session() { return session; }, get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), startDay: () => startDay(), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
+window.__oc = { rebuild: (skill, tier, seed) => genItem(skill, tier, seed), typedItem: it => typedItem(it), typedMatch: (it, t) => typedMatch(it, t), bank: () => BANK, get live() { return S.live; }, overridesHTML: () => overridesHTML(), tutorParentsHTML: () => tutorParentsHTML(), get tutor() { return tutor; }, spellPool: l => spellPool(l), setBee: d => { BEE = d; }, setBeeSr: d => { BEE_SR = d; }, startPractice: id => startPractice(id), get session() { return session; }, get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), startDay: () => startDay(), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
 }

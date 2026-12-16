@@ -64,10 +64,24 @@ function stackHeights(rows, cols, maxH, minCubes) {
     const h = [];
     for (let r = 0; r < rows; r++) { h.push([]); for (let c = 0; c < cols; c++) { const back = r ? h[r - 1][c] : maxH; h[r].push(r ? R(0, back) : R(1, maxH)); } }
     const total = h.flat().reduce((a, b) => a + b, 0);
-    if (total >= minCubes && h[rows - 1].some(x => x > 0) && h.every(row => row.some(x => x > 0))) return h;
+    if (total >= minCubes && h[rows - 1].some(x => x > 0) && h.every(row => row.some(x => x > 0)) && allTopsVisible(h)) return h;
   }
-  return [[2, 1], [1, 1]];
+  return pick([[[2, 1], [1, 1]], [[2, 2], [1, 0]], [[1, 2], [1, 1]], [[2, 1], [0, 1]]]); // all fully visible
 }
+/* Every stack's top must be clearly visible in the drawing. A taller stack diagonally in front (one row nearer, one column
+   right) can hide a whole stack; then the count, front view and top view would depend on cubes he can't see.
+   Checked by sending rays from points on each top face towards the viewer (direction (1,1,1) in column/row/height). */
+function topVisibility(h, r, c) {
+  const rows = h.length, cols = h[0].length, H = h[r][c], filled = (x, y, z) => x >= 0 && y >= 0 && x < cols && y < rows && z >= 0 && z < h[Math.floor(y)][Math.floor(x)];
+  let seen = 0, n = 0;
+  for (let u = 0.1; u < 1; u += 0.2) for (let v = 0.1; v < 1; v += 0.2) {
+    n++; let hit = false;
+    for (let t = 0.02; t < rows + cols + 6 && !hit; t += 0.02) if (filled(c + u + t, r + v + t, H + t)) hit = true;
+    if (!hit) seen++;
+  }
+  return seen / n;
+}
+function allTopsVisible(h) { return h.every((row, r) => row.every((x, c) => !x || topVisibility(h, r, c) >= 0.6)); }
 function isoSVG(h, s = 30) {
   const rows = h.length, cols = h[0].length, maxH = Math.max(...h.flat());
   const ox = rows * s * 0.866 + 6, oy = maxH * s + 6;
@@ -235,6 +249,6 @@ function cubeNet(tier = 'test', skill = 'SV1') {
     trap: 'Squares that share an edge on the net are always next to each other on the cube, never opposite.' };
 }
 
-const GENS = { cubes: cubeStack, scale, grid: gridShape, net: cubeNet };
-root.OCGen = { mental, MENTAL, MENTAL_SETS, cubeStack, scale, gridShape, cubeNet, foldNet, NETS, GENS, numOptions };
+const GENS = { cubes: cubeStack, topVisibility, allTopsVisible, scale, grid: gridShape, net: cubeNet };
+root.OCGen = { mental, MENTAL, MENTAL_SETS, cubeStack, topVisibility, allTopsVisible, scale, gridShape, cubeNet, foldNet, NETS, GENS, numOptions };
 })(typeof window !== 'undefined' ? window : globalThis);
