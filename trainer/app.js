@@ -171,6 +171,7 @@ function renderInner() {
   if (v === 'home') app.innerHTML = homeHTML();
   else if (v in SECTIONS) app.innerHTML = sectionHTML(v);
   else if (v === 'lesson') app.innerHTML = lessonHTML(view.skill);
+  else if (v === 'tutorial') renderTut();
   else if (v === 'parents') app.innerHTML = parentUnlocked() ? parentsHTML() : pinHTML();
   else if (v === 'item') renderItem();
   else if (v === 'mental') renderMental();
@@ -233,7 +234,7 @@ function sectionHTML(sec) {
   const sets = BANK.sets.filter(x => x.section === sec);
   return `<h2 style="color:${s.col}">${esc(s.long)}</h2>
   <p class="mute">${doneToday().length ? (sec === 'reading' ? 'Pick any passage. Stop whenever you like.' : 'Pick any skill. Stop whenever you like.') : "Tip: <b>Start today's session</b> on the Home page picks the right skills for you."}</p>
-  ${sec === 'maths' ? `<div class="toolbar" style="margin-bottom:18px"><button data-act="mental">Mental maths sprint</button></div>` : ''}
+  ${sec === 'maths' ? `<div class="toolbar" style="margin-bottom:18px"><button data-act="mental">Mental maths sprint</button></div>${tutListHTML()}` : ''}
   <div class="skills">${list.map(sk => `<div class="skill" style="--sc:${s.col}"><div><b>${esc(sk.kidName || sk.name)}</b><div class="mute note">${esc(sk.name)} · ${esc(sk.id)}${hasLadder(sk) && isDone(sk.id) ? ' · <b>done for now ✓</b>' : ''}</div></div>${ladderDots(sk.id)}<div class="toolbar">${sk.lesson ? `<button class="ghost sm" data-act="lesson" data-skill="${esc(sk.id)}">Lesson</button>` : ''}${hasLadder(sk) ? `<button class="sm" data-act="practise" data-skill="${esc(sk.id)}">Practise</button>` : ''}</div></div>`).join('')}</div>
   ${sets.length ? `<h3 style="margin-top:28px">Passages</h3><div class="skills">${sets.map(x => `<div class="skill" style="--sc:${s.col}"><div><b>${esc(x.title || x.id)}</b><div class="mute note">${esc(partName(x.part))} · ${esc(TIER_NAME[x.tier] || x.tier)}${S.skills['set:' + x.id] ? ` · best ${S.skills['set:' + x.id].best}%` : ''}</div></div><button class="sm" data-act="set" data-set="${esc(x.id)}">Start</button></div>`).join('')}</div>` : ''}`;
 }
@@ -253,6 +254,197 @@ function lessonHTML(id) {
   ${L.sections ? L.sections.map(sec2 => `<h3>${esc(sec2.title || '')}</h3>${rich(sec2.idea || sec2.text || '')}${sec2.example ? `<div class="card">${rich(sec2.example.stem || '')}${methodsHTML(sec2.example.methods)}</div>` : ''}`).join('') : ''}
   ${L.cards ? `<h3>Mistake cards</h3><div class="cards">${L.cards.map(c => `<div class="mcard"><b>${esc(c.kidName || c.name || '')}</b><p>${esc(c.meaning || '')}</p>${c.example ? `<p class="mute note">${esc(c.example)}</p>` : ''}</div>`).join('')}</div>` : ''}${ex.answerFigure ? `<p><b>Answer view:</b></p>${safeSVG(ex.answerFigure)}` : ''}${L.watchOut ? `<p class="watch"><b>Watch out:</b> ${esc(L.watchOut)}</p>` : ''}
   <div class="toolbar">${(L.practice || []).length ? `<button data-act="lesson-practice" data-skill="${esc(id)}">Try 3 practice questions</button>` : ''}${hasLadder(sk) ? `<button class="ghost" data-act="practise" data-skill="${esc(id)}">Go to the ladder</button>` : ''}</div></div>`;
+}
+
+/* ================= Tutorials (Maths page, outside the daily session) =================
+   Written methods, three stages each: watch a worked example one step at a time, fill one in, then typed practice.
+   Every layout is computed from the two numbers by multSteps / divSteps, so no working is typed by hand.
+   A step: { say: full explanation, ask: what to do (no answer given), write: [{ r, c, v, sm, opt }], look: ['r,c'], clear: ['r,c'] }.
+   write cells marked opt fill themselves in; a step with nothing for Joe to write is just read. */
+const TUTS = {
+  mult: { name: 'Multiplying two-digit numbers', blurb: 'Long multiplication, like 47 × 36', op: '×', watch: [47, 36] },
+  div1: { name: 'Long division', blurb: 'Dividing by one digit, with remainders, like 859 ÷ 6', op: '÷', watch: [859, 6], next: 'div2' },
+  div2: { name: 'Long division: step up', blurb: 'Dividing by two digits, like 874 ÷ 23', op: '÷', watch: [874, 23] },
+};
+const TUT_STAGES = [['watch', '1. Watch'], ['fill', '2. Your turn'], ['practice', '3. Practice']], TUT_QS = 4;
+const digs = n => String(n).split('').map(Number);
+function multSteps(a, b) {
+  const [a1, a0] = digs(a), [b1, b0] = digs(b), steps = [];
+  const given = []; [[1, a], [2, b]].forEach(([r, n]) => digs(n).forEach((d, i) => given.push({ r, c: 3 + i, v: d }))); given.push({ r: 2, c: 0, v: '×', sign: 1 });
+  steps.push({ say: `Line up the ones and the tens. ${b} is ${b1 * 10} + ${b0}, so work out **${b0} × ${a}**, then **${b1 * 10} × ${a}**, then add them.`, write: [] });
+  const row = (k, r, zero) => { // k = the digit of b, r = the row it goes in
+    const sh = zero ? 1 : 0, p = k * a0, c1 = Math.floor(p / 10), q = k * a1 + c1, bc = zero ? 3 : 4;
+    const w1 = [{ r, c: 4 - sh, v: p % 10 }]; if (c1) w1.push({ r: 0, c: 3, v: c1, sm: 1 });
+    steps.push({ ask: `Work out ${k} × ${a0}. ${c1 ? 'Type the ones digit first, then the digit you carry.' : 'Type the answer.'}`, say: `${k} × ${a0} = ${p}. ${c1 ? `Write the ${p % 10} and carry the ${c1}.` : `Write the ${p}. There is nothing to carry.`}`, write: w1, look: ['2,' + bc, '1,4'] });
+    const w2 = digs(q).map((d, i, A) => ({ r, c: 3 - sh - (A.length - 1 - i), v: d }));
+    steps.push({ ask: `Work out ${k} × ${a1}${c1 ? ', then add the digit you carried' : ''}.`, say: `${k} × ${a1} = ${k * a1}${c1 ? `, plus the ${c1} you carried makes ${q}` : ''}. So ${zero ? k * 10 : k} × ${a} = **${zero ? k * a * 10 : k * a}**.`, write: w2, look: ['2,' + bc, '1,3'].concat(c1 ? ['0,3'] : []) });
+  };
+  row(b0, 3, false);
+  steps.push({ ask: `Next is the ${b1}, but it really means ${b1 * 10}. What goes in the ones place first?`, say: `The ${b1} means ${b1 * 10}, so put a **0** in the ones place first. That makes the row ten times bigger.`, write: [{ r: 4, c: 4, v: 0 }], look: ['2,3'], clear: ['0,3'] });
+  row(b1, 4, true);
+  const x = b0 * a, y = b1 * a * 10, tot = a * b, w = [], T = digs(tot);
+  T.forEach((d, i) => w.unshift({ r: 6, c: 5 - T.length + i, v: d }));
+  let cy = 0; for (let c = 4, p = 1; c > 0; c--, p *= 10) { const s = Math.floor(x / p) % 10 + Math.floor(y / p) % 10 + cy; cy = Math.floor(s / 10); if (cy && c > 1) w.push({ r: 5, c: c - 1, v: cy, sm: 1, opt: 1 }); }
+  w.push({ r: 4, c: 0, v: '+', sign: 1, opt: 1 });
+  steps.push({ ask: `Add the two rows. Start with the ones, on the right.`, say: `Add the two rows, starting with the ones: ${x} + ${y} = **${tot}**.`, write: w, look: [], clear: ['0,3'] });
+  const ra = Math.round(a / 10) * 10, rb = Math.round(b / 10) * 10;
+  steps.push({ say: `Quick check: ${a} × ${b} is roughly ${ra} × ${rb} = ${ra * rb}, so **${tot}** is about the right size.`, write: [] });
+  return { kind: 'mult', a, b, cols: 5, rows: 7, given, steps, answer: tot, rem: 0 };
+}
+function divSteps(n, d) {
+  const N = digs(n), D = digs(d), o = D.length, steps = [], q = Math.floor(n / d), rem = n % d;
+  const given = D.map((v, i) => ({ r: 1, c: i, v })).concat(N.map((v, i) => ({ r: 1, c: o + i, v })));
+  const at = (num, r, end) => digs(num).map((v, i, A) => ({ r, c: end - (A.length - 1 - i), v }));
+  let pos = 0, cur = N[0]; while (cur < d) { pos++; cur = cur * 10 + N[pos]; }
+  steps.push({ say: `${n} goes inside, and ${d} goes outside. Then repeat four moves: **divide, multiply, subtract, bring down**.${d > 9 ? ` First, jot down the ${d} times table. It saves a lot of guessing.` : ''}`, write: [] });
+  let r = 2, look = N.slice(0, pos + 1).map((_, i) => '1,' + (o + i)), first = true;
+  for (;;) {
+    const k = Math.floor(cur / d), prod = k * d, diff = cur - prod, end = o + pos;
+    const pre = first && pos ? `${N.slice(0, pos).join('')} is smaller than ${d}, so start with ${cur}. ` : '';
+    steps.push({ ask: `**Divide.** ${pre}How many ${d}s fit into ${cur}?`, look, write: [{ r: 0, c: end, v: k }],
+      say: `**Divide.** ${pre}How many ${d}s fit into ${cur}? ${k ? `**${k}**, because ${k} × ${d} = ${prod}, and ${k + 1} × ${d} = ${prod + d} is too big.` : `None, so write **0**. Don't leave a gap, or the answer comes out too small.`}` });
+    const pw = at(prod, r, end); pw.push({ r, c: pw[0].c - 1, v: '−', sign: 1, opt: 1 });
+    steps.push({ ask: `**Multiply.** What is ${k} × ${d}? Write it under the ${cur}.`, say: `**Multiply.** ${k} × ${d} = ${prod}. Write it under the ${cur}.`, write: pw, look: ['0,' + end].concat(D.map((_, i) => '1,' + i)) });
+    const dw = at(diff, r + 1, end);
+    steps.push({ ask: `**Subtract.** What is ${cur} − ${prod}?`, say: `**Subtract.** ${cur} − ${prod} = ${diff}. That is smaller than ${d}, as it should be.`, write: dw, look: look.concat(at(prod, r, end).map(w => w.r + ',' + w.c)) });
+    if (pos === N.length - 1) break;
+    pos++; const nx = N[pos]; cur = diff * 10 + nx;
+    steps.push({ ask: `**Bring down.** Which digit comes down next?`, say: `**Bring down** the next digit, ${nx}. That makes ${cur}.`, write: [{ r: r + 1, c: o + pos, v: nx }], look: ['1,' + (o + pos)] });
+    look = dw.map(w => w.r + ',' + w.c).concat([(r + 1) + ',' + (o + pos)]); r += 2; first = false;
+  }
+  steps.push({ say: rem ? `No digits are left to bring down, so the ${rem} left over is the remainder: ${n} ÷ ${d} = **${q} r ${rem}**.` : `No digits are left and nothing is left over: ${n} ÷ ${d} = **${q}**.`, write: rem ? [{ r: 0, c: o + N.length, v: 'r ' + rem, opt: 1 }] : [], look: [] });
+  steps.push({ say: `Check by multiplying back: ${q} × ${d} = ${q * d}${rem ? `, plus the remainder ${rem} makes ${n}` : ''}. It matches.`, write: [] });
+  return { kind: 'div', a: n, b: d, cols: o + N.length + 1, rows: r + 2, off: o, nd: N.length, given, steps, answer: q, rem };
+}
+const tutBuild = (id, [a, b]) => id === 'mult' ? multSteps(a, b) : divSteps(a, b);
+function tutPick(id, k = 0) { // k = question number: later ones are a little harder
+  for (;;) {
+    if (id === 'mult') {
+      const a = rnd(k < 2 ? 13 : 34, k < 2 ? 59 : 98), b = rnd(k < 2 ? 12 : 23, k < 2 ? 39 : 98), est = Math.round(a / 10) * Math.round(b / 10) * 100 / (a * b);
+      if (a % 10 > 1 && b % 10 > 1 && a !== b && (a % 10) * (b % 10) > 9 && est > 0.8 && est < 1.25) return [a, b];
+    } else if (id === 'div1') { // question 2 has a zero inside the answer, question 3 starts with a digit that is too small
+      const d = rnd(3, 9), q = k === 1 ? rnd(1, 4) * 100 + rnd(2, 9) : rnd(112, 489), r = k === 0 ? 0 : rnd(1, d - 1), n = q * d + r;
+      if (n < (k > 1 ? 9999 : 1000) && (k !== 2 || digs(n)[0] < d)) return [n, d];
+    } else { const d = rnd(k < 2 ? 12 : 21, k < 2 ? 25 : 48), q = rnd(k < 2 ? 21 : 32, k < 2 ? 49 : 98), r = k % 2 ? rnd(1, d - 1) : 0, n = q * d + r; if (d % 10 > 0 && q % 10 > 0 && n < 5000) return [n, d]; }
+  }
+}
+function tutParse(t) { // "1,692" or "143 r 1" or "143 remainder 1"
+  const m = String(t || '').toLowerCase().trim().replace(/(\d)[, ](?=\d{3}(?!\d))/g, '$1').match(/^(\d+)(?:\s*(?:remainder|rem|r)\.?\s*(\d+))?$/); return m ? { q: +m[1], r: +(m[2] || 0) } : null;
+}
+let tut = null; // { id, stage, p: layout, i: step, vals, bad, miss, last, qs, k, ok, res, t0 }
+const tutCanSave = () => !SNAP && window.CLOUD_ROLE !== 'parent'; // a parent's login shares Joe's saved progress, so trying it out must not count as Joe's work
+function tutRec(id) { return (S.tutorials || {})[id] || {}; }
+function tutNote(change) { // time spent since the last action (long breaks don't count), and any progress
+  const secs = Math.min(180, (Date.now() - tut.t0) / 1000); tut.t0 = Date.now(); if (!tutCanSave()) return;
+  logSecs(secs); if (!change) return;
+  const all = S.tutorials || (S.tutorials = {}); all[tut.id] = Object.assign({}, all[tut.id], change, { d: today() }); save();
+}
+function openTut(id, stage = 'watch') {
+  tut = { id, stage, i: 0, vals: {}, bad: [], miss: 0, last: '', t0: Date.now() };
+  if (stage === 'practice') { tut.qs = []; while (tut.qs.length < TUT_QS) { const q = tutPick(id, tut.qs.length); if (!tut.qs.some(x => x[0] === q[0] && x[1] === q[1])) tut.qs.push(q); } tut.k = 0; tut.ok = 0; tut.res = null; tut.p = tutBuild(id, tut.qs[0]); }
+  else { let q = TUTS[id].watch; if (stage === 'fill') do q = tutPick(id, id === 'div1' ? 3 : 0); while (q[0] === TUTS[id].watch[0]); tut.p = tutBuild(id, q); }
+  go({ name: 'tutorial', section: 'maths' });
+}
+const tutNeeds = st => (st && st.write || []).filter(w => !w.opt);
+function tutGrid(p, upto, asking) { // the working after steps 0..upto; asking = that step's own digits are boxes to fill
+  const cells = {}, put = (w, now) => { cells[w.r + ',' + w.c] = Object.assign({ now }, w); };
+  p.given.forEach(w => put(w, false));
+  p.steps.slice(0, upto + 1).forEach((st, i) => { (st.clear || []).forEach(k => delete cells[k]); if (i === upto && asking) return; st.write.forEach(w => put(w, i === upto)); });
+  const st = p.steps[upto] || {}, look = st.look || [], need = asking ? tutNeeds(st) : [];
+  let h = '';
+  for (let r = 0; r < p.rows; r++) for (let c = 0; c < p.cols; c++) {
+    const k = r + ',' + c, w = cells[k], n = need.findIndex(x => x.r === r && x.c === c), cls = ['tc'];
+    if (p.kind === 'mult' && (r === 0 || r === 5)) cls.push('sm');
+    if (p.kind === 'mult' && (r === 2 || r === 5)) cls.push('ul');
+    if (p.kind === 'div') { if (r === 1 && c >= p.off && c < p.off + p.nd) cls.push('ot'); if (r === 1 && c === p.off) cls.push('ob'); if (r >= 2 && r % 2 === 0 && w && !w.sign) cls.push('ul'); if (r === 0 && c === p.off + p.nd) cls.push('rem'); }
+    if (w && w.sign) cls.push('sg'); if (w && w.now) cls.push('nw'); if (look.includes(k) && w) cls.push('lk');
+    h += n >= 0 ? `<span class="${cls.join(' ')}"><input class="tbox${tut.bad.includes(k) ? ' bad' : ''}" data-k="${k}" data-n="${n}" maxlength="1" inputmode="numeric" autocomplete="off" value="${esc(tut.vals[k] ?? '')}" aria-label="${need[n].sm ? 'Digit to carry' : `Digit ${n + 1} of ${need.length}`}"></span>` : `<span class="${cls.join(' ')}">${w ? esc(w.v) : ''}</span>`;
+  }
+  return `<div class="tgrid ${p.kind}" style="--n:${p.cols}">${h}</div>`;
+}
+function tutJotter(p) { return p.kind === 'div' && p.b > 9 ? `<div class="tjot"><b>Jotter: ${p.b} times table</b>${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<span>${i} × ${p.b} = ${i * p.b}</span>`).join('')}</div>` : ''; }
+function tutorialHTML() {
+  if (!tut) return sectionHTML('maths');
+  const T = TUTS[tut.id], p = tut.p, st = p.steps[tut.i], end = tut.i >= p.steps.length - 1;
+  const head = `<p class="mute">Mathematical Reasoning · tutorial</p><h2>${esc(T.name)}</h2><div class="toolbar tstages">${TUT_STAGES.map(([k, n]) => `<button class="sm ${tut.stage === k ? '' : 'ghost'}" data-tut="stage" data-k="${k}" aria-current="${tut.stage === k}">${n}</button>`).join('')}<button class="link" data-tut="exit">Back to Maths</button></div>${window.CLOUD_ROLE === 'parent' ? `<p class="mute note">You're signed in as a parent, so nothing you do here is saved.</p>` : ''}`;
+  const title = `${p.a} ${T.op} ${p.b}`; let body;
+  if (tut.stage === 'practice') body = tutPracticeHTML(T, p, title);
+  else {
+    const asking = tut.stage === 'fill' && tutNeeds(st).length > 0;
+    body = `<h3 class="tq">${title}</h3><div class="twork"><div>${tutGrid(p, tut.i, asking)}</div>${tutJotter(p)}</div>
+    <div class="tsay" aria-live="polite">${tut.last ? `<p class="${tut.lastOk ? 'good' : 'tbad'}">${inl(tut.last)}</p>` : ''}<p>${inl(asking ? st.ask : st.say)}</p></div>
+    <p class="mute note">Step ${tut.i + 1} of ${p.steps.length}</p><div class="toolbar">${tut.stage === 'watch' && tut.i ? '<button class="ghost" data-tut="back">Back</button>' : ''}${asking ? `<button data-tut="check">Check</button>${tut.miss > 1 ? '<button class="ghost" data-tut="show">Show me this step</button>' : ''}`
+      : !end ? `<button data-tut="next" id="tutnext">${tut.i ? 'Next step' : 'Start'}</button>`
+      : tut.stage === 'watch' ? '<button data-tut="stage" data-k="fill" id="tutnext">Your turn</button>' : '<button data-tut="stage" data-k="practice" id="tutnext">Practice questions</button><button class="ghost" data-tut="stage" data-k="fill">Fill in another one</button>'}</div>`;
+  }
+  return `<div class="lesson tut" style="--sc:${SECTIONS.maths.col}">${head}${body}</div>`;
+}
+function tutPracticeHTML(T, p, title) {
+  if (tut.k >= tut.qs.length) return `<h3 class="tq">${tut.ok} out of ${tut.qs.length}</h3><p>${tut.ok === tut.qs.length ? 'All correct. You have this method.' : tut.ok >= tut.qs.length - 1 ? 'Nearly all of them. One more round should do it.' : 'Fill in another one step by step, then try again.'}</p><div class="toolbar">${T.next && tut.ok >= tut.qs.length - 1 ? `<button data-tut="open" data-id="${T.next}" id="tutnext">Step up: two-digit divisors</button>` : ''}<button class="ghost" data-tut="stage" data-k="practice">${tut.qs.length} more questions</button><button class="ghost" data-tut="stage" data-k="fill">Fill in another one</button></div>`;
+  const R = tut.res, ans = p.answer + (p.rem ? ' r ' + p.rem : '');
+  return `<p class="mute note">Question ${tut.k + 1} of ${tut.qs.length} · work it out on paper, then type the answer</p><h3 class="tq">${title}</h3>
+  <form id="tutform" class="typed"><input id="tutans" autocomplete="off" aria-label="Your answer" value="${esc(R ? R.raw : '')}" ${R ? 'disabled' : ''}>${R ? '' : ' <button>Check</button>'}</form>
+  ${p.kind === 'div' && !R ? '<p class="mute note">If there is a remainder, type it like 25 r 3.</p>' : ''}<p class="flash" id="tutmsg"></p>
+  ${R ? `<div class="fb ${R.ok ? 'fb-good' : 'fb-bad'}"><h3>${R.ok ? 'Correct.' : `Not this time. ${title} = ${ans}`}</h3>${R.ok ? '' : `${R.near ? `<p>${esc(R.near)}</p>` : ''}<div class="twork"><div>${tutGrid(p, p.steps.length - 1, false)}</div><ol class="tlist">${p.steps.slice(1).map(s => `<li>${inl(s.say)}</li>`).join('')}</ol></div>`}<div class="toolbar"><button data-tut="pnext" id="tutnext">${tut.k + 1 < tut.qs.length ? 'Next question' : 'See how you went'}</button></div></div>` : ''}`;
+}
+function renderTut() { $('#app').innerHTML = tutorialHTML(); tutFocus(); }
+function tutFocus() { const bx = [...document.querySelectorAll('.tbox')].sort((a, b) => a.dataset.n - b.dataset.n), el = bx.find(x => x.classList.contains('bad')) || bx.find(x => !x.value) || bx[0] || $('#tutans:not([disabled])') || $('#tutnext'); if (el) el.focus(); }
+function tutStep(by) {
+  tut.i = Math.max(0, Math.min(tut.p.steps.length - 1, tut.i + by)); tut.vals = {}; tut.bad = []; tut.miss = 0;
+  const end = tut.i === tut.p.steps.length - 1;
+  tutNote(end && by > 0 ? (tut.stage === 'watch' ? { watched: 1 } : { filled: (tutRec(tut.id).filled || 0) + 1 }) : null); renderTut();
+}
+function tutCheck() {
+  const st = tut.p.steps[tut.i], need = tutNeeds(st), key = w => w.r + ',' + w.c;
+  const empty = need.filter(w => !String(tut.vals[key(w)] ?? '').trim());
+  if (empty.length) { tut.last = empty.length === need.length ? 'Type a digit in each box first.' : 'Fill in every box first.'; tut.lastOk = false; tut.bad = []; renderTut(); return; }
+  tut.bad = need.filter(w => String(tut.vals[key(w)]) !== String(w.v)).map(key);
+  if (tut.bad.length) { tut.miss++; tut.last = tut.bad.length > 1 ? 'Not yet. Look again at the red boxes.' : 'Not yet. Look again at the red box.'; tut.lastOk = false; tutNote(null); renderTut(); return; }
+  tut.last = 'Yes. ' + st.say; tut.lastOk = true; tutStep(1);
+}
+function tutAnswer(raw) {
+  if (!tut || tut.res || tut.stage !== 'practice') return; const v = tutParse(raw), p = tut.p;
+  if (!v) { $('#tutmsg').textContent = p.kind === 'div' ? 'Type a number, or a number and remainder like 25 r 3.' : 'Type the answer as a number.'; return; }
+  const ok = v.q === p.answer && v.r === p.rem;
+  tut.res = { raw: raw.trim(), ok, near: !ok && v.q === p.answer ? (p.rem && !v.r ? 'You had the main part right, but something is left over.' : 'You had the main part right. Check the remainder.') : '' }; if (ok) tut.ok++;
+  const o = tutRec(tut.id); tutNote({ n: (o.n || 0) + 1, ok: (o.ok || 0) + (ok ? 1 : 0) }); renderTut();
+}
+function tutClick(t) {
+  const a = t.dataset.tut;
+  if (a === 'open') return openTut(t.dataset.id);
+  if (!tut) return;
+  if (a === 'exit') { tutNote(null); if (tutCanSave()) save(); tut = null; go('maths'); }
+  else if (a === 'stage') { tutNote(null); openTut(tut.id, t.dataset.k); }
+  else if (a === 'next') { tut.last = ''; tutStep(1); } else if (a === 'back') { tut.last = ''; tutStep(-1); }
+  else if (a === 'check') tutCheck();
+  else if (a === 'show') { tut.last = tut.p.steps[tut.i].say; tut.lastOk = true; tutStep(1); }
+  else if (a === 'pnext') {
+    tut.k++; tut.res = null;
+    if (tut.k < tut.qs.length) tut.p = tutBuild(tut.id, tut.qs[tut.k]); else tutNote({ best: Math.max(tutRec(tut.id).best || 0, tut.ok), rounds: (tutRec(tut.id).rounds || 0) + 1 });
+    renderTut(); window.scrollTo(0, 0);
+  }
+}
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-tut]'); if (t) tutClick(t); });
+document.addEventListener('submit', e => { if (e.target.id === 'tutform') { e.preventDefault(); tutAnswer($('#tutans').value); } });
+document.addEventListener('input', e => {
+  const el = e.target; if (!tut || !el.matches || !el.matches('.tbox')) return;
+  el.value = el.value.replace(/\D/g, '').slice(-1); tut.vals[el.dataset.k] = el.value; el.classList.remove('bad');
+  if (el.value) { const nx = document.querySelector(`.tbox[data-n="${+el.dataset.n + 1}"]`); if (nx) nx.focus(); }
+});
+document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('.tbox')) e.target.select(); });
+document.addEventListener('keydown', e => {
+  const el = e.target; if (!tut || !el.matches || !el.matches('.tbox')) return;
+  if (e.key === 'Enter') { e.preventDefault(); tutCheck(); }
+  else if (e.key === 'Backspace' && !el.value) { const pv = document.querySelector(`.tbox[data-n="${+el.dataset.n - 1}"]`); if (pv) { e.preventDefault(); pv.focus(); } }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { const all = [...document.querySelectorAll('.tbox')], nx = all[all.indexOf(el) + (e.key === 'ArrowLeft' ? -1 : 1)]; if (nx) { e.preventDefault(); nx.focus(); } }
+});
+function tutStatus(id) { const r = tutRec(id); return r.best != null ? `best ${r.best} of ${TUT_QS}` : r.filled ? 'filled one in' : r.watched ? 'watched' : r.n ? 'started practice' : 'not started'; }
+function tutListHTML() {
+  return `<h3>Tutorials</h3><p class="mute note">Learn a written method step by step. These are extra, not part of today's session.</p><div class="skills" style="margin-bottom:26px">${Object.entries(TUTS).map(([id, T]) => `<div class="skill" style="--sc:${SECTIONS.maths.col}"><div><b>${esc(T.name)}</b><div class="mute note">${esc(T.blurb)}</div></div><span class="mute note">${esc(tutStatus(id))}</span><div class="toolbar"><button class="sm" data-tut="open" data-id="${id}">Open</button></div></div>`).join('')}</div><h3>Skills</h3>`;
+}
+function tutParentsHTML() {
+  const L = Object.entries(TUTS).filter(([id]) => (S.tutorials || {})[id]);
+  return `<h3>Maths tutorials</h3>${L.length ? `<table class="stack"><thead><tr><th>Tutorial</th><th>Got to</th><th class="n">Practice correct</th><th>Last used</th></tr></thead><tbody>${L.map(([id, T]) => { const r = tutRec(id); return `<tr><td>${esc(T.name)}</td><td>${esc(tutStatus(id))}</td><td class="n">${r.n ? `${r.ok} of ${r.n}` : '–'}</td><td>${esc((r.d || '').split('-').reverse().join('/'))}</td></tr>`; }).join('')}</tbody></table>` : '<p class="mute">Not opened yet.</p>'}`;
 }
 
 /* ================= Blitz ================= */
@@ -1103,6 +1295,7 @@ function parentsHTML() {
   return pinSetupHTML() + `<h2>Parents</h2><p class="mute">${SNAP ? 'A copy from Joe\'s PC' : 'Saved ' + (dbRef ? 'online' : 'on this computer only')}. Check-ins: ${Object.entries(S.diag).map(([k, v]) => `${SECTIONS[k].name} ${v.score}/${v.n} (${v.d})`).join(', ') || 'none yet'}.</p>
   <div class="grid2"><section><h3>Minutes per day</h3>${days.length ? `<div class="daybars">${days.map(([d, s]) => `<div><i style="height:${s / 60 / max * 100}%"></i><span>${d.slice(5)}</span></div>`).join('')}</div>` : '<p class="mute">No practice yet.</p>'}
   <h3>Mental maths by type</h3>${mental.length ? `<table><tbody>${mental.map(([k, v]) => `<tr><td>${esc(OCGen.MENTAL[k] ? OCGen.MENTAL[k]().technique : k)}</td><td class="n">${Math.round(v.ok / v.n * 100)}%</td><td class="n">${(v.secs / v.n).toFixed(1)}s avg</td><td class="n">${v.n}</td></tr>`).join('')}</tbody></table>` : '<p class="mute">No sprints yet.</p>'}
+  ${tutParentsHTML()}
   <h3>Questions Joseph flagged as wrong</h3>${S.reports.length ? `<ul>${S.reports.slice(-20).reverse().map(r => `<li>${esc(r.d)} · ${esc(r.id)}${r.note ? ' · <span class="mute note">' + esc(r.note) + '</span>' : ''}</li>`).join('')}</ul>` : '<p class="mute">None.</p>'}
   <h3>Official practice tests</h3><p class="mute note">Type in the score from the end screen of each official online practice test.</p>
   <div class="toolbar" style="flex-wrap:wrap;gap:6px;align-items:center"><input type="date" id="of-d" value="${today()}" aria-label="Date"><select id="of-t" aria-label="Test">${['Practice Test 1', 'Practice Test 2', 'Practice Test 3', 'Practice Test 4', 'Other'].map(x => `<option>${x}</option>`).join('')}</select><select id="of-s" aria-label="Section">${Object.entries(SECTIONS).map(([k, v]) => `<option value="${k}">${esc(v.long)}</option>`).join('')}</select><input id="of-score" type="number" min="0" placeholder="Score" aria-label="Score" style="width:5.5em"> out of <input id="of-out" type="number" min="1" placeholder="Out of" aria-label="Out of" style="width:5.5em"><input id="of-min" type="number" min="0" placeholder="Minutes" aria-label="Minutes taken" style="width:6.5em"><button class="sm" data-act="add-official">Add</button></div><p class="flash" id="of-msg"></p>
@@ -1252,5 +1445,5 @@ document.addEventListener('click', e => {
   else if (k === 'cancel') { bkPending = null; bkMsg(''); }
 });
 document.addEventListener('change', e => { if (e.target.id !== 'bkfile' || !e.target.files || !e.target.files[0]) return; e.target.files[0].text().then(bkStage); e.target.value = ''; });
-window.__oc = { rebuild: (skill, tier, seed) => genItem(skill, tier, seed), typedItem: it => typedItem(it), typedMatch: (it, t) => typedMatch(it, t), bank: () => BANK, get live() { return S.live; }, overridesHTML: () => overridesHTML(), tutorParentsHTML: () => tutorParentsHTML(), get tutor() { return tutor; }, spellPool: l => spellPool(l), setBee: d => { BEE = d; }, setBeeSr: d => { BEE_SR = d; }, startPractice: id => startPractice(id), get session() { return session; }, get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), parseLetters: t => parseLetters(t), spellStep: (...x) => spellStep(...x), startDay: () => startDay(), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
+window.__oc = { tutBuild: (id, q) => tutBuild(id, q), tutPick: (id, k) => tutPick(id, k), tutParse: t => tutParse(t), openTut: (id, st) => openTut(id, st), get tut() { return tut; }, rebuild: (skill, tier, seed) => genItem(skill, tier, seed), typedItem: it => typedItem(it), typedMatch: (it, t) => typedMatch(it, t), bank: () => BANK, get live() { return S.live; }, overridesHTML: () => overridesHTML(), tutorParentsHTML: () => tutorParentsHTML(), get tutor() { return tutor; }, spellPool: l => spellPool(l), setBee: d => { BEE = d; }, setBeeSr: d => { BEE_SR = d; }, startPractice: id => startPractice(id), get session() { return session; }, get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), parseLetters: t => parseLetters(t), spellStep: (...x) => spellStep(...x), startDay: () => startDay(), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
 }

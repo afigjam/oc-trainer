@@ -111,6 +111,15 @@ button.go{background:var(--ok);border-color:var(--ok);color:#fff;font-size:18px;
 #tutor .tm{padding:12px 16px;border-radius:16px;max-width:85%;white-space:pre-wrap;font-size:20px;line-height:1.45}#tutor .tai{background:var(--card);align-self:flex-start}#tutor .tme{background:var(--ink);color:var(--bg);align-self:flex-end}
 #tutor .tin{display:flex;gap:6px}#tutor .tin input{flex:1;min-width:0}#tutor [data-tutor=mic].on{border-color:#c0392b;background:#c0392b;color:#fff}
 #tutor .tq{font-size:26px;font-weight:600}#tutor .tin input{font-size:20px;padding:12px}#tutor{padding:18px 22px;gap:12px}
+/* tutorials: written working on a digit grid */
+.tut .tq{font-size:30px;margin:18px 0 10px}.tstages{margin:0 0 6px}.twork{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.tgrid{display:inline-grid;grid-template-columns:repeat(var(--n),44px);background:var(--card);border-radius:16px;padding:16px 20px;font:700 30px/1 Arial,Helvetica,sans-serif}
+.tc{height:46px;display:flex;align-items:center;justify-content:center;border:0 solid var(--ink);white-space:nowrap}.tc.sm{height:32px;font-size:18px;color:var(--mute)}
+.tc.ul{border-bottom-width:3px}.tc.ot{border-top-width:3px}.tc.ob{border-left-width:3px;border-top-left-radius:10px}.tc.sg{color:var(--mute)}.tc.rem{justify-content:flex-start;padding-left:8px}
+.tc.lk{background:color-mix(in srgb,#f2a516 32%,transparent)}.tc.nw{color:var(--maths)}
+input.tbox{width:38px;height:40px;min-height:0;padding:0;text-align:center;font:700 26px Arial,Helvetica,sans-serif;border:2px solid var(--maths);border-radius:8px}.sm input.tbox{width:28px;height:28px;font-size:17px}input.tbox.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--bg))}
+.tsay{font-size:20px;min-height:5em;margin-top:14px}.tsay .tbad{color:var(--bad)}.tjot{display:grid;gap:4px;background:var(--card);border-radius:16px;padding:14px 20px;font-size:18px}.tlist{flex:1 1 280px;margin:0;padding-left:22px}.tlist li{margin-bottom:6px}
+@media(max-width:600px){.tgrid{grid-template-columns:repeat(var(--n),minmax(0,40px));padding:12px;font-size:26px}}
 </style>
 </head>
 <body>
@@ -119,9 +128,9 @@ button.go{background:var(--ok);border-color:var(--ok);color:#fff;font-size:18px;
 <div id="daybar" hidden></div>
 <main id="app"></main>
 <script>window.CLOUD_APP = 'trainer';</script>
-<script src="../shared/firebase-config.js?v=202612221604"></script>
-<script src="../shared/cloud.js?v=202612221604"></script>
-<script src="gen.js?v=202612221604"></script>
-<script src="app.js?v=202612221604"></script>
+<script src="../shared/firebase-config.js?v=202612221610"></script>
+<script src="../shared/cloud.js?v=202612221610"></script>
+<script src="gen.js?v=202612221610"></script>
+<script src="app.js?v=202612221610"></script>
 </body>
 </html>
