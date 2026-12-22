@@ -149,7 +149,8 @@ function nextItem(skillId) {
 }
 
 /* ================= views ================= */
-let view = { name: 'home' }, session = null;
+let view = { name: 'home' }, session = null, homeDay = '';
+setInterval(() => { if (view.name === 'home' && homeDay && homeDay !== today()) render(); }, 30000); // left open overnight: show the new day's plan
 function go(v) { view = typeof v === 'string' ? { name: v } : v; render(); window.scrollTo(0, 0); }
 function setNav() { document.querySelectorAll('#nav button').forEach(b => b.setAttribute('aria-current', String(b.dataset.v === (['home', 'maths', 'thinking', 'reading', 'parents'].includes(view.name) ? view.name : view.section || 'home')))); }
 function render() {
@@ -190,8 +191,27 @@ function todaySection() {
   const d = new Date(), n = Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); return order[n % 3];
 }
 function weakestSkill(section) { const all = skillsIn(section).filter(hasLadder), open = all.filter(x => !isDone(x.id)), sk = open.length ? open : all; if (!sk.length) return null; return sk.slice().sort((a, b) => mastery(a.id) - mastery(b.id) || (S.skills[a.id]?.n || 0) - (S.skills[b.id]?.n || 0))[0]; }
+/* Once a session is finished, the home page stays on today: it offers more training, by section, rather than showing the
+   next session's plan as if a new day had started. The plan comes back on the next calendar day. */
+const doneToday = () => (S.plan || []).filter(p => p.d === today());
+function moreHTML() {
+  const mins = dayBlocks().reduce((t, x) => t + x.mins, 0);
+  return `<h3>Continue with more training</h3><p class="mute">Pick any section and go straight to it. Stop whenever you like.</p>
+  <div class="secgrid" style="margin-top:12px">${Object.entries(SECTIONS).map(([k, s]) => `<button class="seccard" data-act="section" data-section="${k}" style="--sc:${s.col}"><span class="secname">${esc(s.long)}</span><span class="mute note">${k === 'reading' ? 'Choose a passage' : 'Choose a skill'}</span><span class="bars">${skillsIn(k).map(sk => `<i style="--m:${mastery(sk.id)}" title="${esc(sk.kidName || sk.name)}"></i>`).join('')}</span></button>`).join('')}</div>
+  <div class="toolbar"><button class="ghost" data-act="mental">Mental maths sprint · 5 min</button><button class="ghost" data-act="blitz-arith">Arithmetic Blitz · ${BLITZ_MINS} min</button><button class="ghost" data-act="blitz-spell">Spelling Blitz · ${BLITZ_MINS} min</button>${day ? '' : `<button class="ghost" data-act="day-start">Another full session · ${mins} min</button>`}</div>`;
+}
+function homeDoneHTML(done) {
+  const n = done.length, names = [...new Set(done.map(p => SECTIONS[p.sec]?.name).filter(Boolean))], diagLeft = Object.keys(SECTIONS).filter(s => BANK.diag[s] && !S.diag[s]);
+  return `<section class="hero"><div><h2>${n > 1 ? `${n} sessions done today` : "Today's session is done"}</h2>
+  <p>Well done.${names.length ? ` You finished ${esc(names.join(' and '))}.` : ''} Anything more today is a bonus.</p>
+  ${day ? `<div class="toolbar"><button class="go" data-act="day-resume">Carry on with your extra session</button></div>` : ''}${revisitHTML()}
+  ${diagLeft.length ? `<div class="toolbar">${diagLeft.map(s => `<button data-act="diag" data-section="${s}" style="--sc:${SECTIONS[s].col}">${esc(SECTIONS[s].long)} check-in</button>`).join('')}</div>` : ''}</div>
+  <aside class="card"><div class="big">${dayMinutes()}<span class="mute" style="font-size:18px"> min today</span></div><p class="mute note"><a href="${TYPING_URL}" target="_blank" rel="noopener">Touch typing</a> is separate, 10 to 15 minutes.</p></aside></section>
+  ${moreHTML()}`;
+}
 function homeHTML() {
-  restoreDay();
+  restoreDay(); homeDay = today();
+  if (doneToday().length) return homeDoneHTML(doneToday());
   const sec = todaySection(), diagLeft = Object.keys(SECTIONS).filter(s => BANK.diag[s] && !S.diag[s]);
   const weak = sec === 'reading' ? null : weakestSkill(sec);
   const blocks = dayBlocks();
@@ -212,7 +232,7 @@ function sectionHTML(sec) {
   const s = SECTIONS[sec], list = skillsIn(sec);
   const sets = BANK.sets.filter(x => x.section === sec);
   return `<h2 style="color:${s.col}">${esc(s.long)}</h2>
-  <p class="mute">Tip: <b>Start today's session</b> on the Home page picks the right skills for you.</p>
+  <p class="mute">${doneToday().length ? (sec === 'reading' ? 'Pick any passage. Stop whenever you like.' : 'Pick any skill. Stop whenever you like.') : "Tip: <b>Start today's session</b> on the Home page picks the right skills for you."}</p>
   ${sec === 'maths' ? `<div class="toolbar" style="margin-bottom:18px"><button data-act="mental">Mental maths sprint</button></div>` : ''}
   <div class="skills">${list.map(sk => `<div class="skill" style="--sc:${s.col}"><div><b>${esc(sk.kidName || sk.name)}</b><div class="mute note">${esc(sk.name)} · ${esc(sk.id)}${hasLadder(sk) && isDone(sk.id) ? ' · <b>done for now ✓</b>' : ''}</div></div>${ladderDots(sk.id)}<div class="toolbar">${sk.lesson ? `<button class="ghost sm" data-act="lesson" data-skill="${esc(sk.id)}">Lesson</button>` : ''}${hasLadder(sk) ? `<button class="sm" data-act="practise" data-skill="${esc(sk.id)}">Practise</button>` : ''}</div></div>`).join('')}</div>
   ${sets.length ? `<h3 style="margin-top:28px">Passages</h3><div class="skills">${sets.map(x => `<div class="skill" style="--sc:${s.col}"><div><b>${esc(x.title || x.id)}</b><div class="mute note">${esc(partName(x.part))} · ${esc(TIER_NAME[x.tier] || x.tier)}${S.skills['set:' + x.id] ? ` · best ${S.skills['set:' + x.id].best}%` : ''}</div></div><button class="sm" data-act="set" data-set="${esc(x.id)}">Start</button></div>`).join('')}</div>` : ''}`;
@@ -780,20 +800,21 @@ function nextBlock() {
   else nextSetForToday();
 }
 const blockLeft = () => { const b = curBlock(); return b ? Math.max(0, b.until - Date.now()) : 0; };
-function dayNextButton() { if (!day) return ''; const nb = day.blocks[day.i + 1], b = curBlock(); const note = b && b.misses && b.misses.length && (b.kind === 'skill' || b.kind === 'reading') ? `<p class="revisit">I think we should come back to <b>${esc(blockTopic(b))}</b> for another look after you finish the other sections.</p>` : ''; return `${note}<button data-act="day-next">${nb ? 'Next: ' + esc(nb.label) : 'Finish today\'s session'}</button>`; }
+function dayNextButton() { if (!day) return ''; const nb = day.blocks[day.i + 1], b = curBlock(); const note = b && b.misses && b.misses.length && (b.kind === 'skill' || b.kind === 'reading') ? `<p class="revisit">I think we should come back to <b>${esc(blockTopic(b))}</b> for another look after you finish the other sections.</p>` : ''; return `${note}<button data-act="day-next">${nb ? 'Next: ' + esc(nb.label) : doneToday().length ? 'Finish this session' : 'Finish today\'s session'}</button>`; }
 function blockTopic(b) { if (b.kind === 'reading') return 'the reading questions'; const sk = BANK.skills[b.skill]; return (sk && (sk.kidName || sk.name)) || 'this topic'; }
 function endDay() {
+  const again = doneToday().length;
   const mins = Math.round((Date.now() - day.start) / 60000); const done = day.blocks.length;
   day.blocks.filter(b => b.misses && b.misses.length && (b.kind === 'skill' || b.kind === 'reading')).forEach(b => { S.revisit = (S.revisit || []).filter(r => !(r.d === today() && r.topic === blockTopic(b))).concat([{ d: today(), topic: blockTopic(b), skill: b.skill || 'reading', misses: b.misses.slice(-6), done: false }]).slice(-20); });
   logPlan(day); day = null; save(); session = null; updateDayBar();
-  $('#app').innerHTML = `<div class="res"><h2>Session done!</h2><p>${mins} minute${mins === 1 ? '' : 's'} of focused practice across ${done} blocks. Well done.</p>${revisitHTML()}<p class="mute">Don't forget a few minutes of touch typing.</p><div class="toolbar"><a class="btnlink" href="${TYPING_URL}" target="_blank" rel="noopener">Open typing</a><button class="ghost" data-act="home">Home</button></div></div>`;
+  $('#app').innerHTML = `<div class="res"><h2>${again ? 'Extra session done!' : 'Session done!'}</h2><p>${mins} minute${mins === 1 ? '' : 's'} of focused practice across ${done} blocks. Well done.</p>${revisitHTML()}<p class="mute">Don't forget a few minutes of touch typing.</p><div class="toolbar"><a class="btnlink" href="${TYPING_URL}" target="_blank" rel="noopener">Open typing</a><button class="ghost" data-act="home">Home</button></div></div><div style="margin-top:28px">${moreHTML()}</div>`;
   view = { name: 'done' };
 }
 function updateDayBar() {
   const el = $('#daybar'); if (!el) return;
   if (!day || !curBlock() || day.paused) { el.hidden = true; return; }
   const total = Math.max(0, day.start + day.blocks.reduce((t, x) => t + x.mins, 0) * 60000 - Date.now()), left = blockLeft();
-  el.hidden = false; el.innerHTML = `<span>Today's session · block ${day.i + 1} of ${day.blocks.length}: <b>${esc(curBlock().label)}</b></span><span>${Math.ceil(left / 60000)} min left in this block · ${Math.ceil(total / 60000)} min left today <button class="link small" data-ovr="open" title="For parents: move past this block">Parent: move on</button></span>`;
+  el.hidden = false; el.innerHTML = `<span>${doneToday().length ? 'Extra session' : "Today's session"} · block ${day.i + 1} of ${day.blocks.length}: <b>${esc(curBlock().label)}</b></span><span>${Math.ceil(left / 60000)} min left in this block · ${Math.ceil(total / 60000)} min left today <button class="link small" data-ovr="open" title="For parents: move past this block">Parent: move on</button></span>`;
 }
 /* ---------- parent override: move past a stuck block (webcam, mic, a trainer fault) ---------- */
 function openOverride() {
