@@ -117,11 +117,11 @@ function ensureHistory(skillId) {
 const LADDER_TIERS = ['warm', 'test', 'hard', 'stretch'];
 function freshAt(skillId, tierIdx) {
   const st = ensureHistory(skillId), sk = BANK.skills[skillId];
-  return (sk?.items || []).filter(i => i.tier === TIERS[tierIdx] && !st.retired.includes(i.id) && !(i.id in st.second));
+  return (sk?.items || []).filter(i => i.tier === TIERS[tierIdx] && !st.retired.includes(i.id) && !(i.id in st.second) && !flaggedToday(i.id));
 }
 function secondLookDue(skillId) {
   const st = ensureHistory(skillId), sk = BANK.skills[skillId];
-  return Object.keys(st.second).filter(id => st.second[id] <= today()).map(id => (sk?.items || []).find(i => i.id === id)).filter(Boolean);
+  return Object.keys(st.second).filter(id => st.second[id] <= today() && !flaggedToday(id)).map(id => (sk?.items || []).find(i => i.id === id)).filter(Boolean);
 }
 // Nothing left to answer in this skill (at or above the current level) until new questions are added.
 function isDone(skillId) {
@@ -238,9 +238,10 @@ function sectionHTML(sec) {
   <p class="mute">${doneToday().length ? (sec === 'reading' ? 'Pick any passage. Stop whenever you like.' : 'Pick any skill. Stop whenever you like.') : "Tip: <b>Start today's session</b> on the Home page picks the right skills for you."}</p>
   ${sec === 'maths' ? `<div class="toolbar" style="margin-bottom:18px"><button data-act="mental">Mental maths sprint</button></div>${tutListHTML()}` : ''}
   <div class="skills">${list.map(sk => `<div class="skill" style="--sc:${s.col}"><div><b>${esc(sk.kidName || sk.name)}</b><div class="mute note">${esc(sk.name)} · ${esc(sk.id)}${hasLadder(sk) && isDone(sk.id) ? ' · <b>done for now ✓</b>' : ''}</div></div>${ladderDots(sk.id)}<div class="toolbar">${sk.lesson ? `<button class="ghost sm" data-act="lesson" data-skill="${esc(sk.id)}">Lesson</button>` : ''}${hasLadder(sk) ? `<button class="sm" data-act="practise" data-skill="${esc(sk.id)}">Practise</button>` : ''}</div></div>`).join('')}</div>
-  ${sets.length ? `<h3 style="margin-top:28px">Passages</h3><div class="skills">${sets.map(x => `<div class="skill" style="--sc:${s.col}"><div><b>${esc(x.title || x.id)}</b><div class="mute note">${esc(partName(x.part))} · ${esc(TIER_NAME[x.tier] || x.tier)}${S.skills['set:' + x.id] ? ` · best ${S.skills['set:' + x.id].best}%` : ''}</div></div><button class="sm" data-act="set" data-set="${esc(x.id)}">Start</button></div>`).join('')}</div>` : ''}`;
+  ${sets.length ? `<h3 style="margin-top:28px">New passages</h3>${sets.some(x => !setUsed(x.id)) ? `<div class="skills">${sets.filter(x => !setUsed(x.id)).map(x => `<div class="skill" style="--sc:${s.col}"><div><b>${esc(x.title || x.id)}</b><div class="mute note">${esc(partName(x.part, x))} · ${esc(TIER_NAME[x.tier] || x.tier)}${S.openSet && S.openSet.id === x.id ? ' · <b>started</b>' : ''}</div></div><button class="sm" data-act="set" data-set="${esc(x.id)}">${S.openSet && S.openSet.id === x.id ? 'Carry on' : 'Start'}</button></div>`).join('')}</div>` : '<p class="mute">You have read every passage. More are on the way.</p>'}
+  ${sets.some(x => setUsed(x.id)) ? `<details style="margin-top:20px"><summary><b>Finished passages (${sets.filter(x => setUsed(x.id)).length})</b></summary><ul>${sets.filter(x => setUsed(x.id)).map(x => `<li>${esc(x.title || x.id)} <span class="mute note">· best ${S.skills['set:' + x.id].best}%</span></li>`).join('')}</ul></details>` : ''}` : ''}`;
 }
-const partName = p => ({ cloze: 'Choose the word (cloze)', gapmatch: 'Missing sentences', extracts: 'Four extracts', fiction: 'Story' }[p] || p);
+const partName = (p, x) => p === 'extracts' && x && x.texts && x.texts.length === 3 ? 'Three extracts' : ({ cloze: 'Choose the word (cloze)', gapmatch: 'Missing sentences', extracts: 'Four extracts', fiction: 'Story', poem: 'Poem' }[p] || p);
 
 /* ---------- lesson ---------- */
 function methodsHTML(methods) {
@@ -926,7 +927,7 @@ let day = null;
 const sessionMins = () => S.sessionMins || 40;
 function dayBlocks() {
   const mins = sessionMins(), sec = todaySection(), main = mins - 5, blocks = [{ kind: 'mental', mins: 5, label: 'Mental maths sprint' }];
-  if (sec === 'reading' && BANK.sets.some(x => x.section === 'reading')) blocks.push({ kind: 'reading', mins: main, label: 'Reading passages' });
+  if (sec === 'reading' && unusedSets().length) blocks.push({ kind: 'reading', mins: main, label: 'Reading passages' });
   else {
     const pool = skillsIn(sec === 'reading' ? 'maths' : sec).filter(hasLadder), open = pool.filter(x => !isDone(x.id));
     const rank = (open.length ? open : pool).sort((a, b) => mastery(a.id) - mastery(b.id) || (S.skills[a.id]?.n || 0) - (S.skills[b.id]?.n || 0));
@@ -1208,8 +1209,39 @@ function endMental() {
 }
 
 /* ---------- reading sets ---------- */
-function startSet(id) { const set = BANK.sets.find(x => x.id === id); if (!set) return; session = { kind: 'set', set, ans: {}, checked: false, start: Date.now() }; go({ name: 'set', section: set.section }); }
-function nextSetForToday() { const sets = BANK.sets.filter(x => x.section === 'reading'); if (!sets.length) return; const tierIdx = Math.min(3, Math.max(0, S.readingTier || 0)); const done = new Set(Object.keys(S.skills).filter(k => k.startsWith('set:')).map(k => k.slice(4))); const cand = sets.filter(x => TIERS.indexOf(x.tier) === tierIdx && !done.has(x.id)); startSet((cand.length ? pick(cand) : pick(sets.filter(x => !done.has(x.id)).concat(sets))).id); }
+/* A passage is used once. It counts as used when he checks his answers. If he leaves one half done, the same passage comes
+   back with his answers still in it. A used passage is never given again, in a session or from the Reading page. */
+const setUsed = id => !!S.skills['set:' + id];
+const unusedSets = () => BANK.sets.filter(x => x.section === 'reading' && !setUsed(x.id) && !flaggedToday(x.id));
+function startSet(id) {
+  const set = BANK.sets.find(x => x.id === id); if (!set || setUsed(id)) return;
+  const open = S.openSet && S.openSet.id === id ? S.openSet.ans : {};
+  session = { kind: 'set', set, ans: Object.assign({}, open), checked: false, start: Date.now() }; S.openSet = { id, ans: session.ans }; save(); go({ name: 'set', section: set.section });
+}
+function nextSetForToday() {
+  const left = unusedSets(), open = S.openSet && left.find(x => x.id === S.openSet.id);
+  if (open) return startSet(open.id);
+  if (!left.length) return noPassagesLeft();
+  // nearest level to his own first, and a different kind of passage from the last one where there is a choice
+  const lvl = Math.min(3, Math.max(0, S.readingTier || 0)), gap = x => Math.abs(TIERS.indexOf(x.tier) - lvl), best = Math.min(...left.map(gap));
+  const near = left.filter(x => gap(x) === best), other = near.filter(x => x.part !== S.lastPart);
+  startSet(pick(other.length ? other : near).id);
+}
+function noPassagesLeft() { // out of passages part-way through a reading block: use the time on his weakest thinking or maths skill instead
+  const b = curBlock(), sk = weakestSkill('thinking') || weakestSkill('maths');
+  if (!day || !b || !sk) { session = null; go('reading'); return; }
+  b.kind = 'skill'; b.skill = sk.id; b.label = `${SECTIONS[sk.section].name}: ${sk.kidName || sk.name}`; if (blockLeft() < 30000) b.until = Date.now() + 30000;
+  updateDayBar(); startPractice(sk.id, { max: 999, until: b.until });
+}
+/* Reading papers the family owns (coaching papers) are copyright, so they live in the private list behind the logins, not on this
+   public site. They join the passages in the bank when they arrive. */
+function addPapers(d) { if (!d || !Array.isArray(d.sets)) return; const have = new Set(BANK.sets.map(x => x.id)); d.sets.forEach(x => { if (!have.has(x.id)) BANK.sets.push(Object.assign({ section: 'reading' }, x)); }); if (['home', 'reading', 'parents'].includes(view.name)) render(); }
+const papersReady = new Promise(res => setTimeout(() => { if (window.claude && window.claude.list) window.claude.list('readingPapers').then(d => { const t = () => BANK.loaded ? (addPapers(d), res()) : setTimeout(t, 200); t(); }, res); else res(); }, 800));
+const LOW_PASSAGES = 10;
+function lowPassages() { // tell the nightly check before he runs out (at most once a week)
+  const n = unusedSets().length; if (n >= LOW_PASSAGES || !S.reports || (S.lowSent && S.lowSent > addDays(today(), -7))) return;
+  S.lowSent = today(); S.reports.push({ d: today(), t: new Date().toTimeString().slice(0, 5), id: 'reading-low', auto: true, picked: null, note: `${n} unused reading passages left` });
+}
 function gapSelect(set, it, s) {
   const v = s.ans[it.id];
   if (set.part === 'gapmatch') return `<select class="gap" data-item="${esc(it.id)}" ${s.checked ? 'disabled' : ''}><option value="">${it.gap}</option>${set.sentences.map(x => `<option value="${esc(x.label)}" ${v === x.label ? 'selected' : ''}>${esc(x.label)}</option>`).join('')}</select>`;
@@ -1224,22 +1256,23 @@ function renderSet() {
     const text = esc(set.text).replace(/\[\[(\d+)\]\]/g, (_, g) => { const it = byGap[g]; if (!it) return '____'; const mark = s.checked ? (isRight(set, it, s.ans[it.id]) ? '<span class="tick">✓</span>' : `<span class="cross">✗ ${set.part === 'gapmatch' ? esc(it.answer) : esc(it.options[it.answer])}</span>`) : ''; return gapSelect(set, it, s) + mark; }).split(/\n+/).map(p => `<p>${p}</p>`).join('');
     body = `<div class="passage">${set.intro ? `<p class="intro">${esc(set.intro)}</p>` : ''}${text}</div>${set.part === 'gapmatch' ? `<div class="sentences"><h3>Sentences</h3>${set.sentences.map(x => `<p><b>${esc(x.label)}</b> ${esc(x.text)}</p>`).join('')}<p class="mute note">One sentence is not needed.</p></div>` : ''}`;
   } else {
-    const texts = set.texts ? set.texts.map(t => `<div class="extract"><h3>${esc(t.label)}${t.title ? ' · ' + esc(t.title) : ''}</h3>${esc(t.text).split(/\n+/).map(p => `<p>${p}</p>`).join('')}</div>`).join('') : `<div class="passage">${set.intro ? `<p class="intro">${esc(set.intro)}</p>` : ''}${esc(set.text).split(/\n+/).map(p => `<p>${p}</p>`).join('')}</div>`;
+    const texts = set.texts ? set.texts.map(t => `<div class="extract"><h3>${esc(t.label)}${t.title ? ' · ' + esc(t.title) : ''}</h3>${esc(t.text).split(/\n+/).map(p => `<p>${p}</p>`).join('')}</div>`).join('') : `<div class="passage">${set.intro ? `<p class="intro">${esc(set.intro)}</p>` : ''}${set.part === 'poem' ? esc(set.text).split(/\n{2,}/).map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('') : esc(set.text).split(/\n+/).map(p => `<p>${p}</p>`).join('')}</div>`;
     const opts = it => it.options || (set.texts || []).map(t => t.label);
     body = `<div class="split"><div class="texts" tabindex="0" aria-label="Reading text">${texts}<div class="morehint">More text below: scroll down in this box ↓</div></div><div class="qs">${set.items.map((it, k) => `<div class="sq"><p><b>${k + 1}.</b> ${esc(it.stem)}</p>${opts(it).map((o, i) => { const val = it.options ? i : o; const sel = String(s.ans[it.id]) === String(val); const right = s.checked && isRight(set, it, val); const wrong = s.checked && sel && !right; return `<label class="ro${right ? ' right' : ''}${wrong ? ' wrong' : ''}"><input type="radio" name="${esc(it.id)}" value="${esc(val)}" ${sel ? 'checked' : ''} ${s.checked ? 'disabled' : ''} data-item="${esc(it.id)}"> ${set.part === 'extracts' ? 'Extract ' + esc(o) : `<b>${LETTERS[i]}</b> ${esc(o)}`}</label>`; }).join('')}${s.checked ? `<p class="mute note">${esc(it.explain || '')}</p>` : ''}</div>`).join('')}</div></div>`;
   }
   const score = s.checked ? set.items.filter(it => isRight(set, it, s.ans[it.id])).length : 0;
-  $('#app').innerHTML = `<div class="qhead"><span class="mute">${esc(partName(set.part))} · ${esc(TIER_NAME[set.tier] || '')}</span><span class="mute">${set.items.length} answers</span></div><h2>${esc(set.title || '')}</h2>${body}
-  ${s.checked ? `<div class="fb ${score / set.items.length >= 0.75 ? 'fb-good' : 'fb-bad'}"><h3>${score} out of ${set.items.length}</h3>${(set.part === 'cloze' || set.part === 'gapmatch') ? set.items.map(it => `<p><b>${it.gap}.</b> ${esc(it.explain || '')}</p>`).join('') : ''}<div class="toolbar">${day && curBlock()?.kind === 'reading' ? (blockLeft() > 4 * 60000 ? '<button data-act="next-set">Next passage</button>' : dayNextButton()) : '<button data-act="home">Home</button>'}<button class="link" data-act="report">Think an answer is wrong? Tell us</button></div></div>` : `<div class="toolbar"><button data-act="check-set">Check my answers</button><button class="ghost" data-act="quit">Stop</button></div>`}`;
+  $('#app').innerHTML = `<div class="qhead"><span class="mute">${esc(partName(set.part, set))} · ${esc(TIER_NAME[set.tier] || '')}</span><span class="mute">${set.items.length} answers</span></div><h2>${esc(set.title || '')}</h2>${body}
+  ${s.checked ? `<div class="fb ${score / set.items.length >= 0.75 ? 'fb-good' : 'fb-bad'}"><h3>${score} out of ${set.items.length}</h3>${(set.part === 'cloze' || set.part === 'gapmatch') ? set.items.map(it => `<p><b>${it.gap}.</b> ${esc(it.explain || '')}</p>`).join('') : ''}<div class="toolbar">${day && curBlock()?.kind === 'reading' ? (blockLeft() > 4 * 60000 ? `<button data-act="next-set">${unusedSets().length ? 'Next passage' : 'Next'}</button>` : dayNextButton()) : '<button data-act="home">Home</button>'}<button class="link" data-act="report">Think an answer is wrong? Tell us</button></div></div>` : `<div class="toolbar"><button data-act="check-set">Check my answers</button><button class="ghost" data-act="quit">Stop</button></div>`}`;
 }
 function checkSet() {
   const s = session, set = s.set; s.checked = true;
   const right = set.items.filter(it => isRight(set, it, s.ans[it.id])).length, pct = Math.round(right / set.items.length * 100);
   set.items.forEach(it => { const ok = isRight(set, it, s.ans[it.id]); const st = skillState(it.skill || 'R'); st.n++; if (ok) st.ok++; S.attempts.push({ d: today(), sk: it.skill || 'R', id: it.id, t: set.tier, ok: ok ? 1 : 0, s: 0, tg: it.targetSeconds || 0 }); });
+  S.lastPart = set.part; if (S.openSet && S.openSet.id === set.id) delete S.openSet;
   const st = S.skills['set:' + set.id] || (S.skills['set:' + set.id] = { best: 0, n: 0 }); st.best = Math.max(st.best || 0, pct); st.n = (st.n || 0) + 1;
   const ti = TIERS.indexOf(set.tier); if (pct >= 85 && ti >= (S.readingTier || 0)) S.readingTier = Math.min(3, ti + 1); else if (pct < 50 && ti <= (S.readingTier || 0)) S.readingTier = Math.max(0, ti - 1);
   if (day && curBlock() && curBlock().kind === 'reading') { const b = curBlock(); set.items.forEach(it => { if (!isRight(set, it, s.ans[it.id])) (b.misses = b.misses || []).push({ stem: plain(it.stem), options: (it.options || []).map(plain), answer: it.answer, picked: s.ans[it.id] ?? null, answered: true, explain: plain(it.explain || '').slice(0, 600), part: set.part, title: plain(set.title || '') }); }); }
-  logSecs((Date.now() - s.start) / 1000); save(); renderSet(); window.scrollTo(0, 0);
+  lowPassages(); logSecs((Date.now() - s.start) / 1000); save(); renderSet(); window.scrollTo(0, 0);
 }
 
 /* ---------- test mode (official-style) ---------- */
@@ -1290,6 +1323,63 @@ function reportCurrent() {
   const b = document.querySelector('[data-act=report]'); if (b) { b.textContent = 'Thanks. Sent for checking tonight.'; b.disabled = true; }
 }
 
+/* ---------- "Something's wrong": flag it and move on ----------
+   On every activity. One tap says what kind of problem, sends it with what was on screen to the nightly check, and moves him on.
+   The flagged thing isn't marked and isn't given again that day. A script error on the page brings the button forward by itself. */
+const pageErrors = [];
+const flaggedToday = id => (S.reports || []).some(r => r.flag && r.id === id && r.d === today());
+const FLAG_VIEWS = ['item', 'set', 'mental', 'blitz', 'test', 'tutorial'];
+const FLAG_WHY = [['repeat', "I've done this one before"], ['wrong', 'The question or answer looks wrong'], ['stuck', 'The page is stuck, blank or broken'], ['other', 'Something else']];
+function flagTarget() { // what is on screen now
+  const s = session, v = view.name;
+  if (v === 'item' && s && s.item) return { id: s.item.id, what: 'this question', it: s.item };
+  if (v === 'set' && s && s.set) return { id: s.set.id, what: 'this passage' };
+  if (v === 'mental' && s && s.q) return { id: 'mental:' + s.q.type, what: 'this question', q: s.q };
+  if (v === 'blitz' && bz && bz.q) return { id: 'blitz:' + bz.kind, what: bz.kind === 'spell' ? 'this word' : 'this question', q: bz.kind === 'spell' ? { q: bz.q[0] } : bz.q };
+  if (v === 'test' && s && s.items && s.items[s.i]) return { id: s.items[s.i].id, what: 'this question' };
+  if (v === 'tutorial' && tut) return { id: 'tutorial:' + tut.id, what: tut.stage === 'practice' ? 'this question' : 'this tutorial', q: { a: tut.p.a, b: tut.p.b, step: tut.i, stage: tut.stage } };
+  return { id: 'page:' + v, what: 'this page' };
+}
+function updateFlag() {
+  let b = $('#flagbtn'); const on = FLAG_VIEWS.includes(view.name) || (day && !day.paused) || pageErrors.fresh;
+  if (!b) { b = document.createElement('button'); b.id = 'flagbtn'; b.type = 'button'; b.dataset.flag = 'open'; document.body.appendChild(b); }
+  b.hidden = !on || !!SNAP; b.className = pageErrors.fresh ? 'err' : ''; b.textContent = pageErrors.fresh ? 'Something went wrong here. Tell us and move on' : "⚑ Something's wrong";
+}
+function openFlag() {
+  if ($('#flagbox')) return; const t = flagTarget(), el = document.createElement('div'); el.id = 'flagbox'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', "Something's wrong");
+  el.innerHTML = `<div class="card"><h3>What's wrong with ${esc(t.what)}?</h3><p class="mute">Pick one. It gets checked tonight, and you move straight on. It won't count against you.</p><div class="flagopts">${FLAG_WHY.map(([k, n]) => `<button type="button" class="ghost" data-flag="send" data-why="${k}">${esc(n)}</button>`).join('')}</div>
+    <input id="flagnote" maxlength="160" autocomplete="off" placeholder="Add a note if you like" aria-label="Note"><button type="button" class="link" data-flag="close">Go back</button></div>`;
+  document.body.appendChild(el); const f = el.querySelector('[data-why]'); if (f) f.focus();
+}
+function sendFlag(why) {
+  const t = flagTarget(), n = $('#flagnote'), text = n ? n.value.trim() : ''; const box = $('#flagbox'); if (box) box.remove();
+  const s = session, it = t.it;
+  const info = { why, text, view: view.name, block: curBlock() ? curBlock().label : null, errors: pageErrors.slice(-3), checked: !!(s && s.checked) };
+  if (it) Object.assign(info, { stem: String(it.stem || '').slice(0, 800), options: (it.options || []).map(o => typeof o === 'string' ? o.slice(0, 120) : '[picture]'), answer: it.answer, data: it.data || null, seed: it.seed });
+  if (t.q) info.q = t.q; if (s && s.kind === 'set') info.answers = s.ans;
+  (S.reports || (S.reports = [])).push({ d: today(), t: new Date().toTimeString().slice(0, 8), id: t.id, flag: true, why, skill: it ? it.skill : null, tier: it ? it.tier : null, picked: s && s.picked != null ? s.picked : null, typed: s && s.typedMode ? (s.typed || '') : undefined, note: JSON.stringify(info).slice(0, 3000) });
+  pageErrors.fresh = false;
+  try { moveOn(why); } catch (e) { session = null; if (day) nextBlock(); else go('home'); }
+  save(); updateFlag(); toast('Thanks. That will be checked tonight.');
+}
+function moveOn(why) {
+  const s = session, v = view.name;
+  if (v === 'page' || !FLAG_VIEWS.includes(v)) { session = null; if (day && !day.paused) nextBlock(); else go('home'); return; }
+  if (v === 'item') { if (!s.checked) s.n = Math.max(0, s.n - 1); nextPractice(); }
+  else if (v === 'set') { if (S.openSet && S.openSet.id === s.set.id) delete S.openSet; if (s.kind === 'diagReading') { session = null; go('home'); } else if (day && curBlock() && curBlock().kind === 'reading') { logSecs((Date.now() - s.start) / 1000); if (blockLeft() > 2 * 60000) nextSetForToday(); else nextBlock(); } else { session = null; go('reading'); } }
+  else if (v === 'mental') { if (why === 'stuck' && s.inDay && day) { session = null; nextBlock(); } else { s.q = OCGen.mental(s.level); s.t0 = Date.now(); s.lastFb = ''; renderMental(); } }
+  else if (v === 'blitz') { if (why === 'stuck') { const inDay = bz && bz.inDay && day; stopBlitz(); if (inDay) nextBlock(); else go('home'); } else if (bz.kind === 'arith') { bz.q = bzQuestion(bz.level); bz.t0 = Date.now(); renderBlitz(); } else { bz.q = nextWord(); renderBlitz(); setTimeout(sayWord, 300); } }
+  else if (v === 'test' && !(s.i >= 0)) { session = null; go('home'); }
+  else if (v === 'test') { trackTime(); if (s.i < s.items.length - 1) { s.i++; s.grid = false; } else s.grid = true; renderTest(); }
+  else if (v === 'tutorial') { if (tut && tut.stage === 'practice' && tut.k < tut.qs.length) { tut.qs[tut.k] = tutPick(tut.id, tut.k); tut.res = null; tut.p = tutBuild(tut.id, tut.qs[tut.k]); renderTut(); } else { tut = null; go('maths'); } }
+}
+function toast(msg) { let el = $('#toast'); if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); } el.textContent = msg; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 3500); }
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-flag]'); if (!t) return; if (t.dataset.flag === 'open') openFlag(); else if (t.dataset.flag === 'send') sendFlag(t.dataset.why); else { const b = $('#flagbox'); if (b) b.remove(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#flagbox')) $('#flagbox').remove(); });
+function noteError(m) { m = String(m || '').slice(0, 300); if (!m || /ResizeObserver|Script error/i.test(m)) return; pageErrors.push(new Date().toTimeString().slice(0, 8) + ' ' + m); if (pageErrors.length > 10) pageErrors.shift(); pageErrors.fresh = true; updateFlag(); }
+window.addEventListener('error', e => { if (e.message) noteError(e.message + ' @' + (e.lineno || '')); });
+new MutationObserver(updateFlag).observe($('#app'), { childList: true });
+
 /* ---------- parents ---------- */
 let unlockedUntil = 0;
 const parentUnlocked = () => !!SNAP || window.CLOUD_ROLE === 'parent' || Date.now() < unlockedUntil; // a parent's own login needs no PIN
@@ -1319,7 +1409,7 @@ function parentsHTML() {
   <div class="grid2"><section><h3>Minutes per day</h3>${days.length ? `<div class="daybars">${days.map(([d, s]) => `<div><i style="height:${s / 60 / max * 100}%"></i><span>${d.slice(5)}</span></div>`).join('')}</div>` : '<p class="mute">No practice yet.</p>'}
   <h3>Mental maths by type</h3>${mental.length ? `<table><tbody>${mental.map(([k, v]) => `<tr><td>${esc(OCGen.MENTAL[k] ? OCGen.MENTAL[k]().technique : k)}</td><td class="n">${Math.round(v.ok / v.n * 100)}%</td><td class="n">${(v.secs / v.n).toFixed(1)}s avg</td><td class="n">${v.n}</td></tr>`).join('')}</tbody></table>` : '<p class="mute">No sprints yet.</p>'}
   ${tutParentsHTML()}
-  <h3>Questions Joseph flagged as wrong</h3>${S.reports.length ? `<ul>${S.reports.slice(-20).reverse().map(r => `<li>${esc(r.d)} · ${esc(r.id)}${r.note ? ' · <span class="mute note">' + esc(r.note) + '</span>' : ''}</li>`).join('')}</ul>` : '<p class="mute">None.</p>'}
+  <h3>Problems Joseph flagged</h3><p class="mute note">Each one is checked at 10pm. Flagged questions are skipped and not marked. Unused reading passages left: <b>${unusedSets().length}</b>.</p>${S.reports.length ? `<ul>${S.reports.slice(-20).reverse().map(r => `<li>${esc(r.d.split('-').reverse().join('/'))}${r.t ? ' ' + esc(r.t.slice(0, 5)) : ''} · ${esc(r.id)}${r.flag ? ` · ${esc((FLAG_WHY.find(x => x[0] === r.why) || [])[1] || r.why)}` : r.auto ? ' · ' + esc(r.note) : ''}</li>`).join('')}</ul>` : '<p class="mute">None.</p>'}
   <h3>Official practice tests</h3><p class="mute note">Type in the score from the end screen of each official online practice test.</p>
   <div class="toolbar" style="flex-wrap:wrap;gap:6px;align-items:center"><input type="date" id="of-d" value="${today()}" aria-label="Date"><select id="of-t" aria-label="Test">${['Practice Test 1', 'Practice Test 2', 'Practice Test 3', 'Practice Test 4', 'Other'].map(x => `<option>${x}</option>`).join('')}</select><select id="of-s" aria-label="Section">${Object.entries(SECTIONS).map(([k, v]) => `<option value="${k}">${esc(v.long)}</option>`).join('')}</select><input id="of-score" type="number" min="0" placeholder="Score" aria-label="Score" style="width:5.5em"> out of <input id="of-out" type="number" min="1" placeholder="Out of" aria-label="Out of" style="width:5.5em"><input id="of-min" type="number" min="0" placeholder="Minutes" aria-label="Minutes taken" style="width:6.5em"><button class="sm" data-act="add-official">Add</button></div><p class="flash" id="of-msg"></p>
   ${(S.official || []).length ? `<table><thead><tr><th>Date</th><th>Test</th><th>Section</th><th class="n">Score</th><th class="n">Minutes</th><th></th></tr></thead><tbody>${S.official.map((o, i) => `<tr><td>${esc(o.d)}</td><td>${esc(o.test)}</td><td>${esc(SECTIONS[o.section]?.long || o.section)}</td><td class="n">${o.score}/${o.out} (${Math.round(o.score / o.out * 100)}%)</td><td class="n">${o.mins ?? ''}</td><td><button class="ghost sm" data-act="del-official" data-i="${i}" aria-label="Delete this score">Delete</button></td></tr>`).join('')}</tbody></table>` : '<p class="mute">None yet.</p>'}
@@ -1397,6 +1487,7 @@ document.addEventListener('change', e => {
   const el = e.target; if (!session) return;
   if (el.matches('select.gap')) session.ans[el.dataset.item] = el.value === '' ? undefined : el.value;
   if (el.matches('input[type=radio][data-item]')) session.ans[el.dataset.item] = el.value;
+  if (session.kind === 'set' && !session.checked && S.openSet && S.openSet.id === session.set.id) { S.openSet.ans = session.ans; save(); }
 });
 document.addEventListener('submit', async e => {
   e.preventDefault();
@@ -1410,7 +1501,7 @@ document.addEventListener('submit', async e => {
   }
 });
 document.addEventListener('keydown', e => {
-  if (e.target && e.target.closest && e.target.closest('#tutor, #override, #cmsg')) return; // typing to the tutor or the override box never answers the question
+  if (e.target && e.target.closest && e.target.closest('#tutor, #override, #cmsg, #flagbox')) return; // typing to the tutor or the override box never answers the question
   if (view.name === 'item' && session && !e.ctrlKey && !e.metaKey) {
     const k = e.key.toUpperCase(), i = LETTERS.indexOf(k);
     if (!session.checked && !session.typedMode && i >= 0 && i < session.item.options.length && e.target.tagName !== 'INPUT') { session.picked = i; renderItem(); }
@@ -1469,5 +1560,5 @@ document.addEventListener('click', e => {
   else if (k === 'cancel') { bkPending = null; bkMsg(''); }
 });
 document.addEventListener('change', e => { if (e.target.id !== 'bkfile' || !e.target.files || !e.target.files[0]) return; e.target.files[0].text().then(bkStage); e.target.value = ''; });
-window.__oc = { tutBuild: (id, q) => tutBuild(id, q), tutPick: (id, k) => tutPick(id, k), tutParse: t => tutParse(t), openTut: (id, st) => openTut(id, st), get tut() { return tut; }, rebuild: (skill, tier, seed) => genItem(skill, tier, seed), typedItem: it => typedItem(it), typedMatch: (it, t) => typedMatch(it, t), bank: () => BANK, get live() { return S.live; }, overridesHTML: () => overridesHTML(), tutorParentsHTML: () => tutorParentsHTML(), get tutor() { return tutor; }, spellPool: l => spellPool(l), setBee: d => { BEE = d; }, setBeeSr: d => { BEE_SR = d; }, startPractice: id => startPractice(id), get session() { return session; }, get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), parseLetters: t => parseLetters(t), spellStep: (...x) => spellStep(...x), startDay: () => startDay(), orderFrom: (b, i) => orderFrom(b, i), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
+window.__oc = { addPapers: d => addPapers(d), unusedSets: () => unusedSets(), nextSetForToday: () => nextSetForToday(), pageErrors, tutBuild: (id, q) => tutBuild(id, q), tutPick: (id, k) => tutPick(id, k), tutParse: t => tutParse(t), openTut: (id, st) => openTut(id, st), get tut() { return tut; }, rebuild: (skill, tier, seed) => genItem(skill, tier, seed), typedItem: it => typedItem(it), typedMatch: (it, t) => typedMatch(it, t), bank: () => BANK, get live() { return S.live; }, overridesHTML: () => overridesHTML(), tutorParentsHTML: () => tutorParentsHTML(), get tutor() { return tutor; }, spellPool: l => spellPool(l), setBee: d => { BEE = d; }, setBeeSr: d => { BEE_SR = d; }, startPractice: id => startPractice(id), get session() { return session; }, get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), parseLetters: t => parseLetters(t), spellStep: (...x) => spellStep(...x), startDay: () => startDay(), orderFrom: (b, i) => orderFrom(b, i), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
 }

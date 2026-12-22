@@ -120,6 +120,10 @@ button.go{background:var(--ok);border-color:var(--ok);color:#fff;font-size:18px;
 input.tbox{width:38px;height:40px;min-height:0;padding:0;text-align:center;font:700 26px Arial,Helvetica,sans-serif;border:2px solid var(--maths);border-radius:8px}.sm input.tbox{width:28px;height:28px;font-size:17px}input.tbox.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--bg))}
 .tsay{font-size:20px;min-height:5em;margin-top:14px}.tsay .tbad{color:var(--bad)}.tjot{display:grid;gap:4px;background:var(--card);border-radius:16px;padding:14px 20px;font-size:18px}.tlist{flex:1 1 280px;margin:0;padding-left:22px}.tlist li{margin-bottom:6px}
 @media(max-width:600px){.tgrid{grid-template-columns:repeat(var(--n),minmax(0,40px));padding:12px;font-size:26px}}
+/* flag a problem and move on */
+#flagbtn{position:fixed;left:16px;bottom:16px;z-index:55;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-size:15px;min-height:40px;padding:8px 14px}#flagbtn.err{background:#b3261e;border-color:#b3261e;color:#fff}#flagbtn[hidden],#toast[hidden]{display:none}
+#flagbox{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:70}#flagbox .card{width:min(460px,calc(100vw - 32px));background:var(--bg);display:grid;gap:10px}#flagbox h3{margin:0;font-size:22px}#flagbox p{margin:0}.flagopts{display:grid;gap:8px}.flagopts button{justify-content:flex-start;text-align:left}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:72;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:600}main{padding-bottom:90px}
 </style>
 </head>
 <body>
@@ -128,9 +132,9 @@ input.tbox{width:38px;height:40px;min-height:0;padding:0;text-align:center;font:
 <div id="daybar" hidden></div>
 <main id="app"></main>
 <script>window.CLOUD_APP = 'trainer';</script>
-<script src="../shared/firebase-config.js?v=202612221620"></script>
-<script src="../shared/cloud.js?v=202612221620"></script>
-<script src="gen.js?v=202612221620"></script>
-<script src="app.js?v=202612221620"></script>
+<script src="../shared/firebase-config.js?v=202612221639"></script>
+<script src="../shared/cloud.js?v=202612221639"></script>
+<script src="gen.js?v=202612221639"></script>
+<script src="app.js?v=202612221639"></script>
 </body>
 </html>
