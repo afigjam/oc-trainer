@@ -353,7 +353,7 @@ function bzSay(text, rate = 0.9) {
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text); if (bzVoice) u.voice = bzVoice; u.lang = (bzVoice && bzVoice.lang) || 'en-AU'; u.rate = rate;
   if (bz) bz.speaking = true;
-  u.onend = u.onerror = () => { if (bz) { bz.speaking = false; const h = $('#bzheard'); if (h) h.textContent = ''; } };
+  u.onend = u.onerror = () => { if (bz) { bz.speaking = false; bz.quietUntil = Date.now() + 900; const h = $('#bzheard'); if (h) h.textContent = ''; } };
   speechSynthesis.speak(u);
 }
 const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -434,27 +434,52 @@ function onHeard(alts, final) {
   // not the right answer: put what was heard in the box, so a mishearing never counts against him
   if (final) { const v = parseSpoken(alts[0]); const i = $('#bzans'); if (v !== null && i) { i.value = bzFmt(v).replace(/,/g, ''); if (el) el.textContent = `Heard ${bzFmt(v)}. Press Enter if that's your answer, or say it again.`; i.focus(); } }
 }
-/* spelled-out letters ("f e r o c i t y", "eff ee are oh...", "double r") */
-const LETTER_WORDS = { a: 'a', ay: 'a', b: 'b', bee: 'b', be: 'b', c: 'c', see: 'c', sea: 'c', d: 'd', dee: 'd', e: 'e', ee: 'e', eh: 'e', f: 'f', eff: 'f', ef: 'f', g: 'g', gee: 'g', h: 'h', aitch: 'h', haitch: 'h',
-  i: 'i', eye: 'i', j: 'j', jay: 'j', k: 'k', kay: 'k', l: 'l', el: 'l', ell: 'l', m: 'm', em: 'm', n: 'n', en: 'n', o: 'o', oh: 'o', owe: 'o', p: 'p', pee: 'p', pea: 'p', q: 'q', queue: 'q', cue: 'q',
-  r: 'r', are: 'r', ar: 'r', s: 's', es: 's', ess: 's', t: 't', tea: 't', tee: 't', u: 'u', you: 'u', v: 'v', vee: 'v', w: 'w', x: 'x', ex: 'x', y: 'y', why: 'y', z: 'z', zed: 'z', zee: 'z' };
+/* spelled-out letters ("f e r o c i t y", "eff ee are oh...", "double r").
+   The speech engine sends a spelled word in pieces (often one final result per pause), so the letters
+   are built up across results for the current word, not read from one result at a time. */
+const LETTER_WORDS = { a: 'a', ay: 'a', aye: 'a', eh: 'a', hey: 'a', b: 'b', bee: 'b', be: 'b', bea: 'b', c: 'c', see: 'c', sea: 'c', cee: 'c', si: 'c', d: 'd', dee: 'd', de: 'd',
+  e: 'e', ee: 'e', f: 'f', eff: 'f', ef: 'f', g: 'g', gee: 'g', ji: 'g', h: 'h', aitch: 'h', haitch: 'h', heych: 'h',
+  i: 'i', eye: 'i', j: 'j', jay: 'j', jae: 'j', k: 'k', kay: 'k', kaye: 'k', l: 'l', el: 'l', ell: 'l', elle: 'l', m: 'm', em: 'm', emm: 'm', n: 'n', en: 'n',
+  o: 'o', oh: 'o', owe: 'o', p: 'p', pee: 'p', pea: 'p', pe: 'p', q: 'q', queue: 'q', cue: 'q', kew: 'q',
+  r: 'r', are: 'r', ar: 'r', arr: 'r', s: 's', es: 's', ess: 's', t: 't', tea: 't', tee: 't', ti: 't', u: 'u', you: 'u', yew: 'u', ewe: 'u', v: 'v', vee: 'v', ve: 'v',
+  w: 'w', doubleyou: 'w', dub: 'w', x: 'x', ex: 'x', eggs: 'x', y: 'y', why: 'y', wye: 'y', z: 'z', zed: 'z', zee: 'z', zedd: 'z' };
+const SPELL_RESET = /\b(start again|start over|restart|clear( it)?|scratch that|wrong|oops)\b/i;
 function parseLetters(t) {
-  const w = String(t).toLowerCase().replace(/[^a-z ]/g, ' ').split(/\s+/).filter(Boolean);
+  const raw = String(t).replace(/[^A-Za-z ]/g, ' ').split(/\s+/).filter(Boolean);
+  const w = raw.map(x => x.toLowerCase());
+  // a sentence (e.g. the word being read out, picked up by the mic) is not spelling: mostly non-letter words
+  const isL = (x, k) => LETTER_WORDS[x] || x === 'double' || /^[A-Z]{2,4}$/.test(raw[k]);
+  if (w.length >= 3 && w.filter(isL).length / w.length < 0.6) return null;
   let out = '';
   for (let i = 0; i < w.length; i++) {
     if (w[i] === 'double' && i + 1 < w.length) { const nx = LETTER_WORDS[w[i + 1]]; if (nx === 'u') out += 'w'; else if (nx) out += nx + nx; i++; continue; }
     if (LETTER_WORDS[w[i]]) out += LETTER_WORDS[w[i]];
-    else if (/^[a-z]+$/.test(w[i]) && w[i].length > 1 && w.length === 1) return null; // he said a whole word, not letters
+    else if (w.length === 1 && w[i].length > 1 && !/^[A-Z]+$/.test(raw[i])) return null; // he said a whole word, not letters
+    else if (/^[A-Z]{2,4}$/.test(raw[i])) out += w[i]; // the engine ran a few spoken letters together in capitals ("FER")
   }
   return out || null;
 }
-function onHeardSpell(alts, final) {
-  if (!bz || bz.kind !== 'spell' || bz.speaking) return;
-  const el = $('#bzheard'), word = bz.q[0].toLowerCase();
+// one step of building the spelled word: buf = letters already final for this word
+function spellStep(buf, alts, final, word) {
+  if (alts.some(t => SPELL_RESET.test(t))) return { buf: '', cand: '', reset: true };
   const parsed = alts.map(parseLetters).filter(Boolean);
-  if (el) el.textContent = parsed.length ? 'Heard: ' + parsed[0].split('').join(' ') : '';
-  if (parsed.some(x => x === word)) { answerSpell(bz.q[0]); return; }
-  if (final && parsed[0]) { const i = $('#bzans'); if (i) { i.value = parsed[0]; i.focus(); if (el) el.textContent = 'Heard: ' + parsed[0].split('').join(' ') + '. Fix it if needed, then press Enter.'; } }
+  if (!parsed.length) return { buf, cand: buf };
+  const pick = parsed.find(p => word.startsWith(buf + p)) || parsed[0]; // prefer the engine's reading that fits what came before
+  const cand = buf + pick;
+  return { buf: final ? cand : buf, cand, done: parsed.some(p => buf + p === word) };
+}
+function onHeardSpell(alts, final) {
+  if (!bz || bz.kind !== 'spell' || bz.speaking || Date.now() < (bz.quietUntil || 0)) return; // not the read-out word echoing back
+  const el = $('#bzheard'), word = bz.q[0].toLowerCase();
+  if (bz.spFor !== word) { bz.spFor = word; bz.spBuf = ''; }
+  const r = spellStep(bz.spBuf, alts, final, word);
+  bz.spBuf = r.buf;
+  const i = $('#bzans');
+  if (r.reset) { if (i) i.value = ''; if (el) el.textContent = 'Cleared. Spell it again from the start.'; return; }
+  if (r.done) { bz.spBuf = ''; answerSpell(bz.q[0]); return; }
+  if (!r.cand) return;
+  if (i) i.value = r.cand;
+  if (el) el.textContent = 'Heard: ' + r.cand.split('').join(' ') + (final && r.cand.length >= word.length ? '. Fix it if needed, then press Enter. Say "start again" to clear.' : '');
 }
 function answerArith(v, byVoice) {
   const q = bz.q, secs = (Date.now() - bz.t0) / 1000, ok = Math.abs(v - q.ans) < 1e-9;
@@ -1206,5 +1231,5 @@ document.addEventListener('click', e => {
   else if (k === 'cancel') { bkPending = null; bkMsg(''); }
 });
 document.addEventListener('change', e => { if (e.target.id !== 'bkfile' || !e.target.files || !e.target.files[0]) return; e.target.files[0].text().then(bkStage); e.target.value = ''; });
-window.__oc = { rebuild: (skill, tier, seed) => genItem(skill, tier, seed), typedItem: it => typedItem(it), typedMatch: (it, t) => typedMatch(it, t), bank: () => BANK, get live() { return S.live; }, overridesHTML: () => overridesHTML(), tutorParentsHTML: () => tutorParentsHTML(), get tutor() { return tutor; }, spellPool: l => spellPool(l), setBee: d => { BEE = d; }, setBeeSr: d => { BEE_SR = d; }, startPractice: id => startPractice(id), get session() { return session; }, get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), startDay: () => startDay(), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
+window.__oc = { rebuild: (skill, tier, seed) => genItem(skill, tier, seed), typedItem: it => typedItem(it), typedMatch: (it, t) => typedMatch(it, t), bank: () => BANK, get live() { return S.live; }, overridesHTML: () => overridesHTML(), tutorParentsHTML: () => tutorParentsHTML(), get tutor() { return tutor; }, spellPool: l => spellPool(l), setBee: d => { BEE = d; }, setBeeSr: d => { BEE_SR = d; }, startPractice: id => startPractice(id), get session() { return session; }, get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), parseLetters: t => parseLetters(t), spellStep: (...x) => spellStep(...x), startDay: () => startDay(), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
 }
