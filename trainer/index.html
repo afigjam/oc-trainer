@@ -38,7 +38,7 @@ p{margin:.5em 0}.mute{color:var(--mute)}.note{font-size:13px}.good{color:var(--o
 .plan{padding:0;list-style:none;counter-reset:p;display:grid;gap:10px;margin:18px 0}
 .plan li{counter-increment:p;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);padding:12px 16px;border-radius:14px}
 .plan li::before{content:counter(p);font-weight:800;color:var(--mute);width:1.2em}
-.plan li button,.plan li a{margin-left:auto}
+.plan li button,.plan li a{margin-left:auto}.plan li.pick{cursor:pointer}.plan li.pick:hover{outline:2px solid var(--maths)}
 .secgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
 .seccard{display:grid;gap:14px;text-align:left;background:var(--key);color:var(--ink);border:2px solid var(--line);border-top:8px solid var(--sc);padding:18px;border-radius:16px;min-height:120px}
 .secname{font-size:20px;font-weight:800;color:var(--sc)}
@@ -128,9 +128,9 @@ input.tbox{width:38px;height:40px;min-height:0;padding:0;text-align:center;font:
 <div id="daybar" hidden></div>
 <main id="app"></main>
 <script>window.CLOUD_APP = 'trainer';</script>
-<script src="../shared/firebase-config.js?v=202612221610"></script>
-<script src="../shared/cloud.js?v=202612221610"></script>
-<script src="gen.js?v=202612221610"></script>
-<script src="app.js?v=202612221610"></script>
+<script src="../shared/firebase-config.js?v=202612221620"></script>
+<script src="../shared/cloud.js?v=202612221620"></script>
+<script src="gen.js?v=202612221620"></script>
+<script src="app.js?v=202612221620"></script>
 </body>
 </html>

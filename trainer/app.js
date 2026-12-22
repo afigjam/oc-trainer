@@ -216,10 +216,12 @@ function homeHTML() {
   const sec = todaySection(), diagLeft = Object.keys(SECTIONS).filter(s => BANK.diag[s] && !S.diag[s]);
   const weak = sec === 'reading' ? null : weakestSkill(sec);
   const blocks = dayBlocks();
-  const plan = blocks.map(b => `<li><b>${esc(b.label)}</b> · ${b.mins} minutes</li>`).join('') + `<li><b>Touch typing</b> · separate, 10 to 15 minutes <a class="btnlink sm" href="${TYPING_URL}" target="_blank" rel="noopener">Open</a></li>`;
+  // any part of the plan can be clicked to start there; part-way through a session the list shows that session, with finished parts ticked
+  const plan = (day ? day.blocks : blocks).map((b, i) => day && i < day.i ? `<li class="mute"><b>${esc(b.label)}</b> · done ✓</li>`
+    : `<li class="pick" data-act="day-at" data-i="${i}"><b>${esc(b.label)}</b> · ${day && i === day.i ? `${Math.max(1, Math.ceil(day.left / 60000))} minutes left` : `${b.mins} minutes`}<button class="ghost sm" data-act="day-at" data-i="${i}" aria-label="${day && i === day.i ? 'Carry on' : 'Start here'}: ${esc(b.label)}">${day && i === day.i ? 'Carry on' : 'Start here'}</button></li>`).join('') + `<li><b>Touch typing</b> · separate, 10 to 15 minutes <a class="btnlink sm" href="${TYPING_URL}" target="_blank" rel="noopener">Open</a></li>`;
   return `<section class="hero"><div><h2>${diagLeft.length ? 'First, a quick check-in' : "Today's plan"}</h2>
   ${diagLeft.length ? `<p>A short check-in for each section shows where to start, so nothing is too easy or too hard. It isn't a test, and nobody is counting.</p><div class="toolbar">${diagLeft.map(s => `<button data-act="diag" data-section="${s}" style="--sc:${SECTIONS[s].col}">${esc(SECTIONS[s].long)} check-in</button>`).join('')}</div>` : ''}
-  ${revisitHTML()}<ol class="plan">${plan}</ol>${day ? `<div class="toolbar"><button data-act="day-resume">Carry on with today's session</button></div>` : `<div class="toolbar"><button class="go" data-act="day-start">Start today's session · ${dayBlocks().reduce((t, x) => t + x.mins, 0)} minutes</button></div>`}</div>
+  ${revisitHTML()}<p class="mute">Start from the top, or click the part you want to do first. The rest follows after it.</p><ol class="plan">${plan}</ol>${day ? `<div class="toolbar"><button data-act="day-resume">Carry on with today's session</button></div>` : `<div class="toolbar"><button class="go" data-act="day-start">Start today's session · ${dayBlocks().reduce((t, x) => t + x.mins, 0)} minutes</button></div>`}</div>
   <aside class="card"><div class="big">${dayMinutes()}<span class="mute" style="font-size:18px"> min today</span></div>
   <p class="mute note">One focused ${sessionMins()}-minute session a day, the same length as a real test section, plus two ${BLITZ_MINS}-minute Blitzes.</p></aside></section>
   <p class="mute" style="margin:22px 0 8px">Or practise one section yourself:</p>
@@ -957,6 +959,27 @@ function reviewSkill(sec, exclude) {
   return c.sort((a, b) => (lp[a.id] || '').localeCompare(lp[b.id] || '') || mastery(b.id) - mastery(a.id))[0] || null;
 }
 function startDay() { day = { blocks: dayBlocks(), sec: todaySection(), i: -1, start: Date.now() }; nextBlock(); tickDay(); }
+/* Joe can start anywhere in the plan. The part he picks goes first; the rest keep their order but are re-dealt so that short
+   parts (sprint, Blitzes) still fall between the long ones. Nothing is dropped and no times change. */
+const isShort = b => b.kind === 'mental' || b.kind === 'blitz';
+function orderFrom(blocks, i) {
+  if (!(i > 0) || !blocks[i]) return blocks;
+  const out = [blocks[i]], rest = blocks.filter((_, k) => k !== i), sh = rest.filter(isShort), lg = rest.filter(b => !isShort(b));
+  while (sh.length || lg.length) { const wantShort = !isShort(out[out.length - 1]); out.push((wantShort ? sh.shift() || lg.shift() : lg.shift() || sh.shift())); }
+  return out;
+}
+function startAt(i) {
+  if (!day) { day = { blocks: orderFrom(dayBlocks(), i), sec: todaySection(), i: -1, start: Date.now() }; nextBlock(); tickDay(); return; }
+  if (i > day.i && day.blocks[i]) { // part-way through: the part he left keeps the time it had
+    curBlock().mins = Math.max(1, Math.ceil(day.left / 60000));
+    day.blocks = day.blocks.slice(0, day.i).concat(orderFrom(day.blocks.slice(day.i), i - day.i)); day.left = curBlock().mins * 60000;
+  }
+  resumeDay();
+}
+function resumeDay() {
+  unpauseDay(); const b = curBlock();
+  if (!b) { day = null; go('home'); } else if (b.kind === 'mental') startMental(Math.max(1, Math.ceil(blockLeft() / 60000))); else if (b.kind === 'skill') startPractice(b.skill, { max: 999, until: b.until }); else if (b.kind === 'reading') nextSetForToday(); else if (b.kind === 'blitz') startBlitz(b.bz, Math.max(1, Math.ceil(blockLeft() / 60000))); else nextBlock();
+}
 function logPlan(d) { S.plan = (S.plan || []).concat([{ d: today(), sec: d.sec || todaySection(), skills: d.blocks.filter(b => b.kind === 'skill' && !b.review).map(b => b.skill) }]).slice(-40); }
 function curBlock() { return day && day.blocks[day.i]; }
 /* Today's session survives a refresh, a closed tab or a crash: its place (block and time left) is saved with his
@@ -1331,7 +1354,8 @@ document.addEventListener('click', e => {
     case 'blitz-arith': startBlitz('arith'); break;
     case 'blitz-spell': startBlitz('spell'); break;
     case 'day-next': nextBlock(); break;
-    case 'day-resume': { unpauseDay(); const b = curBlock(); if (!b) { day = null; go('home'); } else if (b.kind === 'mental') startMental(Math.max(1, Math.ceil(blockLeft() / 60000))); else if (b.kind === 'skill') startPractice(b.skill, { max: 999, until: b.until }); else if (b.kind === 'reading') nextSetForToday(); else if (b.kind === 'blitz') startBlitz(b.bz, Math.max(1, Math.ceil(blockLeft() / 60000))); else nextBlock(); break; }
+    case 'day-resume': resumeDay(); break;
+    case 'day-at': startAt(+t.dataset.i); break;
     case 'day-quit': endDay(); break;
     case 'mental-stop': endMental(); break;
     case 'set': startSet(t.dataset.set); break;
@@ -1445,5 +1469,5 @@ document.addEventListener('click', e => {
   else if (k === 'cancel') { bkPending = null; bkMsg(''); }
 });
 document.addEventListener('change', e => { if (e.target.id !== 'bkfile' || !e.target.files || !e.target.files[0]) return; e.target.files[0].text().then(bkStage); e.target.value = ''; });
-window.__oc = { tutBuild: (id, q) => tutBuild(id, q), tutPick: (id, k) => tutPick(id, k), tutParse: t => tutParse(t), openTut: (id, st) => openTut(id, st), get tut() { return tut; }, rebuild: (skill, tier, seed) => genItem(skill, tier, seed), typedItem: it => typedItem(it), typedMatch: (it, t) => typedMatch(it, t), bank: () => BANK, get live() { return S.live; }, overridesHTML: () => overridesHTML(), tutorParentsHTML: () => tutorParentsHTML(), get tutor() { return tutor; }, spellPool: l => spellPool(l), setBee: d => { BEE = d; }, setBeeSr: d => { BEE_SR = d; }, startPractice: id => startPractice(id), get session() { return session; }, get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), parseLetters: t => parseLetters(t), spellStep: (...x) => spellStep(...x), startDay: () => startDay(), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
+window.__oc = { tutBuild: (id, q) => tutBuild(id, q), tutPick: (id, k) => tutPick(id, k), tutParse: t => tutParse(t), openTut: (id, st) => openTut(id, st), get tut() { return tut; }, rebuild: (skill, tier, seed) => genItem(skill, tier, seed), typedItem: it => typedItem(it), typedMatch: (it, t) => typedMatch(it, t), bank: () => BANK, get live() { return S.live; }, overridesHTML: () => overridesHTML(), tutorParentsHTML: () => tutorParentsHTML(), get tutor() { return tutor; }, spellPool: l => spellPool(l), setBee: d => { BEE = d; }, setBeeSr: d => { BEE_SR = d; }, startPractice: id => startPractice(id), get session() { return session; }, get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), parseLetters: t => parseLetters(t), spellStep: (...x) => spellStep(...x), startDay: () => startDay(), orderFrom: (b, i) => orderFrom(b, i), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
 }
