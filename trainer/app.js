@@ -985,16 +985,19 @@ function logPlan(d) { S.plan = (S.plan || []).concat([{ d: today(), sec: d.sec |
 function curBlock() { return day && day.blocks[day.i]; }
 /* Today's session survives a refresh, a closed tab or a crash: its place (block and time left) is saved with his
    progress, and comes back as "Carry on with today's session", frozen at the time it had left. */
+let dayHere = false; // a session has been open on this page, so ending or leaving it here may clear the saved place
 function snapDay() {
-  try { day; } catch (e) { return; } // save() can run before the session code has loaded
-  if (!day || !curBlock()) { if (S.live) delete S.live; return; }
+  try { day; dayHere; } catch (e) { return; } // save() can run before the session code has loaded
+  if (window.CLOUD_ROLE === 'parent') return; // a parent saving a setting mustn't touch Joe's place
+  if (!day || !curBlock()) { if (S.live && (dayHere || S.live.d !== today())) delete S.live; return; }
+  dayHere = true;
   const left = day.paused ? day.left : Math.max(0, curBlock().until - Date.now());
   S.live = { d: today(), blocks: day.blocks, sec: day.sec, i: day.i, left, done: day.done || 0 };
 }
 function restoreDay() {
   const L = S.live;
   if (day || !L || L.d !== today() || !Array.isArray(L.blocks) || !L.blocks[L.i]) { if (L && L.d !== today()) delete S.live; return; }
-  day = { blocks: L.blocks, sec: L.sec, i: L.i, start: Date.now(), paused: true, left: Math.max(0, L.left || 0), done: L.done || 0 };
+  day = { blocks: L.blocks, sec: L.sec, i: L.i, start: Date.now(), paused: true, left: Math.max(0, L.left || 0), done: L.done || 0 }; dayHere = true;
 }
 window.addEventListener('pagehide', () => { if (day && !day.paused) save(); });
 function unpauseDay() {
