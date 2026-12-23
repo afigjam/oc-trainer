@@ -44,15 +44,15 @@ This typically indicates that your device does not have a healthy Internet conne
 #cmsg header button,.mtab{font:inherit;font-weight:700;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid #c9ced6;background:transparent;color:inherit;cursor:pointer}
 #cmsg header .mtab.on,.mthread .mtab.on{background:#2f6fdb;border-color:#2f6fdb;color:#fff}
 #cmsg header .x{margin-left:auto}
-.mlist{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.mlist{flex:1 1 0;min-height:0;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
 .mb{max-width:80%;padding:8px 12px;border-radius:14px;background:#eef1f5;color:#16181d;white-space:pre-wrap;overflow-wrap:anywhere}
 .mb.me{align-self:flex-end;background:#2f6fdb;color:#fff}
 .mb small{display:block;opacity:.7;font-size:12px;margin-top:2px}
-.memo{display:flex;flex-wrap:wrap;gap:4px;padding:6px 12px 0}
-.memo button{font-size:22px;line-height:1;min-width:40px;min-height:40px;border:0;background:transparent;cursor:pointer;border-radius:8px}
+.memo{display:flex;flex-wrap:wrap;gap:2px;padding:6px 12px 0}
+.memo button{flex:none;font-size:22px;line-height:1;width:40px;min-width:0;height:40px;min-height:0;padding:0;border:0;background:transparent;cursor:pointer;border-radius:8px}
 .mform{display:flex;gap:8px;padding:10px 12px 12px}
-.mform textarea{flex:1;font:inherit;padding:10px;border-radius:12px;border:2px solid #c9ced6;resize:none;height:64px;background:var(--bg,#fff);color:inherit}
-.mform button{font:inherit;font-weight:700;min-width:72px;border-radius:12px;border:0;background:#2f6fdb;color:#fff;cursor:pointer}
+.mform textarea{flex:1;width:auto;min-width:0;min-height:0;margin:0;font:inherit;padding:10px;border-radius:12px;border:2px solid #c9ced6;resize:none;height:64px;background:var(--bg,#fff);color:inherit}
+.mform button{flex:none;font:inherit;font-weight:700;min-width:72px;min-height:0;padding:0 14px;border-radius:12px;border:0;background:#2f6fdb;color:#fff;cursor:pointer}
 .mnote{padding:0 12px 8px;color:#5f6672;font-size:13px}
 #cmsgtoast{position:fixed;left:14px;bottom:70px;z-index:1984;max-width:min(420px,calc(100vw - 28px));background:#2f6fdb;color:#fff;font:700 16px Arial,Helvetica,sans-serif;padding:12px 16px;border-radius:14px;box-shadow:0 4px 16px #0004;cursor:pointer}
 .mthread{display:grid;gap:8px}
