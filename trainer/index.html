@@ -98,7 +98,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px 8px;
 .daybars{display:flex;gap:6px;align-items:flex-end;height:120px}.daybars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;align-items:center;font-size:11px;color:var(--mute)}.daybars i{display:block;width:100%;background:var(--maths);border-radius:4px 4px 0 0;min-height:2px}
 /* rule box */.rulebox{border:2px solid var(--ink);padding:8px 14px;margin:10px 0;border-radius:4px;background:var(--card)}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.mcard{background:var(--card);border-radius:12px;padding:10px 14px;border-left:5px solid var(--thinking)}
 #daybar{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;padding:8px max(4vw,16px);background:color-mix(in srgb,var(--maths) 12%,var(--bg));border-bottom:1px solid var(--line);font-size:14px}#daybar[hidden]{display:none}
-button.go{background:var(--ok);border-color:var(--ok);color:#fff;font-size:18px;padding:12px 22px}
+button.go{background:#157a41;border-color:#157a41;color:#fff;font-size:18px;padding:12px 22px}
 #pinform input{width:9em;font-size:20px}
 @media(max-width:860px){.texts{position:static;max-height:none;overflow:visible;padding-right:0}.morehint{display:none}.hero,.split,.grid2{grid-template-columns:minmax(0,1fr)}.secgrid{grid-template-columns:minmax(0,1fr)}.skill{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){h2{font-size:26px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:2px 0}}
@@ -106,12 +106,14 @@ button.go{background:var(--ok);border-color:var(--ok);color:#fff;font-size:18px;
 .revisit{background:var(--card);border-left:6px solid #e0a100;padding:10px 14px;border-radius:10px;margin:0 0 10px}.revisitcard{border-left:6px solid #e0a100;margin:0 0 14px}.revisitcard h3{margin:0 0 4px}
 #override{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:60}#override form{max-width:440px;width:calc(100vw - 32px);display:flex;flex-direction:column;gap:8px}#override h3{margin:0}
 #daybar button.link.small{font-size:13px;margin-left:10px;padding:0 4px;min-height:0}
+#trialnote{background:#fff4cc;color:#3a2e00;padding:10px max(4vw,16px);font-size:16px;border-bottom:1px solid #e6d48a}
 #tutor{position:fixed;right:16px;top:16px;bottom:16px;width:max(min(440px,calc(100vw - 32px)),min(50vw,960px));display:flex;flex-direction:column;gap:8px;background:var(--bg);border:2px solid var(--ink);border-radius:18px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.25);z-index:50}
 #tutor .thead{display:flex;flex-wrap:wrap;align-items:center;gap:8px}#tutor .thead b{font-size:24px}#tutor .thead .tspk{margin-left:auto;font-size:14px;display:flex;gap:4px;align-items:center}
 #tutor button.small{padding:8px 16px;min-height:44px;font-size:17px}#tutor [data-tutor=mic]{font-size:24px;min-width:60px}#tutor .thead .tspk{font-size:17px}
 #tutor .tlog{overflow-y:auto;display:flex;flex-direction:column;gap:8px;min-height:120px;flex:1}
 #tutor .tm{padding:12px 16px;border-radius:16px;max-width:85%;white-space:pre-wrap;font-size:20px;line-height:1.45}#tutor .tai{background:var(--card);align-self:flex-start}#tutor .tme{background:var(--ink);color:var(--bg);align-self:flex-end}
-#tutor .tin{display:flex;gap:6px}#tutor .tin input{flex:1;min-width:0}#tutor [data-tutor=mic].on{border-color:#c0392b;background:#c0392b;color:#fff}
+#tutor .tin{display:flex;gap:6px}#tutor .tin input{flex:1;min-width:0}#tutor [data-tutor=mic].on{border-color:#c0392b;background:#c0392b;color:#fff}.toolbar+.card{margin-top:16px}
+#tutor .tpics{border:1px solid var(--line,#d5d9e0);border-radius:12px;padding:8px 12px;flex:none}#tutor .tpics summary{cursor:pointer;font-size:17px;font-weight:600;line-height:32px}#tutor .tpics>div{display:flex;gap:12px;overflow-x:auto}#tutor .tpics figure{margin:0;flex:none}#tutor .tpics figcaption{font-size:15px;margin:4px 0}#tutor .tpics img{display:block;height:min(34vh,330px);max-width:none;background:#fff;border-radius:8px}@media(max-width:700px){#tutor .tpics img{height:auto;width:calc(100vw - 112px);max-width:420px}#tutor .tpics>div{max-height:38vh;overflow:auto}}
 #tutor .tq{font-size:26px;font-weight:600}#tutor .tin input{font-size:20px;padding:12px}#tutor{padding:18px 22px;gap:12px}
 /* tutorials: written working on a digit grid */
 .tut .tq{font-size:30px;margin:18px 0 10px}.tstages{margin:0 0 6px}.twork{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
@@ -139,11 +141,11 @@ input.tbox{width:38px;height:40px;min-height:0;padding:0;text-align:center;font:
 <div id="daybar" hidden></div>
 <main id="app"></main>
 <script>window.CLOUD_APP = 'trainer';</script>
-<script src="../shared/firebase-config.js?v=202612242325"></script>
-<script src="../shared/cloud.js?v=202612242325"></script>
-<script src="gen.js?v=202612242325"></script>
-<script src="gen2.js?v=202612242325"></script>
-<script src="talk.js?v=202612242325"></script>
-<script src="app.js?v=202612242325"></script>
+<script src="../shared/firebase-config.js?v=202612250002"></script>
+<script src="../shared/cloud.js?v=202612250002"></script>
+<script src="gen.js?v=202612250002"></script>
+<script src="gen2.js?v=202612250002"></script>
+<script src="talk.js?v=202612250002"></script>
+<script src="app.js?v=202612250002"></script>
 </body>
 </html>

@@ -7,6 +7,7 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const LETTERS = 'ABCDEFGH';
 const TIERS = ['warm', 'test', 'hard', 'stretch'];
+const dmy = d => String(d || '').split('-').reverse().join('/');
 const TIER_NAME = { lesson: 'Lesson', warm: 'Warm-up', test: 'Test level', hard: 'Test-hard', stretch: 'Stretch', beyond: 'Beyond the test' };
 const SECTIONS = { maths: { name: 'Maths', long: 'Mathematical Reasoning', col: 'var(--maths)' }, thinking: { name: 'Thinking', long: 'Thinking Skills', col: 'var(--thinking)' }, reading: { name: 'Reading', long: 'Reading', col: 'var(--reading)' } };
 const TYPING_URL = '../typing/';
@@ -35,8 +36,23 @@ let S = blank();
 const SNAP = window.JOE_SNAPSHOT || null; // set only in the parent's private copy
 try { const raw = localStorage.getItem(LS); if (raw) S = Object.assign(blank(), JSON.parse(raw)); } catch (e) {}
 let dbRef = null, saving = Promise.resolve();
+/* A parent's login shares Joe's saved progress. Anything a parent does outside the parents page and Follow-ups is a try-out on a
+   copy, thrown away afterwards. Problems a parent flags are still sent. */
+let realS = null;
+const TRIAL_OK = ['parents', 'follow', 'followitem'];
+function parentTrial(name) {
+  if (window.CLOUD_ROLE !== 'parent' || SNAP) return;
+  const want = !TRIAL_OK.includes(name), n = document.getElementById('trialnote');
+  if (want && !realS) { realS = S; S = JSON.parse(JSON.stringify(S)); }
+  else if (!want && realS) { S = realS; realS = null; day = null; }
+  if (!want) { if (n) n.remove(); } else if (!n) { const d = document.createElement('div'); d.id = 'trialnote'; d.textContent = 'You’re signed in as a parent, so this is a try-out. Nothing you do here is saved to Joe’s progress.'; const m = document.getElementById('app'); m.parentNode.insertBefore(d, m); }
+}
+function addReport(r) { // problems reach the nightly check from a parent's try-out as well
+  (S.reports || (S.reports = [])).push(r); if (!realS) return;
+  const trial = S; S = realS; realS = null; (S.reports || (S.reports = [])).push(Object.assign({ by: 'parent' }, r)); save(); realS = S; S = trial;
+}
 function save() {
-  if (SNAP) return;
+  if (SNAP || realS) return;
   snapDay();
   S.updatedAt = Date.now();
   if (S.attempts.length > 3000) S.attempts = S.attempts.slice(-3000);
@@ -50,6 +66,7 @@ async function initDb() {
     const db = await claude.use('db'); if (!db) return;
     const ref = db.doc('progress/joseph'), snap = await ref.get(); dbRef = ref;
     const remote = snap.exists ? snap.data() : null;
+    if (realS) { S = realS; realS = null; }
     if (remote && (remote.updatedAt || 0) > (S.updatedAt || 0)) { S = Object.assign(blank(), JSON.parse(JSON.stringify(remote))); try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} render(); }
     else { if ((S.updatedAt || 0) > ((remote && remote.updatedAt) || 0)) save(); render(); }
     if (window.CLOUD_ROLE === 'kid' && applyResets()) { save(); render(); }
@@ -68,9 +85,12 @@ function logSecs(secs) { const d = today(); S.days[d] = (S.days[d] || 0) + Math.
 
 /* ================= bank ================= */
 const BANK = { skills: {}, sets: [], diag: {} };
+async function getBank(url) { // a dropped connection gets two more tries before that part is left out
+  for (let k = 0; ; k++) { try { const r = await fetch(url); if (!r.ok) throw new Error(r.status); return await r.json(); } catch (e) { if (k > 1) throw e; await new Promise(z => setTimeout(z, 700 * (k + 1))); } }
+}
 async function loadBank() {
-  const man = await (await fetch('bank/manifest.json')).json();
-  const jobs = []; for (const [section, files] of Object.entries(man)) for (const f of files) jobs.push(fetch(`bank/${section}/${f}`).then(r => r.json()).then(data => [section, f, data], e => [section, f, null]));
+  const man = await getBank('bank/manifest.json');
+  const jobs = []; for (const [section, files] of Object.entries(man)) for (const f of files) jobs.push(getBank(`bank/${section}/${f}`).then(data => [section, f, data], e => { BANK.missing = (BANK.missing || 0) + 1; return [section, f, null]; }));
   for (const [section, f, data] of await Promise.all(jobs)) {
     try {
       if (!data) throw new Error('load failed');
@@ -181,6 +201,7 @@ function render() {
   t.addEventListener('scroll', upd, { passive: true }); upd();
 }
 function renderInner() {
+  parentTrial(view.name);
   setNav(); const app = $('#app');
   if (!BANK.loaded) { app.innerHTML = '<p class="mute">Loading questions…</p>'; return; }
   const v = view.name;
@@ -190,7 +211,7 @@ function renderInner() {
   else if (v === 'tutorial') renderTut();
   else if (v === 'follow') app.innerHTML = followHTML();
   else if (v === 'followitem') app.innerHTML = followItemHTML();
-  else if (v === 'parents') app.innerHTML = parentUnlocked() ? parentsHTML() : pinHTML();
+  else if (v === 'parents') { app.innerHTML = parentUnlocked() ? parentsHTML() : pinHTML(); reportStatus(); }
   else if (v === 'item') renderItem();
   else if (v === 'mental') renderMental();
   else if (v === 'set') renderSet();
@@ -387,7 +408,7 @@ function tutJotter(p) { return p.kind === 'div' && p.b > 9 ? `<div class="tjot">
 function tutorialHTML() {
   if (!tut) return sectionHTML('maths');
   const T = TUTS[tut.id], p = tut.p, st = p.steps[tut.i], end = tut.i >= p.steps.length - 1;
-  const head = `<p class="mute">Mathematical Reasoning · tutorial</p><h2>${esc(T.name)}</h2><div class="toolbar tstages">${TUT_STAGES.map(([k, n]) => `<button class="sm ${tut.stage === k ? '' : 'ghost'}" data-tut="stage" data-k="${k}" aria-current="${tut.stage === k}">${n}</button>`).join('')}<button class="link" data-tut="exit">Back to Maths</button></div>${window.CLOUD_ROLE === 'parent' ? `<p class="mute note">You're signed in as a parent, so nothing you do here is saved.</p>` : ''}`;
+  const head = `<p class="mute">Mathematical Reasoning · tutorial</p><h2>${esc(T.name)}</h2><div class="toolbar tstages">${TUT_STAGES.map(([k, n]) => `<button class="sm ${tut.stage === k ? '' : 'ghost'}" data-tut="stage" data-k="${k}" aria-current="${tut.stage === k}">${n}</button>`).join('')}<button class="link" data-tut="exit">Back to Maths</button></div>`;
   const title = `${p.a} ${T.op} ${p.b}`; let body;
   if (tut.stage === 'practice') body = tutPracticeHTML(T, p, title);
   else {
@@ -623,7 +644,7 @@ function bzState() {
 let bz = null;
 function startBlitz(kind, mins = BLITZ_MINS) { if (tutor) closeTutor();
   const st = bzState();
-  bz = { kind, start: Date.now(), dur: mins * 60000, inDay: !!(typeof day !== 'undefined' && day), n: 0, ok: 0, level: kind === 'arith' ? st.arith.level : st.spell.level, recent: [], misses: [], heard: '' };
+  bz = { kind, start: Date.now(), dur: mins * 60000, inDay: dayOn(), n: 0, ok: 0, level: kind === 'arith' ? st.arith.level : st.spell.level, recent: [], misses: [], heard: '' };
   session = { kind: 'blitz' };
   view = { name: 'blitz' };
   if (kind === 'arith') { bz.q = bzQuestion(bz.level); bz.t0 = Date.now(); }
@@ -767,7 +788,7 @@ function endBlitz() {
   bz = null; session = null; view = { name: 'done' };
   $('#app').innerHTML = `<div class="res"><h2>${b.ok} right out of ${b.n}</h2><p>${b.kind === 'arith' ? 'Arithmetic' : 'Spelling'} Blitz, level ${b.level}. ${b.n ? Math.round(b.ok / b.n * 100) + '% correct.' : ''}</p>
     ${b.misses.length ? `<p class="mute">${b.kind === 'arith' ? 'To practise' : 'Words to practise'}: ${b.misses.slice(0, 8).map(esc).join(', ')}</p>` : ''}
-    <div class="toolbar">${b.inDay && day ? dayNextButton() : '<button data-act="home">Home</button>'}</div></div>`;
+    <div class="toolbar">${b.inDay && dayOn() ? dayNextButton() : '<button data-act="home">Home</button>'}</div></div>`;
 }
 function stopBlitz() { if (bz) { bz.dur = 0; endBlitz(); } }
 
@@ -776,7 +797,7 @@ function blitzParentsHTML() {
   const st = bzState(), recent = st.log.slice(-10).reverse();
   const missed = Object.entries(st.spell.missed).sort((a, b) => b[1] - a[1]).slice(0, 15).map(x => x[0]);
   return `<h3>Blitz</h3><p class="mute">Arithmetic level ${st.arith.level} of ${BZ_LEVELS} · Spelling level ${st.spell.level} of ${SP_LEVELS}</p>
-  ${recent.length ? `<table class="stack"><thead><tr><th>Day</th><th>Blitz</th><th>Level</th><th>Right</th><th>Per minute</th></tr></thead><tbody>${recent.map(r => `<tr><td>${esc(r.d)}</td><td>${r.kind === 'arith' ? 'Arithmetic' : 'Spelling'}</td><td>${r.level}</td><td>${r.ok}/${r.n}</td><td>${(r.ok / Math.max(1, r.secs / 60)).toFixed(1)}</td></tr>`).join('')}</tbody></table>` : '<p class="mute">No Blitzes yet.</p>'}
+  ${recent.length ? `<table class="stack"><thead><tr><th>Day</th><th>Blitz</th><th>Level</th><th>Right</th><th>Per minute</th></tr></thead><tbody>${recent.map(r => `<tr><td>${esc(dmy(r.d))}</td><td>${r.kind === 'arith' ? 'Arithmetic' : 'Spelling'}</td><td>${r.level}</td><td>${r.ok}/${r.n}</td><td>${(r.ok / Math.max(1, r.secs / 60)).toFixed(1)}</td></tr>`).join('')}</tbody></table>` : '<p class="mute">No Blitzes yet.</p>'}
   ${missed.length ? `<p>Spelling words to practise: ${missed.map(esc).join(', ')}</p>` : ''}`;
 }
 
@@ -813,8 +834,42 @@ function itemContext(it, s) {
     stem: plain(it.stem) + (it.box ? ' [box: ' + plain(it.box) + ']' : '') + (it.figure ? ' (There is a picture with this question.)' : ''),
     ...(s && s.typedMode ? { options: [], answer: plain(it.options[it.answer]), picked: s.typed ? `"${s.typed}" (typed)` : null } : { options: (it.options || []).map(o => typeof o === 'string' ? plain(o) : '(a picture)'), answer: it.answer, picked: s ? s.picked : null }),
     answered: !!(s && s.checked),
-    explain: (it.methods || []).map(m => (m.name ? m.name + ': ' : '') + (m.steps || []).map(plain).join(' ')).join(' / ').slice(0, 1500)
+    explain: (it.methods || []).map(m => (m.name ? m.name + ': ' : '') + (m.steps || []).map(plain).join(' ')).join(' / ').slice(0, 1500),
+    ...(it.why && s && it.why[s.picked] ? { why: plain(it.why[s.picked] + (it.fix ? ' The one that can’t: ' + it.fix : '')) } : {}),
+    ...(hasPics(it) ? { ref: it.generated ? { sk: it.skill, t: it.tier, sd: it.seed, g: it.kind || 'old' } : { id: it.id } } : {}) // enough to redraw the picture for the tutor
   };
+}
+const hasPics = it => !!(it.figure || (it.options || []).some(o => o && typeof o === 'object'));
+/* ---- a question's picture, and its picture choices with their letters, as one PNG: the tutor is sent it, and Joe can open it ---- */
+function svgImage(src) {
+  return new Promise(done => {
+    const svg = safeSVG(src); if (!svg) return done(null);
+    const el = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement; if (el.nodeName !== 'svg') return done(null);
+    const vb = (el.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number), w = vb.length === 4 ? vb[2] : parseFloat(el.getAttribute('width')), h = vb.length === 4 ? vb[3] : parseFloat(el.getAttribute('height'));
+    if (!(w > 0 && h > 0)) return done(null);
+    el.setAttribute('width', w * 3); el.setAttribute('height', h * 3); if (vb.length !== 4) el.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    const im = new Image(); im.onload = () => done({ im, w, h }); im.onerror = () => done(null); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(el));
+  });
+}
+async function questionPic(it) {
+  const fig = it.figure ? await svgImage(it.figure) : null, opts = await Promise.all((it.options || []).map(o => o && typeof o === 'object' ? svgImage(o.svg) : null)), got = opts.map((o, i) => [o, i]).filter(x => x[0]);
+  if ((it.figure && !fig) || got.length !== (it.options || []).filter(o => o && typeof o === 'object').length || (!fig && !got.length)) return null; // all of it or none: half a picture would mislead
+  const W = 720, fit = (p, w, h) => { const k = Math.min(w / p.w, h / p.h, 2.2); return [p.w * k, p.h * k]; }, F = fig ? fit(fig, W - 40, 360) : [0, 0];
+  const cols = got.length > 4 ? 3 : got.length || 1, cell = W / cols, big = Math.max(1, ...got.map(([o]) => Math.max(o.w, o.h))), k = Math.min((cell - 56) / big, 2.2), ch = got.length ? Math.max(...got.map(([o]) => o.h)) * k + 26 : 0;
+  const c = document.createElement('canvas'), top = fig ? F[1] + 30 : 10; c.width = W; c.height = Math.ceil(top + ch * Math.ceil(got.length / cols)); const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); if (fig) x.drawImage(fig.im, 20, 10, F[0], F[1]);
+  x.fillStyle = '#111'; x.font = 'bold 22px Arial, sans-serif'; x.textBaseline = 'top';
+  got.forEach(([o, i], n) => { const X = (n % cols) * cell, Y = top + Math.floor(n / cols) * ch; x.fillText(LETTERS[i], X + 12, Y + 6); x.drawImage(o.im, X + 40, Y + 6, o.w * k, o.h * k); });
+  return c.toDataURL('image/png');
+}
+async function tutorPics(misses) { // for each question he missed: its picture, or null
+  return Promise.all((misses || []).slice(0, 6).map(async m => { try { const f = m.ref; if (!f) return null; const it = f.id ? itemById(f.id) : genItem(f.sk, f.t, f.sd, f.g); return it ? await questionPic(it) : null; } catch (e) { return null; } }));
+}
+/* the passage behind a missed reading question, sent to the tutor when it opens. Only the passage's id is kept with his progress. */
+function passageFor(id) {
+  const set = BANK.sets.find(x => x.id === id); if (!set) return null;
+  const text = (set.texts ? set.texts.map(t => `[${t.label}${t.title ? ': ' + t.title : ''}]\n${t.text}`).join('\n\n') : `${set.intro ? set.intro + '\n\n' : ''}${String(set.text || '').replace(/\[\[(\d+)\]\]/g, '(gap $1)')}`) + (set.sentences ? '\n\nSentences to choose from:\n' + set.sentences.map(x => `${x.label}) ${x.text}`).join('\n') : '');
+  return { id, title: plain(set.title || ''), text: text.slice(0, 9000) };
 }
 function revisitHTML() {
   if (day) return '';
@@ -827,8 +882,11 @@ function openTutor(i) {
   const r = (S.revisit || [])[i]; if (!r || day) return;
   tutor = { ri: i, mode: 'deeper', topic: r.topic, ctx: { topic: r.topic, misses: r.misses }, msgs: [], turns: 0, busy: false, quiz: null, qi: 0, qok: [], t0: Date.now() };
   tutor.msgs.push({ role: 'user', content: 'I want another look at ' + r.topic + '.' });
-  renderTutor(); tutorSend(null);
+  const t = tutor; t.busy = true; renderTutor();
+  tutorPics(t.ctx.misses).then(P => { if (tutor !== t) return; t.pics = P; t.ctx = Object.assign({}, t.ctx, { misses: (t.ctx.misses || []).slice(0, 6).map((m, i) => { const { ref, ...q } = m; return P[i] ? Object.assign(q, { image: P[i].split(',')[1] }) : q; }), passages: [...new Set((t.ctx.misses || []).slice(0, 6).map(m => m.set).filter(Boolean))].slice(0, 4).map(passageFor).filter(Boolean) }); }, () => {}).then(() => { if (tutor !== t) return; t.busy = false; tutorSend(null); });
 }
+/* the pictures from the questions he missed, numbered as the tutor sees them */
+const tutorPicsHTML = t => (t.pics || []).some(Boolean) && !t.quiz ? `<details class="tpics" ${t.picsShut ? '' : 'open'}><summary>Pictures from your questions</summary><div>${t.pics.map((p, i) => p ? `<figure><figcaption>Question ${i + 1}</figcaption><img src="${p}" alt="Picture for question ${i + 1}"></figure>` : '').join('')}</div></details>` : '';
 function tfmt(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
 function tutorSay(text) { if (S.tutorSpeak) bzSay(String(text).replace(/\*\*/g, ''), 1); }
 function renderTutor() {
@@ -850,7 +908,8 @@ function renderTutor() {
   }
   const deep = t.mode === 'deeper' && !t.quiz, canLeave = !deep || t.turns < 2;
   el.innerHTML = `<div class="thead"><b>Tutor</b><span class="mute"> · ${esc(t.topic)}</span><label class="tspk"><input type="checkbox" data-tutor="speak" ${S.tutorSpeak ? 'checked' : ''}> Read aloud</label>
-    ${deep ? `<button class="small" data-tutor="finish" ${t.busy || t.turns < 1 ? 'disabled' : ''}>Finish · 3 questions</button>` : ''}${canLeave && !(t.quiz && !quizDone) ? '<button class="ghost small" data-tutor="close" aria-label="Close">✕</button>' : ''}</div>${body}`;
+    ${deep ? `<button class="small" data-tutor="finish" ${t.busy || t.turns < 1 ? 'disabled' : ''}>Finish · 3 questions</button>` : ''}${canLeave && !(t.quiz && !quizDone) ? '<button class="ghost small" data-tutor="close" aria-label="Close">✕</button>' : ''}</div>${tutorPicsHTML(t)}${body}`;
+  const tp = el.querySelector('.tpics'); if (tp) tp.addEventListener('toggle', () => { t.picsShut = !tp.open; });
   const lg = $('#tlog'); if (lg) lg.scrollTop = lg.scrollHeight;
   const inp = $('#tinput'); if (inp && !t.busy) inp.focus();
 }
@@ -923,7 +982,7 @@ document.addEventListener('submit', e => {
 });
 function tutorParentsHTML() {
   const L = (S.tutor || []).slice(-12).reverse();
-  return `<h2>Tutor</h2>${L.length ? `<table class="stack"><tr><th>Day</th><th>Kind</th><th>Topic</th><th>Replies</th><th>Minutes</th><th>End quiz</th></tr>${L.map(r => `<tr><td>${esc(r.d)}</td><td>${r.m === 'help' ? 'Help' : 'Another look'}</td><td>${esc(r.topic)}</td><td>${r.turns}</td><td>${r.mins}</td><td>${esc(r.q || '–')}</td></tr>`).join('')}</table>` : '<p class="mute">Not used yet.</p>'}<p class="mute note">Spending stops for the day at a set limit.</p>`;
+  return `<h2>Tutor</h2>${L.length ? `<table class="stack"><tr><th>Day</th><th>Kind</th><th>Topic</th><th>Replies</th><th>Minutes</th><th>End quiz</th></tr>${L.map(r => `<tr><td>${esc(dmy(r.d))}</td><td>${r.m === 'help' ? 'Help' : 'Another look'}</td><td>${esc(r.topic)}</td><td>${r.turns}</td><td>${r.mins}</td><td>${esc(r.q || '–')}</td></tr>`).join('')}</table>` : '<p class="mute">Not used yet.</p>'}<p class="mute note">Spending stops for the day at a set limit.</p>`;
 }
 
 /* The Premier's Spelling Bee list is stored privately (it's copyright), not in the site files: it loads after sign-in
@@ -1001,6 +1060,15 @@ function resumeDay() {
 }
 function logPlan(d) { S.plan = (S.plan || []).concat([{ d: today(), sec: d.sec || todaySection(), skills: d.blocks.filter(b => b.kind === 'skill' && !b.review).map(b => b.skill) }]).slice(-40); }
 function curBlock() { return day && day.blocks[day.i]; }
+const dayOn = () => !!(day && !day.paused); // a session is running now, not just waiting to be carried on
+/* Leaving whatever is on screen: what he has done is kept, and a session waits at the same place with the time it had left */
+function leaveActivity() {
+  const s = session;
+  if (bz) endBlitz(); else if (s && s.kind === 'mental') { if (s.n) endMental(); } else if (s && (s.kind === 'practice' || s.kind === 'set') && !(s.kind === 'set' && s.checked) && !s.done) logSecs(Math.min(3600, (Date.now() - s.start) / 1000));
+  micStop(); if (window.speechSynthesis) speechSynthesis.cancel();
+  if (dayOn() && curBlock()) { day.left = blockLeft(); day.paused = true; }
+  session = null; save(); updateDayBar();
+}
 /* Today's session survives a refresh, a closed tab or a crash: its place (block and time left) is saved with his
    progress, and comes back as "Carry on with today's session", frozen at the time it had left. */
 let dayHere = false; // a session has been open on this page, so ending or leaving it here may clear the saved place
@@ -1081,9 +1149,10 @@ document.addEventListener('submit', e => { if (e.target.id === 'ovform') { e.pre
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#override')) $('#override').remove(); });
 function overridesHTML() {
   const L = (S.overrides || []).slice(-10).reverse();
-  return L.length ? `<h3>Parent overrides</h3><table class="stack"><tr><th>Day</th><th>Time</th><th>Block skipped</th><th>Reason</th></tr>${L.map(r => `<tr><td>${esc(r.d)}</td><td>${esc(r.t)}</td><td>${esc(r.block)}</td><td>${esc(r.why || '–')}</td></tr>`).join('')}</table>` : '';
+  return L.length ? `<h3>Parent overrides</h3><table class="stack"><tr><th>Day</th><th>Time</th><th>Block skipped</th><th>Reason</th></tr>${L.map(r => `<tr><td>${esc(dmy(r.d))}</td><td>${esc(r.t)}</td><td>${esc(r.block)}</td><td>${esc(r.why || '–')}</td></tr>`).join('')}</table>` : '';
 }
-function tickDay() { if (!day) { updateDayBar(); return; } updateDayBar(); setTimeout(tickDay, 1000); }
+let dayTimer = 0;
+function tickDay() { clearTimeout(dayTimer); updateDayBar(); if (day) dayTimer = setTimeout(tickDay, 1000); }
 
 /* ---------- practice session ---------- */
 function startPractice(skillId, opts = {}) {
@@ -1096,7 +1165,7 @@ function nextPractice() {
   const it = s.queue ? itemById(s.queue.shift()) : nextItem(s.skill);
   if (!it) {
     const sec = BANK.skills[s.skill]?.section, nx = !s.queue && sec ? nextSkill(sec, s.skill) : null;
-    if (nx && s.until && day && curBlock()) { s.skill = nx.id; const b = curBlock(); b.skill = nx.id; b.label = `${SECTIONS[sec].name}: ${nx.kidName || nx.name}`; updateDayBar(); return nextPractice(); }
+    if (nx && s.until && dayOn() && curBlock()) { s.skill = nx.id; const b = curBlock(); b.skill = nx.id; b.label = `${SECTIONS[sec].name}: ${nx.kidName || nx.name}`; updateDayBar(); return nextPractice(); }
     s.doneForNow = !s.queue; s.max = s.n; return nextPractice();
   }
   s.item = it; s.picked = null; s.typed = ''; s.checked = false; s.t0 = Date.now(); s.n++;
@@ -1131,8 +1200,10 @@ function splitAmount(t) { // "12 cm" -> ["12", "cm"], "1 3/4 hours" -> ["1 3/4",
   if (!m) return null; const u = (m[2] || '').trim(); return [m[1], UNIT[u] || u];
 }
 const clock = t => { const m = t.replace(/\s+/g, '').match(/^(\d{1,2})[:.](\d{2})(am|pm)?$/); return m ? { hm: +m[1] + ':' + m[2], ap: m[3] || '' } : null; };
+// "sq cm", "cm²", "cm2", "cm squared" and "square centimetres" are all "square cm"
+const areaUnit = t => t.replace(/(\d)\s*(mm|cm|km|m)\s*(?:²|\^?2|squared)(?![\w/])/g, '$1 square $2').replace(/\b(?:sq\.?|square)\s*(mm|cm|km|m|millimet(?:re|er)s?|centimet(?:re|er)s?|kilomet(?:re|er)s?|met(?:re|er)s?)\b/g, (_, u) => 'square ' + (u.length < 3 ? u : { mi: 'mm', ce: 'cm', ki: 'km', me: 'm' }[u.slice(0, 2)]));
 function typedMatch(it, typed) { // index of the choice the typed answer means, or -1
-  const O = it.options.map(tnorm), T0 = tnorm(typed); if (!T0) return -1;
+  const O = it.options.map(o => areaUnit(tnorm(o))), T0 = areaUnit(tnorm(typed)); if (!T0) return -1;
   const first = O.map(o => o.split(' ')[0]), pre = /^[a-z]+$/.test(first[0]) && O.every(o => o.includes(' ') && first[0] === o.split(' ')[0]) ? first[0] : ''; // "picture 4", "clue 2"
   const cut = x => (pre && x.startsWith(pre + ' ') ? x.slice(pre.length + 1) : x), T = cut(T0), C = O.map(cut);
   let i = C.indexOf(T); if (i >= 0) return i;
@@ -1171,7 +1242,7 @@ function renderItem() {
   if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); inp.addEventListener('input', () => { s.typed = inp.value; const c = $('[data-act=check]'); if (c) c.disabled = !inp.value.trim(); }); }
 }
 function checkItem() {
-  const s0 = session;
+  const s0 = session; if (!s0 || s0.checked) return;
   if (s0.typedMode) { if (!(s0.typed || '').trim()) return; s0.picked = typedMatch(s0.item, s0.typed); }
   const s = session, it = s.item, ok = s.picked === it.answer, secs = Math.round((Date.now() - s.t0) / 1000);
   s.checked = true; if (ok) s.ok++;
@@ -1188,7 +1259,7 @@ function checkItem() {
     if (ok) { st.miss = 0; st.run++; if (st.run >= 3 && st.tier < 3) { st.tier++; st.run = 0; s.levelUp = TIERS[st.tier]; } }
     else { st.run = 0; st.miss++; if (st.miss >= 2 && st.tier > 0) { st.tier--; st.miss = 0; s.levelDown = TIERS[st.tier]; } }
   }
-  if (!ok && day && curBlock() && curBlock().kind === 'skill') { const b = curBlock(); (b.misses = b.misses || []).push(itemContext(it, s)); }
+  if (!ok && s.until && dayOn() && curBlock() && curBlock().kind === 'skill') { const b = curBlock(); (b.misses = b.misses || []).push(itemContext(it, s)); }
   save(); renderItem();
 }
 function summaryHTML() {
@@ -1196,23 +1267,24 @@ function summaryHTML() {
   return `<div class="res"><h2>${s.n ? `${s.ok}/${s.n} correct` : s.doneForNow ? 'Done for now' : 'Time for the next part'}</h2>${s.levelUp ? `<p class="good">You moved up to <b>${TIER_NAME[s.levelUp]}</b>. Great climbing!</p>` : ''}${s.levelDown ? `<p>We've stepped back to <b>${TIER_NAME[s.levelDown]}</b> to build it up again. That's how ladders work.</p>` : ''}
   <p class="mute">${esc(sk?.kidName || sk?.name || '')}: ${ladderDots(s.skill)}</p>
   ${s.doneForNow ? `<p><b>${GEN_KINDS[s.skill] ? "That's enough of this for today." : skillState(s.skill).tier === 3 ? "You've finished every top-level question in this skill." : "You've done all the questions here for now."}</b> ${GEN_KINDS[s.skill] ? 'There are more tomorrow.' : "New questions will appear here when they're added."}</p>` : ''}
-  <div class="toolbar">${s.until && day ? dayNextButton() : (() => { const nx = (s.doneForNow || isDone(s.skill)) ? nextSkill(sk?.section, s.skill) : null; return (s.doneForNow || isDone(s.skill)) ? (nx ? `<button class="go" data-act="practise" data-skill="${esc(nx.id)}">Next skill: ${esc(nx.kidName || nx.name)}</button>` : '') : `<button data-act="practise" data-skill="${esc(s.skill)}">Keep going</button>`; })()}${sk?.lesson ? `<button class="ghost" data-act="lesson" data-skill="${esc(s.skill)}">Lesson</button>` : ''}<button class="ghost" data-act="home">Home</button></div></div>`;
+  <div class="toolbar">${s.until && dayOn() ? dayNextButton() : (() => { const nx = (s.doneForNow || isDone(s.skill)) ? nextSkill(sk?.section, s.skill) : null; return (s.doneForNow || isDone(s.skill)) ? (nx ? `<button class="go" data-act="practise" data-skill="${esc(nx.id)}">Next skill: ${esc(nx.kidName || nx.name)}</button>` : '') : `<button data-act="practise" data-skill="${esc(s.skill)}">Keep going</button>`; })()}${sk?.lesson ? `<button class="ghost" data-act="lesson" data-skill="${esc(s.skill)}">Lesson</button>` : ''}<button class="ghost" data-act="home">Home</button></div></div>`;
 }
 
 /* ---------- mental maths sprint ---------- */
-function startMental(mins = 5) { const m = S.mentalLevel || 'warm'; session = { kind: 'mental', level: m, start: Date.now(), dur: mins * 60000, inDay: !!day, n: 0, ok: 0, q: OCGen.mental(m), log: [], t0: Date.now() }; go('mental'); tickMental(); }
+function startMental(mins = 5) { const m = S.mentalLevel || 'warm'; session = { kind: 'mental', level: m, start: Date.now(), dur: mins * 60000, inDay: dayOn(), n: 0, ok: 0, q: OCGen.mental(m), log: [], t0: Date.now() }; go('mental'); tickMental(); }
 function tickMental() { if (!session || session.kind !== 'mental' || view.name !== 'mental') return; const left = Math.max(0, session.dur - (Date.now() - session.start)); const el = $('#mleft'); if (el) el.textContent = Math.floor(left / 60000) + ':' + String(Math.floor(left / 1000) % 60).padStart(2, '0'); if (!left) return endMental(); setTimeout(tickMental, 250); }
 function renderMental() {
   const s = session;
   $('#app').innerHTML = `<div class="mental"><div class="qhead"><span class="mute">Mental maths · ${esc(TIER_NAME[s.level])}</span><span><b id="mleft">${Math.floor(s.dur / 60000)}:00</b> left · ${s.ok}/${s.n}</span></div>
-  <form id="mform"><div class="mq">${esc(s.q.q)}</div><input id="mans" autocomplete="off" inputmode="${typeof s.q.a === 'number' ? 'numeric' : 'text'}" aria-label="Your answer"><button>Enter</button></form>
+  <form id="mform"><div class="mq">${esc(s.q.q)}</div><input id="mans" autocomplete="off" inputmode="${typeof s.q.a === 'number' ? 'decimal' : 'text'}" aria-label="Your answer"><button>Enter</button></form>
   <div id="mfb" class="flash">${s.lastFb || ''}</div><p class="mute note">${s.q.technique ? 'Strategy: ' + esc(s.q.technique) : ''}</p><div class="toolbar"><button class="ghost" data-act="mental-stop">Stop</button></div></div>`;
   $('#mans').focus();
 }
 function answerMental(raw) {
   const s = session, q = s.q, secs = (Date.now() - s.t0) / 1000;
   const norm = v => String(v).trim().replace(/\s+/g, ' ').replace(/[,$c]/g, '').replace(/^0+(?=\d)/, '');
-  const ok = norm(raw) === norm(q.a);
+  const same = (x, y) => x === y || (x !== '' && !isNaN(+x) && +x === +y), parts = v => (String(v).match(/\d+/g) || []).map(Number).join(' '); // 7.50 is 7.5
+  const ok = same(norm(raw), norm(q.a)) || (typeof q.a !== 'number' && /^\d+[: ]\d+$/.test(q.a) && !/-/.test(raw) && parts(raw) === parts(q.a)); // 9.52 or 9 52 for 9:52, "4 h 34" for 4 34
   s.n++; if (ok) s.ok++;
   const m = S.mental[q.type] || (S.mental[q.type] = { n: 0, ok: 0, secs: 0 }); m.n++; if (ok) m.ok++; m.secs += secs;
   s.lastFb = ok ? (secs < 6 ? 'Correct, and quick!' : 'Correct.') : `Not quite: ${esc(q.q)} = <b>${esc(q.a)}</b>.${q.hint ? ' ' + esc(q.hint) : ''}`;
@@ -1225,7 +1297,7 @@ function endMental() {
   if (s.n >= 12 && acc >= 0.9 && i < lv.length - 1) { S.mentalLevel = lv[i + 1]; msg = `Next time you move up to ${TIER_NAME[lv[i + 1]]}.`; }
   else if (s.n >= 6 && acc < 0.6 && i > 0) { S.mentalLevel = lv[i - 1]; msg = 'Next time we\'ll practise the basics a bit more.'; }
   S.tests.push({ d: today(), kind: 'mental', level: s.level, n: s.n, ok: s.ok }); save(); session = null;
-  $('#app').innerHTML = `<div class="res"><h2>${s.ok} out of ${s.n}</h2><p>${Math.round(acc * 100)}% correct in ${Math.max(1, Math.round((Date.now() - s.start) / 60000))} minute${Math.round((Date.now() - s.start) / 60000) > 1 ? 's' : ''}. ${msg}</p><div class="toolbar">${s.inDay && day ? dayNextButton() : '<button data-act="mental">Go again</button><button class="ghost" data-act="home">Home</button>'}</div></div>`;
+  $('#app').innerHTML = `<div class="res"><h2>${s.ok} out of ${s.n}</h2><p>${Math.round(acc * 100)}% correct in ${Math.max(1, Math.round((Date.now() - s.start) / 60000))} minute${Math.round((Date.now() - s.start) / 60000) > 1 ? 's' : ''}. ${msg}</p><div class="toolbar">${s.inDay && dayOn() ? dayNextButton() : '<button data-act="mental">Go again</button><button class="ghost" data-act="home">Home</button>'}</div></div>`;
   view = { name: 'done' };
 }
 
@@ -1265,8 +1337,8 @@ function lowPassages() { // tell the nightly check before he runs out (at most o
 }
 function gapSelect(set, it, s) {
   const v = s.ans[it.id];
-  if (set.part === 'gapmatch') return `<select class="gap" data-item="${esc(it.id)}" ${s.checked ? 'disabled' : ''}><option value="">${it.gap}</option>${set.sentences.map(x => `<option value="${esc(x.label)}" ${v === x.label ? 'selected' : ''}>${esc(x.label)}</option>`).join('')}</select>`;
-  return `<select class="gap" data-item="${esc(it.id)}" ${s.checked ? 'disabled' : ''}><option value="">(${it.gap})</option>${it.options.map((o, i) => `<option value="${i}" ${String(v) === String(i) ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+  if (set.part === 'gapmatch') return `<select class="gap" aria-label="Gap ${esc(it.gap)}" data-item="${esc(it.id)}" ${s.checked ? 'disabled' : ''}><option value="">${it.gap}</option>${set.sentences.map(x => `<option value="${esc(x.label)}" ${v === x.label ? 'selected' : ''}>${esc(x.label)}</option>`).join('')}</select>`;
+  return `<select class="gap" aria-label="Gap ${esc(it.gap)}" data-item="${esc(it.id)}" ${s.checked ? 'disabled' : ''}><option value="">(${it.gap})</option>${it.options.map((o, i) => `<option value="${i}" ${String(v) === String(i) ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
 }
 function isRight(set, it, v) { return set.part === 'gapmatch' ? v === it.answer : String(v) === String(it.answer); }
 function renderSet() {
@@ -1283,16 +1355,20 @@ function renderSet() {
   }
   const score = s.checked ? set.items.filter(it => isRight(set, it, s.ans[it.id])).length : 0;
   $('#app').innerHTML = `<div class="qhead"><span class="mute">${esc(partName(set.part, set))} · ${esc(TIER_NAME[set.tier] || '')}</span><span class="mute">${set.items.length} answers</span></div><h2>${esc(set.title || '')}</h2>${body}
-  ${s.checked ? `<div class="fb ${score / set.items.length >= 0.75 ? 'fb-good' : 'fb-bad'}"><h3>${score} out of ${set.items.length}</h3>${(set.part === 'cloze' || set.part === 'gapmatch') ? set.items.map(it => `<p><b>${it.gap}.</b> ${esc(it.explain || '')}</p>`).join('') : ''}<div class="toolbar">${day && curBlock()?.kind === 'reading' ? (blockLeft() > 4 * 60000 ? `<button data-act="next-set">${unusedSets().length ? 'Next passage' : 'Next'}</button>` : dayNextButton()) : '<button data-act="home">Home</button>'}<button class="link" data-act="report">Think an answer is wrong? Tell us</button></div></div>` : `<div class="toolbar"><button data-act="check-set">Check my answers</button><button class="ghost" data-act="quit">Stop</button></div>`}`;
+  ${s.checked ? `<div class="fb ${score / set.items.length >= 0.75 ? 'fb-good' : 'fb-bad'}"><h3>${score} out of ${set.items.length}</h3>${(set.part === 'cloze' || set.part === 'gapmatch') ? set.items.map(it => `<p><b>${it.gap}.</b> ${esc(it.explain || '')}</p>`).join('') : ''}<div class="toolbar">${dayOn() && curBlock()?.kind === 'reading' ? (blockLeft() > 4 * 60000 ? `<button data-act="next-set">${unusedSets().length ? 'Next passage' : 'Next'}</button>` : dayNextButton()) : '<button data-act="home">Home</button>'}<button class="link" data-act="report">Think an answer is wrong? Tell us</button></div></div>` : `<div class="toolbar"><button data-act="check-set">Check my answers</button><button class="ghost" data-act="quit">Stop</button></div>`}`;
+}
+function blanksLeft() { // a passage is only used once, so warn before it is checked with gaps
+  const s = session, n = s.set.items.filter(it => s.ans[it.id] == null || s.ans[it.id] === '').length, b = document.querySelector('[data-act=check-set]'); if (!n || s.sure) return false;
+  s.sure = true; if (b) { b.textContent = `${n} not answered. Check anyway?`; b.classList.add('ghost'); } return true;
 }
 function checkSet() {
-  const s = session, set = s.set; s.checked = true;
+  const s = session, set = s.set; if (s.checked) return; s.checked = true;
   const right = set.items.filter(it => isRight(set, it, s.ans[it.id])).length, pct = Math.round(right / set.items.length * 100);
   set.items.forEach(it => { const ok = isRight(set, it, s.ans[it.id]); const st = skillState(it.skill || 'R'); st.n++; if (ok) st.ok++; S.attempts.push({ d: today(), sk: it.skill || 'R', id: it.id, t: set.tier, ok: ok ? 1 : 0, s: 0, tg: it.targetSeconds || 0, ...(s.ans[it.id] != null ? { p: s.ans[it.id] } : {}) }); });
   S.lastPart = set.part; if (S.openSet && S.openSet.id === set.id) delete S.openSet;
   const st = S.skills['set:' + set.id] || (S.skills['set:' + set.id] = { best: 0, n: 0 }); st.best = Math.max(st.best || 0, pct); st.n = (st.n || 0) + 1;
   const ti = TIERS.indexOf(set.tier); if (pct >= 85 && ti >= (S.readingTier || 0)) S.readingTier = Math.min(3, ti + 1); else if (pct < 50 && ti <= (S.readingTier || 0)) S.readingTier = Math.max(0, ti - 1);
-  if (day && curBlock() && curBlock().kind === 'reading') { const b = curBlock(); set.items.forEach(it => { if (!isRight(set, it, s.ans[it.id])) (b.misses = b.misses || []).push({ stem: plain(it.stem), options: (it.options || []).map(plain), answer: it.answer, picked: s.ans[it.id] ?? null, answered: true, explain: plain(it.explain || '').slice(0, 600), part: set.part, title: plain(set.title || '') }); }); }
+  if (dayOn() && curBlock() && curBlock().kind === 'reading') { const b = curBlock(); set.items.forEach(it => { if (!isRight(set, it, s.ans[it.id])) (b.misses = b.misses || []).push({ stem: plain(it.stem), options: (it.options || []).map(plain), answer: it.answer, picked: s.ans[it.id] ?? null, answered: true, explain: plain(it.explain || '').slice(0, 600), part: set.part, title: plain(set.title || ''), set: set.id }); }); }
   lowPassages(); logSecs((Date.now() - s.start) / 1000); save(); renderSet(); window.scrollTo(0, 0);
 }
 
@@ -1340,7 +1416,7 @@ function reportCurrent() {
   const s = session; const id = s?.item?.id || s?.set?.id; if (!id) return;
   // generated questions exist nowhere else, so keep enough to rebuild exactly what he saw (layout, each option's grid)
   const note = s.item?.generated ? JSON.stringify({ stem: s.item.stem, options: s.item.options.map(o => typeof o === 'string' ? o : '[picture]'), answer: s.item.answer, data: s.item.data || null, seed: s.item.seed, kind: s.item.kind }).slice(0, 3000) : '';
-  S.reports.push({ d: today(), t: new Date().toTimeString().slice(0, 5), id, skill: s.item?.skill || null, tier: s.item?.tier || null, picked: s.picked ?? null, typed: s.typedMode ? (s.typed || '') : undefined, note }); save();
+  addReport({ d: today(), t: new Date().toTimeString().slice(0, 5), id, skill: s.item?.skill || null, tier: s.item?.tier || null, picked: s.picked ?? null, typed: s.typedMode ? (s.typed || '') : undefined, note }); save();
   const b = document.querySelector('[data-act=report]'); if (b) { b.textContent = 'Thanks. Sent for checking tonight.'; b.disabled = true; }
 }
 
@@ -1378,7 +1454,7 @@ function sendFlag(why) {
   const info = { why, text, view: view.name, block: curBlock() ? curBlock().label : null, errors: pageErrors.slice(-3), checked: !!(s && s.checked) };
   if (it) Object.assign(info, { stem: String(it.stem || '').slice(0, 800), options: (it.options || []).map(o => typeof o === 'string' ? o.slice(0, 120) : '[picture]'), answer: it.answer, data: it.data || null, seed: it.seed, kind: it.kind });
   if (t.q) info.q = t.q; if (s && s.kind === 'set') info.answers = s.ans;
-  (S.reports || (S.reports = [])).push({ d: today(), t: new Date().toTimeString().slice(0, 8), id: t.id, flag: true, why, skill: it ? it.skill : null, tier: it ? it.tier : null, picked: s && s.picked != null ? s.picked : null, typed: s && s.typedMode ? (s.typed || '') : undefined, note: JSON.stringify(info).slice(0, 3000) });
+  addReport({ d: today(), t: new Date().toTimeString().slice(0, 8), id: t.id, flag: true, why, skill: it ? it.skill : null, tier: it ? it.tier : null, picked: s && s.picked != null ? s.picked : null, typed: s && s.typedMode ? (s.typed || '') : undefined, note: JSON.stringify(info).slice(0, 3000) });
   pageErrors.fresh = false;
   try { moveOn(why); } catch (e) { session = null; if (day) nextBlock(); else go('home'); }
   save(); updateFlag(); toast('Thanks. That will be checked tonight.');
@@ -1387,9 +1463,9 @@ function moveOn(why) {
   const s = session, v = view.name;
   if (v === 'page' || !FLAG_VIEWS.includes(v)) { session = null; if (day && !day.paused) nextBlock(); else go('home'); return; }
   if (v === 'item') { if (!s.checked) s.n = Math.max(0, s.n - 1); nextPractice(); }
-  else if (v === 'set') { if (S.openSet && S.openSet.id === s.set.id) delete S.openSet; if (s.kind === 'diagReading') { session = null; go('home'); } else if (day && curBlock() && curBlock().kind === 'reading') { logSecs((Date.now() - s.start) / 1000); if (blockLeft() > 2 * 60000) nextSetForToday(); else nextBlock(); } else { session = null; go('reading'); } }
-  else if (v === 'mental') { if (why === 'stuck' && s.inDay && day) { session = null; nextBlock(); } else { s.q = OCGen.mental(s.level); s.t0 = Date.now(); s.lastFb = ''; renderMental(); } }
-  else if (v === 'blitz') { if (why === 'stuck') { const inDay = bz && bz.inDay && day; stopBlitz(); if (inDay) nextBlock(); else go('home'); } else if (bz.kind === 'arith') { bz.q = bzQuestion(bz.level); bz.t0 = Date.now(); renderBlitz(); } else { bz.q = nextWord(); renderBlitz(); setTimeout(sayWord, 300); } }
+  else if (v === 'set') { if (S.openSet && S.openSet.id === s.set.id) delete S.openSet; if (s.kind === 'diagReading') { session = null; go('home'); } else if (dayOn() && curBlock() && curBlock().kind === 'reading') { logSecs((Date.now() - s.start) / 1000); if (blockLeft() > 2 * 60000) nextSetForToday(); else nextBlock(); } else { session = null; go('reading'); } }
+  else if (v === 'mental') { if (why === 'stuck' && s.inDay && dayOn()) { session = null; nextBlock(); } else { s.q = OCGen.mental(s.level); s.t0 = Date.now(); s.lastFb = ''; renderMental(); } }
+  else if (v === 'blitz') { if (why === 'stuck') { const inDay = bz && bz.inDay && dayOn(); stopBlitz(); if (inDay) nextBlock(); else go('home'); } else if (bz.kind === 'arith') { bz.q = bzQuestion(bz.level); bz.t0 = Date.now(); renderBlitz(); } else { bz.q = nextWord(); renderBlitz(); setTimeout(sayWord, 300); } }
   else if (v === 'test' && !(s.i >= 0)) { session = null; go('home'); }
   else if (v === 'test') { trackTime(); if (s.i < s.items.length - 1) { s.i++; s.grid = false; } else s.grid = true; renderTest(); }
   else if (v === 'tutorial') { if (tut && tut.stage === 'practice' && tut.k < tut.qs.length) { tut.qs[tut.k] = tutPick(tut.id, tut.k); tut.res = null; tut.p = tutBuild(tut.id, tut.qs[tut.k]); renderTut(); } else { tut = null; go('maths'); } }
@@ -1420,24 +1496,29 @@ function pinHTML() {
   return `<div class="intro" style="max-width:440px"><h2>${setting ? 'Set a parent PIN' : 'Parents only'}</h2><p class="mute">${setting ? 'Choose a PIN of 4 to 8 digits. It keeps this page private. Set it before Joseph starts.' : 'Enter the parent PIN. Forgotten it? Enter your reset code instead.'}</p>
   <form id="pinform" class="toolbar"><input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="PIN">${setting ? '<input id="pin2" type="password" inputmode="numeric" autocomplete="off" aria-label="Repeat PIN" placeholder="Repeat">' : ''}<button>${setting ? 'Set PIN' : 'Unlock'}</button></form><p class="flash" id="pinmsg"></p></div>`;
 }
+/* the server notes here when a problem Joe flagged couldn't be passed on to the nightly check */
+function reportStatus() {
+  if (!window.claude || !window.claude.list) return;
+  window.claude.list('reportStatus').then(r => { const el = $('#repstat'); if (!el || !r || r.ok !== false) return; el.hidden = false; el.textContent = `${(r.pending || []).length || 'Some'} flagged ${(r.pending || []).length === 1 ? 'problem hasn’t' : 'problems haven’t'} reached the nightly check (${r.why || 'error'}, ${dmy(String(r.at || '').slice(0, 10))}). Tell Claude: the GitHub token may have expired.`; }, () => {});
+}
 /* written questions left, for skills with nothing made up to fall back on */
 function lowStock() {
   return Object.values(BANK.skills).filter(sk => sk.section !== 'reading' && sk.items.length && !hasGen(sk.id)).map(sk => { let n = 0; for (let t = 0; t < LADDER_TIERS.length; t++) n += freshAt(sk.id, t).length; return [n, sk]; }).filter(x => x[0] < 6).sort((a, b) => a[0] - b[0]);
 }
 function parentsHTML() {
   const days = Object.entries(S.days).sort().slice(-14);
-  const bySkill = {}, firstSeen = new Set(); for (const a of S.attempts) { if (a.sl) continue; const key = a.sk + '|' + a.id; const b = bySkill[a.sk] || (bySkill[a.sk] = { n: 0, ok: 0, s: 0, slow: 0, f: 0, fok: 0 }); b.n++; b.ok += a.ok; b.s += a.s; if (a.tg && a.s > a.tg * 1.5) b.slow++; if (!firstSeen.has(key)) { firstSeen.add(key); b.f++; b.fok += a.ok; } }
+  const bySkill = {}, firstSeen = new Set(); for (const a of S.attempts) { if (a.sl) continue; const key = a.sk + '|' + a.id + (a.sd != null ? '|' + a.sd : ''); const b = bySkill[a.sk] || (bySkill[a.sk] = { n: 0, ok: 0, s: 0, slow: 0, f: 0, fok: 0 }); b.n++; b.ok += a.ok; b.s += a.s; if (a.tg && a.s > a.tg * 1.5) b.slow++; if (!firstSeen.has(key)) { firstSeen.add(key); b.f++; b.fok += a.ok; } }
   const rows = Object.entries(SECTIONS).map(([k, sec]) => { const list = skillsIn(k); return `<h3 style="color:${sec.col}">${esc(sec.long)}</h3><table class="stack"><thead><tr><th>Skill</th><th>Ladder</th><th class="n">Answered</th><th class="n">Correct, first try</th><th class="n">Slow</th></tr></thead><tbody>${list.map(sk => { const b = bySkill[sk.id]; return `<tr><td>${esc(sk.kidName || sk.name)} <span class="mute note">${esc(sk.id)}</span></td><td>${ladderDots(sk.id)} ${S.skills[sk.id] ? esc(TIER_NAME[TIERS[S.skills[sk.id].tier]]) : '<span class="mute">not started</span>'}</td><td class="n">${b ? b.n : 0}</td><td class="n">${b && b.f ? Math.round(b.fok / b.f * 100) + '% of ' + b.f : '–'}</td><td class="n">${b && b.slow ? b.slow : ''}</td></tr>`; }).join('')}</tbody></table>`; }).join('');
   const mental = Object.entries(S.mental).sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n);
   const max = Math.max(10, ...days.map(d => d[1] / 60));
-  return pinSetupHTML() + `<h2>Parents</h2><p class="mute">${SNAP ? 'A copy from Joe\'s PC' : 'Saved ' + (dbRef ? 'online' : 'on this computer only')}. Check-ins: ${Object.entries(S.diag).map(([k, v]) => `${SECTIONS[k].name} ${v.score}/${v.n} (${v.d})`).join(', ') || 'none yet'}.</p>
-  <div class="grid2"><section><h3>Minutes per day</h3>${days.length ? `<div class="daybars">${days.map(([d, s]) => `<div><i style="height:${s / 60 / max * 100}%"></i><span>${d.slice(5)}</span></div>`).join('')}</div>` : '<p class="mute">No practice yet.</p>'}
+  return pinSetupHTML() + `<h2>Parents</h2><p class="mute">${SNAP ? 'A copy from Joe\'s PC' : 'Saved ' + (dbRef ? 'online' : 'on this computer only')}. Check-ins: ${Object.entries(S.diag).map(([k, v]) => `${SECTIONS[k].name} ${v.score}/${v.n} (${dmy(v.d)})`).join(', ') || 'none yet'}.</p>
+  <div class="grid2"><section><h3>Minutes per day</h3>${days.length ? `<div class="daybars">${days.map(([d, s]) => `<div><i style="height:${s / 60 / max * 100}%"></i><span>${dmy(d).slice(0, 5)}</span></div>`).join('')}</div>` : '<p class="mute">No practice yet.</p>'}
   <h3>Mental maths by type</h3>${mental.length ? `<table><tbody>${mental.map(([k, v]) => `<tr><td>${esc(OCGen.MENTAL[k] ? OCGen.MENTAL[k]().technique : k)}</td><td class="n">${Math.round(v.ok / v.n * 100)}%</td><td class="n">${(v.secs / v.n).toFixed(1)}s avg</td><td class="n">${v.n}</td></tr>`).join('')}</tbody></table>` : '<p class="mute">No sprints yet.</p>'}
   ${tutParentsHTML()}
-  <h3>Problems Joseph flagged</h3><p class="mute note">Each one is checked at 10pm. Flagged questions are skipped and not marked. Unused reading passages left: <b>${unusedSets().length}</b>.${lowStock().length ? ` Written questions nearly used up: ${lowStock().map(([n, sk]) => `${esc(sk.kidName || sk.name)} <b>${n}</b>`).join(', ')}.` : ''}</p>${S.reports.length ? `<ul>${S.reports.slice(-20).reverse().map(r => `<li>${esc(r.d.split('-').reverse().join('/'))}${r.t ? ' ' + esc(r.t.slice(0, 5)) : ''} · ${esc(r.id)}${r.flag ? ` · ${esc((FLAG_WHY.find(x => x[0] === r.why) || [])[1] || r.why)}` : r.auto ? ' · ' + esc(r.note) : ''}</li>`).join('')}</ul>` : '<p class="mute">None.</p>'}
+  <h3>Problems Joseph flagged</h3><p class="bad" id="repstat" hidden></p><p class="mute note">Each one is checked at 10pm. Flagged questions are skipped and not marked. Unused reading passages left: <b>${unusedSets().length}</b>.${lowStock().length ? ` Written questions nearly used up: ${lowStock().map(([n, sk]) => `${esc(sk.kidName || sk.name)} <b>${n}</b>`).join(', ')}.` : ''}</p>${S.reports.length ? `<ul>${S.reports.slice(-20).reverse().map(r => `<li>${esc(r.d.split('-').reverse().join('/'))}${r.t ? ' ' + esc(r.t.slice(0, 5)) : ''} · ${esc(r.id)}${r.flag ? ` · ${esc((FLAG_WHY.find(x => x[0] === r.why) || [])[1] || r.why)}` : r.auto ? ' · ' + esc(r.note) : ''}</li>`).join('')}</ul>` : '<p class="mute">None.</p>'}
   <h3>Official practice tests</h3><p class="mute note">Type in the score from the end screen of each official online practice test.</p>
   <div class="toolbar" style="flex-wrap:wrap;gap:6px;align-items:center"><input type="date" id="of-d" value="${today()}" aria-label="Date"><select id="of-t" aria-label="Test">${['Practice Test 1', 'Practice Test 2', 'Practice Test 3', 'Practice Test 4', 'Other'].map(x => `<option>${x}</option>`).join('')}</select><select id="of-s" aria-label="Section">${Object.entries(SECTIONS).map(([k, v]) => `<option value="${k}">${esc(v.long)}</option>`).join('')}</select><input id="of-score" type="number" min="0" placeholder="Score" aria-label="Score" style="width:5.5em"> out of <input id="of-out" type="number" min="1" placeholder="Out of" aria-label="Out of" style="width:5.5em"><input id="of-min" type="number" min="0" placeholder="Minutes" aria-label="Minutes taken" style="width:6.5em"><button class="sm" data-act="add-official">Add</button></div><p class="flash" id="of-msg"></p>
-  ${(S.official || []).length ? `<table><thead><tr><th>Date</th><th>Test</th><th>Section</th><th class="n">Score</th><th class="n">Minutes</th><th></th></tr></thead><tbody>${S.official.map((o, i) => `<tr><td>${esc(o.d)}</td><td>${esc(o.test)}</td><td>${esc(SECTIONS[o.section]?.long || o.section)}</td><td class="n">${o.score}/${o.out} (${Math.round(o.score / o.out * 100)}%)</td><td class="n">${o.mins ?? ''}</td><td><button class="ghost sm" data-act="del-official" data-i="${i}" aria-label="Delete this score">Delete</button></td></tr>`).join('')}</tbody></table>` : '<p class="mute">None yet.</p>'}
+  ${(S.official || []).length ? `<table><thead><tr><th>Date</th><th>Test</th><th>Section</th><th class="n">Score</th><th class="n">Minutes</th><th></th></tr></thead><tbody>${S.official.map((o, i) => `<tr><td>${esc(dmy(o.d))}</td><td>${esc(o.test)}</td><td>${esc(SECTIONS[o.section]?.long || o.section)}</td><td class="n">${o.score}/${o.out} (${Math.round(o.score / o.out * 100)}%)</td><td class="n">${o.mins ?? ''}</td><td><button class="ghost sm" data-act="del-official" data-i="${i}" aria-label="Delete this score">Delete</button></td></tr>`).join('')}</tbody></table>` : '<p class="mute">None yet.</p>'}
   <p><a class="btnlink" href="${TYPING_URL}" target="_blank" rel="noopener">Typing progress</a></p></section>
   <section class="card">${blitzParentsHTML()}</section>
   <section class="card">${tutorParentsHTML()}${overridesHTML()}</section>
@@ -1697,13 +1778,13 @@ function fuPrint(L) {
 }
 
 /* ================= events ================= */
-function confirmLeave(t) { if (t.dataset.sure) return true; t.dataset.sure = '1'; const old = t.textContent; t.textContent = 'Leave session?'; setTimeout(() => { t.textContent = old; delete t.dataset.sure; }, 3000); return false; }
+function confirmLeave(t) { if (t.dataset.sure) return true; t.dataset.sure = '1'; const old = t.textContent; t.textContent = 'Pause session?'; setTimeout(() => { t.textContent = old; delete t.dataset.sure; }, 3000); return false; }
 document.addEventListener('click', e => {
   const t = e.target.closest('button,[data-act]'); if (!t) return;
-  if (t.dataset.v) { if (day && !confirmLeave(t)) return; if (bz) { micStop(); if (window.speechSynthesis) speechSynthesis.cancel(); bz = null; } session = null; day = null; save(); updateDayBar(); go(t.dataset.v); return; }
+  if (t.dataset.v) { if (dayOn() && !confirmLeave(t)) return; leaveActivity(); go(t.dataset.v); return; }
   const a = t.dataset.act; if (!a) return; const s = session;
   switch (a) {
-    case 'home': session = null; go('home'); break;
+    case 'home': leaveActivity(); go('home'); break;
     case 'set-mins': S.sessionMins = +t.dataset.m; save(); render(); break;
     case 'add-official': { if (!parentUnlocked()) break; const v = id => (document.getElementById(id) || {}).value || ''; const sc = Number(v('of-score')), out = Number(v('of-out')); if (v('of-score') === '' || !(out > 0) || sc < 0 || sc > out) { const m = document.getElementById('of-msg'); if (m) m.textContent = 'Enter the score and the number it is out of.'; break; } (S.official || (S.official = [])).push({ d: v('of-d') || today(), test: v('of-t'), section: v('of-s'), score: sc, out, mins: v('of-min') === '' ? null : Number(v('of-min')) }); save(); render(); break; }
     case 'del-official': if (!parentUnlocked()) break; S.official.splice(+t.dataset.i, 1); save(); render(); break;
@@ -1714,7 +1795,7 @@ document.addEventListener('click', e => {
     case 'pick': if (s && !s.checked) { s.picked = +t.dataset.i; renderItem(); } break;
     case 'check': checkItem(); break;
     case 'next': nextPractice(); break;
-    case 'quit': if (s?.kind === 'practice') { if (!s.checked) s.n--; s.max = s.n; s.queue = null; if (s.n <= 0 && !(s.until && day)) { logSecs((Date.now() - s.start) / 1000); save(); session = null; go('home'); } else nextPractice(); } else { session = null; go('home'); } break;
+    case 'quit': if (s?.kind === 'practice') { if (!s.checked) s.n--; s.max = s.n; s.queue = null; if (s.n <= 0 && !(s.until && dayOn())) { leaveActivity(); go('home'); } else nextPractice(); } else { leaveActivity(); go('home'); } break;
     case 'report': reportCurrent(); break;
     case 'mental': startMental(5); break;
     case 'day-start': startDay(); break;
@@ -1727,7 +1808,7 @@ document.addEventListener('click', e => {
     case 'mental-stop': endMental(); break;
     case 'set': startSet(t.dataset.set); break;
     case 'next-set': nextSetForToday(); break;
-    case 'check-set': if (s?.kind === 'diagReading') { checkDiagSet(); } else checkSet(); break;
+    case 'check-set': if (blanksLeft()) break; if (s?.kind === 'diagReading') { checkDiagSet(); } else checkSet(); break;
     case 'diag': startDiag(t.dataset.section); break;
     case 't-start': s.i = 0; s.start = Date.now(); s.lastT = Date.now(); renderTest(); tickTest(); break;
     case 't-pick': s.ans[s.i] = +t.dataset.i; renderTest(); break;
@@ -1779,6 +1860,7 @@ document.addEventListener('submit', async e => {
 });
 document.addEventListener('keydown', e => {
   if (e.target && e.target.closest && e.target.closest('#tutor, #override, #cmsg, #flagbox')) return; // typing to the tutor or the override box never answers the question
+  if (e.repeat && e.key === 'Enter') { if (view.name === 'item') e.preventDefault(); return; } // Enter held down must not skip past the explanation
   if (view.name === 'item' && session && !e.ctrlKey && !e.metaKey) {
     const k = e.key.toUpperCase(), i = LETTERS.indexOf(k);
     if (!session.checked && !session.typedMode && i >= 0 && i < session.item.options.length && e.target.tagName !== 'INPUT') { session.picked = i; renderItem(); }
@@ -1789,7 +1871,7 @@ document.addEventListener('keydown', e => {
 function snapBanner(when) { const d = document.createElement('div'); d.id = 'snapnote'; d.style.cssText = 'background:#fff4cc;color:#3a2e00;padding:10px max(4vw,16px);font-size:15px;border-bottom:1px solid #e6d48a'; d.textContent = "Joe's progress" + (when ? ', copied from his PC on ' + when : '') + '. View only: nothing you do here is saved.'; const m = document.getElementById('app'); m.parentNode.insertBefore(d, m); }
 if (location.hash === '#parents' || SNAP) view = { name: 'parents' };
 addEventListener('hashchange', () => { if (location.hash === '#parents') go('parents'); });
-(async () => { if (SNAP) { try { const d = await (await fetch(SNAP, { cache: 'no-store' })).json(); S = Object.assign(blank(), d.trainer || {}); snapBanner(d.copied); } catch (e) { snapBanner(''); } } render(); try { await loadBank(); } catch (e) { $('#app').innerHTML = '<p>Could not load the questions. Please reload the page.</p>'; return; } BANK.loaded = true; render(); initDb(); })();
+(async () => { if (SNAP) { try { const d = await (await fetch(SNAP, { cache: 'no-store' })).json(); S = Object.assign(blank(), d.trainer || {}); snapBanner(d.copied); } catch (e) { snapBanner(''); } } render(); try { await loadBank(); } catch (e) { $('#app').innerHTML = '<p>Could not load the questions. Please reload the page.</p>'; return; } BANK.loaded = true; render(); if (BANK.missing) toast('Some questions didn’t load. Refresh the page when the internet is back.'); initDb(); })();
 /* ---------- save progress file (child or parent) ---------- */
 function saveProgressFile(msgId) {
   const say = h => { const m = document.getElementById(msgId); if (m) m.innerHTML = h; };
@@ -1825,7 +1907,7 @@ function bkStage(text) {
   let o; try { o = JSON.parse(text); } catch (e) { bkMsg('That isn\'t a backup.'); return; }
   if (!o || o.app !== 'oc-trainer' || !o.data || typeof o.data !== 'object') { bkMsg('That isn\'t a backup for Joseph\'s Trainer.'); return; }
   bkPending = o;
-  bkMsg(`Backup from ${esc(String(o.exportedAt || '').slice(0, 10))}. Restoring replaces the progress saved here. <button class="sm" data-bk="confirm">Restore it</button> <button class="ghost sm" data-bk="cancel">Cancel</button>`);
+  bkMsg(`Backup from ${esc(dmy(String(o.exportedAt || '').slice(0, 10)))}. Restoring replaces the progress saved here. <button class="sm" data-bk="confirm">Restore it</button> <button class="ghost sm" data-bk="cancel">Cancel</button>`);
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-bk]'); if (!t || !parentUnlocked()) return;
@@ -1837,5 +1919,5 @@ document.addEventListener('click', e => {
   else if (k === 'cancel') { bkPending = null; bkMsg(''); }
 });
 document.addEventListener('change', e => { if (e.target.id !== 'bkfile' || !e.target.files || !e.target.files[0]) return; e.target.files[0].text().then(bkStage); e.target.value = ''; });
-window.__oc = { nextItem: k => nextItem(k), nextKind: k => nextKind(k), genItem: (a, b, c, d) => genItem(a, b, c, d), GEN_KINDS, lowStock: () => lowStock().map(x => [x[0], x[1].id]), S: () => S, typedItem: q => typedItem(q), fuAll: () => fuAll(), fuReady: () => fuReady(fuAll()), fuWhy: (it, a) => fuWhy(it, a), fuFresh: (e, it) => fuFresh(e, it), fuItem: e => fuItem(e), fuMark: k => fuMark(k), fuPrintHTML: L => fuPrintHTML(L), netCells: x => netCells(x), itemById: id => itemById(id), addPapers: d => addPapers(d), unusedSets: () => unusedSets(), nextSetForToday: () => nextSetForToday(), pageErrors, tutBuild: (id, q) => tutBuild(id, q), tutPick: (id, k) => tutPick(id, k), tutParse: t => tutParse(t), openTut: (id, st) => openTut(id, st), get tut() { return tut; }, rebuild: (skill, tier, seed, kind) => genItem(skill, tier, seed, kind), typedItem: it => typedItem(it), typedMatch: (it, t) => typedMatch(it, t), bank: () => BANK, get live() { return S.live; }, overridesHTML: () => overridesHTML(), tutorParentsHTML: () => tutorParentsHTML(), get tutor() { return tutor; }, spellPool: l => spellPool(l), setBee: d => { BEE = d; }, setBeeSr: d => { BEE_SR = d; }, startPractice: id => startPractice(id), get session() { return session; }, get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), parseLetters: t => parseLetters(t), spellStep: (...x) => spellStep(...x), startDay: () => startDay(), orderFrom: (b, i) => orderFrom(b, i), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
+window.__oc = { passageFor: id => passageFor(id), questionPic: it => questionPic(it), itemContext: (it, s) => itemContext(it, s), tutorPics: m => tutorPics(m), nextItem: k => nextItem(k), nextKind: k => nextKind(k), genItem: (a, b, c, d) => genItem(a, b, c, d), GEN_KINDS, lowStock: () => lowStock().map(x => [x[0], x[1].id]), S: () => S, typedItem: q => typedItem(q), fuAll: () => fuAll(), fuReady: () => fuReady(fuAll()), fuWhy: (it, a) => fuWhy(it, a), fuFresh: (e, it) => fuFresh(e, it), fuItem: e => fuItem(e), fuMark: k => fuMark(k), fuPrintHTML: L => fuPrintHTML(L), netCells: x => netCells(x), itemById: id => itemById(id), addPapers: d => addPapers(d), unusedSets: () => unusedSets(), nextSetForToday: () => nextSetForToday(), pageErrors, tutBuild: (id, q) => tutBuild(id, q), tutPick: (id, k) => tutPick(id, k), tutParse: t => tutParse(t), openTut: (id, st) => openTut(id, st), get tut() { return tut; }, rebuild: (skill, tier, seed, kind) => genItem(skill, tier, seed, kind), typedItem: it => typedItem(it), typedMatch: (it, t) => typedMatch(it, t), bank: () => BANK, get live() { return S.live; }, overridesHTML: () => overridesHTML(), tutorParentsHTML: () => tutorParentsHTML(), get tutor() { return tutor; }, spellPool: l => spellPool(l), setBee: d => { BEE = d; }, setBeeSr: d => { BEE_SR = d; }, startPractice: id => startPractice(id), get session() { return session; }, get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), parseLetters: t => parseLetters(t), spellStep: (...x) => spellStep(...x), startDay: () => startDay(), orderFrom: (b, i) => orderFrom(b, i), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
 }

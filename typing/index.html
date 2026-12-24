@@ -92,8 +92,8 @@ textarea{width:100%;min-height:240px;font:20px/1.6 Arial,Helvetica,sans-serif;pa
 </header>
 <main id="app"></main>
 <script>window.CLOUD_APP = 'typing';</script>
-<script src="../shared/firebase-config.js?v=202612242325"></script>
-<script src="../shared/cloud.js?v=202612242325"></script>
+<script src="../shared/firebase-config.js?v=202612250002"></script>
+<script src="../shared/cloud.js?v=202612250002"></script>
 <script>
 // Content for the typing module. Kept separate so it can move into the trainer / Lessons app later.
 const WORDS = `a as ad add ads all fall falls lad lads sad dad dads ask asks flask salad salads glad flag flags gas has had hall halls half shall dash flash lash ash gall glass
@@ -301,8 +301,17 @@ let S = blank();
 const SNAP = window.JOE_SNAPSHOT || null; // set only in the parent's private copy
 try { const raw = localStorage.getItem(LS); if (raw) S = Object.assign(blank(), JSON.parse(raw)); } catch (e) {}
 let dbRef = null, saving = Promise.resolve();
+/* A parent's login shares Joe's saved progress, so a parent trying the lessons works on a copy that is thrown away */
+let realS = null;
+function parentTrial() {
+  if (window.CLOUD_ROLE !== 'parent' || SNAP) return;
+  const want = view !== 'stats', n = document.getElementById('trialnote');
+  if (want && !realS) { realS = S; S = JSON.parse(JSON.stringify(S)); } else if (!want && realS) { S = realS; realS = null; }
+  if (!want) { if (n) n.remove(); } else if (!n) { const d = document.createElement('div'); d.id = 'trialnote'; d.style.cssText = 'background:#fff4cc;color:#3a2e00;padding:10px max(4vw,16px);font-size:16px;border-bottom:1px solid #e6d48a'; d.textContent = 'You’re signed in as a parent, so this is a try-out. Nothing you do here is saved to Joe’s progress.'; const m = document.getElementById('app'); m.parentNode.insertBefore(d, m); }
+}
+const dmy = d => String(d || '').split('-').reverse().join('/');
 function save() {
-  if (SNAP) return;
+  if (SNAP || realS) return;
   S.updatedAt = Date.now();
   try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {}
   if (dbRef) saving = saving.then(() => dbRef.set(JSON.parse(JSON.stringify(S)))).catch(() => {});
@@ -315,7 +324,7 @@ function save() {
     const ref = db.doc('progress/joseph');
     const snap = await ref.get();
     dbRef = ref;
-    const remote = snap.exists ? snap.data() : null;
+    const remote = snap.exists ? snap.data() : null; if (realS) { S = realS; realS = null; }
     if (remote && (remote.updatedAt || 0) > (S.updatedAt || 0)) { S = Object.assign(blank(), JSON.parse(JSON.stringify(remote))); try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} render(); }
     else { if ((S.updatedAt || 0) > ((remote && remote.updatedAt) || 0)) save(); render(); }
   } catch (e) { dbRef = null; }
@@ -344,7 +353,7 @@ const fingersHTML = () => '<div class="fingers" aria-hidden="true">' + FNAME.map
 let view = 'home', run = null, queue = [];
 function setNav(v) { document.querySelectorAll('#nav button').forEach(b => b.setAttribute('aria-current', String(b.dataset.v === v))); }
 function render() {
-  setNav(['home','test','write','stats'].includes(view) ? view : 'home');
+  parentTrial(); setNav(['home','test','write','stats'].includes(view) ? view : 'home');
   const app = $('#app');
   if (view === 'home') app.innerHTML = homeHTML();
   else if (view === 'stats') app.innerHTML = parentUnlocked() ? statsHTML() : pinHTML();
@@ -426,7 +435,8 @@ function onKey(e) {
   if (view !== 'run' || !run) return;
   if (e.key === 'Escape') { finishRun(true); return; }
   if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
-  e.preventDefault();
+  e.preventDefault(); if (e.repeat) return; // a key held down is one press
+  if (e.getModifierState && e.getModifierState('CapsLock')) { $('#flash').textContent = 'Caps Lock is on. Press it once to turn it off.'; return; } // not counted as mistakes
   const r = run, line = r.lines[r.li], exp = line[r.pos], now = performance.now();
   if (r.last) r.active += Math.min(now - r.last, 3000); r.last = now;
   r.ks++;
@@ -483,7 +493,7 @@ function testIntroHTML() {
   const nx = nextLesson(), ready = !!S.passed[5];
   return `<div class="intro"><h2>One-minute speed test</h2><p>Type for one minute without stopping. Your speed only counts the letters you get right, so stay accurate. Do one test a week to see how you're improving.</p>
   ${ready ? '<div class="toolbar"><button id="test-go">Start the test</button></div>' : '<p class="mute">Unlocks after the Home row review lesson.</p>'}
-  ${S.tests.length ? '<h3>Your tests</h3>' + barsHTML(S.tests.slice(-10).map(t => [t.date, t.wpm, t.acc + '%'])) : ''}</div>`;
+  ${S.tests.length ? '<h3>Your tests</h3>' + barsHTML(S.tests.slice(-10).map(t => [dmy(t.date), t.wpm, t.acc + '%'])) : ''}</div>`;
 }
 function startTest() {
   const nx = nextLesson(), set = allowedAt(Math.max(5, nx - 1));
@@ -527,8 +537,8 @@ function statsHTML() {
   const total = S.sessions.reduce((a, s) => a + s.secs, 0) / 60;
   return pinSetupHTML() + `<h2>Progress</h2><p class="mute">${Math.round(total)} minute${Math.round(total) === 1 ? '' : 's'} practised in total · ${Object.keys(S.passed).length} of ${LESSONS.length} lessons passed · ${streak()}-day streak${SNAP ? ' · a copy from Joe\'s PC' : dbRef ? ' · saved online' : ' · saved on this computer only'}</p>
   <div class="grid"><section><h3>Keys missed most</h3><p class="mute note">Redder keys are missed more often.</p>${kbHTML({ heat })}
-  <h3 style="margin-top:24px">Speed tests (words a minute)</h3>${S.tests.length ? barsHTML(S.tests.slice(-10).map(t => [t.date, t.wpm, t.acc + '%'])) : '<p class="mute">No speed tests yet.</p>'}</section>
-  <aside class="card"><h3>Last 14 days</h3>${days.length ? `<table class="stack"><thead><tr><th>Day</th><th class="n">Minutes</th><th class="n">Avg speed</th><th class="n">Accuracy</th></tr></thead><tbody>${days.map(([d, v]) => `<tr><td>${esc(d)}</td><td class="n">${Math.round(v.secs / 60)}</td><td class="n">${Math.round(v.w / v.n)}</td><td class="n">${v.an ? Math.round(v.a / v.an) + '%' : '–'}</td></tr>`).join('')}</tbody></table>` : '<p class="mute">No practice yet.</p>'}
+  <h3 style="margin-top:24px">Speed tests (words a minute)</h3>${S.tests.length ? barsHTML(S.tests.slice(-10).map(t => [dmy(t.date), t.wpm, t.acc + '%'])) : '<p class="mute">No speed tests yet.</p>'}</section>
+  <aside class="card"><h3>Last 14 days</h3>${days.length ? `<table class="stack"><thead><tr><th>Day</th><th class="n">Minutes</th><th class="n">Avg speed</th><th class="n">Accuracy</th></tr></thead><tbody>${days.map(([d, v]) => `<tr><td>${esc(dmy(d))}</td><td class="n">${Math.round(v.secs / 60)}</td><td class="n">${Math.round(v.w / v.n)}</td><td class="n">${v.an ? Math.round(v.a / v.an) + '%' : '–'}</td></tr>`).join('')}</tbody></table>` : '<p class="mute">No practice yet.</p>'}
   <h3 style="margin-top:20px">Lessons</h3><table><tbody>${LESSONS.map((l, i) => S.best[i] ? `<tr><td>${esc(l.title)}</td><td class="n">${'★'.repeat(S.best[i].stars)}</td><td class="n">${S.best[i].wpm} wpm</td><td class="n">${S.best[i].acc}%</td></tr>` : '').join('') || '<tr><td class="mute">None yet</td></tr>'}</tbody></table>
   <div class="toolbar" style="margin-top:16px"><button class="ghost" id="lock">Lock</button></div>${backupHTML()}${signOutHTML()}</aside></div>`;
 }
@@ -568,7 +578,7 @@ document.addEventListener('submit', async e => {
 document.addEventListener('keydown', onKey);
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
-  if (t.dataset.v) { view = t.dataset.v; run = null; queue = []; render(); return; }
+  if (t.dataset.v) { if (view === 'run' && run) finishRun(true); if (view === 'writing') endWrite(); view = t.dataset.v; run = null; queue = []; render(); return; } // what he has done so far still counts
   if (t.dataset.les) { startQueue([lessonCfg(+t.dataset.les)]); return; }
   switch (t.id) {
     case 'go-today': if (!S.posture) { view = 'posture'; render(); } else startQueue(todayQueue()); break;
@@ -625,7 +635,7 @@ function bkStage(text) {
   let o; try { o = JSON.parse(text); } catch (e) { bkMsg('That isn\'t a backup.'); return; }
   if (!o || o.app !== 'touch-typing' || !o.data || typeof o.data !== 'object') { bkMsg('That isn\'t a backup for Touch Typing.'); return; }
   bkPending = o;
-  bkMsg(`Backup from ${esc(String(o.exportedAt || '').slice(0, 10))}. Restoring replaces the progress saved here. <button class="sm" data-bk="confirm">Restore it</button> <button class="ghost sm" data-bk="cancel">Cancel</button>`);
+  bkMsg(`Backup from ${esc(dmy(String(o.exportedAt || '').slice(0, 10)))}. Restoring replaces the progress saved here. <button class="sm" data-bk="confirm">Restore it</button> <button class="ghost sm" data-bk="cancel">Cancel</button>`);
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-bk]'); if (!t || !parentUnlocked()) return;

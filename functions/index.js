@@ -97,7 +97,7 @@ exports._test = { ring, keys, sendAll };
 const { onCall, HttpsError } = require('firebase-functions/v2/https');
 const { defineSecret } = require('firebase-functions/params');
 const ANTHROPIC_KEY = defineSecret('ANTHROPIC_KEY');
-const TUTOR_MODEL = process.env.TUTOR_MODEL || 'claude-opus-5-5';
+const TUTOR_MODEL = process.env.TUTOR_MODEL || 'claude-opus-5-6';
 const TUTOR_EFFORT = process.env.TUTOR_EFFORT || 'medium'; // low, medium, high, xhigh, max
 const DAILY_USD = Number(process.env.TUTOR_DAILY_USD || 2);
 const PRICE_IN = Number(process.env.TUTOR_PRICE_IN || 4) / 1e6, PRICE_OUT = Number(process.env.TUTOR_PRICE_OUT || 20) / 1e6; // US$ per token
@@ -108,23 +108,34 @@ Joe is 10, in Year 3, working above his year level, and reads widely. Be warm, b
 Use Australian spelling. Keep each reply short: two to five sentences, one idea at a time, plain words, no headings or tables.
 Write maths simply (3 × 4 = 12, 3/4). Stay on the topic in front of you; if he drifts, steer him back in one sentence.`;
 
+const MAX_PIC = 900000; // characters of base64, about 650 KB; the app's own are far smaller
+const goodPic = x => typeof x === 'string' && x.length < MAX_PIC && /^iVBORw0KGgo[A-Za-z0-9+/]+=*$/.test(x);
+const missesOf = c => (c && Array.isArray(c.misses) ? c.misses : []).slice(0, 6);
+/* the pictures from the questions he missed, put in front of his first message */
+function tutorPictures(c) {
+  const out = []; missesOf(c).forEach((q, k) => { if (q && goodPic(q.image)) out.push({ type: 'text', text: `Picture for question ${k + 1}:` }, { type: 'image', source: { type: 'base64', media_type: 'image/png', data: q.image } }); });
+  if (out.length) out[out.length - 1].cache_control = { type: 'ephemeral' }; // sent again with every reply, so cached
+  return out;
+}
 function tutorSystem(mode, c) {
-  const miss = (c && Array.isArray(c.misses) ? c.misses : []).slice(0, 6).map((q, k) => {
+  const miss = missesOf(c).map((q, k) => {
     const opts = (q.options || []).map((o, i) => `${'ABCDE'[i]}) ${o}`).join('  ');
     const ans = typeof q.answer === 'number' ? 'ABCDE'[q.answer] : q.answer, his = q.picked == null ? 'no answer' : (typeof q.picked === 'number' ? 'ABCDE'[q.picked] : q.picked);
-    return `${k + 1}. ${q.title ? '[' + q.title + '] ' : ''}${q.stem}\n${opts}\nHe chose ${his}; correct: ${ans}.${q.explain ? ' Method: ' + q.explain : ''}`;
+    return `${k + 1}. ${q.title ? '[' + q.title + '] ' : ''}${q.stem}\n${opts}\nHe chose ${his}; correct: ${ans}.${q.why ? ' Why his choice is wrong: ' + String(q.why).slice(0, 500) : ''}${q.explain ? ' Method: ' + q.explain : ''}`;
   }).join('\n\n');
-  const missText = miss ? `\n\nQuestions he got wrong today in this section:\n${miss}` : '';
+  const passages = (c && Array.isArray(c.passages) ? c.passages : []).slice(0, 4).filter(p => p && p.text).map(p => `--- ${String(p.title || 'Passage').slice(0, 120)} ---\n${String(p.text).slice(0, 9000)}`).join('\n\n');
+  const pics = missesOf(c).some(q => q && goodPic(q.image)) ? `\n\nThe pictures from those questions come before his first message, numbered to match, with any picture choices lettered. He can see the same pictures above this chat, with the same numbers. Look closely at a picture before you say anything about it, and trust the correct answer and method given above over your own reading of it. You can't draw, so when a picture would help, point him to a particular part of one of his, or have him try it with paper, scissors or blocks.` : '';
+  const missText = miss ? `\n\nQuestions he got wrong today in this section:\n${miss}${passages ? `\n\nWhat he was reading (he may no longer have it in front of him, so quote the few words you mean):\n${passages}` : ''}${pics}` : '';
   if (mode === 'deeper') {
     return TUTOR_BASE + `\n\nThis is a planned "another look" at: ${c.topic || 'this topic'}, at the end of his practice session.${missText}
-Work out the misunderstanding behind his mistakes and fix it. Start straight away with the idea he most needs, in plain words, using a fresh example (not one of the questions above).
+Work out the misunderstanding behind his mistakes and fix it. Start straight away with the idea he most needs, in plain words, using a fresh example (not one of the questions above, unless it depends on a picture or a passage).
 Teach one step at a time. After each step, ask him one quick question and wait for his answer; if he's wrong, show why and try a simpler step.
 Push a little beyond his mistakes once he has it. Don't just give answers to questions he brings from elsewhere: make him do the thinking.`;
   }
   // quiz: three questions to finish the dive
   return `You write practice questions for a 10-year-old preparing for the NSW OC test, in Australian English.
 Topic: ${c.topic || 'the topic discussed'}. Base them on the misunderstanding worked on in the conversation below.${missText}
-Write exactly 3 new questions (not copies of the ones above), each a little harder than the last, each with a short answer: a number, a word or a letter. Respond with JSON only, no other text:
+Write exactly 3 new questions (not copies of the ones above), each a little harder than the last, each with a short answer: a number, a word or a letter. Each must make sense in words alone: no pictures, and quote any text it depends on. Respond with JSON only, no other text:
 {"questions":[{"q":"question text","answer":"main answer","accept":["other accepted forms"]}]}`;
 }
 
@@ -138,6 +149,9 @@ exports.tutor = onCall({ region: REGION, secrets: [ANTHROPIC_KEY], timeoutSecond
   if (mode === 'quiz') msgs.push({ role: 'user', content: 'Now write the 3 questions as JSON.' });
   if (!msgs.length || msgs[0].role !== 'user') msgs.unshift({ role: 'user', content: 'Hi.' });
 
+  const pictures = tutorPictures(context);
+  if (pictures.length) msgs[0] = { role: 'user', content: [...pictures, { type: 'text', text: msgs[0].content }] };
+
   const day = db.doc(`families/joe/tutor/day-${sydneyDay()}`);
   const used = ((await day.get()).data() || {}).usd || 0;
   if (used >= DAILY_USD) throw new HttpsError('resource-exhausted', 'The tutor is resting until tomorrow.');
@@ -145,12 +159,12 @@ exports.tutor = onCall({ region: REGION, secrets: [ANTHROPIC_KEY], timeoutSecond
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': String(ANTHROPIC_KEY.value() || '').trim(), 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: TUTOR_MODEL, max_tokens: mode === 'quiz' ? 8000 : 6000, output_config: { effort: TUTOR_EFFORT }, system: tutorSystem(mode, context || {}), messages: msgs })
+    body: JSON.stringify({ model: TUTOR_MODEL, max_tokens: 10000, output_config: { effort: TUTOR_EFFORT }, system: tutorSystem(mode, context || {}), messages: msgs })
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) { console.error('anthropic', r.status, JSON.stringify(j).slice(0, 500)); throw new HttpsError('unavailable', 'The tutor couldn\'t answer just now. Try again in a minute.'); }
   const text = (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('').trim();
-  const usd = (j.usage ? j.usage.input_tokens * PRICE_IN + j.usage.output_tokens * PRICE_OUT : 0);
+  const u = j.usage || {}, usd = ((u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) * 1.25 + (u.cache_read_input_tokens || 0) * 0.05) * PRICE_IN + (u.output_tokens || 0) * PRICE_OUT;
   await day.set({ usd: FieldValue.increment(usd), calls: FieldValue.increment(1) }, { merge: true });
   if (mode === 'quiz') {
     const m = text.match(/\{[\s\S]*\}/);
@@ -159,6 +173,7 @@ exports.tutor = onCall({ region: REGION, secrets: [ANTHROPIC_KEY], timeoutSecond
     if (qs.length < 3) throw new HttpsError('unavailable', 'The tutor couldn\'t write the questions. Try again.');
     return { quiz: qs.map(x => ({ q: String(x.q), answer: String(x.answer), accept: (x.accept || []).map(String) })) };
   }
+  if (!text) { console.error('tutor empty', j.stop_reason); throw new HttpsError('unavailable', 'The tutor couldn\'t answer just now. Try again in a minute.'); }
   return { text };
 });
 
@@ -207,7 +222,16 @@ async function fileReport(r, repo, token, doFetch = fetch) {
 }
 exports.reports = onDocumentWritten({ document: 'families/{fam}/trainer/{doc}', region: REGION, secrets: [GH_REPORTS_TOKEN], timeoutSeconds: 60, memory: '256MiB' }, async ev => {
   const repo = process.env.GH_REPORTS_REPO; if (!repo) return;
-  const fresh = newReports(ev.data.before && ev.data.before.data(), ev.data.after && ev.data.after.data());
-  for (const r of fresh.slice(0, 20)) console.log('report filed', await fileReport(r, repo, GH_REPORTS_TOKEN.value().trim()));
+  const fresh = newReports(ev.data.before && ev.data.before.data(), ev.data.after && ev.data.after.data()); if (!fresh.length) return;
+  await fileAll(fresh, db.doc(`families/${ev.params.fam}/lists/reportStatus`), r => fileReport(r, repo, GH_REPORTS_TOKEN.value().trim()));
 });
+/* Files the new reports and any that failed before. What still can't be filed waits in reportStatus, which the parents page shows. */
+async function fileAll(fresh, ref, file) {
+  let old = {}; try { old = JSON.parse(((await ref.get()).data() || {}).json || '{}'); } catch (e) {}
+  const pending = []; let why = '';
+  for (const r of (old.pending || []).concat(fresh).slice(-40)) { try { console.log('report filed', await file(r)); } catch (e) { why = String(e && e.message || e).slice(0, 60); console.error('report not filed', why); pending.push(r); } }
+  if (pending.length || old.ok === false) await ref.set({ json: JSON.stringify({ ok: !pending.length, at: new Date().toISOString(), why, pending }), updatedAt: Date.now() });
+  return pending.length;
+}
+exports._test.fileAll = fileAll;
 exports._test.newReports = newReports; exports._test.fileReport = fileReport;
