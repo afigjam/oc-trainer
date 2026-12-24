@@ -1200,10 +1200,12 @@ function splitAmount(t) { // "12 cm" -> ["12", "cm"], "1 3/4 hours" -> ["1 3/4",
   if (!m) return null; const u = (m[2] || '').trim(); return [m[1], UNIT[u] || u];
 }
 const clock = t => { const m = t.replace(/\s+/g, '').match(/^(\d{1,2})[:.](\d{2})(am|pm)?$/); return m ? { hm: +m[1] + ':' + m[2], ap: m[3] || '' } : null; };
+// "3.3 recurring" (or repeating, repeater, 3.333...) is 3 1/3
+const recurring = t => t.replace(/^(-?\d*)\.(\d)(?:\2*(?:\.{2,}|…)|\2*\s*(?:recurring|repeating|repeater|repeated|repeats))/, (m, w, d) => { const f = d === '3' ? '1/3' : d === '6' ? '2/3' : d + '/9'; return +d % 9 === 0 ? m : (w && w !== '0' ? w + ' ' : '') + f; });
 // "sq cm", "cm²", "cm2", "cm squared" and "square centimetres" are all "square cm"
 const areaUnit = t => t.replace(/(\d)\s*(mm|cm|km|m)\s*(?:²|\^?2|squared)(?![\w/])/g, '$1 square $2').replace(/\b(?:sq\.?|square)\s*(mm|cm|km|m|millimet(?:re|er)s?|centimet(?:re|er)s?|kilomet(?:re|er)s?|met(?:re|er)s?)\b/g, (_, u) => 'square ' + (u.length < 3 ? u : { mi: 'mm', ce: 'cm', ki: 'km', me: 'm' }[u.slice(0, 2)]));
 function typedMatch(it, typed) { // index of the choice the typed answer means, or -1
-  const O = it.options.map(o => areaUnit(tnorm(o))), T0 = areaUnit(tnorm(typed)); if (!T0) return -1;
+  const O = it.options.map(o => areaUnit(tnorm(o))), T0 = areaUnit(recurring(tnorm(typed).replace(/\s*[\\\][;'`]+$/, ''))); // a key brushed beside Enter isn't part of the answer if (!T0) return -1;
   const first = O.map(o => o.split(' ')[0]), pre = /^[a-z]+$/.test(first[0]) && O.every(o => o.includes(' ') && first[0] === o.split(' ')[0]) ? first[0] : ''; // "picture 4", "clue 2"
   const cut = x => (pre && x.startsWith(pre + ' ') ? x.slice(pre.length + 1) : x), T = cut(T0), C = O.map(cut);
   let i = C.indexOf(T); if (i >= 0) return i;
