@@ -842,6 +842,606 @@
    "targetSeconds": 55,
    "needsSketch": false,
    "sub": "CT1c"
+  },
+  {
+   "id": "CT1-T6",
+   "tier": "test",
+   "stem": "A swimming teacher says: \"Children should learn to float before they learn to swim strokes.\"\n\nWhich one of these statements, if true, best supports the swimming teacher's claim?",
+   "figure": null,
+   "options": [
+    "Some children are scared of putting their face in the water.",
+    "Floating is something many adults enjoy as well.",
+    "Learning to swim strokes properly takes most children a lot of lessons and a lot of practice.",
+    "A child who can float can rest and stay safe if they get tired in deep water."
+   ],
+   "answer": 3,
+   "why": [
+    "That may be true, but it isn’t a reason for floating before strokes.",
+    "It says who likes floating, not why it should come first.",
+    "It is about strokes being slow to learn. It gives no reason to put floating before them.",
+    ""
+   ],
+   "methods": [
+    {
+     "name": "Find the exact claim",
+     "steps": [
+      "The claim is about ORDER: floating first, strokes second.",
+      "The right choice gives something floating does that a beginner needs straight away: it keeps them safe."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: That may be true, but it isn’t a reason for floating before strokes.",
+      "B: It says who likes floating, not why it should come first.",
+      "C: It is about strokes being slow to learn. It gives no reason to put floating before them."
+     ]
+    }
+   ],
+   "trap": "A fact about floating or about strokes is not enough. It has to say why floating should come first.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "sub": "CT1c"
+  },
+  {
+   "id": "CT1-T7",
+   "tier": "test",
+   "stem": "A bus driver says: \"Passengers should get on at the front door and get off at the back door.\"\n\nWhich one of these statements, if true, best supports the bus driver's claim?",
+   "figure": null,
+   "options": [
+    "Some passengers like to sit near the front.",
+    "When people get on and off through the same door, the bus has to wait longer at each stop.",
+    "Most buses in the city have two doors, and both of them are wide enough for a wheelchair or a pram.",
+    "Passengers should always hold on while the bus is moving."
+   ],
+   "answer": 1,
+   "why": [
+    "Where people sit is not the same as which door they use.",
+    "",
+    "That makes the idea possible, but it doesn’t say why it is better.",
+    "This is a different piece of advice about safety."
+   ],
+   "methods": [
+    {
+     "name": "Find the exact claim",
+     "steps": [
+      "The claim is about using two different doors.",
+      "The right choice says what goes wrong when everyone uses one door."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: Where people sit is not the same as which door they use.",
+      "C: That makes the idea possible, but it doesn’t say why it is better.",
+      "D: This is a different piece of advice about safety."
+     ]
+    }
+   ],
+   "trap": "Having two doors is needed for the plan, but it is not a reason to do it.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "sub": "CT1c"
+  },
+  {
+   "id": "CT1-T8",
+   "tier": "test",
+   "stem": "A gardener says: \"Water the vegetable garden early in the morning, not in the middle of the day.\"\n\nWhich one of these statements, if true, best supports the gardener's claim?",
+   "figure": null,
+   "options": [
+    "Vegetables from the garden taste better than vegetables from a shop.",
+    "Many people are busy in the morning.",
+    "In the middle of the day the sun dries up much of the water before it reaches the roots.",
+    "Vegetables cannot grow without water, and small plants dry out much faster than big ones."
+   ],
+   "answer": 2,
+   "why": [
+    "This is about taste, not about when to water.",
+    "This pushes against the claim.",
+    "",
+    "This is a reason to water at some time. It fits the middle of the day just as well."
+   ],
+   "methods": [
+    {
+     "name": "Find the exact claim",
+     "steps": [
+      "The claim compares two times of day.",
+      "The right choice shows what is wrong with the middle of the day."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: This is about taste, not about when to water.",
+      "B: This pushes against the claim.",
+      "D: This is a reason to water at some time. It fits the middle of the day just as well."
+     ]
+    }
+   ],
+   "trap": "“Vegetables need water” is true, but it doesn’t help you choose a time.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "sub": "CT1c"
+  },
+  {
+   "id": "CT1-T9",
+   "tier": "test",
+   "stem": "A shop owner says: \"Putting the fruit near the door will help me sell more fruit.\"\n\nWhich one of these statements, if true, best supports the shop owner's claim?",
+   "figure": null,
+   "options": [
+    "The fruit is delivered to the shop through the back door.",
+    "Shoppers buy more of the things they see first when they walk in.",
+    "The shop also sells bread and milk, which are kept near the back wall.",
+    "Fruit is good for you."
+   ],
+   "answer": 1,
+   "why": [
+    "How the fruit arrives doesn’t affect what shoppers buy.",
+    "",
+    "It says where other things are, not what happens when fruit is near the door.",
+    "It is a reason to eat fruit, not a reason the door is a good spot."
+   ],
+   "methods": [
+    {
+     "name": "Find the exact claim",
+     "steps": [
+      "The claim links a place (near the door) with a result (more fruit sold).",
+      "The right choice joins those two things together."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: How the fruit arrives doesn’t affect what shoppers buy.",
+      "C: It says where other things are, not what happens when fruit is near the door.",
+      "D: It is a reason to eat fruit, not a reason the door is a good spot."
+     ]
+    }
+   ],
+   "trap": "The right choice never mentions fruit. It still supports the claim, because fruit by the door would be seen first.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "sub": "CT1c"
+  },
+  {
+   "id": "CT1-H5",
+   "tier": "hard",
+   "stem": "A librarian says: \"Our library should stay open later on Thursdays, even though it will cost more money.\"\n\nWhich one of these statements, if true, best supports the librarian's claim?",
+   "figure": null,
+   "options": [
+    "Staying open later on Thursdays would cost $200 a week, and the library would have to buy fewer books to pay for it.",
+    "The library is already open late on Mondays, and very few people come.",
+    "The library has more than 20 000 books.",
+    "On Thursdays, many families arrive after work and find that the library has just closed."
+   ],
+   "answer": 3,
+   "why": [
+    "It tells you the cost. The claim says to do it in spite of the cost.",
+    "This hints that late opening is not much use.",
+    "That is true whatever the opening hours are.",
+    ""
+   ],
+   "methods": [
+    {
+     "name": "Find the exact claim",
+     "steps": [
+      "The claim admits the cost, so we need a benefit big enough to be worth it.",
+      "The right choice shows that people would really use the extra Thursday time."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: It tells you the cost. The claim says to do it in spite of the cost.",
+      "B: This hints that late opening is not much use.",
+      "C: That is true whatever the opening hours are."
+     ]
+    }
+   ],
+   "trap": "A choice about the cost repeats the part the librarian already admits.",
+   "targetSeconds": 55,
+   "needsSketch": false,
+   "sub": "CT1c"
+  },
+  {
+   "id": "CT1-H6",
+   "tier": "hard",
+   "stem": "A running coach says: \"Slow runs, not just fast ones, help runners to get faster.\"\n\nWhich one of these statements, if true, best supports the running coach's claim?",
+   "figure": null,
+   "options": [
+    "Runners who added slow runs to their fast training improved their race times more than runners who trained only fast.",
+    "Fast training helps runners to get faster.",
+    "Some champion runners do not enjoy slow runs, but they still do one every week because their coach has asked them to.",
+    "Slow runs are more relaxing than fast runs."
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "This is about the fast runs. The claim is about the slow ones.",
+    "What they like doesn’t tell us whether slow runs work.",
+    "Relaxing is not the same as getting faster."
+   ],
+   "methods": [
+    {
+     "name": "Find the exact claim",
+     "steps": [
+      "The key words are ‘slow runs, not just fast ones’.",
+      "The right choice compares two groups, and the only difference is the slow runs."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "B: This is about the fast runs. The claim is about the slow ones.",
+      "C: What they like doesn’t tell us whether slow runs work.",
+      "D: Relaxing is not the same as getting faster."
+     ]
+    }
+   ],
+   "trap": "“Fast training helps” sounds right, but it leaves out the part of the claim we need to support.",
+   "targetSeconds": 55,
+   "needsSketch": false,
+   "sub": "CT1d"
+  },
+  {
+   "id": "CT1-H7",
+   "tier": "hard",
+   "stem": "A teacher says: \"Moving our spelling test from Friday to Monday made the scores go up.\"\n\nWhich one of these statements, if true, best supports the teacher's claim?",
+   "figure": null,
+   "options": [
+    "Other classes have their spelling test on Wednesday.",
+    "The words were just as hard as before, and nothing else about spelling lessons changed.",
+    "Nearly all of the students told the teacher that they liked having the test on Monday.",
+    "The scores went up again when the class started a new reading program."
+   ],
+   "answer": 1,
+   "why": [
+    "It tells us about other classes, not about why these scores went up.",
+    "",
+    "Liking the new day isn’t the same as scoring more because of it.",
+    "This gives a different reason for higher scores."
+   ],
+   "methods": [
+    {
+     "name": "Find the exact claim",
+     "steps": [
+      "The claim says the change of day CAUSED the better scores.",
+      "To support a cause, rule out the other possible causes. The right choice does that."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: It tells us about other classes, not about why these scores went up.",
+      "C: Liking the new day isn’t the same as scoring more because of it.",
+      "D: This gives a different reason for higher scores."
+     ]
+    }
+   ],
+   "trap": "If something else changed at the same time, we could not tell which change did it.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "sub": "CT1d"
+  },
+  {
+   "id": "CT1-H8",
+   "tier": "hard",
+   "stem": "A council worker says: \"The new speed bumps have made Elm Street safer for people who are walking.\"\n\nWhich one of these statements, if true, best supports the council worker's claim?",
+   "figure": null,
+   "options": [
+    "Since the speed bumps were built, cars on Elm Street have been driving much more slowly.",
+    "Drivers say that the speed bumps are annoying and that they make a loud noise at night.",
+    "Elm Street has shops on both sides.",
+    "The speed bumps took three weeks to build."
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "That is how drivers feel, not whether walkers are safer.",
+    "That was true before the speed bumps as well.",
+    "How long they took doesn’t tell us whether the street is safer."
+   ],
+   "methods": [
+    {
+     "name": "Find the exact claim",
+     "steps": [
+      "The claim is about the effect of the bumps on people walking.",
+      "Slower cars are less dangerous to walkers, so the right choice links the bumps to safety."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "B: That is how drivers feel, not whether walkers are safer.",
+      "C: That was true before the speed bumps as well.",
+      "D: How long they took doesn’t tell us whether the street is safer."
+     ]
+    }
+   ],
+   "trap": "You have to join two steps: bumps make cars slower, and slower cars are safer for walkers.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "sub": "CT1c"
+  },
+  {
+   "id": "CT1-H9",
+   "tier": "hard",
+   "stem": "A museum guide says: \"Visitors learn more when they visit in small groups.\"\n\nWhich one of these statements, if true, best supports the museum guide's claim?",
+   "figure": null,
+   "options": [
+    "Small groups fit more easily in the lift.",
+    "In small groups, visitors ask more questions, and they remember the answers.",
+    "Visitors to the museum come from many countries.",
+    "Large groups pay less for each ticket, and they can book a guide for free."
+   ],
+   "answer": 1,
+   "why": [
+    "That is handy, but it is not about learning.",
+    "",
+    "It says nothing about the size of the group.",
+    "That is about price, and it favours large groups."
+   ],
+   "methods": [
+    {
+     "name": "Find the exact claim",
+     "steps": [
+      "The claim links group size to LEARNING.",
+      "The right choice shows small groups asking, hearing answers and remembering."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: That is handy, but it is not about learning.",
+      "C: It says nothing about the size of the group.",
+      "D: That is about price, and it favours large groups."
+     ]
+    }
+   ],
+   "trap": "Several choices are good things about small groups or the museum. Only one is about learning.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "sub": "CT1a"
+  },
+  {
+   "id": "CT1-H10",
+   "tier": "hard",
+   "stem": "A dog trainer says: \"You should reward your dog straight away when it does the right thing, not later.\"\n\nWhich one of these statements, if true, best supports the dog trainer's claim?",
+   "figure": null,
+   "options": [
+    "Some owners forget to reward their dogs.",
+    "Dogs that have been trained are easier to look after than dogs that have not been trained.",
+    "A dog links a reward with whatever it did just before it got the reward.",
+    "Dogs like food rewards better than toys."
+   ],
+   "answer": 2,
+   "why": [
+    "That is a fact about owners. It doesn’t show that quick rewards work better.",
+    "This is a reason to train a dog, but it doesn’t tell you when to reward it.",
+    "",
+    "This is about which reward, not when to give it."
+   ],
+   "methods": [
+    {
+     "name": "Find the exact claim",
+     "steps": [
+      "The key words are ‘straight away, not later’.",
+      "If a dog links the reward to what it just did, a late reward teaches the wrong thing."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: That is a fact about owners. It doesn’t show that quick rewards work better.",
+      "B: This is a reason to train a dog, but it doesn’t tell you when to reward it.",
+      "D: This is about which reward, not when to give it."
+     ]
+    }
+   ],
+   "trap": "Look for a reason about TIMING. A reason for giving rewards at all is not enough.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "sub": "CT1c"
+  },
+  {
+   "id": "CT1-S7",
+   "tier": "stretch",
+   "stem": "A farmer says: \"It was the new fence, not the new dog, that stopped foxes from taking my chickens.\"\n\nWhich one of these statements, if true, best supports the farmer's claim?",
+   "figure": null,
+   "options": [
+    "Before the farmer had the fence and the dog, foxes were taking at least one chicken from the farm every week.",
+    "The dog barks loudly whenever a fox comes near.",
+    "The fence cost more than the dog.",
+    "The dog arrived a month after the fence was finished, and no chickens were taken during that month."
+   ],
+   "answer": 3,
+   "why": [
+    "This shows there was a problem, but not which change fixed it.",
+    "This is a reason to think the dog did it.",
+    "The price doesn’t show which one worked.",
+    ""
+   ],
+   "methods": [
+    {
+     "name": "Find the exact claim",
+     "steps": [
+      "Two things changed. We need to know which one worked.",
+      "The right choice gives us a time with the fence and WITHOUT the dog, and the chickens were safe."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: This shows there was a problem, but not which change fixed it.",
+      "B: This is a reason to think the dog did it.",
+      "C: The price doesn’t show which one worked."
+     ]
+    }
+   ],
+   "trap": "The “before” fact feels strong, but it fits the dog just as well as the fence.",
+   "targetSeconds": 65,
+   "needsSketch": false,
+   "sub": "CT1d"
+  },
+  {
+   "id": "CT1-S8",
+   "tier": "stretch",
+   "stem": "A principal says: \"Our school does not need a second oval.\"\n\nWhich one of these statements, if true, best supports the principal's claim?",
+   "figure": null,
+   "options": [
+    "Some nearby schools have only one oval.",
+    "A second oval would be useful for the many sports teams that miss out now.",
+    "There is never a time when more than one class or team wants to use the oval.",
+    "The school’s oval is covered in grass."
+   ],
+   "answer": 2,
+   "why": [
+    "Those schools may need another one too. It doesn’t show that this school has enough.",
+    "This is a reason FOR a second oval.",
+    "",
+    "It describes the oval, but not whether one is enough."
+   ],
+   "methods": [
+    {
+     "name": "Find the exact claim",
+     "steps": [
+      "This is a ‘does NOT need’ claim, so we need to show that one oval is enough.",
+      "If nobody ever has to wait or miss out, one is enough."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: Those schools may need another one too. It doesn’t show that this school has enough.",
+      "B: This is a reason FOR a second oval.",
+      "D: It describes the oval, but not whether one is enough."
+     ]
+    }
+   ],
+   "trap": "What other schools have doesn’t tell you what this school needs.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "sub": "CT1a"
+  },
+  {
+   "id": "CT1-S9",
+   "tier": "stretch",
+   "stem": "A bike shop owner says: \"Children who own a bike lock lose fewer bikes, so every child should buy a lock.\"\n\nWhich one of these statements, if true, best supports the bike shop owner's claim?",
+   "figure": null,
+   "options": [
+    "Children with and without locks leave their bikes in the same places for the same amount of time.",
+    "Locks come in many colours.",
+    "Some children do not own a bike.",
+    "Children who own a bike lock are also more careful than other children about where they leave their bikes."
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "The colour has nothing to do with losing bikes.",
+    "They don’t need a lock, but this doesn’t show that locks work.",
+    "This weakens the claim: being careful might be the real reason."
+   ],
+   "methods": [
+    {
+     "name": "Find the exact claim",
+     "steps": [
+      "The owner thinks the LOCK is the reason fewer bikes are lost.",
+      "The right choice makes the two groups the same in every other way, so the lock is the only difference left."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "B: The colour has nothing to do with losing bikes.",
+      "C: They don’t need a lock, but this doesn’t show that locks work.",
+      "D: This weakens the claim: being careful might be the real reason."
+     ]
+    }
+   ],
+   "trap": "If lock owners are also more careful, the lock might not be the reason. That choice works against the claim.",
+   "targetSeconds": 70,
+   "needsSketch": false,
+   "sub": "CT1d"
+  },
+  {
+   "id": "CT1-S10",
+   "tier": "stretch",
+   "stem": "A ferry captain says: \"Leaving five minutes earlier each morning will help our passengers get to work on time, even though the trip takes just as long.\"\n\nWhich one of these statements, if true, best supports the ferry captain's claim?",
+   "figure": null,
+   "options": [
+    "Some passengers read the news during the trip.",
+    "Passengers would have to get up five minutes earlier, and some of them say that they are tired already.",
+    "The ferry trip is quicker than driving to the city.",
+    "At the moment the ferry arrives one minute after the city train has left."
+   ],
+   "answer": 3,
+   "why": [
+    "What they do on board doesn’t affect when they arrive.",
+    "This is a cost of the plan, not a benefit.",
+    "It compares ferry and car. It doesn’t show what five minutes would change.",
+    ""
+   ],
+   "methods": [
+    {
+     "name": "Find the exact claim",
+     "steps": [
+      "The trip is no shorter, so the earlier ARRIVAL has to make the difference.",
+      "Arriving five minutes sooner means catching the train they now just miss."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: What they do on board doesn’t affect when they arrive.",
+      "B: This is a cost of the plan, not a benefit.",
+      "C: It compares ferry and car. It doesn’t show what five minutes would change."
+     ]
+    }
+   ],
+   "trap": "The claim is about getting to work, not just getting off the ferry. Look for what happens next.",
+   "targetSeconds": 70,
+   "needsSketch": false,
+   "sub": "CT1c"
+  },
+  {
+   "id": "CT1-S11",
+   "tier": "stretch",
+   "stem": "A school cook says: \"Students are throwing away less food because we now let them serve themselves.\"\n\nWhich one of these statements, if true, best supports the school cook's claim?",
+   "figure": null,
+   "options": [
+    "On days when the cook serves the food, students still throw away as much as they used to.",
+    "Students enjoy serving themselves.",
+    "The school has bought smaller bins this year.",
+    "Students say that the food tastes much better this year than it did last year, when there was a different cook."
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "Enjoying it doesn’t show that it causes less waste.",
+    "Smaller bins don’t tell us how much is thrown away, or why.",
+    "Better food could be the reason instead."
+   ],
+   "methods": [
+    {
+     "name": "Find the exact claim",
+     "steps": [
+      "The claim is about the CAUSE: serving themselves.",
+      "The right choice takes the cause away for a day, and the waste comes back."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "B: Enjoying it doesn’t show that it causes less waste.",
+      "C: Smaller bins don’t tell us how much is thrown away, or why.",
+      "D: Better food could be the reason instead."
+     ]
+    }
+   ],
+   "trap": "“The food tastes better” gives a different cause, so it makes the claim weaker.",
+   "targetSeconds": 70,
+   "needsSketch": false,
+   "sub": "CT1d"
   }
  ]
 }

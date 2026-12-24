@@ -889,6 +889,621 @@
    "targetSeconds": 65,
    "needsSketch": false,
    "sub": "CT2b"
+  },
+  {
+   "id": "CT2-T6",
+   "tier": "test",
+   "stem": "If a plant gets too much sun, its leaves turn yellow. The leaves on Priya’s plant have turned yellow.\n\nPriya: \"So my plant must be getting too much sun.\"\n\nWhich one of the following sentences shows the mistake Priya has made?",
+   "figure": null,
+   "options": [
+    "Plants need some sun to grow.",
+    "Some plants have leaves that are yellow or red, not green, to begin with.",
+    "Leaves can turn yellow for reasons other than too much sun.",
+    "Priya might not like yellow leaves."
+   ],
+   "answer": 2,
+   "why": [
+    "True, but Priya didn’t say anything against that.",
+    "Priya’s plant’s leaves TURNED yellow, so they were not always yellow.",
+    "",
+    "What she likes doesn’t affect her reasoning."
+   ],
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Backwards rule' mistake.",
+      "The rule goes: too much sun, so yellow leaves.",
+      "Priya used it backwards: yellow leaves, so too much sun. Too much water might do it as well."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: True, but Priya didn’t say anything against that.",
+      "B: Priya’s plant’s leaves TURNED yellow, so they were not always yellow.",
+      "D: What she likes doesn’t affect her reasoning."
+     ]
+    }
+   ],
+   "trap": "A rule that goes one way doesn’t have to work the other way.",
+   "targetSeconds": 55,
+   "needsSketch": false,
+   "sub": "CT2b"
+  },
+  {
+   "id": "CT2-T7",
+   "tier": "test",
+   "stem": "To win the art prize, a painting must be handed in by Friday. Lachlan handed in his painting on Wednesday.\n\nLachlan: \"I handed it in on time, so I will win the art prize.\"\n\nWhich one of the following sentences shows the mistake Lachlan has made?",
+   "figure": null,
+   "options": [
+    "Handing a painting in on time does not mean it will win.",
+    "The prize might be given out on Monday.",
+    "Some paintings might be handed in after Friday.",
+    "Lachlan might have painted more than one picture."
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "When the prize is given doesn’t matter here.",
+    "Those can’t win, but that doesn’t mean Lachlan will.",
+    "That doesn’t change the mistake in what he said."
+   ],
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Needed isn't enough' mistake.",
+      "Being on time is needed to win, but lots of paintings will be on time.",
+      "It is not enough by itself."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "B: When the prize is given doesn’t matter here.",
+      "C: Those can’t win, but that doesn’t mean Lachlan will.",
+      "D: That doesn’t change the mistake in what he said."
+     ]
+    }
+   ],
+   "trap": "Look for the choice that says “needed, but not enough”.",
+   "targetSeconds": 55,
+   "needsSketch": false,
+   "sub": "CT2a"
+  },
+  {
+   "id": "CT2-T8",
+   "tier": "test",
+   "stem": "Yusuf’s family has a green car. All four of his neighbours have green cars.\n\nYusuf: \"Green must be the most common colour for cars in Australia.\"\n\nWhich one of the following sentences shows the mistake Yusuf has made?",
+   "figure": null,
+   "options": [
+    "Some cars are painted two colours.",
+    "Yusuf might have made a mistake about the colour of one of the cars in his street.",
+    "The cars in one street might not be like the cars in the whole country.",
+    "His neighbours might buy new cars next year."
+   ],
+   "answer": 2,
+   "why": [
+    "That could be true, but it isn’t the mistake.",
+    "He knows they are green. The problem is how few cars he looked at.",
+    "",
+    "What they buy later doesn’t fix his reasoning."
+   ],
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Just me isn't everyone' mistake.",
+      "Yusuf looked at five cars in one street.",
+      "There are millions of cars in Australia. Five of them can’t tell you."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: That could be true, but it isn’t the mistake.",
+      "B: He knows they are green. The problem is how few cars he looked at.",
+      "D: What they buy later doesn’t fix his reasoning."
+     ]
+    }
+   ],
+   "trap": "The facts he gives can all be true. The mistake is stretching them to the whole country.",
+   "targetSeconds": 55,
+   "needsSketch": false,
+   "sub": "CT2d"
+  },
+  {
+   "id": "CT2-T9",
+   "tier": "test",
+   "stem": "Most of the shops in the arcade open at 9 o’clock. The toy shop is in the arcade.\n\nGreta: \"So the toy shop must open at 9 o’clock.\"\n\nWhich one of the following sentences shows the mistake Greta has made?",
+   "figure": null,
+   "options": [
+    "Some of the shops in the arcade might close earlier in the afternoon than the toy shop does.",
+    "The toy shop might be one of the shops that does not open at 9 o’clock.",
+    "The toy shop might sell books as well as toys.",
+    "Greta might get to the arcade before 9 o’clock."
+   ],
+   "answer": 1,
+   "why": [
+    "Greta is talking about opening time, not closing time.",
+    "",
+    "What it sells doesn’t tell us when it opens.",
+    "When Greta arrives doesn’t change when the shop opens."
+   ],
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Most isn't all' mistake.",
+      "‘Most’ leaves room for some that are different.",
+      "The toy shop could be one of those."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: Greta is talking about opening time, not closing time.",
+      "C: What it sells doesn’t tell us when it opens.",
+      "D: When Greta arrives doesn’t change when the shop opens."
+     ]
+    }
+   ],
+   "trap": "“Most” makes it likely. Greta said “must”.",
+   "targetSeconds": 55,
+   "needsSketch": false,
+   "sub": "CT2f"
+  },
+  {
+   "id": "CT2-H5",
+   "tier": "hard",
+   "stem": "Mr Osei’s tomatoes grew bigger this year than last year. This year he played music in the garden every day.\n\nMr Osei: \"The music must have made my tomatoes grow bigger.\"\n\nWhich one of the following sentences shows the mistake Mr Osei has made?",
+   "figure": null,
+   "options": [
+    "Something else, such as more rain, might have made the tomatoes grow bigger this year.",
+    "Tomatoes do not have ears, so they cannot hear the music that Mr Osei plays in his garden.",
+    "Mr Osei might have played different songs each day.",
+    "His tomatoes might be smaller again next year."
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "That might be true, but the mistake is in how he got from his facts to his answer.",
+    "Which songs he played doesn’t show the mistake.",
+    "Next year doesn’t tell us what caused this year’s growth."
+   ],
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Could be something else' mistake.",
+      "Two things happened together: music and bigger tomatoes.",
+      "That doesn’t prove one caused the other. The weather, soil or water could have changed too."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "B: That might be true, but the mistake is in how he got from his facts to his answer.",
+      "C: Which songs he played doesn’t show the mistake.",
+      "D: Next year doesn’t tell us what caused this year’s growth."
+     ]
+    }
+   ],
+   "trap": "“Tomatoes can’t hear” argues about music. The mistake is ignoring the other possible causes.",
+   "targetSeconds": 55,
+   "needsSketch": false,
+   "sub": "CT2c"
+  },
+  {
+   "id": "CT2-H6",
+   "tier": "hard",
+   "stem": "In a goal-shooting contest, Nadia scored 12 goals and Hugo scored 9 goals.\n\nNadia: \"I scored more goals, so I am the more accurate shooter.\"\n\nWhich one of the following sentences shows the mistake Nadia has made?",
+   "figure": null,
+   "options": [
+    "Hugo might have scored more goals than Nadia in last year’s contest.",
+    "Twelve is only three more than nine.",
+    "Goal shooting is only one part of netball.",
+    "Nadia might have had many more shots than Hugo."
+   ],
+   "answer": 3,
+   "why": [
+    "Last year’s score doesn’t show what is wrong with this year’s comparison.",
+    "Three more is still more. The size of the gap isn’t the mistake.",
+    "She only claims to be more accurate at shooting.",
+    ""
+   ],
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Unfair comparison' mistake.",
+      "Accurate means a high share of your shots go in.",
+      "12 goals from 40 shots is less accurate than 9 goals from 10 shots."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: Last year’s score doesn’t show what is wrong with this year’s comparison.",
+      "B: Three more is still more. The size of the gap isn’t the mistake.",
+      "C: She only claims to be more accurate at shooting."
+     ]
+    }
+   ],
+   "trap": "More goals is a fact. “More accurate” needs the number of shots too.",
+   "targetSeconds": 55,
+   "needsSketch": false,
+   "sub": "CT2e"
+  },
+  {
+   "id": "CT2-H7",
+   "tier": "hard",
+   "stem": "Anyone who wants to be a camp leader must be at least 16 and must have a first-aid certificate. Rosie is 17.\n\nTheo: \"Rosie is old enough, so she can be a camp leader.\"\n\nWhich one of the following sentences shows the mistake Theo has made?",
+   "figure": null,
+   "options": [
+    "Rosie might look younger than 17.",
+    "Some camp leaders might be older than Rosie.",
+    "Rosie might not have a first-aid certificate.",
+    "Theo might be too young to be a camp leader."
+   ],
+   "answer": 2,
+   "why": [
+    "Her real age is what matters, and we are told it.",
+    "That doesn’t stop Rosie from being one.",
+    "",
+    "Theo was talking about Rosie, not himself."
+   ],
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Needed isn't enough' mistake.",
+      "There are TWO things a leader must have.",
+      "Theo checked only one of them."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: Her real age is what matters, and we are told it.",
+      "B: That doesn’t stop Rosie from being one.",
+      "D: Theo was talking about Rosie, not himself."
+     ]
+    }
+   ],
+   "trap": "Count how many things are needed, then count how many were checked.",
+   "targetSeconds": 55,
+   "needsSketch": false,
+   "sub": "CT2a"
+  },
+  {
+   "id": "CT2-H8",
+   "tier": "hard",
+   "stem": "Every student who finished the extra maths booklet got a sticker. Oscar has a sticker.\n\nMs Bianchi: \"Oscar must have finished the extra maths booklet.\"\n\nWhich one of the following sentences shows the mistake Ms Bianchi has made?",
+   "figure": null,
+   "options": [
+    "Some students might have finished the booklet and then lost the sticker they were given.",
+    "Oscar might have found the booklet easy.",
+    "There might not have been enough stickers for everyone.",
+    "Students might be able to get a sticker for something else."
+   ],
+   "answer": 3,
+   "why": [
+    "Those students are not Oscar. He has a sticker.",
+    "That would still mean he finished it.",
+    "We are told every student who finished got one.",
+    ""
+   ],
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Backwards rule' mistake.",
+      "The rule goes: finished the booklet, so got a sticker.",
+      "Ms Bianchi used it backwards. Nobody said stickers are ONLY for the booklet."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: Those students are not Oscar. He has a sticker.",
+      "B: That would still mean he finished it.",
+      "C: We are told every student who finished got one."
+     ]
+    }
+   ],
+   "trap": "“Every student who finished got a sticker” is not the same as “only students who finished got a sticker”.",
+   "targetSeconds": 60,
+   "needsSketch": false,
+   "sub": "CT2b"
+  },
+  {
+   "id": "CT2-H9",
+   "tier": "hard",
+   "stem": "Last year 5 students at Hill School broke an arm. This year 10 students did.\n\nDr Patel: \"Hill School has become twice as dangerous.\"\n\nWhich one of the following sentences shows the mistake Dr Patel has made?",
+   "figure": null,
+   "options": [
+    "A broken arm takes about six weeks to get better.",
+    "The students might have broken their arms at home or at sport, not at school.",
+    "Ten is exactly twice as many as five.",
+    "Some of the students at Hill School might have broken a leg this year instead of an arm."
+   ],
+   "answer": 1,
+   "why": [
+    "How long it takes to heal isn’t part of the reasoning.",
+    "",
+    "That is true. The mistake is in what Dr Patel says it means.",
+    "That would not show what is wrong with using broken arms this way."
+   ],
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Unfair comparison' mistake.",
+      "The numbers count students with broken arms, wherever it happened.",
+      "They don’t measure how dangerous the SCHOOL is."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: How long it takes to heal isn’t part of the reasoning.",
+      "C: That is true. The mistake is in what Dr Patel says it means.",
+      "D: That would not show what is wrong with using broken arms this way."
+     ]
+    }
+   ],
+   "trap": "The doubling is correct. Ask what is really being counted.",
+   "targetSeconds": 65,
+   "needsSketch": false,
+   "sub": "CT2e"
+  },
+  {
+   "id": "CT2-H10",
+   "tier": "hard",
+   "stem": "A website asked its visitors: \"Do you enjoy using the internet?\" Nearly everyone said yes.\n\nThe owner: \"This shows that nearly everyone in our town enjoys using the internet.\"\n\nWhich one of the following sentences shows the mistake the owner has made?",
+   "figure": null,
+   "options": [
+    "Some of the people in the town might use a phone to go on the internet instead of a computer.",
+    "The website might ask a different question next week.",
+    "People who do not enjoy the internet would hardly ever visit the website to answer.",
+    "Some people might have answered the question twice."
+   ],
+   "answer": 2,
+   "why": [
+    "You can use the internet on either, so this doesn’t matter.",
+    "Next week’s question doesn’t affect this one.",
+    "",
+    "That could happen, but it isn’t the main problem."
+   ],
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Just me isn't everyone' mistake.",
+      "Only people already using the internet could answer.",
+      "They are not a fair picture of the whole town."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: You can use the internet on either, so this doesn’t matter.",
+      "B: Next week’s question doesn’t affect this one.",
+      "D: That could happen, but it isn’t the main problem."
+     ]
+    }
+   ],
+   "trap": "It isn’t about how MANY people answered, but WHICH people could answer.",
+   "targetSeconds": 65,
+   "needsSketch": false,
+   "sub": "CT2d"
+  },
+  {
+   "id": "CT2-S7",
+   "tier": "stretch",
+   "stem": "When the lights went out, Farah looked outside and saw that the street lights were out too.\n\nFarah: \"Either a wire is down in our street or the power station has a problem. No wires are down in our street, so it must be the power station.\"\n\nWhich one of the following sentences shows the mistake Farah has made?",
+   "figure": null,
+   "options": [
+    "Farah might not know where the power station is.",
+    "The street lights might be on a different switch from the lights in Farah’s house.",
+    "A wire might come down in the street tomorrow.",
+    "There might be another cause that Farah did not think of."
+   ],
+   "answer": 3,
+   "why": [
+    "She doesn’t need to know that for her reasoning.",
+    "They went out together, so that doesn’t show her mistake.",
+    "That can’t explain why the lights are out now.",
+    ""
+   ],
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Could be something else' mistake.",
+      "Crossing out one of two works only if there really are just two.",
+      "A wire could be down somewhere else, or a substation could have failed."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: She doesn’t need to know that for her reasoning.",
+      "B: They went out together, so that doesn’t show her mistake.",
+      "C: That can’t explain why the lights are out now."
+     ]
+    }
+   ],
+   "trap": "Crossing things out is good thinking, but only when the list is complete.",
+   "targetSeconds": 70,
+   "needsSketch": false,
+   "sub": "CT2c"
+  },
+  {
+   "id": "CT2-S8",
+   "tier": "stretch",
+   "stem": "Most people who ride the early train work in the city. Most people who work in the city drink coffee.\n\nMr Novak: \"So most people who ride the early train drink coffee.\"\n\nWhich one of the following sentences shows the mistake Mr Novak has made?",
+   "figure": null,
+   "options": [
+    "The early-train riders who work in the city might mostly be people who do not drink coffee.",
+    "Coffee might be sold at the train station.",
+    "Some people who drink coffee do not ride the train.",
+    "Some people on the early train might drink tea as well as coffee."
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "Where it is sold doesn’t matter here.",
+    "That is probably true, but it doesn’t break his chain.",
+    "They would still drink coffee."
+   ],
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Most isn't all' mistake.",
+      "‘Most’ and ‘most’ can’t be joined into a new ‘most’.",
+      "The train riders could be only a small part of the city workers, and that part could be the ones who don’t drink coffee."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "B: Where it is sold doesn’t matter here.",
+      "C: That is probably true, but it doesn’t break his chain.",
+      "D: They would still drink coffee."
+     ]
+    }
+   ],
+   "trap": "A chain of “all” statements works. A chain of “most” statements can snap.",
+   "targetSeconds": 80,
+   "needsSketch": false,
+   "sub": "CT2f"
+  },
+  {
+   "id": "CT2-S9",
+   "tier": "stretch",
+   "stem": "If it is a school holiday, the pool opens at 8 o’clock. Today the pool did not open at 8 o’clock. It opened at 10.\n\nBella: \"So today is not a school holiday. And whenever the pool opens at 8 o’clock, it must be a school holiday.\"\n\nWhich one of the following sentences shows the mistake Bella has made?",
+   "figure": null,
+   "options": [
+    "The pool might close early today.",
+    "Bella might have arrived at the pool after 10 o’clock.",
+    "The pool might open at 8 o’clock on some days that are not school holidays.",
+    "Today might be a school holiday after all."
+   ],
+   "answer": 2,
+   "why": [
+    "Closing time isn’t part of her reasoning.",
+    "We are told when it opened, so when she arrived doesn’t matter.",
+    "",
+    "The rule says it opens at 8 on every school holiday. It didn’t, so that part of Bella’s thinking is right."
+   ],
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Backwards rule' mistake.",
+      "Bella says two things. The first is right: a holiday would mean 8 o’clock.",
+      "The second runs the rule backwards. Swimming training could open the pool at 8 on a school day."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: Closing time isn’t part of her reasoning.",
+      "B: We are told when it opened, so when she arrived doesn’t matter.",
+      "D: The rule says it opens at 8 on every school holiday. It didn’t, so that part of Bella’s thinking is right."
+     ]
+    }
+   ],
+   "trap": "Check each sentence by itself. Only one of them has a mistake.",
+   "targetSeconds": 80,
+   "needsSketch": false,
+   "sub": "CT2b"
+  },
+  {
+   "id": "CT2-S10",
+   "tier": "stretch",
+   "stem": "Last month, 40 people were caught riding bikes without a helmet in Bayside, and only 10 were caught in Hillview.\n\nOfficer Tan: \"People in Hillview are much better at wearing helmets than people in Bayside.\"\n\nWhich one of the following sentences shows the mistake Officer Tan has made?",
+   "figure": null,
+   "options": [
+    "There might be far fewer bike riders in Hillview, or fewer police checking them.",
+    "Some helmets are much safer than others, and the safest ones usually cost more money.",
+    "The numbers might be different next month.",
+    "Some people in Bayside might own two helmets."
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "She is talking about wearing one at all.",
+    "That doesn’t show what is wrong with using this month’s numbers.",
+    "How many helmets they own doesn’t affect who was caught."
+   ],
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Unfair comparison' mistake.",
+      "We know how many were caught, not how many were riding.",
+      "10 out of 20 riders would be much worse than 40 out of 2000."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "B: She is talking about wearing one at all.",
+      "C: That doesn’t show what is wrong with using this month’s numbers.",
+      "D: How many helmets they own doesn’t affect who was caught."
+     ]
+    }
+   ],
+   "trap": "A smaller number isn’t always a better result. Ask: out of how many?",
+   "targetSeconds": 75,
+   "needsSketch": false,
+   "sub": "CT2e"
+  },
+  {
+   "id": "CT2-S11",
+   "tier": "stretch",
+   "stem": "The sign says: \"This lift will not work unless the door is fully closed.\" Kofi closes the door fully, but the lift does not move.\n\nKofi: \"The sign must be wrong.\"\n\nWhich one of the following sentences shows the mistake Kofi has made?",
+   "figure": null,
+   "options": [
+    "Kofi should have taken the stairs.",
+    "The door might open again by itself.",
+    "Kofi might have pressed the wrong button after he had closed the door of the lift.",
+    "The sign does not say that closing the door is all the lift needs."
+   ],
+   "answer": 3,
+   "why": [
+    "That is advice, not a mistake in his thinking.",
+    "We are told he closed it fully and the lift didn’t move.",
+    "This could be why it didn’t move, but it doesn’t say what is wrong with his idea about the sign.",
+    ""
+   ],
+   "methods": [
+    {
+     "name": "Name the mistake card",
+     "steps": [
+      "This is the 'Needed isn't enough' mistake.",
+      "‘Will not work unless closed’ means closing is needed.",
+      "It never promises that the lift will go once the door is closed. It might be switched off, for example."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: That is advice, not a mistake in his thinking.",
+      "B: We are told he closed it fully and the lift didn’t move.",
+      "C: This could be why it didn’t move, but it doesn’t say what is wrong with his idea about the sign."
+     ]
+    }
+   ],
+   "trap": "The button choice gives a possible reason. The question asks for the mistake in what Kofi SAID about the sign.",
+   "targetSeconds": 80,
+   "needsSketch": false,
+   "sub": "CT2a"
   }
  ]
 }

@@ -759,6 +759,856 @@
    "needsSketch": false,
    "sub": "CT3a",
    "box": "Every member of the Robotics Club is in Year 5 or Year 6. All of the Year 6 students are away at camp today."
+  },
+  {
+   "id": "CT3-W6",
+   "tier": "warm",
+   "stem": "Every kitten at the shelter has had a needle.\n\nLola: \"Smudge is a kitten at the shelter, so she has had a needle.\"\n\nDan: \"Rex is a dog at the shelter, so he has not had a needle.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Lola only",
+    "Dan only",
+    "Both Lola and Dan",
+    "Neither Lola nor Dan"
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "Lola is right: every kitten there has had one, and Smudge is a kitten there. Dan is not right: the box only talks about kittens. A dog could have had a needle too.",
+    "Dan is not right: the box only talks about kittens. A dog could have had a needle too.",
+    "Lola is right: every kitten there has had one, and Smudge is a kitten there."
+   ],
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Lola: Every kitten there has had one, and Smudge is a kitten there. Tick.",
+      "Dan: The box only talks about kittens. A dog could have had a needle too. Cross.",
+      "So the answer is: Lola only."
+     ]
+    }
+   ],
+   "trap": "The box says nothing at all about dogs.",
+   "targetSeconds": 50,
+   "needsSketch": false,
+   "sub": "CT3a",
+   "box": "Every kitten at the shelter has had a needle."
+  },
+  {
+   "id": "CT3-W7",
+   "tier": "warm",
+   "stem": "If the flag is red, no one may swim.\n\nIsla: \"The flag is red, so no one may swim.\"\n\nJed: \"Someone is allowed to swim right now, so the flag is not red.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Isla only",
+    "Jed only",
+    "Both Isla and Jed",
+    "Neither Isla nor Jed"
+   ],
+   "answer": 2,
+   "why": [
+    "Jed is right: if it were red, no one could swim. Someone may, so it isn’t red.",
+    "Isla is right: a red flag means no swimming.",
+    "",
+    "Isla is right: a red flag means no swimming. Jed is right: if it were red, no one could swim. Someone may, so it isn’t red."
+   ],
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Isla: A red flag means no swimming. Tick.",
+      "Jed: If it were red, no one could swim. Someone may, so it isn’t red. Tick.",
+      "So the answer is: Both Isla and Jed."
+     ]
+    }
+   ],
+   "trap": "Jed goes backwards with a “not”, and that is safe.",
+   "targetSeconds": 55,
+   "needsSketch": false,
+   "sub": "CT3b",
+   "box": "If the flag is red, no one may swim."
+  },
+  {
+   "id": "CT3-W8",
+   "tier": "warm",
+   "stem": "Some of the players in the band can also sing.\n\nMei: \"At least one player in the band can sing.\"\n\nRory: \"It is possible that every player in the band can sing.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Mei only",
+    "Rory only",
+    "Both Mei and Rory",
+    "Neither Mei nor Rory"
+   ],
+   "answer": 2,
+   "why": [
+    "Rory is right: ‘Some’ doesn’t say that there are others who can’t.",
+    "Mei is right: ‘Some’ means at least one.",
+    "",
+    "Mei is right: ‘Some’ means at least one. Rory is right: ‘Some’ doesn’t say that there are others who can’t."
+   ],
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Mei: ‘Some’ means at least one. Tick.",
+      "Rory: ‘Some’ doesn’t say that there are others who can’t. Tick.",
+      "So the answer is: Both Mei and Rory."
+     ]
+    }
+   ],
+   "trap": "In puzzles, “some” means “at least one”. It could even be all of them.",
+   "targetSeconds": 55,
+   "needsSketch": false,
+   "sub": "CT3c",
+   "box": "Some of the players in the band can also sing."
+  },
+  {
+   "id": "CT3-W9",
+   "tier": "warm",
+   "stem": "Only people with a ticket may go into the hall.\n\nFinn: \"Uma has a ticket, so she went into the hall.\"\n\nAbby: \"Sol was allowed to go into the hall, so he has a ticket.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Finn only",
+    "Abby only",
+    "Both Finn and Abby",
+    "Neither Finn nor Abby"
+   ],
+   "answer": 1,
+   "why": [
+    "Finn is not right: a ticket lets Uma go in. It doesn’t mean she did. Abby is right: only ticket holders are allowed in, so Sol must have had one.",
+    "",
+    "Finn is not right: a ticket lets Uma go in. It doesn’t mean she did.",
+    "Abby is right: only ticket holders are allowed in, so Sol must have had one."
+   ],
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Finn: A ticket lets Uma go in. It doesn’t mean she did. Cross.",
+      "Abby: Only ticket holders are allowed in, so Sol must have had one. Tick.",
+      "So the answer is: Abby only."
+     ]
+    }
+   ],
+   "trap": "“Only people with a ticket” doesn’t say that everyone with a ticket goes in.",
+   "targetSeconds": 55,
+   "needsSketch": false,
+   "sub": "CT3a",
+   "box": "Only people with a ticket may go into the hall."
+  },
+  {
+   "id": "CT3-T6",
+   "tier": "test",
+   "stem": "Whenever the bakery makes cinnamon rolls, the whole street smells of cinnamon.\n\nNed: \"The bakery is not making cinnamon rolls, so the street does not smell of cinnamon.\"\n\nIvy: \"The street smells of cinnamon, so the bakery must be making cinnamon rolls.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Ned only",
+    "Ivy only",
+    "Both Ned and Ivy",
+    "Neither Ned nor Ivy"
+   ],
+   "answer": 3,
+   "why": [
+    "Ned is not right: the smell could come from somewhere else, such as someone’s kitchen.",
+    "Ivy is not right: someone at home could be cooking with cinnamon.",
+    "Ned is not right: the smell could come from somewhere else, such as someone’s kitchen. Ivy is not right: someone at home could be cooking with cinnamon.",
+    ""
+   ],
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Ned: The smell could come from somewhere else, such as someone’s kitchen. Cross.",
+      "Ivy: Someone at home could be cooking with cinnamon. Cross.",
+      "So the answer is: Neither Ned nor Ivy."
+     ]
+    }
+   ],
+   "trap": "The rule only tells you what happens when the bakery IS making rolls. It doesn’t say that nothing else smells of cinnamon.",
+   "targetSeconds": 65,
+   "needsSketch": false,
+   "sub": "CT3b",
+   "box": "Whenever the bakery makes cinnamon rolls, the whole street smells of cinnamon."
+  },
+  {
+   "id": "CT3-T7",
+   "tier": "test",
+   "stem": "No one under 12 can join the diving squad. Everyone in the diving squad trains on Tuesdays.\n\nCleo: \"Ty is 10, so he does not train on Tuesdays.\"\n\nGus: \"Ash is in the diving squad, so Ash is at least 12 and trains on Tuesdays.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Cleo only",
+    "Gus only",
+    "Both Cleo and Gus",
+    "Neither Cleo nor Gus"
+   ],
+   "answer": 1,
+   "why": [
+    "Cleo is not right: Ty isn’t in the diving squad, but he might train on Tuesdays for something else. Gus is right: both rules apply to someone in the squad.",
+    "",
+    "Cleo is not right: Ty isn’t in the diving squad, but he might train on Tuesdays for something else.",
+    "Gus is right: both rules apply to someone in the squad."
+   ],
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Cleo: Ty isn’t in the diving squad, but he might train on Tuesdays for something else. Cross.",
+      "Gus: Both rules apply to someone in the squad. Tick.",
+      "So the answer is: Gus only."
+     ]
+    }
+   ],
+   "trap": "Not being in the squad tells you nothing about Ty’s Tuesdays.",
+   "targetSeconds": 70,
+   "needsSketch": false,
+   "sub": "CT3a",
+   "box": "No one under 12 can join the diving squad. Everyone in the diving squad trains on Tuesdays."
+  },
+  {
+   "id": "CT3-T8",
+   "tier": "test",
+   "stem": "More than half of the children in class 4P walk to school. More than half of the children in class 4P play sport.\n\nKira: \"More than half of the children in 4P walk to school and play sport.\"\n\nZane: \"At least one child in 4P walks to school and plays sport.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Kira only",
+    "Zane only",
+    "Both Kira and Zane",
+    "Neither Kira nor Zane"
+   ],
+   "answer": 1,
+   "why": [
+    "Kira is not right: the overlap could be just one or two children. Zane is right: two groups that are each more than half must overlap.",
+    "",
+    "Kira is not right: the overlap could be just one or two children.",
+    "Zane is right: two groups that are each more than half must overlap."
+   ],
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Kira: The overlap could be just one or two children. Cross.",
+      "Zane: Two groups that are each more than half must overlap. Tick.",
+      "So the answer is: Zane only."
+     ]
+    }
+   ],
+   "trap": "Try 20 children: 11 walk and 11 play sport. The overlap could be only 2.",
+   "targetSeconds": 80,
+   "needsSketch": false,
+   "sub": "CT3c",
+   "box": "More than half of the children in class 4P walk to school. More than half of the children in class 4P play sport."
+  },
+  {
+   "id": "CT3-T9",
+   "tier": "test",
+   "stem": "A box holds 5 blue pens and 2 black pens, and nothing else. Pens are taken out without looking.\n\nAmir: \"If I take out 3 pens, I am sure to get at least one blue pen.\"\n\nBeth: \"If I take out 6 pens, I am sure to get at least one black pen.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Amir only",
+    "Beth only",
+    "Both Amir and Beth",
+    "Neither Amir nor Beth"
+   ],
+   "answer": 2,
+   "why": [
+    "Beth is right: there are only 5 blue pens, so the sixth pen has to be black.",
+    "Amir is right: there are only 2 black pens, so the third pen has to be blue.",
+    "",
+    "Amir is right: there are only 2 black pens, so the third pen has to be blue. Beth is right: there are only 5 blue pens, so the sixth pen has to be black."
+   ],
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Amir: There are only 2 black pens, so the third pen has to be blue. Tick.",
+      "Beth: There are only 5 blue pens, so the sixth pen has to be black. Tick.",
+      "So the answer is: Both Amir and Beth."
+     ]
+    }
+   ],
+   "trap": "For “sure”, think of the unluckiest way it could go.",
+   "targetSeconds": 70,
+   "needsSketch": false,
+   "sub": "CT3d",
+   "box": "A box holds 5 blue pens and 2 black pens, and nothing else. Pens are taken out without looking."
+  },
+  {
+   "id": "CT3-T10",
+   "tier": "test",
+   "stem": "If Dad finishes work early, we have dinner at the park. We never have dinner at the park when it is raining.\n\nSkye: \"It is raining today, so Dad did not finish work early.\"\n\nLuca: \"It is not raining today, so we will have dinner at the park.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Skye only",
+    "Luca only",
+    "Both Skye and Luca",
+    "Neither Skye nor Luca"
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "Skye is right: rain means no park dinner. If Dad had finished early there would be one, so he didn’t. Luca is not right: no rain makes it possible, but Dad might not finish early.",
+    "Luca is not right: no rain makes it possible, but Dad might not finish early.",
+    "Skye is right: rain means no park dinner. If Dad had finished early there would be one, so he didn’t."
+   ],
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Skye: Rain means no park dinner. If Dad had finished early there would be one, so he didn’t. Tick.",
+      "Luca: No rain makes it possible, but Dad might not finish early. Cross.",
+      "So the answer is: Skye only."
+     ]
+    }
+   ],
+   "trap": "Skye joins both rules. Luca treats “not raining” as if it were enough.",
+   "targetSeconds": 80,
+   "needsSketch": false,
+   "sub": "CT3b",
+   "box": "If Dad finishes work early, we have dinner at the park. We never have dinner at the park when it is raining."
+  },
+  {
+   "id": "CT3-T11",
+   "tier": "test",
+   "stem": "All of the books on the trolley are new. All of the books by Ms Reid are on the trolley.\n\nHal: \"This book is not by Ms Reid, so it is not on the trolley.\"\n\nJoy: \"Every new book is on the trolley.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Hal only",
+    "Joy only",
+    "Both Hal and Joy",
+    "Neither Hal nor Joy"
+   ],
+   "answer": 3,
+   "why": [
+    "Hal is not right: the trolley could hold books by other writers too.",
+    "Joy is not right: new books could be on the shelves as well.",
+    "Hal is not right: the trolley could hold books by other writers too. Joy is not right: new books could be on the shelves as well.",
+    ""
+   ],
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Hal: The trolley could hold books by other writers too. Cross.",
+      "Joy: New books could be on the shelves as well. Cross.",
+      "So the answer is: Neither Hal nor Joy."
+     ]
+    }
+   ],
+   "trap": "Follow the arrows: Ms Reid, then trolley, then new. Hal and Joy both go against the arrows.",
+   "targetSeconds": 65,
+   "needsSketch": false,
+   "sub": "CT3a",
+   "box": "All of the books on the trolley are new. All of the books by Ms Reid are on the trolley."
+  },
+  {
+   "id": "CT3-H5",
+   "tier": "hard",
+   "stem": "At the talent show, every singer wore a hat. No one who wore a hat was a juggler.\n\nNell: \"Everyone who was not a juggler wore a hat.\"\n\nRhys: \"No singer was a juggler.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Nell only",
+    "Rhys only",
+    "Both Nell and Rhys",
+    "Neither Nell nor Rhys"
+   ],
+   "answer": 1,
+   "why": [
+    "Nell is not right: a magician might have no hat and not juggle. Rhys is right: singers wore hats, and nobody in a hat was a juggler.",
+    "",
+    "Nell is not right: a magician might have no hat and not juggle.",
+    "Rhys is right: singers wore hats, and nobody in a hat was a juggler."
+   ],
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Nell: A magician might have no hat and not juggle. Cross.",
+      "Rhys: Singers wore hats, and nobody in a hat was a juggler. Tick.",
+      "So the answer is: Rhys only."
+     ]
+    }
+   ],
+   "trap": "“No hat-wearer juggled” doesn’t mean every non-juggler had a hat.",
+   "targetSeconds": 80,
+   "needsSketch": false,
+   "sub": "CT3a",
+   "box": "At the talent show, every singer wore a hat. No one who wore a hat was a juggler."
+  },
+  {
+   "id": "CT3-H6",
+   "tier": "hard",
+   "stem": "Eight children sit around a table. Five of them are wearing something red. Six of them are wearing something blue.\n\nPru: \"At least three of the children are wearing both red and blue.\"\n\nSven: \"All eight children are wearing red or blue or both.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Pru only",
+    "Sven only",
+    "Both Pru and Sven",
+    "Neither Pru nor Sven"
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "Pru is right: 5 + 6 = 11, but there are only 8 children, so at least 3 are counted twice. Sven is not right: five of the six blue children could be the red ones, which leaves two with neither.",
+    "Sven is not right: five of the six blue children could be the red ones, which leaves two with neither.",
+    "Pru is right: 5 + 6 = 11, but there are only 8 children, so at least 3 are counted twice."
+   ],
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Pru: 5 + 6 = 11, but there are only 8 children, so at least 3 are counted twice. Tick.",
+      "Sven: Five of the six blue children could be the red ones, which leaves two with neither. Cross.",
+      "So the answer is: Pru only."
+     ]
+    }
+   ],
+   "trap": "Pru asks about the smallest overlap. Sven needs the overlap to be exactly that small, and it might be bigger.",
+   "targetSeconds": 95,
+   "needsSketch": false,
+   "sub": "CT3d",
+   "box": "Eight children sit around a table. Five of them are wearing something red. Six of them are wearing something blue."
+  },
+  {
+   "id": "CT3-H7",
+   "tier": "hard",
+   "stem": "If the gate is left open, the goat gets out. If the goat gets out, the vegetables are eaten.\n\nOrla: \"The vegetables were eaten, so the gate was left open.\"\n\nBram: \"The gate was not left open, so the goat did not get out.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Orla only",
+    "Bram only",
+    "Both Orla and Bram",
+    "Neither Orla nor Bram"
+   ],
+   "answer": 3,
+   "why": [
+    "Orla is not right: a rabbit could have eaten them.",
+    "Bram is not right: the goat could have jumped the fence.",
+    "Orla is not right: a rabbit could have eaten them. Bram is not right: the goat could have jumped the fence.",
+    ""
+   ],
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Orla: A rabbit could have eaten them. Cross.",
+      "Bram: The goat could have jumped the fence. Cross.",
+      "So the answer is: Neither Orla nor Bram."
+     ]
+    }
+   ],
+   "trap": "An open gate is ONE way for the goat to get out. The box doesn’t say it is the only way.",
+   "targetSeconds": 80,
+   "needsSketch": false,
+   "sub": "CT3b",
+   "box": "If the gate is left open, the goat gets out. If the goat gets out, the vegetables are eaten."
+  },
+  {
+   "id": "CT3-H8",
+   "tier": "hard",
+   "stem": "Every child at the camp chose at least one activity: archery or canoeing. Twelve children chose archery and fifteen chose canoeing.\n\nTara: \"There were at least 15 children at the camp.\"\n\nVik: \"There were no more than 27 children at the camp.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Tara only",
+    "Vik only",
+    "Both Tara and Vik",
+    "Neither Tara nor Vik"
+   ],
+   "answer": 2,
+   "why": [
+    "Vik is right: 12 + 15 = 27, and that is only if nobody chose both.",
+    "Tara is right: the fifteen who chose canoeing are all at the camp.",
+    "",
+    "Tara is right: the fifteen who chose canoeing are all at the camp. Vik is right: 12 + 15 = 27, and that is only if nobody chose both."
+   ],
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Tara: The fifteen who chose canoeing are all at the camp. Tick.",
+      "Vik: 12 + 15 = 27, and that is only if nobody chose both. Tick.",
+      "So the answer is: Both Tara and Vik."
+     ]
+    }
+   ],
+   "trap": "“Exactly 27” would be wrong, because some children may have chosen both. Vik was careful to say “no more than”.",
+   "targetSeconds": 85,
+   "needsSketch": false,
+   "sub": "CT3c",
+   "box": "Every child at the camp chose at least one activity: archery or canoeing. Twelve children chose archery and fifteen chose canoeing."
+  },
+  {
+   "id": "CT3-H9",
+   "tier": "hard",
+   "stem": "You can borrow the telescope only if you have done the star course and an adult is with you.\n\nWes: \"Nina has done the star course but was not able to borrow the telescope, so no adult was with her.\"\n\nAda: \"Reg has done the star course and an adult is with him, so he is sure to be able to borrow the telescope.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Wes only",
+    "Ada only",
+    "Both Wes and Ada",
+    "Neither Wes nor Ada"
+   ],
+   "answer": 3,
+   "why": [
+    "Wes is not right: an adult may have been there. The telescope might have been broken, or out already.",
+    "Ada is not right: both things are needed, but the box doesn’t say that they are enough. Someone else might have the telescope.",
+    "Wes is not right: an adult may have been there. The telescope might have been broken, or out already. Ada is not right: both things are needed, but the box doesn’t say that they are enough. Someone else might have the telescope.",
+    ""
+   ],
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Wes: An adult may have been there. The telescope might have been broken, or out already. Cross.",
+      "Ada: Both things are needed, but the box doesn’t say that they are enough. Someone else might have the telescope. Cross.",
+      "So the answer is: Neither Wes nor Ada."
+     ]
+    }
+   ],
+   "trap": "“Only if” tells you what is needed. It is not a promise.",
+   "targetSeconds": 85,
+   "needsSketch": false,
+   "sub": "CT3a",
+   "box": "You can borrow the telescope only if you have done the star course and an adult is with you."
+  },
+  {
+   "id": "CT3-H10",
+   "tier": "hard",
+   "stem": "A team gets 3 points for a win, 1 point for a draw and 0 points for a loss. The Emus have played 4 games and have 7 points.\n\nCass: \"The Emus have won exactly 2 games.\"\n\nLou: \"The Emus have lost at least 1 game.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Cass only",
+    "Lou only",
+    "Both Cass and Lou",
+    "Neither Cass nor Lou"
+   ],
+   "answer": 2,
+   "why": [
+    "Lou is right: two wins and one draw is three games, so the fourth was a loss.",
+    "Cass is right: two wins and a draw is 7. One win and three draws is only 6, and three wins is 9.",
+    "",
+    "Cass is right: two wins and a draw is 7. One win and three draws is only 6, and three wins is 9. Lou is right: two wins and one draw is three games, so the fourth was a loss."
+   ],
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Cass: Two wins and a draw is 7. One win and three draws is only 6, and three wins is 9. Tick.",
+      "Lou: Two wins and one draw is three games, so the fourth was a loss. Tick.",
+      "So the answer is: Both Cass and Lou."
+     ]
+    }
+   ],
+   "trap": "List every way to make the points in 4 games before you decide.",
+   "targetSeconds": 95,
+   "needsSketch": false,
+   "sub": "CT3d",
+   "box": "A team gets 3 points for a win, 1 point for a draw and 0 points for a loss. The Emus have played 4 games and have 7 points."
+  },
+  {
+   "id": "CT3-S4",
+   "tier": "stretch",
+   "stem": "If the alarm rings, the doors lock. If the doors lock, the lights go off. The lights also go off at 10 pm every night.\n\nMina: \"It is 3 pm and the lights have gone off, so the alarm must have rung.\"\n\nOtto: \"It is 3 pm and the lights are on, so the alarm has not rung.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Mina only",
+    "Otto only",
+    "Both Mina and Otto",
+    "Neither Mina nor Otto"
+   ],
+   "answer": 1,
+   "why": [
+    "Mina is not right: someone may have switched them off. The box doesn’t list every reason. Otto is right: if it had rung, the doors would lock and the lights would be off.",
+    "",
+    "Mina is not right: someone may have switched them off. The box doesn’t list every reason.",
+    "Otto is right: if it had rung, the doors would lock and the lights would be off."
+   ],
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Mina: Someone may have switched them off. The box doesn’t list every reason. Cross.",
+      "Otto: If it had rung, the doors would lock and the lights would be off. Tick.",
+      "So the answer is: Otto only."
+     ]
+    }
+   ],
+   "trap": "Ruling out 10 pm still leaves reasons the box doesn’t mention.",
+   "targetSeconds": 95,
+   "needsSketch": false,
+   "sub": "CT3b",
+   "box": "If the alarm rings, the doors lock. If the doors lock, the lights go off. The lights also go off at 10 pm every night."
+  },
+  {
+   "id": "CT3-S5",
+   "tier": "stretch",
+   "stem": "In a bag there are red, green and yellow lollies. There are 4 red, 3 green and 2 yellow. Lollies are taken out without looking.\n\nEsme: \"I need to take out 4 lollies to be sure of getting two the same colour.\"\n\nKobe: \"I need to take out 8 lollies to be sure of getting one of every colour.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Esme only",
+    "Kobe only",
+    "Both Esme and Kobe",
+    "Neither Esme nor Kobe"
+   ],
+   "answer": 2,
+   "why": [
+    "Kobe is right: the unluckiest first seven are all the red and green. The eighth must be yellow. Seven isn’t enough.",
+    "Esme is right: three could be one of each colour. The fourth must match one of them. Three isn’t enough.",
+    "",
+    "Esme is right: three could be one of each colour. The fourth must match one of them. Three isn’t enough. Kobe is right: the unluckiest first seven are all the red and green. The eighth must be yellow. Seven isn’t enough."
+   ],
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Esme: Three could be one of each colour. The fourth must match one of them. Three isn’t enough. Tick.",
+      "Kobe: The unluckiest first seven are all the red and green. The eighth must be yellow. Seven isn’t enough. Tick.",
+      "So the answer is: Both Esme and Kobe."
+     ]
+    }
+   ],
+   "trap": "For “one of every colour”, the unluckiest case leaves the smallest colour until last.",
+   "targetSeconds": 100,
+   "needsSketch": false,
+   "sub": "CT3d",
+   "box": "In a bag there are red, green and yellow lollies. There are 4 red, 3 green and 2 yellow. Lollies are taken out without looking."
+  },
+  {
+   "id": "CT3-S6",
+   "tier": "stretch",
+   "stem": "Every bird in the aviary is either blue or yellow. Some of the yellow birds can talk. None of the blue birds can talk.\n\nPoppy: \"Any bird in the aviary that can talk is yellow.\"\n\nReece: \"Any bird in the aviary that cannot talk is blue.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Poppy only",
+    "Reece only",
+    "Both Poppy and Reece",
+    "Neither Poppy nor Reece"
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "Poppy is right: a talking bird isn’t blue, and the only other colour is yellow. Reece is not right: some yellow birds can talk, but others might not.",
+    "Reece is not right: some yellow birds can talk, but others might not.",
+    "Poppy is right: a talking bird isn’t blue, and the only other colour is yellow."
+   ],
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Poppy: A talking bird isn’t blue, and the only other colour is yellow. Tick.",
+      "Reece: Some yellow birds can talk, but others might not. Cross.",
+      "So the answer is: Poppy only."
+     ]
+    }
+   ],
+   "trap": "“Some yellow birds can talk” leaves room for yellow birds that can’t.",
+   "targetSeconds": 85,
+   "needsSketch": false,
+   "sub": "CT3c",
+   "box": "Every bird in the aviary is either blue or yellow. Some of the yellow birds can talk. None of the blue birds can talk."
+  },
+  {
+   "id": "CT3-S7",
+   "tier": "stretch",
+   "stem": "Everyone who plays the drums also plays the guitar. No one who plays the guitar plays the flute. Some people who play the piano play the flute.\n\nWilla: \"No one who plays the piano plays the drums.\"\n\nJonah: \"Some people who play the piano do not play the drums.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Willa only",
+    "Jonah only",
+    "Both Willa and Jonah",
+    "Neither Willa nor Jonah"
+   ],
+   "answer": 1,
+   "why": [
+    "Willa is not right: a different piano player might play guitar and drums. Jonah is right: the piano players with a flute don’t play guitar, so they can’t play drums.",
+    "",
+    "Willa is not right: a different piano player might play guitar and drums.",
+    "Jonah is right: the piano players with a flute don’t play guitar, so they can’t play drums."
+   ],
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Willa: A different piano player might play guitar and drums. Cross.",
+      "Jonah: The piano players with a flute don’t play guitar, so they can’t play drums. Tick.",
+      "So the answer is: Jonah only."
+     ]
+    }
+   ],
+   "trap": "Jonah needs only one person. Willa needs it to be true for everybody.",
+   "targetSeconds": 100,
+   "needsSketch": false,
+   "sub": "CT3a",
+   "box": "Everyone who plays the drums also plays the guitar. No one who plays the guitar plays the flute. Some people who play the piano play the flute."
+  },
+  {
+   "id": "CT3-T12",
+   "tier": "test",
+   "stem": "Any swimmer who misses two training sessions in a week is not allowed to race that Saturday.\n\nKip: \"Jo did not miss any training this week, so she is sure to race on Saturday.\"\n\nInes: \"Tom is allowed to race this Saturday, so he did not miss two training sessions this week.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Kip only",
+    "Ines only",
+    "Both Kip and Ines",
+    "Neither Kip nor Ines"
+   ],
+   "answer": 1,
+   "why": [
+    "Kip is not right: Jo is not kept out by this rule, but she might be sick, or not be picked. Ines is right: if he had missed two, he would not be allowed to race.",
+    "",
+    "Kip is not right: Jo is not kept out by this rule, but she might be sick, or not be picked.",
+    "Ines is right: if he had missed two, he would not be allowed to race."
+   ],
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Kip: Jo is not kept out by this rule, but she might be sick, or not be picked. Cross.",
+      "Ines: If he had missed two, he would not be allowed to race. Tick.",
+      "So the answer is: Ines only."
+     ]
+    }
+   ],
+   "trap": "The rule tells you who can’t race. It doesn’t promise a race to everyone else.",
+   "targetSeconds": 70,
+   "needsSketch": false,
+   "sub": "CT3b",
+   "box": "Any swimmer who misses two training sessions in a week is not allowed to race that Saturday."
+  },
+  {
+   "id": "CT3-T13",
+   "tier": "test",
+   "stem": "Six children each took either one or two pieces of fruit from a bowl.\n\nAma: \"The children took at least 6 pieces of fruit altogether.\"\n\nTheo: \"The children took no more than 12 pieces of fruit altogether.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Ama only",
+    "Theo only",
+    "Both Ama and Theo",
+    "Neither Ama nor Theo"
+   ],
+   "answer": 2,
+   "why": [
+    "Theo is right: the most is two each: 6 × 2 = 12.",
+    "Ama is right: the smallest is one each: 6 × 1 = 6.",
+    "",
+    "Ama is right: the smallest is one each: 6 × 1 = 6. Theo is right: the most is two each: 6 × 2 = 12."
+   ],
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Ama: The smallest is one each: 6 × 1 = 6. Tick.",
+      "Theo: The most is two each: 6 × 2 = 12. Tick.",
+      "So the answer is: Both Ama and Theo."
+     ]
+    }
+   ],
+   "trap": "Work out the smallest total and the biggest total. Then check each speaker.",
+   "targetSeconds": 65,
+   "needsSketch": false,
+   "sub": "CT3c",
+   "box": "Six children each took either one or two pieces of fruit from a bowl."
+  },
+  {
+   "id": "CT3-H11",
+   "tier": "hard",
+   "stem": "All of Mr Pohl’s sheep have a blue tag. None of Ms Quill’s sheep have a blue tag.\n\nFay: \"This sheep does not have a blue tag, so it belongs to Ms Quill.\"\n\nGil: \"This sheep has a blue tag, so it does not belong to Ms Quill.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Fay only",
+    "Gil only",
+    "Both Fay and Gil",
+    "Neither Fay nor Gil"
+   ],
+   "answer": 1,
+   "why": [
+    "Fay is not right: It isn’t Mr Pohl’s, but it might belong to another farmer. Gil is right: None of her sheep have a blue tag, so it can’t be hers.",
+    "",
+    "Fay is not right: It isn’t Mr Pohl’s, but it might belong to another farmer.",
+    "Gil is right: None of her sheep have a blue tag, so it can’t be hers."
+   ],
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Fay: It isn’t Mr Pohl’s, but it might belong to another farmer. Cross.",
+      "Gil: None of her sheep have a blue tag, so it can’t be hers. Tick.",
+      "So the answer is: Gil only."
+     ]
+    }
+   ],
+   "trap": "The box never says that these are the only two farmers.",
+   "targetSeconds": 75,
+   "needsSketch": false,
+   "sub": "CT3a",
+   "box": "All of Mr Pohl’s sheep have a blue tag. None of Ms Quill’s sheep have a blue tag."
+  },
+  {
+   "id": "CT3-H12",
+   "tier": "hard",
+   "stem": "If it rains before lunch, sport is moved into the hall. Today sport was moved into the hall.\n\nUna: \"It must have rained before lunch today.\"\n\nBo: \"It cannot have rained after lunch today.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Una only",
+    "Bo only",
+    "Both Una and Bo",
+    "Neither Una nor Bo"
+   ],
+   "answer": 3,
+   "why": [
+    "Una is not right: Sport might have been moved for another reason, such as a wet oval or strong wind.",
+    "Bo is not right: the box says nothing about the weather after lunch.",
+    "Una is not right: Sport might have been moved for another reason, such as a wet oval or strong wind. Bo is not right: the box says nothing about the weather after lunch.",
+    ""
+   ],
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Una: Sport might have been moved for another reason, such as a wet oval or strong wind. Cross.",
+      "Bo: The box says nothing about the weather after lunch. Cross.",
+      "So the answer is: Neither Una nor Bo."
+     ]
+    }
+   ],
+   "trap": "Una runs the rule backwards. Bo adds something the box never says.",
+   "targetSeconds": 75,
+   "needsSketch": false,
+   "sub": "CT3b",
+   "box": "If it rains before lunch, sport is moved into the hall. Today sport was moved into the hall."
+  },
+  {
+   "id": "CT3-S8",
+   "tier": "stretch",
+   "stem": "Ten cards are numbered from 1 to 10. They are face down, and you can’t tell which is which.\n\nOla: \"If I turn over 6 cards, I am sure to get at least one even number.\"\n\nRaf: \"If I turn over 6 cards, I am sure to get two cards that add up to 11.\"\n\nIf the information in the box is true, whose reasoning is correct?",
+   "figure": null,
+   "options": [
+    "Ola only",
+    "Raf only",
+    "Both Ola and Raf",
+    "Neither Ola nor Raf"
+   ],
+   "answer": 2,
+   "why": [
+    "Raf is right: the cards make 5 pairs that add up to 11: 1 and 10, 2 and 9, 3 and 8, 4 and 7, 5 and 6. Six cards can’t all come from different pairs.",
+    "Ola is right: there are only 5 odd cards, so the sixth has to be even.",
+    "",
+    "Ola is right: there are only 5 odd cards, so the sixth has to be even. Raf is right: the cards make 5 pairs that add up to 11: 1 and 10, 2 and 9, 3 and 8, 4 and 7, 5 and 6. Six cards can’t all come from different pairs."
+   ],
+   "methods": [
+    {
+     "name": "Judge one speaker at a time",
+     "steps": [
+      "Ola: There are only 5 odd cards, so the sixth has to be even. Tick.",
+      "Raf: The cards make 5 pairs that add up to 11: 1 and 10, 2 and 9, 3 and 8, 4 and 7, 5 and 6. Six cards can’t all come from different pairs. Tick.",
+      "So the answer is: Both Ola and Raf."
+     ]
+    }
+   ],
+   "trap": "For Raf, don’t try to list every set of 6 cards. Sort the cards into pairs first.",
+   "targetSeconds": 110,
+   "needsSketch": false,
+   "sub": "CT3d",
+   "box": "Ten cards are numbered from 1 to 10. They are face down, and you can’t tell which is which."
   }
  ]
 }

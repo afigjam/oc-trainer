@@ -14,7 +14,8 @@ const TYPING_URL = '../typing/';
 // generator-backed skills
 const GEN_SKILLS = { G3: ['cubes'], U1: ['scale'], U3: ['grid'], U4: ['grid'], SV1: ['net'], SV2: ['cubes'] };
 // newer made-up kinds (gen2.js). 'old' is the skill's original generator above. A question remembers its kind (g) as well as its seed.
-const GEN_KINDS = { SV1: ['old', 'netCube', 'netValid', 'diceViews', 'diceRoll', 'netSum'], SV2: ['old', 'planMatch', 'viewFrom', 'paintCube', 'turnSolid', 'maxCubes'], SV3: ['punch', 'fitPiece', 'flipOdd', 'sheets', 'countShapes', 'mirrorClock', 'turnPattern'], G3: ['old', 'paintCube', 'maxCubes', 'netSum'], LD1: ['order', 'gaps'], LD2: ['table', 'row', 'match'], LD3: ['liars'], PS5: ['machine', 'code'] };
+const GEN_KINDS = { SV1: ['old', 'netCube', 'netValid', 'diceViews', 'diceRoll', 'netSum'], SV2: ['old', 'planMatch', 'viewFrom', 'paintCube', 'turnSolid', 'maxCubes'], SV3: ['punch', 'fitPiece', 'flipOdd', 'sheets', 'countShapes', 'mirrorClock', 'turnPattern'], G3: ['old', 'paintCube', 'maxCubes', 'netSum'], LD1: ['order', 'gaps'], LD2: ['table', 'row', 'match'], LD3: ['liars'], PS5: ['machine', 'code'],
+  F2: ['fracLine', 'fracPick', 'fracSteps', 'fracMid', 'fracShare'], G2: ['mirrorSquare', 'mirrorCount', 'turnGrid', 'symLines'], G4: ['mapWalk', 'compass', 'robot', 'blocks'], R3: ['swapChain', 'priceTwo', 'sumDiff', 'capsSwap'], S5: ['factsNumber', 'factsShape', 'factsTime', 'factsTable'] };
 const KIND_CAP = 4, hasGen = id => !!(GEN_SKILLS[id] || GEN_KINDS[id]); // at most this many of one kind a day, so no session is a long run of the same thing
 
 function safeSVG(s) { if (typeof s !== 'string' || !/^\s*<svg[\s>]/i.test(s) || /<script|on\w+\s*=|javascript:|<foreignObject|href\s*=\s*["']?(?!#)/i.test(s)) return ''; return s; }
@@ -1211,6 +1212,8 @@ function typedMatch(it, typed) { // index of the choice the typed answer means, 
   let i = C.indexOf(T); if (i >= 0) return i;
   const tc = C.some(c => /\d:\d\d/.test(c)) && clock(T); // a time only when the choices are times ('15.00' is fifteen dollars elsewhere)
   if (tc) { const hits = C.map((c, k) => [clock(c), k]).filter(([c]) => c && c.hm === tc.hm && (!tc.ap || !c.ap || c.ap === tc.ap)); return hits.length === 1 ? hits[0][1] : -1; }
+  const loose = x => /[a-z]/.test(x) && !/^\d/.test(x) ? x.replace(/^(?:at |to |in )?(?:the |square )?/, '').replace(/[\s-]+/g, '') : null, lt = loose(T); // "the pool", "square e4", "E 4", "north east"
+  if (lt) { const h = C.map((c, k) => [loose(c), k]).filter(([c]) => c === lt); if (h.length === 1) return h[0][1]; }
   const ta = splitAmount(T); if (!ta) return -1;
   const tv = numVal(ta[0]); if (tv == null) return -1;
   const hits = C.map((c, k) => [splitAmount(c), k]).filter(([c]) => c && numVal(c[0]) != null && Math.abs(numVal(c[0]) - tv) < 1e-9 && (!ta[1] || !c[1] || ta[1] === c[1]));

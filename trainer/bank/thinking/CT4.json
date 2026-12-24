@@ -700,6 +700,983 @@
    "targetSeconds": 90,
    "needsSketch": true,
    "secondary": "PS3"
+  },
+  {
+   "id": "CT4-W6",
+   "tier": "warm",
+   "stem": "Every table in the café has a vase on it.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "The café has more vases than tables.",
+    "Every vase in the café is on a table.",
+    "If a table has no vase, it is not one of the café’s tables.",
+    "All of the vases have flowers in them."
+   ],
+   "answer": 2,
+   "why": [
+    "It could have exactly the same number.",
+    "A vase could be on the counter.",
+    "",
+    "Nothing is said about flowers."
+   ],
+   "methods": [
+    {
+     "name": "Prove the one that must be true",
+     "steps": [
+      "Every café table has a vase.",
+      "So a table with no vase can’t be a café table."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: It could have exactly the same number.",
+      "B: A vase could be on the counter.",
+      "D: Nothing is said about flowers."
+     ]
+    }
+   ],
+   "trap": "“Every table has a vase” doesn’t mean “every vase is on a table”.",
+   "targetSeconds": 45,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-W7",
+   "tier": "warm",
+   "stem": "Zoe is older than Max. Max is older than Ruby.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Zoe is twice as old as Ruby.",
+    "Max is one year older than Ruby.",
+    "Zoe is the oldest child in her family.",
+    "Ruby is younger than Zoe."
+   ],
+   "answer": 3,
+   "why": [
+    "She could be just a year or two older.",
+    "He is older, but we don’t know by how much.",
+    "They might not be in the same family.",
+    ""
+   ],
+   "methods": [
+    {
+     "name": "Prove the one that must be true",
+     "steps": [
+      "Put them in order: Zoe, Max, Ruby.",
+      "Ruby is at the young end and Zoe is at the old end."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: She could be just a year or two older.",
+      "B: He is older, but we don’t know by how much.",
+      "C: They might not be in the same family."
+     ]
+    }
+   ],
+   "trap": "You know the order, but not how big the gaps are.",
+   "targetSeconds": 45,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-W8",
+   "tier": "warm",
+   "stem": "No dogs are allowed on the beach before 5 pm.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Cats are allowed on the beach.",
+    "Dogs are allowed on the beach at any time after 5 pm.",
+    "If a dog is allowed on the beach now, it is 5 pm or later.",
+    "There are no dogs on the beach before 5 pm."
+   ],
+   "answer": 2,
+   "why": [
+    "Nothing is said about cats.",
+    "They might have to leave again at 7 pm.",
+    "",
+    "Someone might break the rule."
+   ],
+   "methods": [
+    {
+     "name": "Prove the one that must be true",
+     "steps": [
+      "Before 5 pm no dog is allowed.",
+      "So if one is allowed, it can’t be before 5 pm."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: Nothing is said about cats.",
+      "B: They might have to leave again at 7 pm.",
+      "D: Someone might break the rule."
+     ]
+    }
+   ],
+   "trap": "A rule says what is allowed. It doesn’t say what people really do.",
+   "targetSeconds": 50,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-W9",
+   "tier": "warm",
+   "stem": "Tom has exactly three pets. At least one of them is a fish.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Tom’s other pets are dogs.",
+    "Tom has two pets that are not fish.",
+    "Tom has exactly one fish.",
+    "Tom does not have three cats."
+   ],
+   "answer": 3,
+   "why": [
+    "They could be anything.",
+    "All three could be fish.",
+    "‘At least one’ could be two or three.",
+    ""
+   ],
+   "methods": [
+    {
+     "name": "Prove the one that must be true",
+     "steps": [
+      "One of the three is a fish.",
+      "That leaves at most two pets that could be cats."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: They could be anything.",
+      "B: All three could be fish.",
+      "C: ‘At least one’ could be two or three."
+     ]
+    }
+   ],
+   "trap": "“At least one” means one or more, not exactly one.",
+   "targetSeconds": 50,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-T6",
+   "tier": "test",
+   "stem": "The Kites beat every team that the Owls beat. The Owls beat the Larks.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "The Kites won every game they played.",
+    "The Kites beat the Larks.",
+    "The Larks did not win any games.",
+    "The Kites beat the Owls."
+   ],
+   "answer": 1,
+   "why": [
+    "They could have lost to a team the Owls didn’t beat.",
+    "",
+    "They could have beaten other teams.",
+    "They might have lost to the Owls, or not played them."
+   ],
+   "methods": [
+    {
+     "name": "Prove the one that must be true",
+     "steps": [
+      "The Larks are a team that the Owls beat.",
+      "The Kites beat every one of those teams, so they beat the Larks."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: They could have lost to a team the Owls didn’t beat.",
+      "C: They could have beaten other teams.",
+      "D: They might have lost to the Owls, or not played them."
+     ]
+    }
+   ],
+   "trap": "Beating the same teams as the Owls is not the same as beating the Owls.",
+   "targetSeconds": 65,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-T7",
+   "tier": "test",
+   "stem": "A jar holds only red and white beads. There are more red beads than white beads. There are 20 beads altogether.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "There are at least 11 red beads.",
+    "There are exactly 12 red beads.",
+    "There are 10 white beads.",
+    "There are at least 5 white beads."
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "There could be 11, or 15.",
+    "Then there would be 10 red, which is not more.",
+    "There could be just 1 white bead."
+   ],
+   "methods": [
+    {
+     "name": "Prove the one that must be true",
+     "steps": [
+      "Half of 20 is 10.",
+      "More red than white means more than 10 red, so 11 or more."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "B: There could be 11, or 15.",
+      "C: Then there would be 10 red, which is not more.",
+      "D: There could be just 1 white bead."
+     ]
+    }
+   ],
+   "trap": "Work out the smallest number of red beads that fits. That is what “at least” needs.",
+   "targetSeconds": 65,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-T8",
+   "tier": "test",
+   "stem": "If Mia goes to the party, Leo goes too. If Leo goes to the party, Ava stays home.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "If Leo is at the party, Mia is there too.",
+    "If Ava is at the party, Mia is not.",
+    "If Ava stays home, Leo is at the party.",
+    "Either Mia or Ava goes to the party."
+   ],
+   "answer": 1,
+   "why": [
+    "Leo might go without Mia.",
+    "",
+    "Ava might stay home for another reason.",
+    "Perhaps neither of them goes."
+   ],
+   "methods": [
+    {
+     "name": "Prove the one that must be true",
+     "steps": [
+      "Ava at the party means Leo is not there.",
+      "Leo not there means Mia is not there either."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: Leo might go without Mia.",
+      "C: Ava might stay home for another reason.",
+      "D: Perhaps neither of them goes."
+     ]
+    }
+   ],
+   "trap": "Go back along the chain with “not” at each step: that is safe.",
+   "targetSeconds": 75,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-T9",
+   "tier": "test",
+   "stem": "Every child in the relay team can run 100 metres in under 18 seconds. Sam takes 20 seconds to run 100 metres every time.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Sam is not in the relay team.",
+    "Any child who runs 100 metres in under 18 seconds is in the relay team.",
+    "Sam does not like running.",
+    "Sam is the slowest runner at the school."
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "There might be fast children who aren’t in the team.",
+    "He might love it.",
+    "Other children might take longer."
+   ],
+   "methods": [
+    {
+     "name": "Prove the one that must be true",
+     "steps": [
+      "Everyone in the team takes under 18 seconds.",
+      "Sam takes 20, so he can’t be one of them."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "B: There might be fast children who aren’t in the team.",
+      "C: He might love it.",
+      "D: Other children might take longer."
+     ]
+    }
+   ],
+   "trap": "Being fast enough doesn’t put you in the team, but being too slow keeps you out.",
+   "targetSeconds": 65,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-T10",
+   "tier": "test",
+   "stem": "A shop sells apples in bags of 4 and bags of 6. It does not sell single apples. Yan bought some apples there.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Yan bought at least 6 apples.",
+    "Yan bought at least two bags.",
+    "Yan bought an even number of apples.",
+    "Yan’s number of apples can be divided by 4."
+   ],
+   "answer": 2,
+   "why": [
+    "One bag of 4 is enough.",
+    "One bag would do.",
+    "",
+    "One bag of 6 can’t be divided by 4."
+   ],
+   "methods": [
+    {
+     "name": "Prove the one that must be true",
+     "steps": [
+      "Every bag holds an even number of apples.",
+      "Even numbers added together always make an even number."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: One bag of 4 is enough.",
+      "B: One bag would do.",
+      "D: One bag of 6 can’t be divided by 4."
+     ]
+    }
+   ],
+   "trap": "Test the smallest amounts first: one bag of 4, then one bag of 6.",
+   "targetSeconds": 70,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-T11",
+   "tier": "test",
+   "stem": "Some of the children on the bus are in Year 4. All of the children on the bus have a hat.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Some of the children on the bus are not in Year 4.",
+    "Every child who has a hat is on the bus.",
+    "All Year 4 children have a hat.",
+    "Some Year 4 children have a hat."
+   ],
+   "answer": 3,
+   "why": [
+    "They could all be in Year 4.",
+    "Children at home might have hats too.",
+    "Year 4 children who are not on the bus might not have one.",
+    ""
+   ],
+   "methods": [
+    {
+     "name": "Prove the one that must be true",
+     "steps": [
+      "At least one child on the bus is in Year 4.",
+      "That child has a hat, because everyone on the bus does."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: They could all be in Year 4.",
+      "B: Children at home might have hats too.",
+      "C: Year 4 children who are not on the bus might not have one."
+     ]
+    }
+   ],
+   "trap": "“Some are in Year 4” doesn’t tell you that others are not.",
+   "targetSeconds": 65,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-H5",
+   "tier": "hard",
+   "stem": "In a class of 28 children, 18 play a sport and 15 play an instrument.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "At least 5 children play a sport and an instrument.",
+    "More than half of the class does both.",
+    "Exactly 5 children play a sport and an instrument.",
+    "Every child plays a sport or an instrument."
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "The number who do both could be just 5.",
+    "It could be more, as many as 15.",
+    "If more than 5 do both, some children do neither."
+   ],
+   "methods": [
+    {
+     "name": "Prove the one that must be true",
+     "steps": [
+      "18 + 15 = 33, but there are only 28 children.",
+      "At least 33 − 28 = 5 children must have been counted twice."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "B: The number who do both could be just 5.",
+      "C: It could be more, as many as 15.",
+      "D: If more than 5 do both, some children do neither."
+     ]
+    }
+   ],
+   "trap": "5 is the smallest overlap. “Exactly 5” would be too strong.",
+   "targetSeconds": 90,
+   "needsSketch": true
+  },
+  {
+   "id": "CT4-H6",
+   "tier": "hard",
+   "stem": "Ben, Cara, Dev and Elle sit in a row of four chairs. Ben is not next to Cara. Dev is at the left end.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Cara is next to Dev.",
+    "Ben is at the right end.",
+    "Elle is next to Dev.",
+    "Elle is between two other people."
+   ],
+   "answer": 3,
+   "why": [
+    "Ben could be next to Dev.",
+    "Cara could be at the right end instead.",
+    "Ben or Cara could be next to Dev.",
+    ""
+   ],
+   "methods": [
+    {
+     "name": "Prove the one that must be true",
+     "steps": [
+      "Dev is in chair 1. Ben, Cara and Elle fill chairs 2, 3 and 4.",
+      "Ben and Cara are not together, so Elle must be in chair 3, between them."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: Ben could be next to Dev.",
+      "B: Cara could be at the right end instead.",
+      "C: Ben or Cara could be next to Dev."
+     ]
+    }
+   ],
+   "trap": "Draw both rows that work: Dev, Ben, Elle, Cara and Dev, Cara, Elle, Ben.",
+   "targetSeconds": 90,
+   "needsSketch": true
+  },
+  {
+   "id": "CT4-H7",
+   "tier": "hard",
+   "stem": "Every Saturday, Nora either swims or cycles, but never both. She never swims two Saturdays in a row. She swam last Saturday.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Nora will cycle on each of the next two Saturdays.",
+    "Nora will swim on the Saturday after this one.",
+    "Nora will cycle this Saturday.",
+    "Nora cycles more often than she swims."
+   ],
+   "answer": 2,
+   "why": [
+    "She could swim on the second one.",
+    "She could cycle two weeks in a row.",
+    "",
+    "She might take turns, so the numbers could be equal."
+   ],
+   "methods": [
+    {
+     "name": "Prove the one that must be true",
+     "steps": [
+      "She swam last Saturday, so she can’t swim this Saturday.",
+      "She always does one or the other, so she cycles."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: She could swim on the second one.",
+      "B: She could cycle two weeks in a row.",
+      "D: She might take turns, so the numbers could be equal."
+     ]
+    }
+   ],
+   "trap": "The rule stops two swims in a row. It doesn’t stop two rides in a row.",
+   "targetSeconds": 75,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-H8",
+   "tier": "hard",
+   "stem": "A code has three different digits. The first digit is bigger than the second. The third digit is bigger than the first.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "The third digit is the biggest.",
+    "The first digit is 2 or more.",
+    "The three digits add up to more than 3.",
+    "The second digit is 0."
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "The code could be 1, 0, 2.",
+    "1, 0, 2 adds up to exactly 3.",
+    "The code could be 5, 3, 8."
+   ],
+   "methods": [
+    {
+     "name": "Prove the one that must be true",
+     "steps": [
+      "The third is bigger than the first, and the first is bigger than the second.",
+      "So from smallest to biggest it goes second, first, third."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "B: The code could be 1, 0, 2.",
+      "C: 1, 0, 2 adds up to exactly 3.",
+      "D: The code could be 5, 3, 8."
+     ]
+    }
+   ],
+   "trap": "Try the smallest code that works, 1 0 2, to break the choices about numbers.",
+   "targetSeconds": 85,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-H9",
+   "tier": "hard",
+   "stem": "No one who eats at Rosa’s Café pays with coins. Everyone who works at the bank eats at Rosa’s Café.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Everyone who works at the bank pays with a card.",
+    "Everyone who eats at Rosa’s Café works at the bank.",
+    "No one who works at the bank pays with coins at Rosa’s Café.",
+    "People who do not eat at Rosa’s Café pay with coins."
+   ],
+   "answer": 2,
+   "why": [
+    "They might pay with notes or a phone.",
+    "Other people can eat there too.",
+    "",
+    "Nothing is said about what they do."
+   ],
+   "methods": [
+    {
+     "name": "Prove the one that must be true",
+     "steps": [
+      "Bank workers all eat there.",
+      "Nobody who eats there pays with coins, so the bank workers don’t."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: They might pay with notes or a phone.",
+      "B: Other people can eat there too.",
+      "D: Nothing is said about what they do."
+     ]
+    }
+   ],
+   "trap": "“Not coins” doesn’t have to mean “a card”.",
+   "targetSeconds": 75,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-S4",
+   "tier": "stretch",
+   "stem": "Five friends each have a different number of marbles. Together they have 16 marbles, and everyone has at least one.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Someone has exactly 1 marble.",
+    "Someone has exactly 5 marbles.",
+    "No one has more than 5 marbles.",
+    "Two of the friends have the same number of marbles."
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "1, 2, 3, 4 and 6 also makes 16.",
+    "1 + 2 + 3 + 4 = 10, so the last one has to have 6.",
+    "We are told the numbers are all different."
+   ],
+   "methods": [
+    {
+     "name": "Prove the one that must be true",
+     "steps": [
+      "The smallest five different numbers are 1, 2, 3, 4 and 5, which make 15.",
+      "We need 16, just one more, and only the biggest can go up: 1, 2, 3, 4, 6.",
+      "So someone has exactly 1."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "B: 1, 2, 3, 4 and 6 also makes 16.",
+      "C: 1 + 2 + 3 + 4 = 10, so the last one has to have 6.",
+      "D: We are told the numbers are all different."
+     ]
+    }
+   ],
+   "trap": "Start from the smallest total that is possible, then see where the extra marble can go.",
+   "targetSeconds": 100,
+   "needsSketch": true
+  },
+  {
+   "id": "CT4-S5",
+   "tier": "stretch",
+   "stem": "A cinema has two doors. Everyone who came in by the front door got a sticker. Everyone who got a sticker also got a map. Ivan has a sticker but Jude has no map.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Ivan came in by the front door.",
+    "Jude did not come in by the front door.",
+    "Ivan has no map.",
+    "Jude has a sticker."
+   ],
+   "answer": 1,
+   "why": [
+    "Stickers might be given out at the other door as well.",
+    "",
+    "Everyone with a sticker got a map.",
+    "Anyone with a sticker got a map, and Jude has none."
+   ],
+   "methods": [
+    {
+     "name": "Prove the one that must be true",
+     "steps": [
+      "Front door gives a sticker, and a sticker gives a map.",
+      "Jude has no map, so no sticker, so not the front door."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: Stickers might be given out at the other door as well.",
+      "C: Everyone with a sticker got a map.",
+      "D: Anyone with a sticker got a map, and Jude has none."
+     ]
+    }
+   ],
+   "trap": "Ivan’s clue runs the wrong way along the arrow. Jude’s “no map” runs back safely.",
+   "targetSeconds": 95,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-S6",
+   "tier": "stretch",
+   "stem": "Four runners finished a race with no ties. Asha beat Bo. Cam did not come last. Dee finished straight after Asha.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Bo came last.",
+    "Dee beat Cam.",
+    "Cam came third.",
+    "Asha won the race."
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "Cam could have come first.",
+    "Cam could have come first.",
+    "Cam could have won, with Asha second."
+   ],
+   "methods": [
+    {
+     "name": "Prove the one that must be true",
+     "steps": [
+      "Dee is straight after Asha, so Bo is somewhere after Dee.",
+      "Cam is not last. Asha and Dee can’t be last because Bo is behind them.",
+      "So Bo is last."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "B: Cam could have come first.",
+      "C: Cam could have come first.",
+      "D: Cam could have won, with Asha second."
+     ]
+    }
+   ],
+   "trap": "Try each place for Cam: first (Cam, Asha, Dee, Bo) and third (Asha, Dee, Cam, Bo) both work.",
+   "targetSeconds": 100,
+   "needsSketch": true
+  },
+  {
+   "id": "CT4-S7",
+   "tier": "stretch",
+   "stem": "In a month with 30 days, there are exactly five Mondays and exactly five Tuesdays.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "The last day of the month is a Wednesday.",
+    "The month has five Wednesdays.",
+    "The last day of the month is a Monday.",
+    "The first day of the month is a Monday."
+   ],
+   "answer": 3,
+   "why": [
+    "The 29th is a Monday, so the 30th is a Tuesday.",
+    "30 days is 4 weeks and 2 days, so only two days of the week come five times.",
+    "Then Sunday and Monday would come five times.",
+    ""
+   ],
+   "methods": [
+    {
+     "name": "Prove the one that must be true",
+     "steps": [
+      "30 = 28 + 2, so the first two days of the month are the only ones that come five times.",
+      "Those are Monday and Tuesday, so the 1st is a Monday."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: The 29th is a Monday, so the 30th is a Tuesday.",
+      "B: 30 days is 4 weeks and 2 days, so only two days of the week come five times.",
+      "C: Then Sunday and Monday would come five times."
+     ]
+    }
+   ],
+   "trap": "The two extra days are the first two weekdays of the month.",
+   "targetSeconds": 110,
+   "needsSketch": true
+  },
+  {
+   "id": "CT4-W10",
+   "tier": "warm",
+   "stem": "Only Year 5 students are allowed to use the pottery room. Jas was allowed to use the pottery room today.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Jas made a pot today.",
+    "All Year 5 students use the pottery room.",
+    "Jas is in Year 5.",
+    "Nobody else was allowed to use the pottery room today."
+   ],
+   "answer": 2,
+   "why": [
+    "She was allowed in. We don’t know what she did.",
+    "They are allowed to, but some might not want to.",
+    "",
+    "Every other Year 5 student might have been allowed."
+   ],
+   "methods": [
+    {
+     "name": "Prove the one that must be true",
+     "steps": [
+      "Only Year 5 students are allowed.",
+      "Jas was allowed, so she has to be in Year 5."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: She was allowed in. We don’t know what she did.",
+      "B: They are allowed to, but some might not want to.",
+      "D: Every other Year 5 student might have been allowed."
+     ]
+    }
+   ],
+   "trap": "“Only Year 5 students are allowed” doesn’t mean they all go.",
+   "targetSeconds": 45,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-T12",
+   "tier": "test",
+   "stem": "A box holds 12 chocolates. Seven of them have nuts, and eight of them are dark chocolate.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "At least 3 of the dark chocolates have nuts.",
+    "Exactly 3 of the dark chocolates have nuts.",
+    "All of the chocolates with nuts are dark chocolates.",
+    "There is at least one chocolate that is not dark and has no nuts."
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "It could be more, as many as 7.",
+    "Up to 4 of them could be the ones that aren’t dark.",
+    "The 4 that aren’t dark could all have nuts."
+   ],
+   "methods": [
+    {
+     "name": "Prove the one that must be true",
+     "steps": [
+      "7 + 8 = 15, but there are only 12 chocolates.",
+      "15 − 12 = 3, so at least 3 must be both dark and nutty."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "B: It could be more, as many as 7.",
+      "C: Up to 4 of them could be the ones that aren’t dark.",
+      "D: The 4 that aren’t dark could all have nuts."
+     ]
+    }
+   ],
+   "trap": "Look at the words “at least” and “exactly”. 3 is the smallest it can be, not the only thing it can be.",
+   "targetSeconds": 80,
+   "needsSketch": true
+  },
+  {
+   "id": "CT4-H10",
+   "tier": "hard",
+   "stem": "A bus leaves the stop every 20 minutes, starting at 7 o’clock in the morning, and it is always on time. The trip to the city takes between 25 and 30 minutes. Lin got to the stop at 8:05 and caught the next bus.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Lin waited less than 10 minutes for the bus.",
+    "Lin got to the city before 9 o’clock.",
+    "Lin got to the city at 8:45.",
+    "Lin caught the fourth bus of the morning."
+   ],
+   "answer": 1,
+   "why": [
+    "The next bus was at 8:20, so she waited 15 minutes.",
+    "",
+    "The trip might have taken 30 minutes, which makes it 8:50.",
+    "7:00, 7:20, 7:40, 8:00, 8:20: it was the fifth."
+   ],
+   "methods": [
+    {
+     "name": "Prove the one that must be true",
+     "steps": [
+      "Buses leave at 8:00 and 8:20, so Lin caught the 8:20.",
+      "She got there between 8:45 and 8:50, which is before 9 o’clock."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: The next bus was at 8:20, so she waited 15 minutes.",
+      "C: The trip might have taken 30 minutes, which makes it 8:50.",
+      "D: 7:00, 7:20, 7:40, 8:00, 8:20: it was the fifth."
+     ]
+    }
+   ],
+   "trap": "8:45 is possible, but it is not certain. Use the slowest trip as well as the quickest.",
+   "targetSeconds": 85,
+   "needsSketch": true
+  },
+  {
+   "id": "CT4-H11",
+   "tier": "hard",
+   "stem": "Every time Gran visits, she brings a cake or some books, or both. Every time she brings books, she stays for dinner. Last Sunday Gran visited, but she did not stay for dinner.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "Gran brought books last Sunday.",
+    "Gran stays for dinner only when she brings books.",
+    "Gran brings a cake every time she visits.",
+    "Gran brought a cake last Sunday."
+   ],
+   "answer": 3,
+   "why": [
+    "Then she would have stayed for dinner.",
+    "She might stay on some days when she brings just a cake.",
+    "On some visits she might bring only books.",
+    ""
+   ],
+   "methods": [
+    {
+     "name": "Prove the one that must be true",
+     "steps": [
+      "She didn’t stay for dinner, so she didn’t bring books.",
+      "She always brings at least one of the two, so it was a cake."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: Then she would have stayed for dinner.",
+      "B: She might stay on some days when she brings just a cake.",
+      "C: On some visits she might bring only books."
+     ]
+    }
+   ],
+   "trap": "First cross out the books, then see what is left.",
+   "targetSeconds": 80,
+   "needsSketch": false
+  },
+  {
+   "id": "CT4-S8",
+   "tier": "stretch",
+   "stem": "Four teams, the Reds, Blues, Greens and Golds, each play every other team once. No game is a draw. The Reds win all of their games. The Blues lose all of their games.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "The Greens beat the Golds.",
+    "The Greens and the Golds win the same number of games.",
+    "The Greens and the Golds each win at least one game.",
+    "The Reds win more games than the other three teams put together."
+   ],
+   "answer": 2,
+   "why": [
+    "The Golds might win that game.",
+    "They play each other, so one of them wins 2 games and the other wins 1.",
+    "",
+    "There are 6 games. The Reds win 3, so the others win 3."
+   ],
+   "methods": [
+    {
+     "name": "Prove the one that must be true",
+     "steps": [
+      "The Blues lose to everyone, so the Greens and the Golds both beat the Blues.",
+      "That is one win each, whatever happens in the other games."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: The Golds might win that game.",
+      "B: They play each other, so one of them wins 2 games and the other wins 1.",
+      "D: There are 6 games. The Reds win 3, so the others win 3."
+     ]
+    }
+   ],
+   "trap": "Fill in a small table of the 6 games. Only one result is still unknown.",
+   "targetSeconds": 110,
+   "needsSketch": true
+  },
+  {
+   "id": "CT4-S9",
+   "tier": "stretch",
+   "stem": "Three different odd numbers add up to 15. All of them are whole numbers, and the smallest is 1 or more.\n\nWhich one of the following statements must be true?",
+   "figure": null,
+   "options": [
+    "One of the numbers is 1.",
+    "At least one of the numbers is 7 or more.",
+    "None of the numbers is bigger than 9.",
+    "One of the numbers is 5."
+   ],
+   "answer": 1,
+   "why": [
+    "3, 5 and 7 also add up to 15.",
+    "",
+    "1, 3 and 11 also add up to 15.",
+    "1, 3 and 11 also add up to 15."
+   ],
+   "methods": [
+    {
+     "name": "Prove the one that must be true",
+     "steps": [
+      "List them in order: 1, 3, 11 and 1, 5, 9 and 3, 5, 7. There are no others.",
+      "Every one of them has a number that is 7 or more."
+     ]
+    },
+    {
+     "name": "Cross out",
+     "steps": [
+      "A: 3, 5 and 7 also add up to 15.",
+      "C: 1, 3 and 11 also add up to 15.",
+      "D: 1, 3 and 11 also add up to 15."
+     ]
+    }
+   ],
+   "trap": "One example that works is not enough. List all of them, then check each choice.",
+   "targetSeconds": 110,
+   "needsSketch": true
   }
  ]
 }
