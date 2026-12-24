@@ -152,7 +152,8 @@ function nextItem(skillId) {
 let view = { name: 'home' }, session = null, homeDay = '';
 setInterval(() => { if (view.name === 'home' && homeDay && homeDay !== today()) render(); }, 30000); // left open overnight: show the new day's plan
 function go(v) { view = typeof v === 'string' ? { name: v } : v; render(); window.scrollTo(0, 0); }
-function setNav() { document.querySelectorAll('#nav button').forEach(b => b.setAttribute('aria-current', String(b.dataset.v === (['home', 'maths', 'thinking', 'reading', 'parents'].includes(view.name) ? view.name : view.section || 'home')))); }
+function setNav() { document.querySelectorAll('#nav button').forEach(b => b.setAttribute('aria-current', String(b.dataset.v === (['home', 'maths', 'thinking', 'reading', 'follow', 'parents'].includes(view.name) ? view.name : view.name === 'followitem' ? 'follow' : view.section || 'home'))));
+  const f = document.querySelector('#nav [data-v=follow]'); if (f && BANK.loaded) { const n = fuReady(fuAll()).length; f.textContent = 'Follow-ups' + (n ? ` (${n})` : ''); } }
 function render() {
   // keep the reading text where it was when the page redraws (e.g. after choosing an answer)
   const tOld = document.querySelector('.texts'), tTop = tOld ? tOld.scrollTop : 0, tSet = view.name === 'set' && session && session.set && session.set.id;
@@ -172,6 +173,8 @@ function renderInner() {
   else if (v in SECTIONS) app.innerHTML = sectionHTML(v);
   else if (v === 'lesson') app.innerHTML = lessonHTML(view.skill);
   else if (v === 'tutorial') renderTut();
+  else if (v === 'follow') app.innerHTML = followHTML();
+  else if (v === 'followitem') app.innerHTML = followItemHTML();
   else if (v === 'parents') app.innerHTML = parentUnlocked() ? parentsHTML() : pinHTML();
   else if (v === 'item') renderItem();
   else if (v === 'mental') renderMental();
@@ -205,7 +208,7 @@ function homeDoneHTML(done) {
   const n = done.length, names = [...new Set(done.map(p => SECTIONS[p.sec]?.name).filter(Boolean))], diagLeft = Object.keys(SECTIONS).filter(s => BANK.diag[s] && !S.diag[s]);
   return `<section class="hero"><div><h2>${n > 1 ? `${n} sessions done today` : "Today's session is done"}</h2>
   <p>Well done.${names.length ? ` You finished ${esc(names.join(' and '))}.` : ''} Anything more today is a bonus.</p>
-  ${day ? `<div class="toolbar"><button class="go" data-act="day-resume">Carry on with your extra session</button></div>` : ''}${revisitHTML()}
+  ${day ? `<div class="toolbar"><button class="go" data-act="day-resume">Carry on with your extra session</button></div>` : ''}${fuHomeHTML()}${revisitHTML()}
   ${diagLeft.length ? `<div class="toolbar">${diagLeft.map(s => `<button data-act="diag" data-section="${s}" style="--sc:${SECTIONS[s].col}">${esc(SECTIONS[s].long)} check-in</button>`).join('')}</div>` : ''}</div>
   <aside class="card"><div class="big">${dayMinutes()}<span class="mute" style="font-size:18px"> min today</span></div><p class="mute note"><a href="${TYPING_URL}" target="_blank" rel="noopener">Touch typing</a> is separate, 10 to 15 minutes.</p></aside></section>
   ${moreHTML()}`;
@@ -221,7 +224,7 @@ function homeHTML() {
     : `<li class="pick" data-act="day-at" data-i="${i}"><b>${esc(b.label)}</b> · ${day && i === day.i ? `${Math.max(1, Math.ceil(day.left / 60000))} minutes left` : `${b.mins} minutes`}<button class="ghost sm" data-act="day-at" data-i="${i}" aria-label="${day && i === day.i ? 'Carry on' : 'Start here'}: ${esc(b.label)}">${day && i === day.i ? 'Carry on' : 'Start here'}</button></li>`).join('') + `<li><b>Touch typing</b> · separate, 10 to 15 minutes <a class="btnlink sm" href="${TYPING_URL}" target="_blank" rel="noopener">Open</a></li>`;
   return `<section class="hero"><div><h2>${diagLeft.length ? 'First, a quick check-in' : "Today's plan"}</h2>
   ${diagLeft.length ? `<p>A short check-in for each section shows where to start, so nothing is too easy or too hard. It isn't a test, and nobody is counting.</p><div class="toolbar">${diagLeft.map(s => `<button data-act="diag" data-section="${s}" style="--sc:${SECTIONS[s].col}">${esc(SECTIONS[s].long)} check-in</button>`).join('')}</div>` : ''}
-  ${revisitHTML()}<p class="mute">Start from the top, or click the part you want to do first. The rest follows after it.</p><ol class="plan">${plan}</ol>${day ? `<div class="toolbar"><button data-act="day-resume">Carry on with today's session</button></div>` : `<div class="toolbar"><button class="go" data-act="day-start">Start today's session · ${dayBlocks().reduce((t, x) => t + x.mins, 0)} minutes</button></div>`}</div>
+  ${fuHomeHTML()}${revisitHTML()}<p class="mute">Start from the top, or click the part you want to do first. The rest follows after it.</p><ol class="plan">${plan}</ol>${day ? `<div class="toolbar"><button data-act="day-resume">Carry on with today's session</button></div>` : `<div class="toolbar"><button class="go" data-act="day-start">Start today's session · ${dayBlocks().reduce((t, x) => t + x.mins, 0)} minutes</button></div>`}</div>
   <aside class="card"><div class="big">${dayMinutes()}<span class="mute" style="font-size:18px"> min today</span></div>
   <p class="mute note">One focused ${sessionMins()}-minute session a day, the same length as a real test section, plus two ${BLITZ_MINS}-minute Blitzes.</p></aside></section>
   <p class="mute" style="margin:22px 0 8px">Or practise one section yourself:</p>
@@ -1238,7 +1241,7 @@ function noPassagesLeft() { // out of passages part-way through a reading block:
 }
 /* Reading papers the family owns (coaching papers) are copyright, so they live in the private list behind the logins, not on this
    public site. They join the passages in the bank when they arrive. */
-function addPapers(d) { if (!d || !Array.isArray(d.sets)) return; const have = new Set(BANK.sets.map(x => x.id)); d.sets.forEach(x => { if (!have.has(x.id)) BANK.sets.push(Object.assign({ section: 'reading' }, x)); }); if (['home', 'reading', 'parents'].includes(view.name)) render(); }
+function addPapers(d) { if (!d || !Array.isArray(d.sets)) return; const have = new Set(BANK.sets.map(x => x.id)); d.sets.forEach(x => { if (!have.has(x.id)) BANK.sets.push(Object.assign({ section: 'reading' }, x)); }); if (['home', 'reading', 'parents', 'follow'].includes(view.name)) render(); }
 const papersReady = new Promise(res => setTimeout(() => { if (window.claude && window.claude.list) window.claude.list('readingPapers').then(d => { const t = () => BANK.loaded ? (addPapers(d), res()) : setTimeout(t, 200); t(); }, res); else res(); }, 800));
 const LOW_PASSAGES = 10;
 function lowPassages() { // tell the nightly check before he runs out (at most once a week)
@@ -1270,7 +1273,7 @@ function renderSet() {
 function checkSet() {
   const s = session, set = s.set; s.checked = true;
   const right = set.items.filter(it => isRight(set, it, s.ans[it.id])).length, pct = Math.round(right / set.items.length * 100);
-  set.items.forEach(it => { const ok = isRight(set, it, s.ans[it.id]); const st = skillState(it.skill || 'R'); st.n++; if (ok) st.ok++; S.attempts.push({ d: today(), sk: it.skill || 'R', id: it.id, t: set.tier, ok: ok ? 1 : 0, s: 0, tg: it.targetSeconds || 0 }); });
+  set.items.forEach(it => { const ok = isRight(set, it, s.ans[it.id]); const st = skillState(it.skill || 'R'); st.n++; if (ok) st.ok++; S.attempts.push({ d: today(), sk: it.skill || 'R', id: it.id, t: set.tier, ok: ok ? 1 : 0, s: 0, tg: it.targetSeconds || 0, ...(s.ans[it.id] != null ? { p: s.ans[it.id] } : {}) }); });
   S.lastPart = set.part; if (S.openSet && S.openSet.id === set.id) delete S.openSet;
   const st = S.skills['set:' + set.id] || (S.skills['set:' + set.id] = { best: 0, n: 0 }); st.best = Math.max(st.best || 0, pct); st.n = (st.n || 0) + 1;
   const ti = TIERS.indexOf(set.tier); if (pct >= 85 && ti >= (S.readingTier || 0)) S.readingTier = Math.min(3, ti + 1); else if (pct < 50 && ti <= (S.readingTier || 0)) S.readingTier = Math.max(0, ti - 1);
@@ -1422,6 +1425,257 @@ function parentsHTML() {
   <section><h3>Session length</h3><div class="toolbar" style="margin-top:4px">${[30, 40, 50, 60].map(m => `<button class="sm ${sessionMins() === m ? '' : 'ghost'}" data-act="set-mins" data-m="${m}">${m} min</button>`).join('')}</div>${rows}<div class="toolbar" style="margin-top:16px"><button class="ghost" data-act="lock">Lock</button></div>${backupHTML()}${signOutHTML()}</section></div>`;
 }
 
+/* ================= Follow-ups =================
+   Questions Joe got wrong, to go back over on the next day or over several days, with a parent. Everything is worked out from his
+   saved answers, so nothing extra is stored for each question. What is stored is the marks: the days he has worked on it, two ticks
+   (Joe has reviewed it, a parent has been through it with him) and when to look again. Ticks need a parent: their own login, or the
+   parent PIN on Joe's PC. Marks made on Joe's login go in his progress (S.fu); a parent's own login keeps them in the private list
+   'followups', because saving a parent's copy of his progress would reload his page. The newer of the two counts. */
+const FU_START = '2026-12-24', FU_A_DAY = 4;
+let fuList = { marks: {} }, fuV = null, fuMsg = '';
+const talkFor = k => (window.OC_TALK || {})[k] || null;
+const fuParent = () => window.CLOUD_ROLE === 'parent';
+const auDate = d => d.split('-').reverse().join('/');
+const dayName = d => { const [y, m, n] = d.split('-').map(Number); return ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date(y, m - 1, n).getDay()]; };
+const fuDay = d => d === today() ? 'today' : d === addDays(today(), 1) ? 'tomorrow' : dayName(d) + ' ' + auDate(d).slice(0, 5);
+function fuMark(key) {
+  const a = (S.fu || {})[key] || {}, b = (fuList.marks || {})[key] || {}, m = (b.t || 0) > (a.t || 0) ? b : a;
+  return { days: a.days || [], joe: m.joe || '', us: m.us || '', next: m.next || '', add: m.add ? 1 : 0, t: m.t || 0 };
+}
+async function fuSet(key, change) {
+  const o = fuMark(key), m = Object.assign({ joe: o.joe, us: o.us, next: o.next, add: o.add }, change, { t: Math.max(Date.now(), o.t + 1) });
+  if (!fuParent()) { const all = S.fu || (S.fu = {}); all[key] = Object.assign({}, all[key], m); save(); return true; }
+  (fuList.marks || (fuList.marks = {}))[key] = m;
+  try { // take in the other parent's marks first, so neither overwrites the other
+    if (!window.claude || !claude.putList) throw new Error('offline');
+    const now = await claude.list('followups'), all = Object.assign({}, now && now.marks);
+    for (const [k, v] of Object.entries(fuList.marks)) if (!all[k] || (v.t || 0) >= (all[k].t || 0)) all[k] = v;
+    fuList = { marks: all }; await claude.putList('followups', fuList); fuMsg = ''; return true;
+  } catch (e) { fuMsg = "That didn't save. Check the internet and try again."; if (view.name === 'follow' || view.name === 'followitem') render(); return false; }
+}
+async function fuLoad() {
+  try {
+    const d = window.claude && claude.list ? await claude.list('followups') : null; if (!d || !d.marks) return;
+    const all = Object.assign({}, d.marks); for (const [k, v] of Object.entries(fuList.marks || {})) if ((v.t || 0) > ((all[k] || {}).t || 0)) all[k] = v; fuList = { marks: all };
+  } catch (e) { return; }
+  if (['follow', 'home', 'parents'].includes(view.name)) render(); else setNav();
+}
+setTimeout(fuLoad, 1000);
+let fuSetOf = null, fuSetN = -1;
+function setOfItem(id) { if (fuSetN !== BANK.sets.length) { fuSetOf = {}; BANK.sets.forEach(x => x.items.forEach(i => { fuSetOf[i.id] = x; })); fuSetN = BANK.sets.length; } return fuSetOf[id]; }
+function fuAll() { // every follow-up, newest day first; auto = shown without being added by a parent
+  const m = {}, bad = new Set(window.OC_FAULTY || []);
+  for (const a of S.attempts) {
+    if (a.ok || a.d < FU_START || a.test || a.fu || a.t === 'lesson' || !a.id) continue;
+    const gen = String(a.id).startsWith('gen:'), set = gen ? null : setOfItem(a.id);
+    if ((gen && a.sd == null) || bad.has(gen ? 'g' + a.sd : a.id)) continue;
+    if (!gen && !set && !itemById(a.id)) continue;
+    const base = gen ? 'g' + a.sd : set ? 's:' + set.id : a.id, key = base + '@' + a.d;
+    const e = m[key] || (m[key] = { key, base, d: a.d, sk: a.sk, set: set || null, list: [] });
+    if (set) e.list.push(a); else e.list = [a];
+  }
+  const L = Object.values(m), by = {};
+  L.forEach(e => {
+    const a = e.list[0]; e.mark = fuMark(e.key); e.done = !!(e.mark.joe && e.mark.us); e.due = e.mark.next || addDays(e.d, 1);
+    e.flag = (S.reports || []).some(r => r.d === e.d && (e.set ? r.id === e.set.id : r.id === a.id && (a.sd == null || String(r.note || '').includes(String(a.sd)))));
+    (by[e.d] || (by[e.d] = [])).push(e);
+  });
+  for (const list of Object.values(by)) { // up to four a day: ones he questioned first, then one from each skill, latest first
+    const order = list.filter(e => e.flag).concat(list.filter(e => !e.flag).reverse()), seen = new Set(), sk = e => e.set ? 'reading' : e.sk; let n = 0;
+    for (const e of order) if (n < FU_A_DAY && (e.flag || !seen.has(sk(e)))) { e.auto = true; seen.add(sk(e)); n++; }
+  }
+  L.forEach(e => { e.on = !!(e.auto || e.mark.add || e.mark.days.length || e.mark.joe || e.mark.us); });
+  return L.sort((x, y) => y.d.localeCompare(x.d) || (y.flag ? 1 : 0) - (x.flag ? 1 : 0));
+}
+const fuOpen = L => L.filter(e => e.on && !e.done), fuReady = L => fuOpen(L).filter(e => e.due <= today());
+function fuItem(e) { if (e.set) return null; const a = e.list[0]; return a.sd != null ? genItem(a.sk, a.t, a.sd) : Object.assign({}, itemById(a.id)); }
+function fuTitle(e) { if (e.set) return `Reading: ${e.set.title || partName(e.set.part, e.set)}`; const sk = BANK.skills[e.sk]; return `${SECTIONS[sk.section].name}: ${sk.kidName || sk.name}`; }
+const fuCol = e => SECTIONS[e.set ? 'reading' : BANK.skills[e.sk].section].col;
+const optText = (o, i) => typeof o === 'string' ? o : `picture ${LETTERS[i]}`;
+const optShow = (o, i) => typeof o === 'string' ? `<b>${inl(o)}</b>` : `<b>picture ${LETTERS[i]}</b><span class="fuopt">${safeSVG(o.svg)}</span>`;
+const fuHis = (it, a) => a.ty ? esc(a.ty) : a.p != null && a.p >= 0 && it.options[a.p] != null ? inl(optText(it.options[a.p], a.p)) : '';
+
+/* ---- why his answer was tempting ---- */
+function netCells(svg) { // letter -> [column, row], read off the picture
+  const T = [...String(svg || '').matchAll(/<text[^>]*?\bx="([\d.]+)"[^>]*?\by="([\d.]+)"[^>]*>\s*([A-F])\s*</g)].map(m => [m[3], +m[1], +m[2]]); if (T.length !== 6) return null;
+  const x0 = Math.min(...T.map(t => t[1])), y0 = Math.min(...T.map(t => t[2])), u = Math.min(...T.flatMap((p, i) => T.slice(i + 1).map(q => Math.abs(p[1] - q[1]) + Math.abs(p[2] - q[2]))));
+  return Object.fromEntries(T.map(t => [t[0], [Math.round((t[1] - x0) / u), Math.round((t[2] - y0) / u)]]));
+}
+function netWhy(it, his) {
+  const C = netCells(it.figure), t = (it.stem.match(/opposite ([A-F])/) || [])[1], h = his.toUpperCase(), r = it.options[it.answer]; if (!C || !t) return '';
+  if (h === t) return `${h} is the letter in the question, so it can't be opposite itself.`;
+  if (!C[h]) return `There is no ${esc(his)} on this net.`;
+  const touch = k => Math.abs(C[k][0] - C[t][0]) + Math.abs(C[k][1] - C[t][1]) === 1;
+  if (touch(h)) return `${h} shares an edge with ${t} on the net. Squares that touch become next-door faces, so ${h} can never be opposite ${t}. That one rule crosses off ${Object.keys(C).filter(k => k !== t && touch(k)).sort().join(', ')}.`;
+  return `${h} doesn't touch ${t} on the flat net, so it looks as if it could be opposite. When the net is folded, ${h} swings round and meets ${t} along an edge. Only ${r} ends up facing ${t}.`;
+}
+function fuWhy(it, a) { // HTML. A reason for his own answer where there is one; otherwise it says so, and gives the question's usual trap
+  const his = a.ty ? a.ty.trim() : a.p != null && a.p >= 0 ? optText(it.options[a.p], a.p) : ''; if (!his) return '';
+  const head = (t, x) => `<h3>${t}</h3><p>${x}</p>`, typed = typedItem(it), clean = x => inl(typed ? deLetter(x) : x), i = a.p != null && a.p >= 0 ? a.p : -1;
+  if (it.gen === 'net-opposite') { const w = netWhy(it, his); return w ? head('What went wrong', w) : ''; }
+  const own = ((window.OC_WHY || {})[it.id] || {})[i >= 0 ? i : tnorm(his)]; if (own) return head('What went wrong', inl(own));
+  const out = [];
+  if (i >= 0) {
+    const L = LETTERS[i], val = optText(it.options[i], i), parts = String(it.trap || '').split(/(?<=[.!?])\s+/), has = x => new RegExp('(^|[^A-Za-z0-9])' + L + '(?![A-Za-z0-9])').test(x), starts = x => typeof it.options[i] === 'string' && val.length < 20 && tnorm(x).startsWith(tnorm(val) + ' '), other = x => !has(x) && /(^|[^A-Za-z0-9'])[B-E](?= \(|[ :,])/.test(x), at = parts.findIndex(x => has(x) || starts(x));
+    if (at >= 0) { // the sentence about his answer, and what follows it until another answer is discussed
+      let end = at + 1; while (end < parts.length && !other(parts[end])) end++; const say = parts.slice(at, end).join(' ');
+      out.push(/^[^()]{1,40}$/.test(val) && typeof it.options[i] === 'string' && !say.includes(`${L} (`) && !starts(say) ? say.replace(new RegExp('(^|[^A-Za-z0-9])' + L + '(?![A-Za-z0-9])'), `$1${L} (${val})`) : say);
+    }
+    const o = tnorm(val), st = (it.methods || []).flatMap(m => m.steps || []).find(x => { const t = tnorm(x); return o && o.length < 40 && t.startsWith(o) && !/[a-z0-9./]/.test(t.charAt(o.length) || ' ') && (/^\s*(->|→)/.test(t.slice(o.length)) || !/^\s*[-+×÷*\/=%x]/.test(t.slice(o.length))); });
+    if (st) out.push('Working it through with his answer: ' + st);
+  }
+  if (out.length) return head('What went wrong', out.map(clean).join('<br>'));
+  return head('Ask how he got there', `“${esc(his)}” isn’t the usual slip on this question, so start by asking him to talk you through it.${it.trap ? ` The usual trap is this one: ${clean(it.trap)}` : ''}`);
+}
+
+/* ---- a fresh question of the same kind ---- */
+function fuFresh(e, it) { // the same one each time it is opened (and printed) that day, until he has answered it
+  let h = 7; for (const c of e.key + '#' + fuMark(e.key).days.length) h = (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0;
+  if (it.generated) { for (let k = 0; k < 60; k++) { const q = genItem(it.skill, it.tier, (h + k * 7919) >>> 0); if (q.gen === it.gen) return q; } return null; }
+  const st = ensureHistory(it.skill), T = TIERS.indexOf(it.tier), tier = x => TIERS.indexOf(x.tier);
+  const pool = BANK.skills[it.skill].items.filter(x => TIERS.includes(x.tier) && x.id !== it.id && !st.retired.includes(x.id) && !(x.id in st.second) && !flaggedToday(x.id) && tier(x) <= Math.max(T, 1)); if (!pool.length) return null;
+  const words = x => new Set(plain(x.stem).toLowerCase().match(/[a-z]{4,}/g) || []), W = words(it); // most alike first: same kind of question, same wording, then level
+  const like = x => { const V = words(x), both = [...V].filter(w => W.has(w)).length; return both / (V.size + W.size - both || 1) + (x.sub && x.sub === it.sub ? 0.08 : 0) + (!!x.figure === !!it.figure ? 0.03 : 0) - Math.abs(tier(x) - T) * 0.03; };
+  return Object.assign({}, pool.map(x => [like(x), x]).sort((a, b) => b[0] - a[0])[0][1]);
+}
+
+/* ---- the list ---- */
+function fuCard(e) {
+  const it = fuItem(e), a = e.list[0], m = e.mark, q = e.set ? `${e.list.length} to go back over` : plain(it.stem), his = it ? fuHis(it, a) : '', dm = d => auDate(d).slice(0, 5);
+  const worked = m.days.length ? `Worked on ${m.days.map(x => dm(x.d) + (x.ok === 1 ? ' ✓' : '')).join(', ')}` : 'Not looked at yet';
+  return `<div class="fucard" style="--sc:${fuCol(e)}"><div><b>${esc(fuTitle(e))}</b><p>${esc(q.length > 130 ? q.slice(0, 127) + '…' : q)}</p><p class="mute note">From ${fuDay(e.d)}${his ? ` · answered ${his}` : ''}${e.flag ? ' · he questioned this one' : ''} · ${worked}${e.done || e.due <= today() ? '' : ` · look again ${fuDay(e.due)}`}</p>
+    <p class="note futicks"><span class="${m.joe ? 'on' : ''}">${m.joe ? '☑' : '☐'} Joe${m.joe ? ' ' + dm(m.joe) : ''}</span> <span class="${m.us ? 'on' : ''}">${m.us ? '☑' : '☐'} With a parent${m.us ? ' ' + dm(m.us) : ''}</span></p></div><button class="${e.done || e.due > today() ? 'ghost ' : ''}sm" data-fu="open" data-k="${esc(e.key)}">Open</button></div>`;
+}
+function followHTML() {
+  const L = fuAll(), open = fuOpen(L), ready = open.filter(e => e.due <= today()), later = open.filter(e => e.due > today()).sort((x, y) => x.due.localeCompare(y.due)), done = L.filter(e => e.done), more = L.filter(e => !e.on);
+  return `<h2>Follow-ups</h2><p class="mute">${fuParent() ? 'Questions Joe got wrong, ready to go through with him the next day or over a few days. Tick both boxes when you’re both happy and it moves to Reviewed.' : 'Questions worth another look. Have a second go, see how it works, then try a new one like it.'}</p>${fuMsg ? `<p class="bad" role="alert">${esc(fuMsg)}</p>` : ''}
+  ${open.length ? `<div class="toolbar"><button class="ghost" data-fu="print" data-w="${ready.length ? 'ready' : 'open'}">Print or save as PDF (${(ready.length ? ready : open).length})</button></div>` : ''}
+  <h3>Ready now</h3>${ready.length ? `<div class="fulist">${ready.map(fuCard).join('')}</div>` : `<p class="mute">Nothing today.${later.length ? '' : ' New ones appear here the day after a question is missed.'}</p>`}
+  ${later.length ? `<h3>Coming up</h3><div class="fulist">${later.map(fuCard).join('')}</div>` : ''}
+  ${more.length && parentUnlocked() ? `<details class="fumore"><summary><b>Other questions he missed (${more.length})</b></summary><p class="mute note">Up to four a day are picked for you: any he questioned, then one from each skill. You can add any of these too.</p><div class="fulist">${more.slice(0, 40).map(e => `<div class="fucard" style="--sc:${fuCol(e)}"><div><b>${esc(fuTitle(e))}</b><p class="mute note">${fuDay(e.d)} · ${esc((e.set ? partName(e.set.part, e.set) : plain(fuItem(e).stem)).slice(0, 110))}</p></div><button class="ghost sm" data-fu="add" data-k="${esc(e.key)}">Add</button></div>`).join('')}</div></details>` : ''}
+  ${done.length ? `<details class="fumore"><summary><b>Reviewed (${done.length})</b></summary><div class="fulist">${done.slice(0, 60).map(fuCard).join('')}</div></details>` : ''}`;
+}
+function fuHomeHTML() { // on the home page, and only when something is ready
+  if (day && !day.paused) return ''; const n = fuReady(fuAll()).length; if (!n) return '';
+  return `<div class="card revisitcard"><h3>Follow-ups</h3><p>${n === 1 ? 'One question' : n + ' questions'} worth another look${fuParent() ? ' with Joe' : ''}.</p><div class="toolbar"><button data-fu="list">Open follow-ups</button></div></div>`;
+}
+
+/* ---- one follow-up ---- */
+const fuFig = it => `<div class="q">${stemHTML(it)}${it.figure ? `<div class="fig">${safeSVG(it.figure)}</div>` : ''}</div>`;
+const fuOpts = it => typedItem(it) ? '' : `<ol class="fuopts" type="A">${it.options.map(o => `<li>${typeof o === 'object' ? safeSVG(o.svg) : rich(o)}</li>`).join('')}</ol>`;
+function fuAsk(it, w, st) { // the question with somewhere to answer it; w = 'a' (his question again) or 'b' (the new one)
+  const typed = st.typedMode = typedItem(it);
+  if (st.checked) return fuFig(it) + `<p class="${st.ok ? 'good' : 'bad'}"><b>${st.ok ? 'Yes, that’s it.' : 'Not yet.'}</b> ${typed ? `Your answer: ${esc(st.typed)}` : `You chose ${optShow(it.options[st.picked], st.picked)}`}</p>`;
+  return fuFig(it) + (typed ? `<div class="typed"><input id="fu${w}" data-w="${w}" autocomplete="off" spellcheck="false" placeholder="Type your answer" aria-label="Your answer" value="${esc(st.typed || '')}"></div>`
+    : `<div class="opts${it.options.some(o => typeof o === 'object') ? ' svgopts' : ''}">${it.options.map((o, i) => `<button class="opt${i === st.picked ? ' sel' : ''}" data-fu="pick" data-w="${w}" data-i="${i}"><span class="ol">${LETTERS[i]}</span><span class="ot">${typeof o === 'object' ? safeSVG(o.svg) : rich(o)}</span></button>`).join('')}</div>`);
+}
+function fuExplain(it, a, n) { // his answer, the right one, why, and the steps (n shown; 99 = all)
+  const his = a.ty ? `<b>${esc(a.ty)}</b>` : a.p != null && a.p >= 0 ? optShow(it.options[a.p], a.p) : '', why = fuWhy(it, a), M = it.methods || [], steps = (M[0] && M[0].steps) || [], show = Math.min(n, steps.length);
+  return `<div class="fubox"><div class="fupair"><div><span class="mute note">On ${auDate(a.d)}, Joe answered</span><p class="wrong">${his || 'not saved'}</p></div><div><span class="mute note">The answer</span><p class="right">${optShow(it.options[it.answer], it.answer)}</p></div></div>${why}
+  ${steps.length ? `<h3>How it works: ${esc(M[0].name)}</h3><ol class="fusteps">${steps.slice(0, show).map(x => `<li>${inl(x)}</li>`).join('')}</ol>${show < steps.length ? `<div class="toolbar"><button class="ghost sm" data-fu="step">Next step</button><button class="link" data-fu="steps">Show all the steps</button></div>` : ''}` : ''}
+  ${show >= steps.length && M.length > 1 ? `<details${steps.length < 3 ? ' open' : ''}><summary>Another way: ${M.slice(1).map(m => esc(m.name)).join(', ')}</summary>${M.slice(1).map(m => `<p><b>${esc(m.name)}</b></p><ol>${(m.steps || []).map(x => `<li>${inl(x)}</li>`).join('')}</ol>`).join('')}</details>` : ''}</div>`;
+}
+const talkBody = t => `<p><b>Ask him</b></p><ul>${t.ask.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p><b>Do it together.</b> ${esc(t.make)}</p><p><b>How you’ll know he’s got it.</b> ${esc(t.got)}</p>`;
+function fuTalkHTML(k, open) { const t = talkFor(k); return t ? `<details class="futalk" ${open ? 'open' : ''}><summary><b>For Mum or Dad: talking it through</b></summary>${talkBody(t)}</details>` : ''; }
+const setOpts = (set, it) => set.part === 'gapmatch' ? set.sentences.map(x => [x.label, `<b>${esc(x.label)}</b> ${esc(x.text)}`]) : (it.options || (set.texts || []).map(t => t.label)).map((o, i) => [it.options ? i : o, it.options ? `<b>${LETTERS[i]}</b> ${esc(o)}` : 'Extract ' + esc(o)]);
+const setText = set => set.texts ? set.texts.map(t => `<div class="extract"><h3>${esc(t.label)}${t.title ? ' · ' + esc(t.title) : ''}</h3>${esc(t.text).split(/\n+/).map(p => `<p>${p}</p>`).join('')}</div>`).join('')
+  : `${set.intro ? `<p class="intro">${esc(set.intro)}</p>` : ''}${esc(set.text).split(set.part === 'poem' ? /\n{2,}/ : /\n+/).map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('').replace(/\[\[(\d+)\]\]/g, '<b class="fugap">($1) ______</b>')}`;
+const setLabel = (set, it, v) => { const o = v == null || v === '' ? null : setOpts(set, it).find(x => String(x[0]) === String(v)); return o ? o[1] : ''; };
+const setQ = it => it.gap != null ? 'Gap ' + it.gap : esc(it.stem || '');
+function fuSetHTML(e, shown) {
+  const set = e.set, V = fuV;
+  return `<div class="split"><div class="texts" tabindex="0" aria-label="Reading text">${setText(set)}<div class="morehint">More text below: scroll down in this box ↓</div></div><div class="qs">${e.list.map(a => {
+    const it = set.items.find(x => x.id === a.id), v = V.ans[it.id];
+    return `<div class="sq"><p><b>${setQ(it)}</b></p>${setOpts(set, it).map(([val, h]) => { const sel = String(v) === String(val), right = shown && isRight(set, it, val); return `<label class="ro${right ? ' right' : ''}${shown && sel && !right ? ' wrong' : ''}"><input type="radio" name="fu-${esc(it.id)}" data-fuq="${esc(it.id)}" value="${esc(val)}" ${sel ? 'checked' : ''} ${shown ? 'disabled' : ''}> ${h}</label>`; }).join('')}${shown ? `<p class="note"><b>On ${auDate(a.d)}, Joe answered:</b> ${setLabel(set, it, a.p) || 'not saved'}</p><p>${esc(it.explain || '')}</p>` : ''}</div>`;
+  }).join('')}</div></div>`;
+}
+function fuMarksHTML(e) {
+  const m = e.mark, tick = (w, label) => `<button class="${m[w] ? '' : 'ghost'}" data-fu="tick" data-w="${w}" aria-pressed="${!!m[w]}">${m[w] ? '☑' : '☐'} ${label}</button>`;
+  const body = parentUnlocked() ? `<div class="toolbar">${tick('joe', 'Joe has reviewed it')}${tick('us', 'We’ve been through it with him')}</div>
+    ${e.done ? '<p class="good"><b>Both ticked, so this one is in Reviewed.</b> Untick one to bring it back.</p>' : `<p style="margin-top:14px"><b>Look at it again</b>${e.due > today() ? ` <span class="mute">(set for ${fuDay(e.due)})</span>` : ''}</p><div class="toolbar" style="margin-top:4px">${[[1, 'Tomorrow'], [3, 'In 3 days'], [7, 'In a week']].map(([n, l]) => `<button class="ghost sm" data-fu="next" data-n="${n}">${l}</button>`).join('')}</div>`}${window.CLOUD_ROLE === 'kid' ? '<div class="toolbar"><button class="link" data-fu="lock">Lock the ticks</button></div>' : ''}`
+    : S.pinHash ? '<p class="mute">A parent ticks this off.</p><form id="fupin" class="toolbar"><input id="fupinv" type="password" inputmode="numeric" autocomplete="off" placeholder="Parent PIN" aria-label="Parent PIN" style="width:9em"><button class="ghost">Unlock</button></form><p class="flash" id="fupinmsg"></p>' : '<p class="mute">A parent ticks this off from their own login.</p>';
+  return `<div class="card futick"><h3>Mark as reviewed</h3>${fuMsg ? `<p class="bad" role="alert">${esc(fuMsg)}</p>` : ''}${body}<p class="mute note">${m.days.length ? 'Joe worked on this on ' + m.days.map(x => auDate(x.d) + (x.ok === 1 ? ' (right on the second go)' : x.ok === 0 ? ' (still tricky)' : '')).join(', ') + '.' : 'Joe hasn’t worked on this yet.'}</p></div>`;
+}
+function followItemHTML() {
+  const e = fuV && fuAll().find(x => x.key === fuV.key); if (!e) return followHTML();
+  const V = fuV, full = fuParent(), shown = full || V.shown, a = e.list[0], foot = `<div class="toolbar"><button class="ghost" data-fu="print" data-k="${esc(e.key)}">Print or save as PDF</button></div></div>`;
+  const head = `<div class="fu"><p class="mute">Follow-up from ${fuDay(e.d)} · <button class="link" data-fu="list">All follow-ups</button></p><h2 style="color:${fuCol(e)}">${esc(fuTitle(e))}</h2>`;
+  if (e.set) return `${head}${fuSetHTML(e, shown)}${shown ? fuTalkHTML(e.set.part, full) + fuMarksHTML(e) : '<div class="toolbar"><button data-fu="checkset">Check</button><button class="ghost" data-fu="show">Show me</button></div>'}${foot}`;
+  const it = V.it || (V.it = fuItem(e)); if (shown && !V.b) V.b = { it: fuFresh(e, it), picked: null, typed: '' };
+  const B = V.b || {}, check = (w, st) => `<button data-fu="check" data-w="${w}" ${st.picked == null && !(st.typed || '').trim() ? 'disabled' : ''}>Check</button>`;
+  return `${head}${full ? fuFig(it) + fuOpts(it) : `<h3>Have another go</h3>${fuAsk(it, 'a', V.a)}${shown ? '' : `<div class="toolbar">${check('a', V.a)}<button class="ghost" data-fu="show">Show me how it works</button></div>`}`}
+  ${shown ? fuExplain(it, a, full ? 99 : V.n) + fuTalkHTML(it.skill, full) : ''}
+  ${shown && B.it ? `<div class="fubox"><h3>${full ? 'A new one to try with him' : 'Now try a new one'}</h3>${fuAsk(B.it, 'b', B)}${B.checked ? `${B.ok ? '<p>A new question, and the method worked.</p>' : `<p>The answer is ${optShow(B.it.options[B.it.answer], B.it.answer)}. Keep this one open and come back to it another day.</p>`}${methodsHTML(B.it.methods)}${B.it.generated ? '<div class="toolbar"><button class="ghost sm" data-fu="another">Another one</button></div>' : ''}` : `<div class="toolbar">${check('b', B)}</div>`}${full ? '<p class="mute note">You’re signed in as a parent, so answers here aren’t added to Joe’s results.</p>' : ''}</div>` : ''}
+  ${shown ? fuMarksHTML(e) : ''}${foot}`;
+}
+function fuGo(key) { if (!fuAll().some(x => x.key === key)) return go('follow'); fuV = { key, a: { picked: null, typed: '' }, b: null, n: 1, shown: false, ans: {} }; go({ name: 'followitem' }); }
+function fuLog(ok) { // a day's work on it: right on the second go comes back in 3 days, otherwise tomorrow
+  fuV.shown = true; if (fuParent() || SNAP) return;
+  const k = fuV.key, all = S.fu || (S.fu = {}), r = all[k] || (all[k] = {}), D = r.days || (r.days = []), t = D.find(x => x.d === today());
+  if (!t) D.push({ d: today(), ok: ok == null ? 2 : ok ? 1 : 0 }); else if (ok != null) t.ok = ok ? 1 : 0;
+  if (fuMark(k).next > today()) save(); else fuSet(k, { next: addDays(today(), ok ? 3 : 1) });
+}
+function fuCheck(w) {
+  const st = fuV[w], it = w === 'a' ? fuV.it : st.it; if (st.checked) return;
+  if (st.typedMode) { if (!(st.typed || '').trim()) return; st.picked = typedMatch(it, st.typed); } if (st.picked == null) return;
+  st.checked = true; st.ok = st.picked === it.answer;
+  if (w === 'a') fuLog(st.ok);
+  else if (!fuParent() && !SNAP) { // a new question counts as used, but doesn't move his ladder or his scores
+    S.attempts.push({ d: today(), sk: it.skill, id: it.id, t: it.tier, ok: st.ok ? 1 : 0, s: 0, tg: 0, sl: 1, fu: 1, ...(it.seed != null ? { sd: it.seed } : {}), p: st.picked, ...(st.typedMode ? { ty: String(st.typed).slice(0, 16) } : {}) });
+    if (!it.generated) { const h = ensureHistory(it.skill); if (!h.retired.includes(it.id)) h.retired.push(it.id); delete h.second[it.id]; }
+    save();
+  }
+  render(); fuFocus();
+}
+function fuFocus() { const el = $('#fua') || $('#fub'); if (el && !fuParent()) el.focus({ preventScroll: true }); }
+function fuClick(t) {
+  const k = t.dataset.fu, w = t.dataset.w;
+  if (k === 'list') { if (day && !day.paused && !confirmLeave(t)) return; fuMsg = ''; go('follow'); if (fuParent()) fuLoad(); }
+  else if (k === 'open') { fuMsg = ''; fuGo(t.dataset.k); fuFocus(); }
+  else if (k === 'add') { if (parentUnlocked()) { fuSet(t.dataset.k, { add: 1 }); render(); } }
+  else if (k === 'print') fuPrint(t.dataset.k ? fuAll().filter(e => e.key === t.dataset.k) : w === 'ready' ? fuReady(fuAll()) : fuOpen(fuAll()));
+  else if (!fuV) return;
+  else if (k === 'pick') { fuV[w].picked = +t.dataset.i; render(); }
+  else if (k === 'check') fuCheck(w);
+  else if (k === 'show') { fuLog(null); render(); }
+  else if (k === 'checkset') { const e = fuAll().find(x => x.key === fuV.key); if (e.list.some(a => fuV.ans[a.id] == null)) { toast('Answer each one first.'); return; } fuLog(e.list.every(a => isRight(e.set, e.set.items.find(x => x.id === a.id), fuV.ans[a.id]))); render(); }
+  else if (k === 'step') { fuV.n++; render(); }
+  else if (k === 'steps') { fuV.n = 99; render(); }
+  else if (k === 'another') { const o = fuV.b.it; let q = genItem(o.skill, o.tier); for (let i = 0; i < 60 && q.gen !== o.gen; i++) q = genItem(o.skill, o.tier); fuV.b = { it: q, picked: null, typed: '' }; render(); fuFocus(); }
+  else if (k === 'tick') { if (parentUnlocked()) { fuSet(fuV.key, { [w]: fuMark(fuV.key)[w] ? '' : today() }); render(); } }
+  else if (k === 'next') { if (parentUnlocked()) { fuSet(fuV.key, { next: addDays(today(), +t.dataset.n) }); render(); } }
+  else if (k === 'lock') { unlockedUntil = 0; render(); }
+}
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-fu]'); if (t) fuClick(t); });
+document.addEventListener('input', e => { const el = e.target; if (!fuV || !el.matches || !el.matches('#fua,#fub')) return; const w = el.dataset.w, c = document.querySelector(`[data-fu=check][data-w=${w}]`); fuV[w].typed = el.value; if (c) c.disabled = !el.value.trim(); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && fuV && e.target.matches && e.target.matches('#fua,#fub')) { e.preventDefault(); fuCheck(e.target.dataset.w); } });
+document.addEventListener('change', e => { const el = e.target; if (fuV && el.dataset && el.dataset.fuq) fuV.ans[el.dataset.fuq] = el.value; });
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'fupin') return; e.preventDefault(); const pin = $('#fupinv').value.trim();
+  if (pin && ((S.pinHash && (await hashPin(pin)) === S.pinHash) || (await resetCodeOk(pin)))) { unlockedUntil = Date.now() + 15 * 60000; render(); } else { $('#fupinmsg').textContent = 'That PIN is not right.'; $('#fupinv').value = ''; }
+});
+
+/* ---- on paper: Joe's questions first, then the parents' pages, then any nets to cut out ---- */
+function cutNet(it) {
+  const C = netCells(it.figure); if (!C) return ''; const V = Object.values(C), u = 36, W = (Math.max(...V.map(c => c[0])) + 1) * u + 2, H = (Math.max(...V.map(c => c[1])) + 1) * u + 2;
+  return `<svg viewBox="-1 -1 ${W} ${H}" style="width:${W}mm;height:${H}mm">${Object.entries(C).map(([l, [x, y]]) => `<rect x="${x * u}" y="${y * u}" width="${u}" height="${u}" fill="none" stroke="#000" stroke-width=".5"/><text x="${x * u + u / 2}" y="${y * u + u / 2 + 5}" text-anchor="middle" font-size="14" font-family="Arial">${l}</text>`).join('')}</svg>`;
+}
+function fuPrintHTML(L) {
+  const X = L.map((e, i) => { const it = fuItem(e); return { e, i: i + 1, it, a: e.list[0], f: it ? fuFresh(e, it) : null }; }), work = '<div class="work">Working</div><p class="ansline">Answer</p>';
+  const sq = (x, fn) => x.e.list.map(a => fn(x.e.set.items.find(z => z.id === a.id), a)).join('');
+  const joe = X.map(x => `<article><h2>${x.i}. ${esc(fuTitle(x.e))}</h2>${x.it ? `<div class="keep">${fuFig(x.it)}${fuOpts(x.it)}${work}</div>${x.f ? `<div class="keep"><h3>${x.i}b. A new one to try</h3>${fuFig(x.f)}${fuOpts(x.f)}${work}</div>` : ''}` : setText(x.e.set) + sq(x, it => `<div class="keep"><h3>${setQ(it)}</h3>${setOpts(x.e.set, it).map(o => `<p>${o[1]}</p>`).join('')}</div>`)}</article>`).join('');
+  const us = X.map(x => {
+    const t = talkFor(x.e.set ? x.e.set.part : x.it.skill);
+    return `<article><h2>${x.i}. ${esc(fuTitle(x.e))}</h2>${x.it ? fuExplain(x.it, x.a, 99).replace(/<details(?: open)?>/g, '<details open>') : sq(x, (it, a) => `<div class="keep"><p><b>${setQ(it)}</b></p><p>Joe answered: ${setLabel(x.e.set, it, a.p) || 'not saved'}</p><p>The answer: ${setLabel(x.e.set, it, it.answer)}</p><p>${esc(it.explain || '')}</p></div>`)}${t ? `<div class="keep">${talkBody(t)}</div>` : ''}${x.f ? `<p><b>Answer to ${x.i}b:</b> ${optShow(x.f.options[x.f.answer], x.f.answer)}</p>` : ''}<p class="ticks">☐ Joe has reviewed it &nbsp;&nbsp; ☐ We’ve been through it with him &nbsp;&nbsp; Date: ____________</p></article>`;
+  }).join('');
+  return `<section><h1>Follow-ups for Joe</h1><p>${auDate(today())}. Show your working, then go through it with Mum or Dad.</p>${joe}</section><section class="newpage"><h1>For Mum and Dad: answers and how to talk it through</h1>${us}</section>
+  ${X.filter(x => x.it && x.it.gen === 'net-opposite').map(x => `<section class="newpage"><h1>Cut out and fold: question ${x.i}</h1><p>Guess first. Then cut round the outside, fold along the lines and check.</p>${cutNet(x.it)}</section>`).join('')}`;
+}
+function fuPrint(L) {
+  if (!L.length) return; let el = $('#printout'); if (!el) { el = document.createElement('div'); el.id = 'printout'; document.body.appendChild(el); }
+  el.innerHTML = fuPrintHTML(L); const t = document.title; document.title = 'Follow-ups for Joe ' + auDate(today()).replace(/\//g, '-'); window.print(); document.title = t;
+}
+
 /* ================= events ================= */
 function confirmLeave(t) { if (t.dataset.sure) return true; t.dataset.sure = '1'; const old = t.textContent; t.textContent = 'Leave session?'; setTimeout(() => { t.textContent = old; delete t.dataset.sure; }, 3000); return false; }
 document.addEventListener('click', e => {
@@ -1563,5 +1817,5 @@ document.addEventListener('click', e => {
   else if (k === 'cancel') { bkPending = null; bkMsg(''); }
 });
 document.addEventListener('change', e => { if (e.target.id !== 'bkfile' || !e.target.files || !e.target.files[0]) return; e.target.files[0].text().then(bkStage); e.target.value = ''; });
-window.__oc = { addPapers: d => addPapers(d), unusedSets: () => unusedSets(), nextSetForToday: () => nextSetForToday(), pageErrors, tutBuild: (id, q) => tutBuild(id, q), tutPick: (id, k) => tutPick(id, k), tutParse: t => tutParse(t), openTut: (id, st) => openTut(id, st), get tut() { return tut; }, rebuild: (skill, tier, seed) => genItem(skill, tier, seed), typedItem: it => typedItem(it), typedMatch: (it, t) => typedMatch(it, t), bank: () => BANK, get live() { return S.live; }, overridesHTML: () => overridesHTML(), tutorParentsHTML: () => tutorParentsHTML(), get tutor() { return tutor; }, spellPool: l => spellPool(l), setBee: d => { BEE = d; }, setBeeSr: d => { BEE_SR = d; }, startPractice: id => startPractice(id), get session() { return session; }, get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), parseLetters: t => parseLetters(t), spellStep: (...x) => spellStep(...x), startDay: () => startDay(), orderFrom: (b, i) => orderFrom(b, i), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
+window.__oc = { fuAll: () => fuAll(), fuReady: () => fuReady(fuAll()), fuWhy: (it, a) => fuWhy(it, a), fuFresh: (e, it) => fuFresh(e, it), fuItem: e => fuItem(e), fuMark: k => fuMark(k), fuPrintHTML: L => fuPrintHTML(L), netCells: x => netCells(x), itemById: id => itemById(id), addPapers: d => addPapers(d), unusedSets: () => unusedSets(), nextSetForToday: () => nextSetForToday(), pageErrors, tutBuild: (id, q) => tutBuild(id, q), tutPick: (id, k) => tutPick(id, k), tutParse: t => tutParse(t), openTut: (id, st) => openTut(id, st), get tut() { return tut; }, rebuild: (skill, tier, seed) => genItem(skill, tier, seed), typedItem: it => typedItem(it), typedMatch: (it, t) => typedMatch(it, t), bank: () => BANK, get live() { return S.live; }, overridesHTML: () => overridesHTML(), tutorParentsHTML: () => tutorParentsHTML(), get tutor() { return tutor; }, spellPool: l => spellPool(l), setBee: d => { BEE = d; }, setBeeSr: d => { BEE_SR = d; }, startPractice: id => startPractice(id), get session() { return session; }, get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), parseLetters: t => parseLetters(t), spellStep: (...x) => spellStep(...x), startDay: () => startDay(), orderFrom: (b, i) => orderFrom(b, i), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
 }

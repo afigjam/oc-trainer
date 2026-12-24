@@ -124,17 +124,23 @@ input.tbox{width:38px;height:40px;min-height:0;padding:0;text-align:center;font:
 #flagbtn{position:fixed;left:16px;bottom:16px;z-index:55;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-size:15px;min-height:40px;padding:8px 14px}#flagbtn.err{background:#b3261e;border-color:#b3261e;color:#fff}#flagbtn[hidden],#toast[hidden]{display:none}
 #flagbox{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:70}#flagbox .card{width:min(460px,calc(100vw - 32px));background:var(--bg);display:grid;gap:10px}#flagbox h3{margin:0;font-size:22px}#flagbox p{margin:0}.flagopts{display:grid;gap:8px}.flagopts button{justify-content:flex-start;text-align:left}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:72;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:600}main{padding-bottom:90px}
+.fu{max-width:900px}.fulist{display:grid;gap:10px}.fucard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 16px;border-radius:14px;background:var(--card);border-left:6px solid var(--sc)}.fucard p{margin:.25em 0}.futicks span{margin-right:12px;color:var(--mute)}.futicks .on{color:var(--ok);font-weight:700}
+.fumore{margin-top:22px}.fumore summary,.futalk summary,.fubox summary{cursor:pointer;min-height:36px}.fubox{border:2px solid var(--line);border-radius:16px;padding:14px 18px;margin:18px 0;max-width:820px}.fubox>h3:first-child{margin-top:0}.fupair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.fupair p{margin:2px 0;font-size:22px}.fu .right{color:var(--ok)}.fu .wrong,.fu p.bad{color:var(--bad)}.fusteps li{margin:.4em 0;font-size:18px}
+.futalk{background:color-mix(in srgb,#f2a516 14%,transparent);border-radius:16px;padding:12px 18px;margin:18px 0;max-width:820px}.futick{max-width:820px;margin:18px 0}.futick h3{margin-top:0}.fuopt svg{display:block;max-width:150px;height:auto;background:#fff;border-radius:8px;padding:4px}.fuopts{max-width:820px;font-size:18px}.fuopts svg{max-width:150px;height:auto;background:#fff}.fuopts p{margin:.2em 0}
+#printout{display:none}
+@media print{@page{size:A4;margin:14mm}:root{color-scheme:light!important}body{background:#fff;color:#000}body>*{display:none!important}body>#printout{display:block!important;font:12pt/1.45 Arial,Helvetica,sans-serif;color:#000}#printout h1{font-size:18pt;margin:0 0 6pt}#printout h2{font-size:14pt;margin:14pt 0 6pt;break-after:avoid}#printout h3{font-size:12pt;margin:10pt 0 4pt;break-after:avoid}#printout article{border-top:1pt solid #999;padding-top:2pt;margin-top:10pt}#printout .newpage{break-before:page}#printout .keep,#printout .fig,#printout li,#printout .fupair,#printout svg{break-inside:avoid}#printout .q{font-size:12pt;max-width:none}#printout .fig svg{width:70mm;padding:0}#printout .fuopts{columns:2;font-size:12pt}#printout .fuopts svg,#printout .fuopt svg{max-width:32mm}#printout .work{height:36mm;border:1pt solid #bbb;border-radius:4pt;padding:4pt;color:#777;font-size:10pt;margin:8pt 0}#printout .ansline{border-bottom:1pt solid #000;width:70mm;margin:8pt 0 12pt}#printout .fubox{border:0;padding:0;margin:0;max-width:none}#printout .fupair p{font-size:13pt}#printout .fusteps li{font-size:12pt;margin:.2em 0}#printout .ticks{margin:10pt 0}}
 </style>
 </head>
 <body>
 <header><h1>Joseph's Trainer</h1>
-<nav id="nav"><button data-v="home">Today</button><button data-v="maths">Maths</button><button data-v="thinking">Thinking</button><button data-v="reading">Reading</button><button data-v="parents">Parents 🔒</button></nav></header>
+<nav id="nav"><button data-v="home">Today</button><button data-v="maths">Maths</button><button data-v="thinking">Thinking</button><button data-v="reading">Reading</button><button data-v="follow">Follow-ups</button><button data-v="parents">Parents 🔒</button></nav></header>
 <div id="daybar" hidden></div>
 <main id="app"></main>
 <script>window.CLOUD_APP = 'trainer';</script>
-<script src="../shared/firebase-config.js?v=202612231751"></script>
-<script src="../shared/cloud.js?v=202612231751"></script>
-<script src="gen.js?v=202612231751"></script>
-<script src="app.js?v=202612231751"></script>
+<script src="../shared/firebase-config.js?v=202612242248"></script>
+<script src="../shared/cloud.js?v=202612242248"></script>
+<script src="gen.js?v=202612242248"></script>
+<script src="talk.js?v=202612242248"></script>
+<script src="app.js?v=202612242248"></script>
 </body>
 </html>
