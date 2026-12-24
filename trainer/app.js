@@ -12,6 +12,9 @@ const SECTIONS = { maths: { name: 'Maths', long: 'Mathematical Reasoning', col: 
 const TYPING_URL = '../typing/';
 // generator-backed skills
 const GEN_SKILLS = { G3: ['cubes'], U1: ['scale'], U3: ['grid'], U4: ['grid'], SV1: ['net'], SV2: ['cubes'] };
+// newer made-up kinds (gen2.js). 'old' is the skill's original generator above. A question remembers its kind (g) as well as its seed.
+const GEN_KINDS = { SV1: ['old', 'netCube', 'netValid', 'diceViews', 'diceRoll', 'netSum'], SV2: ['old', 'planMatch', 'viewFrom', 'paintCube', 'turnSolid', 'maxCubes'], SV3: ['punch', 'fitPiece', 'flipOdd', 'sheets', 'countShapes', 'mirrorClock', 'turnPattern'], G3: ['old', 'paintCube', 'maxCubes', 'netSum'], LD1: ['order', 'gaps'], LD2: ['table', 'row', 'match'], LD3: ['liars'], PS5: ['machine', 'code'] };
+const KIND_CAP = 4, hasGen = id => !!(GEN_SKILLS[id] || GEN_KINDS[id]); // at most this many of one kind a day, so no session is a long run of the same thing
 
 function safeSVG(s) { if (typeof s !== 'string' || !/^\s*<svg[\s>]/i.test(s) || /<script|on\w+\s*=|javascript:|<foreignObject|href\s*=\s*["']?(?!#)/i.test(s)) return ''; return s; }
 function inl(text) { return esc(text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>'); }
@@ -80,24 +83,34 @@ async function loadBank() {
     } catch (e) { console.warn('bank file failed', section, f, e); }
   }
 }
-const hasLadder = sk => !!(GEN_SKILLS[sk.id] || sk.items.some(i => TIERS.includes(i.tier) || i.tier === 'beyond'));
-const skillsIn = section => Object.values(BANK.skills).filter(s => s.section === section && (s.items.length || GEN_SKILLS[s.id] || (s.lesson && section === 'reading')));
+const hasLadder = sk => !!(hasGen(sk.id) || sk.items.some(i => TIERS.includes(i.tier) || i.tier === 'beyond'));
+const skillsIn = section => Object.values(BANK.skills).filter(s => s.section === section && (s.items.length || hasGen(s.id) || (s.lesson && section === 'reading')));
 function itemById(id) { for (const s of Object.values(BANK.skills)) { const it = s.items.find(i => i.id === id); if (it) return it; } return null; }
 /* Generated questions are seeded: the seed is saved with every answer, so any question he was given can be rebuilt
-   exactly with genItem(skill, tier, seed) — using the trainer code as it was that day (the site's git history). */
+   exactly with genItem(skill, tier, seed, kind) — using the trainer code as it was that day (the site's git history). */
 function mulberry32(a) { return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-function genItem(skill, tier, seed) {
+/* the kind to use next: whichever he has gone longest without, skipping any he has had enough of today. null = enough for today */
+function nextKind(skill, tier) {
+  const K = GEN_KINDS[skill]; if (!K) return 'old';
+  const last = {}, n = {}, d = today(); S.attempts.forEach((a, i) => { if (a.sk !== skill || a.sd == null || a.fu) return; const k = a.g || 'old'; last[k] = i; if (a.d === d) n[k] = (n[k] || 0) + 1; });
+  const open = shuffled(K).filter(k => (n[k] || 0) < KIND_CAP); if (!open.length) return null;
+  return open.sort((a, b) => (last[a] ?? -1) - (last[b] ?? -1))[0];
+}
+const shuffled = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function genItem(skill, tier, seed, kind) { // no kind (or 'old') = the original generators, as in every answer saved before kinds existed
   if (seed == null) seed = (Math.random() * 4294967296) >>> 0;
   const real = Math.random; Math.random = mulberry32(seed); // gen.js draws from Math.random; this makes the draw repeatable
-  try { const q = genItemRaw(skill, tier); q.seed = seed; return q; } finally { Math.random = real; }
+  try { const q = genItemRaw(skill, tier, kind); q.seed = seed; return q; } finally { Math.random = real; }
 }
-function genItemRaw(skill, tier) {
-  const g = pick(GEN_SKILLS[skill]); let q;
-  if (g === 'cubes') { q = OCGen.cubeStack(tier); if (skill === 'SV2') { let k = 0; while (!/top|front/.test(q.gen) && k++ < 20) q = OCGen.cubeStack(tier); q.skill = 'SV2'; if (q.options.length > 4) { /* thinking uses 4 options */ } } }
+function genItemRaw(skill, tier, kind) {
+  if (!kind && !GEN_SKILLS[skill]) kind = pick(GEN_KINDS[skill]); // a skill with no original generator
+  let q; const g = kind && kind !== 'old' ? '' : pick(GEN_SKILLS[skill]);
+  if (!g) q = OCGen2.make(kind, skill, tier);
+  else if (g === 'cubes') { q = OCGen.cubeStack(tier); if (skill === 'SV2') { let k = 0; while (!/top|front/.test(q.gen) && k++ < 20) q = OCGen.cubeStack(tier); q.skill = 'SV2'; if (q.options.length > 4) { /* thinking uses 4 options */ } } }
   else if (g === 'scale') q = OCGen.scale(tier);
   else if (g === 'grid') { let k = 0; do { q = OCGen.gridShape(tier); } while (q.skill !== skill && k++ < 20); }
   else if (g === 'net') q = OCGen.cubeNet(tier, skill === 'SV1' ? 'SV1' : 'G3');
-  q.id = 'gen:' + q.gen; q.skill = skill; q.section = BANK.skills[skill]?.section || (skill.startsWith('SV') ? 'thinking' : 'maths'); q.generated = true;
+  q.id = 'gen:' + q.gen; q.skill = skill; q.section = BANK.skills[skill]?.section || (/^(SV|LD|PS|CT)/.test(skill) ? 'thinking' : 'maths'); q.generated = true;
   return q;
 }
 const addDays = (d, n) => { const [y, m, dd] = d.split('-').map(Number); const t = new Date(y, m - 1, dd + n); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); };
@@ -125,7 +138,7 @@ function secondLookDue(skillId) {
 }
 // Nothing left to answer in this skill (at or above the current level) until new questions are added.
 function isDone(skillId) {
-  if (GEN_SKILLS[skillId]) return false;
+  if (hasGen(skillId) && nextKind(skillId)) return false;
   const st = ensureHistory(skillId);
   for (let t = st.tier; t < TIERS.length; t++) if (freshAt(skillId, t).length) return false;
   return !secondLookDue(skillId).length;
@@ -139,8 +152,8 @@ function nextItem(skillId) {
   const due = secondLookDue(skillId);
   if (due.length && Math.random() < 0.4) return Object.assign({}, pick(due), { secondLook: true });
   const fresh = freshAt(skillId, st.tier);
-  const useGen = GEN_SKILLS[skillId] && (!fresh.length || Math.random() < 0.5);
-  if (useGen) return genItem(skillId, tier);
+  const kind = hasGen(skillId) ? nextKind(skillId) : null;
+  if (kind && (!fresh.length || Math.random() < 0.5)) return genItem(skillId, tier, null, kind);
   if (fresh.length) return pick(fresh);
   // this level is used up: move up to the next level that still has fresh questions
   for (let t = st.tier + 1; t < TIERS.length; t++) { const f = freshAt(skillId, t); if (f.length) { st.tier = t; st.run = 0; st.miss = 0; return pick(f); } }
@@ -1146,7 +1159,7 @@ function renderItem() {
   const s = session, it = s.item, st = skillState(it.skill), sk = BANK.skills[it.skill];
   const typed = s.typedMode = typedItem(it);
   const fb = s.checked ? `<div class="fb ${s.picked === it.answer ? 'fb-good' : 'fb-bad'}"><h3>${s.picked === it.answer ? pick(['Correct!', 'Yes, that\'s it.', 'Spot on.', 'Nailed it.']) : typed ? 'Not this time.' : `Not this time. The answer is ${LETTERS[it.answer]}.`}</h3>
-    ${methodsHTML(typed ? deLetterMethods(it.methods) : it.methods)}${it.trap ? `<p class="watch"><b>Trap:</b> ${inl(typed ? deLetter(it.trap) : it.trap)}</p>` : ''}
+    ${it.why && it.why[s.picked] ? `<p><b>Your answer:</b> ${inl(it.why[s.picked])}${it.fix ? ' ' + inl('The one that can’t: ' + it.fix) : ''}</p>` : ''}${methodsHTML(typed ? deLetterMethods(it.methods) : it.methods)}${it.trap ? `<p class="watch"><b>Trap:</b> ${inl(typed ? deLetter(it.trap) : it.trap)}</p>` : ''}
     <div class="toolbar"><button data-act="next">Next question</button>${sk?.lesson && s.picked !== it.answer ? `<button class="ghost" data-act="lesson" data-skill="${esc(it.skill)}">Learn this</button>` : ''}<button class="link" data-act="report">Think this question is wrong? Tell us</button></div></div>` : '';
   $('#app').innerHTML = `<div class="qhead"><span class="mute">${esc(sk?.kidName || sk?.name || it.skill)} · ${it.secondLook ? 'Second look' : esc(TIER_NAME[it.tier] || '')}</span><span class="mute">Question ${s.n}${s.max < 99 ? ' of ' + s.max : ''}</span></div>
   <div class="q">${stemHTML(it)}${it.figure ? `<div class="fig">${safeSVG(it.figure)}</div>` : ''}${it.needsSketch && !typed ? '<p class="mute note">Tip: sketch this on paper.</p>' : ''}</div>
@@ -1162,7 +1175,7 @@ function checkItem() {
   s.checked = true; if (ok) s.ok++;
   const st = ensureHistory(it.skill);
   if (!it.generated) { st.seen.push(it.id); if (st.seen.length > 60) st.seen = st.seen.slice(-60); }
-  S.attempts.push({ d: today(), sk: it.skill, id: it.id, t: it.tier, ok: ok ? 1 : 0, s: secs, tg: it.targetSeconds || 0, ...(it.secondLook ? { sl: 1 } : {}), ...(it.seed != null ? { sd: it.seed } : {}), ...(s.picked != null ? { p: s.picked } : {}), ...(s.typedMode ? { ty: String(s.typed || '').slice(0, 16) } : {}) }); // sd/p/ty: rebuild the question and his answer
+  S.attempts.push({ d: today(), sk: it.skill, id: it.id, t: it.tier, ok: ok ? 1 : 0, s: secs, tg: it.targetSeconds || 0, ...(it.secondLook ? { sl: 1 } : {}), ...(it.seed != null ? { sd: it.seed } : {}), ...(it.kind ? { g: it.kind } : {}), ...(s.picked != null ? { p: s.picked } : {}), ...(s.typedMode ? { ty: String(s.typed || '').slice(0, 16) } : {}) }); // sd/p/ty: rebuild the question and his answer
   if (!it.generated && it.tier !== 'lesson') {
     if (it.secondLook || ok) { if (!st.retired.includes(it.id)) st.retired.push(it.id); delete st.second[it.id]; }
     else st.second[it.id] = addDays(today(), 3);
@@ -1180,7 +1193,7 @@ function summaryHTML() {
   const s = session, sk = BANK.skills[s.skill];
   return `<div class="res"><h2>${s.n ? `${s.ok}/${s.n} correct` : s.doneForNow ? 'Done for now' : 'Time for the next part'}</h2>${s.levelUp ? `<p class="good">You moved up to <b>${TIER_NAME[s.levelUp]}</b>. Great climbing!</p>` : ''}${s.levelDown ? `<p>We've stepped back to <b>${TIER_NAME[s.levelDown]}</b> to build it up again. That's how ladders work.</p>` : ''}
   <p class="mute">${esc(sk?.kidName || sk?.name || '')}: ${ladderDots(s.skill)}</p>
-  ${s.doneForNow ? `<p><b>${skillState(s.skill).tier === 3 ? "You've finished every top-level question in this skill." : "You've done all the questions here for now."}</b> New questions will appear here when they're added.</p>` : ''}
+  ${s.doneForNow ? `<p><b>${GEN_KINDS[s.skill] ? "That's enough of this for today." : skillState(s.skill).tier === 3 ? "You've finished every top-level question in this skill." : "You've done all the questions here for now."}</b> ${GEN_KINDS[s.skill] ? 'There are more tomorrow.' : "New questions will appear here when they're added."}</p>` : ''}
   <div class="toolbar">${s.until && day ? dayNextButton() : (() => { const nx = (s.doneForNow || isDone(s.skill)) ? nextSkill(sk?.section, s.skill) : null; return (s.doneForNow || isDone(s.skill)) ? (nx ? `<button class="go" data-act="practise" data-skill="${esc(nx.id)}">Next skill: ${esc(nx.kidName || nx.name)}</button>` : '') : `<button data-act="practise" data-skill="${esc(s.skill)}">Keep going</button>`; })()}${sk?.lesson ? `<button class="ghost" data-act="lesson" data-skill="${esc(s.skill)}">Lesson</button>` : ''}<button class="ghost" data-act="home">Home</button></div></div>`;
 }
 
@@ -1324,7 +1337,7 @@ function testResultHTML() {
 function reportCurrent() {
   const s = session; const id = s?.item?.id || s?.set?.id; if (!id) return;
   // generated questions exist nowhere else, so keep enough to rebuild exactly what he saw (layout, each option's grid)
-  const note = s.item?.generated ? JSON.stringify({ stem: s.item.stem, options: s.item.options.map(o => typeof o === 'string' ? o : '[picture]'), answer: s.item.answer, data: s.item.data || null, seed: s.item.seed }).slice(0, 3000) : '';
+  const note = s.item?.generated ? JSON.stringify({ stem: s.item.stem, options: s.item.options.map(o => typeof o === 'string' ? o : '[picture]'), answer: s.item.answer, data: s.item.data || null, seed: s.item.seed, kind: s.item.kind }).slice(0, 3000) : '';
   S.reports.push({ d: today(), t: new Date().toTimeString().slice(0, 5), id, skill: s.item?.skill || null, tier: s.item?.tier || null, picked: s.picked ?? null, typed: s.typedMode ? (s.typed || '') : undefined, note }); save();
   const b = document.querySelector('[data-act=report]'); if (b) { b.textContent = 'Thanks. Sent for checking tonight.'; b.disabled = true; }
 }
@@ -1361,7 +1374,7 @@ function sendFlag(why) {
   const t = flagTarget(), n = $('#flagnote'), text = n ? n.value.trim() : ''; const box = $('#flagbox'); if (box) box.remove();
   const s = session, it = t.it;
   const info = { why, text, view: view.name, block: curBlock() ? curBlock().label : null, errors: pageErrors.slice(-3), checked: !!(s && s.checked) };
-  if (it) Object.assign(info, { stem: String(it.stem || '').slice(0, 800), options: (it.options || []).map(o => typeof o === 'string' ? o.slice(0, 120) : '[picture]'), answer: it.answer, data: it.data || null, seed: it.seed });
+  if (it) Object.assign(info, { stem: String(it.stem || '').slice(0, 800), options: (it.options || []).map(o => typeof o === 'string' ? o.slice(0, 120) : '[picture]'), answer: it.answer, data: it.data || null, seed: it.seed, kind: it.kind });
   if (t.q) info.q = t.q; if (s && s.kind === 'set') info.answers = s.ans;
   (S.reports || (S.reports = [])).push({ d: today(), t: new Date().toTimeString().slice(0, 8), id: t.id, flag: true, why, skill: it ? it.skill : null, tier: it ? it.tier : null, picked: s && s.picked != null ? s.picked : null, typed: s && s.typedMode ? (s.typed || '') : undefined, note: JSON.stringify(info).slice(0, 3000) });
   pageErrors.fresh = false;
@@ -1405,6 +1418,10 @@ function pinHTML() {
   return `<div class="intro" style="max-width:440px"><h2>${setting ? 'Set a parent PIN' : 'Parents only'}</h2><p class="mute">${setting ? 'Choose a PIN of 4 to 8 digits. It keeps this page private. Set it before Joseph starts.' : 'Enter the parent PIN. Forgotten it? Enter your reset code instead.'}</p>
   <form id="pinform" class="toolbar"><input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="PIN">${setting ? '<input id="pin2" type="password" inputmode="numeric" autocomplete="off" aria-label="Repeat PIN" placeholder="Repeat">' : ''}<button>${setting ? 'Set PIN' : 'Unlock'}</button></form><p class="flash" id="pinmsg"></p></div>`;
 }
+/* written questions left at his level or above, for skills with nothing made up to fall back on */
+function lowStock() {
+  return Object.values(BANK.skills).filter(sk => sk.section !== 'reading' && sk.items.length && !hasGen(sk.id)).map(sk => { let n = 0; for (let t = skillState(sk.id).tier; t < LADDER_TIERS.length; t++) n += freshAt(sk.id, t).length; return [n, sk]; }).filter(x => x[0] < 6).sort((a, b) => a[0] - b[0]);
+}
 function parentsHTML() {
   const days = Object.entries(S.days).sort().slice(-14);
   const bySkill = {}, firstSeen = new Set(); for (const a of S.attempts) { if (a.sl) continue; const key = a.sk + '|' + a.id; const b = bySkill[a.sk] || (bySkill[a.sk] = { n: 0, ok: 0, s: 0, slow: 0, f: 0, fok: 0 }); b.n++; b.ok += a.ok; b.s += a.s; if (a.tg && a.s > a.tg * 1.5) b.slow++; if (!firstSeen.has(key)) { firstSeen.add(key); b.f++; b.fok += a.ok; } }
@@ -1415,7 +1432,7 @@ function parentsHTML() {
   <div class="grid2"><section><h3>Minutes per day</h3>${days.length ? `<div class="daybars">${days.map(([d, s]) => `<div><i style="height:${s / 60 / max * 100}%"></i><span>${d.slice(5)}</span></div>`).join('')}</div>` : '<p class="mute">No practice yet.</p>'}
   <h3>Mental maths by type</h3>${mental.length ? `<table><tbody>${mental.map(([k, v]) => `<tr><td>${esc(OCGen.MENTAL[k] ? OCGen.MENTAL[k]().technique : k)}</td><td class="n">${Math.round(v.ok / v.n * 100)}%</td><td class="n">${(v.secs / v.n).toFixed(1)}s avg</td><td class="n">${v.n}</td></tr>`).join('')}</tbody></table>` : '<p class="mute">No sprints yet.</p>'}
   ${tutParentsHTML()}
-  <h3>Problems Joseph flagged</h3><p class="mute note">Each one is checked at 10pm. Flagged questions are skipped and not marked. Unused reading passages left: <b>${unusedSets().length}</b>.</p>${S.reports.length ? `<ul>${S.reports.slice(-20).reverse().map(r => `<li>${esc(r.d.split('-').reverse().join('/'))}${r.t ? ' ' + esc(r.t.slice(0, 5)) : ''} · ${esc(r.id)}${r.flag ? ` · ${esc((FLAG_WHY.find(x => x[0] === r.why) || [])[1] || r.why)}` : r.auto ? ' · ' + esc(r.note) : ''}</li>`).join('')}</ul>` : '<p class="mute">None.</p>'}
+  <h3>Problems Joseph flagged</h3><p class="mute note">Each one is checked at 10pm. Flagged questions are skipped and not marked. Unused reading passages left: <b>${unusedSets().length}</b>.${lowStock().length ? ` Written questions nearly used up: ${lowStock().map(([n, sk]) => `${esc(sk.kidName || sk.name)} <b>${n}</b>`).join(', ')}.` : ''}</p>${S.reports.length ? `<ul>${S.reports.slice(-20).reverse().map(r => `<li>${esc(r.d.split('-').reverse().join('/'))}${r.t ? ' ' + esc(r.t.slice(0, 5)) : ''} · ${esc(r.id)}${r.flag ? ` · ${esc((FLAG_WHY.find(x => x[0] === r.why) || [])[1] || r.why)}` : r.auto ? ' · ' + esc(r.note) : ''}</li>`).join('')}</ul>` : '<p class="mute">None.</p>'}
   <h3>Official practice tests</h3><p class="mute note">Type in the score from the end screen of each official online practice test.</p>
   <div class="toolbar" style="flex-wrap:wrap;gap:6px;align-items:center"><input type="date" id="of-d" value="${today()}" aria-label="Date"><select id="of-t" aria-label="Test">${['Practice Test 1', 'Practice Test 2', 'Practice Test 3', 'Practice Test 4', 'Other'].map(x => `<option>${x}</option>`).join('')}</select><select id="of-s" aria-label="Section">${Object.entries(SECTIONS).map(([k, v]) => `<option value="${k}">${esc(v.long)}</option>`).join('')}</select><input id="of-score" type="number" min="0" placeholder="Score" aria-label="Score" style="width:5.5em"> out of <input id="of-out" type="number" min="1" placeholder="Out of" aria-label="Out of" style="width:5.5em"><input id="of-min" type="number" min="0" placeholder="Minutes" aria-label="Minutes taken" style="width:6.5em"><button class="sm" data-act="add-official">Add</button></div><p class="flash" id="of-msg"></p>
   ${(S.official || []).length ? `<table><thead><tr><th>Date</th><th>Test</th><th>Section</th><th class="n">Score</th><th class="n">Minutes</th><th></th></tr></thead><tbody>${S.official.map((o, i) => `<tr><td>${esc(o.d)}</td><td>${esc(o.test)}</td><td>${esc(SECTIONS[o.section]?.long || o.section)}</td><td class="n">${o.score}/${o.out} (${Math.round(o.score / o.out * 100)}%)</td><td class="n">${o.mins ?? ''}</td><td><button class="ghost sm" data-act="del-official" data-i="${i}" aria-label="Delete this score">Delete</button></td></tr>`).join('')}</tbody></table>` : '<p class="mute">None yet.</p>'}
@@ -1488,7 +1505,7 @@ function fuAll() { // every follow-up, newest day first; auto = shown without be
   return L.sort((x, y) => y.d.localeCompare(x.d) || (y.flag ? 1 : 0) - (x.flag ? 1 : 0));
 }
 const fuOpen = L => L.filter(e => e.on && !e.done), fuReady = L => fuOpen(L).filter(e => e.due <= today());
-function fuItem(e) { if (e.set) return null; const a = e.list[0]; return a.sd != null ? genItem(a.sk, a.t, a.sd) : Object.assign({}, itemById(a.id)); }
+function fuItem(e) { if (e.set) return null; const a = e.list[0]; return a.sd != null ? genItem(a.sk, a.t, a.sd, a.g) : Object.assign({}, itemById(a.id)); }
 function fuTitle(e) { if (e.set) return `Reading: ${e.set.title || partName(e.set.part, e.set)}`; const sk = BANK.skills[e.sk]; return `${SECTIONS[sk.section].name}: ${sk.kidName || sk.name}`; }
 const fuCol = e => SECTIONS[e.set ? 'reading' : BANK.skills[e.sk].section].col;
 const optText = (o, i) => typeof o === 'string' ? o : `picture ${LETTERS[i]}`;
@@ -1513,6 +1530,7 @@ function fuWhy(it, a) { // HTML. A reason for his own answer where there is one;
   const his = a.ty ? a.ty.trim() : a.p != null && a.p >= 0 ? optText(it.options[a.p], a.p) : ''; if (!his) return '';
   const head = (t, x) => `<h3>${t}</h3><p>${x}</p>`, typed = typedItem(it), clean = x => inl(typed ? deLetter(x) : x), i = a.p != null && a.p >= 0 ? a.p : -1;
   if (it.gen === 'net-opposite') { const w = netWhy(it, his); return w ? head('What went wrong', w) : ''; }
+  if (it.why && i >= 0 && it.why[i]) return head('What went wrong', inl(it.why[i]) + (it.fix ? '<br>About the one that can’t: ' + inl(it.fix) : ''));
   const own = ((window.OC_WHY || {})[it.id] || {})[i >= 0 ? i : tnorm(his)]; if (own) return head('What went wrong', inl(own));
   const out = [];
   if (i >= 0) {
@@ -1531,7 +1549,7 @@ function fuWhy(it, a) { // HTML. A reason for his own answer where there is one;
 /* ---- a fresh question of the same kind ---- */
 function fuFresh(e, it) { // the same one each time it is opened (and printed) that day, until he has answered it
   let h = 7; for (const c of e.key + '#' + fuMark(e.key).days.length) h = (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0;
-  if (it.generated) { for (let k = 0; k < 60; k++) { const q = genItem(it.skill, it.tier, (h + k * 7919) >>> 0); if (q.gen === it.gen) return q; } return null; }
+  if (it.generated) { for (let k = 0; k < 60; k++) { const q = genItem(it.skill, it.tier, (h + k * 7919) >>> 0, it.kind); if (q.gen === it.gen) return q; } return null; }
   const st = ensureHistory(it.skill), T = TIERS.indexOf(it.tier), tier = x => TIERS.indexOf(x.tier);
   const pool = BANK.skills[it.skill].items.filter(x => TIERS.includes(x.tier) && x.id !== it.id && !st.retired.includes(x.id) && !(x.id in st.second) && !flaggedToday(x.id) && tier(x) <= Math.max(T, 1)); if (!pool.length) return null;
   const words = x => new Set(plain(x.stem).toLowerCase().match(/[a-z]{4,}/g) || []), W = words(it); // most alike first: same kind of question, same wording, then level
@@ -1641,7 +1659,7 @@ function fuClick(t) {
   else if (k === 'checkset') { const e = fuAll().find(x => x.key === fuV.key); if (e.list.some(a => fuV.ans[a.id] == null)) { toast('Answer each one first.'); return; } fuLog(e.list.every(a => isRight(e.set, e.set.items.find(x => x.id === a.id), fuV.ans[a.id]))); render(); }
   else if (k === 'step') { fuV.n++; render(); }
   else if (k === 'steps') { fuV.n = 99; render(); }
-  else if (k === 'another') { const o = fuV.b.it; let q = genItem(o.skill, o.tier); for (let i = 0; i < 60 && q.gen !== o.gen; i++) q = genItem(o.skill, o.tier); fuV.b = { it: q, picked: null, typed: '' }; render(); fuFocus(); }
+  else if (k === 'another') { const o = fuV.b.it; let q = genItem(o.skill, o.tier, null, o.kind); for (let i = 0; i < 60 && q.gen !== o.gen; i++) q = genItem(o.skill, o.tier, null, o.kind); fuV.b = { it: q, picked: null, typed: '' }; render(); fuFocus(); }
   else if (k === 'tick') { if (parentUnlocked()) { fuSet(fuV.key, { [w]: fuMark(fuV.key)[w] ? '' : today() }); render(); } }
   else if (k === 'next') { if (parentUnlocked()) { fuSet(fuV.key, { next: addDays(today(), +t.dataset.n) }); render(); } }
   else if (k === 'lock') { unlockedUntil = 0; render(); }
@@ -1817,5 +1835,5 @@ document.addEventListener('click', e => {
   else if (k === 'cancel') { bkPending = null; bkMsg(''); }
 });
 document.addEventListener('change', e => { if (e.target.id !== 'bkfile' || !e.target.files || !e.target.files[0]) return; e.target.files[0].text().then(bkStage); e.target.value = ''; });
-window.__oc = { fuAll: () => fuAll(), fuReady: () => fuReady(fuAll()), fuWhy: (it, a) => fuWhy(it, a), fuFresh: (e, it) => fuFresh(e, it), fuItem: e => fuItem(e), fuMark: k => fuMark(k), fuPrintHTML: L => fuPrintHTML(L), netCells: x => netCells(x), itemById: id => itemById(id), addPapers: d => addPapers(d), unusedSets: () => unusedSets(), nextSetForToday: () => nextSetForToday(), pageErrors, tutBuild: (id, q) => tutBuild(id, q), tutPick: (id, k) => tutPick(id, k), tutParse: t => tutParse(t), openTut: (id, st) => openTut(id, st), get tut() { return tut; }, rebuild: (skill, tier, seed) => genItem(skill, tier, seed), typedItem: it => typedItem(it), typedMatch: (it, t) => typedMatch(it, t), bank: () => BANK, get live() { return S.live; }, overridesHTML: () => overridesHTML(), tutorParentsHTML: () => tutorParentsHTML(), get tutor() { return tutor; }, spellPool: l => spellPool(l), setBee: d => { BEE = d; }, setBeeSr: d => { BEE_SR = d; }, startPractice: id => startPractice(id), get session() { return session; }, get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), parseLetters: t => parseLetters(t), spellStep: (...x) => spellStep(...x), startDay: () => startDay(), orderFrom: (b, i) => orderFrom(b, i), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
+window.__oc = { nextItem: k => nextItem(k), nextKind: k => nextKind(k), genItem: (a, b, c, d) => genItem(a, b, c, d), GEN_KINDS, lowStock: () => lowStock().map(x => [x[0], x[1].id]), S: () => S, typedItem: q => typedItem(q), fuAll: () => fuAll(), fuReady: () => fuReady(fuAll()), fuWhy: (it, a) => fuWhy(it, a), fuFresh: (e, it) => fuFresh(e, it), fuItem: e => fuItem(e), fuMark: k => fuMark(k), fuPrintHTML: L => fuPrintHTML(L), netCells: x => netCells(x), itemById: id => itemById(id), addPapers: d => addPapers(d), unusedSets: () => unusedSets(), nextSetForToday: () => nextSetForToday(), pageErrors, tutBuild: (id, q) => tutBuild(id, q), tutPick: (id, k) => tutPick(id, k), tutParse: t => tutParse(t), openTut: (id, st) => openTut(id, st), get tut() { return tut; }, rebuild: (skill, tier, seed, kind) => genItem(skill, tier, seed, kind), typedItem: it => typedItem(it), typedMatch: (it, t) => typedMatch(it, t), bank: () => BANK, get live() { return S.live; }, overridesHTML: () => overridesHTML(), tutorParentsHTML: () => tutorParentsHTML(), get tutor() { return tutor; }, spellPool: l => spellPool(l), setBee: d => { BEE = d; }, setBeeSr: d => { BEE_SR = d; }, startPractice: id => startPractice(id), get session() { return session; }, get bz() { return bz; }, get day() { return day; }, onHeard: (...x) => onHeard(...x), onHeardSpell: (...x) => onHeardSpell(...x), parseLetters: t => parseLetters(t), spellStep: (...x) => spellStep(...x), startDay: () => startDay(), orderFrom: (b, i) => orderFrom(b, i), nextBlock: () => nextBlock(), curBlock: () => curBlock(), dayBlocks: () => dayBlocks(), state: () => S };
 }

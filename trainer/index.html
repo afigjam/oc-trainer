@@ -58,6 +58,8 @@ table.qt{border-collapse:collapse;margin:8px 0;font-size:17px}table.qt th,table.
 .typed{margin:16px 0;max-width:820px}.typed input{font-size:26px;padding:12px 16px;width:min(420px,100%);border:2px solid var(--line,#ccc);border-radius:12px}.typed .right{color:var(--ok)}.typed .wrong{color:var(--bad)}
 .opts{display:grid;gap:8px;margin:16px 0;max-width:820px}
 .opts.svgopts{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.q .fig svg{max-height:340px}
+@media(min-width:900px){.opts.svgopts{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.svgopts .opt svg{zoom:1.3}}
 .opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--key);color:var(--ink);border:2px solid var(--line);font:18px/1.4 Arial,Helvetica,sans-serif;font-weight:400;padding:10px 14px}
 .opt .ol{font-weight:700;width:1.6em;height:1.6em;border-radius:50%;display:grid;place-items:center;background:var(--card);flex:none}
 .opt .ot p{margin:0}.opt svg{max-width:100%;height:auto}
@@ -137,10 +139,11 @@ input.tbox{width:38px;height:40px;min-height:0;padding:0;text-align:center;font:
 <div id="daybar" hidden></div>
 <main id="app"></main>
 <script>window.CLOUD_APP = 'trainer';</script>
-<script src="../shared/firebase-config.js?v=202612242248"></script>
-<script src="../shared/cloud.js?v=202612242248"></script>
-<script src="gen.js?v=202612242248"></script>
-<script src="talk.js?v=202612242248"></script>
-<script src="app.js?v=202612242248"></script>
+<script src="../shared/firebase-config.js?v=202612242320"></script>
+<script src="../shared/cloud.js?v=202612242320"></script>
+<script src="gen.js?v=202612242320"></script>
+<script src="gen2.js?v=202612242320"></script>
+<script src="talk.js?v=202612242320"></script>
+<script src="app.js?v=202612242320"></script>
 </body>
 </html>
