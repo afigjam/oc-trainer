@@ -136,11 +136,11 @@ function secondLookDue(skillId) {
   const st = ensureHistory(skillId), sk = BANK.skills[skillId];
   return Object.keys(st.second).filter(id => st.second[id] <= today() && !flaggedToday(id)).map(id => (sk?.items || []).find(i => i.id === id)).filter(Boolean);
 }
-// Nothing left to answer in this skill (at or above the current level) until new questions are added.
+// Nothing left to answer in this skill, at any level, until new questions are added.
 function isDone(skillId) {
   if (hasGen(skillId) && nextKind(skillId)) return false;
   const st = ensureHistory(skillId);
-  for (let t = st.tier; t < TIERS.length; t++) if (freshAt(skillId, t).length) return false;
+  for (let t = 0; t < TIERS.length; t++) if (freshAt(skillId, t).length) return false; // easier ones he skipped count too
   return !secondLookDue(skillId).length;
 }
 function nextSkill(section, excludeId) {
@@ -158,6 +158,8 @@ function nextItem(skillId) {
   // this level is used up: move up to the next level that still has fresh questions
   for (let t = st.tier + 1; t < TIERS.length; t++) { const f = freshAt(skillId, t); if (f.length) { st.tier = t; st.run = 0; st.miss = 0; return pick(f); } }
   if (due.length) return Object.assign({}, pick(due), { secondLook: true });
+  // nothing left at his level or above: go back for easier ones he skipped on the way up, hardest first (these don't move the ladder)
+  for (let t = Math.min(st.tier, TIERS.length) - 1; t >= 0; t--) { const f = freshAt(skillId, t); if (f.length) return pick(f); }
   return null; // done for now
 }
 
@@ -1182,7 +1184,7 @@ function checkItem() {
   }
   if (it.secondLook) { save(); renderItem(); return; } // a second look checks the method stuck; it doesn't move the ladder or the score
   st.n++; if (ok) st.ok++;
-  if (!s.lesson && it.tier !== 'lesson' && it.tier !== 'beyond') {
+  if (!s.lesson && it.tier !== 'lesson' && it.tier !== 'beyond' && TIERS.indexOf(it.tier) >= st.tier) {
     if (ok) { st.miss = 0; st.run++; if (st.run >= 3 && st.tier < 3) { st.tier++; st.run = 0; s.levelUp = TIERS[st.tier]; } }
     else { st.run = 0; st.miss++; if (st.miss >= 2 && st.tier > 0) { st.tier--; st.miss = 0; s.levelDown = TIERS[st.tier]; } }
   }
@@ -1418,9 +1420,9 @@ function pinHTML() {
   return `<div class="intro" style="max-width:440px"><h2>${setting ? 'Set a parent PIN' : 'Parents only'}</h2><p class="mute">${setting ? 'Choose a PIN of 4 to 8 digits. It keeps this page private. Set it before Joseph starts.' : 'Enter the parent PIN. Forgotten it? Enter your reset code instead.'}</p>
   <form id="pinform" class="toolbar"><input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="PIN">${setting ? '<input id="pin2" type="password" inputmode="numeric" autocomplete="off" aria-label="Repeat PIN" placeholder="Repeat">' : ''}<button>${setting ? 'Set PIN' : 'Unlock'}</button></form><p class="flash" id="pinmsg"></p></div>`;
 }
-/* written questions left at his level or above, for skills with nothing made up to fall back on */
+/* written questions left, for skills with nothing made up to fall back on */
 function lowStock() {
-  return Object.values(BANK.skills).filter(sk => sk.section !== 'reading' && sk.items.length && !hasGen(sk.id)).map(sk => { let n = 0; for (let t = skillState(sk.id).tier; t < LADDER_TIERS.length; t++) n += freshAt(sk.id, t).length; return [n, sk]; }).filter(x => x[0] < 6).sort((a, b) => a[0] - b[0]);
+  return Object.values(BANK.skills).filter(sk => sk.section !== 'reading' && sk.items.length && !hasGen(sk.id)).map(sk => { let n = 0; for (let t = 0; t < LADDER_TIERS.length; t++) n += freshAt(sk.id, t).length; return [n, sk]; }).filter(x => x[0] < 6).sort((a, b) => a[0] - b[0]);
 }
 function parentsHTML() {
   const days = Object.entries(S.days).sort().slice(-14);
