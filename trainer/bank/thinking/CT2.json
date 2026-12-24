@@ -1061,14 +1061,14 @@
    "figure": null,
    "options": [
     "Something else, such as more rain, might have made the tomatoes grow bigger this year.",
-    "Tomatoes do not have ears, so they cannot hear the music that Mr Osei plays in his garden.",
+    "Mr Osei might enjoy the music in the garden much more than his neighbours do.",
     "Mr Osei might have played different songs each day.",
     "His tomatoes might be smaller again next year."
    ],
    "answer": 0,
    "why": [
     "",
-    "That might be true, but the mistake is in how he got from his facts to his answer.",
+    "Who enjoys the music doesn’t show what is wrong with his reasoning.",
     "Which songs he played doesn’t show the mistake.",
     "Next year doesn’t tell us what caused this year’s growth."
    ],
@@ -1084,13 +1084,13 @@
     {
      "name": "Cross out",
      "steps": [
-      "B: That might be true, but the mistake is in how he got from his facts to his answer.",
+      "B: Who enjoys the music doesn’t show what is wrong with his reasoning.",
       "C: Which songs he played doesn’t show the mistake.",
       "D: Next year doesn’t tell us what caused this year’s growth."
      ]
     }
    ],
-   "trap": "“Tomatoes can’t hear” argues about music. The mistake is ignoring the other possible causes.",
+   "trap": "He is ignoring the other possible causes.",
    "targetSeconds": 55,
    "needsSketch": false,
    "sub": "CT2c"
@@ -1472,14 +1472,14 @@
    "options": [
     "Kofi should have taken the stairs.",
     "The door might open again by itself.",
-    "Kofi might have pressed the wrong button after he had closed the door of the lift.",
+    "The lift might be much slower than the stairs, even when it is working properly.",
     "The sign does not say that closing the door is all the lift needs."
    ],
    "answer": 3,
    "why": [
     "That is advice, not a mistake in his thinking.",
     "We are told he closed it fully and the lift didn’t move.",
-    "This could be why it didn’t move, but it doesn’t say what is wrong with his idea about the sign.",
+    "How fast it is has nothing to do with what the sign says.",
     ""
    ],
    "methods": [
@@ -1496,11 +1496,11 @@
      "steps": [
       "A: That is advice, not a mistake in his thinking.",
       "B: We are told he closed it fully and the lift didn’t move.",
-      "C: This could be why it didn’t move, but it doesn’t say what is wrong with his idea about the sign."
+      "C: How fast it is has nothing to do with what the sign says."
      ]
     }
    ],
-   "trap": "The button choice gives a possible reason. The question asks for the mistake in what Kofi SAID about the sign.",
+   "trap": "“Will not work unless” tells you one thing that is needed. It doesn’t promise that nothing else is.",
    "targetSeconds": 80,
    "needsSketch": false,
    "sub": "CT2a"

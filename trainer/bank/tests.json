@@ -1,0 +1,2484 @@
+{
+ "papers": [
+  {
+   "id": "TT1",
+   "name": "Reading paper 1",
+   "sets": [
+    {
+     "id": "TT1-FIC",
+     "part": "fiction",
+     "tier": "test",
+     "title": "The Lighthouse Key",
+     "intro": "Mara is spending the winter holidays with her great-aunt on Tern Island, where the old lighthouse has been locked for years.",
+     "text": "The key was exactly where Aunt Del had said it would not be.\n\n\"There's no key,\" she had told Mara on the first night, scraping carrots into the pot without looking up. \"It went into the sea with your great-uncle's hat, the winter of the big storm. So you can stop gazing at that tower like a dog at a butcher's window.\"\n\nMara had stopped gazing. At least, she had stopped gazing when Aunt Del was in the room.\n\nNow it was the fourth day of rain. Aunt Del had gone down to the jetty to argue with the supply boat, and Mara had been sent to the hall cupboard for candles. She found the candles. Behind the candles was a tin, and in the tin, under a folded tea towel, lay a key as long as her hand. Somebody had polished it. There was not a speck of rust on it anywhere.\n\nMara stood very still. The rain drummed on the roof. She thought about putting the lid back on, and her fingers thought about something else.\n\nThe path to the lighthouse was more stream than path. By the time she reached the door, her socks had given up. She expected the lock to groan and stick, as locks did in stories. Instead the key turned as smoothly as a spoon in honey, and the door swung open without a sound.\n\nIt should have smelled of damp and dead things. It smelled of floor polish.\n\nA lamp stood on a shelf inside the door, with matches beside it in a jar. Mara lit it and began to climb. She counted the steps, because counting left less room for being frightened. At forty she passed a window with a clean pane. At ninety she passed a chair with a cushion on it, set where a person might like to stop and get her breath. At one hundred and twelve she came out into the round room at the top, and forgot what number came next.\n\nThe great lamp was gone. In its place, filling the room from wall to wall, stood a table, and on the table was the island. Every rock was there, every bent tree, made of wire and paper and paint. There was the jetty, with a boat no bigger than a bean. There was Aunt Del's house with its crooked chimney. Tiny flags stood in the blue-painted sea, dozens and dozens of them, each with a date written on it in small, careful letters.\n\nMara bent close. The nearest flag said 3 June 1987. Fishing boat Marigold. All safe. The one beside it said 19 August 1991. Yacht, two aboard. Both safe. She read eleven of them. They all ended with the same word.\n\nThen she found one that did not. It stood by itself, far out past the point, and it was not white like the others but grey. 2 July 1994, it said. After that there was only a name, and the name was her great-uncle's.\n\n\"He would have painted the sea better,\" said a voice behind her. \"I never could do waves.\"\n\nMara spun round so fast that the lamp jumped in her hand. Aunt Del stood at the top of the stairs with water running off her coat. She was not even breathing hard. She did not look angry. She looked, Mara thought, like someone who has been carrying a heavy bag a long way and has just noticed that there is a bench.\n\n\"I wasn't going to touch anything,\" said Mara.\n\n\"I know. You'd have touched it by now.\" Aunt Del crossed to the table and straightened a flag that was already straight. \"They took the light away the year after. Machines do it now, from the mainland. But somebody ought to remember who was out there. So I come up on Tuesdays, and I remember them.\"\n\nMara looked at the flags, and at the polished floor, and thought of the chair at the ninetieth step.\n\n\"It's Thursday,\" she said.\n\n\"So it is.\" Aunt Del held out her hand, and Mara gave her the key. Her great-aunt weighed it in her palm for a moment. Then she did something surprising. She hung it on a hook by the door, at just about the height of Mara's shoulder.\n\n\"You've got a steady hand,\" she said. \"I suppose you couldn't do waves?\"\n\n\"I could try,\" said Mara.",
+     "items": [
+      {
+       "id": "TT1-FIC-1",
+       "stem": "Why does Aunt Del compare Mara to “a dog at a butcher's window”?",
+       "options": [
+        "Mara has been behaving badly in the house.",
+        "Mara has been following her great-aunt around.",
+        "Mara wants something she can see but can't have.",
+        "Mara has been hungry since she arrived."
+       ],
+       "answer": 2,
+       "explain": "A dog at a butcher's window stares at meat it can't reach. Mara stares at a tower she can't get into.",
+       "skill": "R",
+       "targetSeconds": 110
+      },
+      {
+       "id": "TT1-FIC-2",
+       "stem": "What is the first sign that someone still uses the key?",
+       "options": [
+        "It is wrapped in a tea towel.",
+        "It is as long as Mara's hand.",
+        "It lies behind the candles.",
+        "There is no rust on it."
+       ],
+       "answer": 3,
+       "explain": "A key that nobody used would be rusty. This one has been polished. The other things show only where it was kept and how big it is.",
+       "skill": "R",
+       "targetSeconds": 110
+      },
+      {
+       "id": "TT1-FIC-3",
+       "stem": "Why does Mara count the steps?",
+       "options": [
+        "to keep her mind off being afraid",
+        "to be sure she can find her way back",
+        "to find out how tall the tower is",
+        "to have something to tell her great-aunt"
+       ],
+       "answer": 0,
+       "explain": "“Counting left less room for being frightened.”",
+       "skill": "R",
+       "targetSeconds": 110
+      },
+      {
+       "id": "TT1-FIC-4",
+       "stem": "What is different about the grey flag?",
+       "options": [
+        "It has no date written on it.",
+        "It marks the first rescue.",
+        "It has been put in the wrong place.",
+        "It marks someone who did not come back."
+       ],
+       "answer": 3,
+       "explain": "The others end with “safe”. This one has a date and only a name: her great-uncle's.",
+       "skill": "R",
+       "targetSeconds": 110
+      },
+      {
+       "id": "TT1-FIC-5",
+       "stem": "“She looked, Mara thought, like someone who has been carrying a heavy bag a long way and has just noticed that there is a bench.” What does this suggest about Aunt Del?",
+       "options": [
+        "She is relieved that she can share her secret.",
+        "She is annoyed at being followed.",
+        "She is worn out from climbing the stairs.",
+        "She is worried that Mara will be hurt."
+       ],
+       "answer": 0,
+       "explain": "The heavy bag is the secret she has carried alone. The bench is a chance to put it down. We are told she was not even breathing hard, so it isn't the stairs.",
+       "skill": "R",
+       "targetSeconds": 110
+      },
+      {
+       "id": "TT1-FIC-6",
+       "stem": "What does Aunt Del show by hanging the key at the height of Mara's shoulder?",
+       "options": [
+        "She wants Mara to clean the tower.",
+        "Mara is welcome to come back.",
+        "The lighthouse will not be locked again.",
+        "The key is too heavy for her to carry."
+       ],
+       "answer": 1,
+       "explain": "She puts it where Mara can reach it, and then asks her to help with the waves.",
+       "skill": "R",
+       "targetSeconds": 110
+      }
+     ]
+    },
+    {
+     "id": "TT1-CLO",
+     "part": "cloze",
+     "tier": "test",
+     "title": "The Paper Plane Problem",
+     "text": "Almost everybody has folded a paper plane, but very few people have folded a good one. The trouble usually lies in the nose. A plane with a light nose tips upwards, loses speed and [[1]] to the floor. Adding a paper clip to the front can [[2]] all the difference.\n\nThe wings matter too. Long, thin wings are best for gliding, while short, wide ones are better [[3]] to quick turns. Whatever shape you choose, take your time over the folds. A crease that is even slightly crooked will [[4]] the plane off course.\n\nThrowing is a skill in itself. Beginners tend to hurl a plane as hard as they can, but a gentle, level push is far more [[5]]. If the plane dives, bend the back edges of the wings up by a tiny [[6]]. If it climbs and stalls, flatten them again.\n\nAbove all, do not [[7]] up after one bad flight. The people who hold the world records tested hundreds of designs, and most of those ended up in the [[8]].",
+     "items": [
+      {
+       "id": "TT1-CLO-1",
+       "gap": 1,
+       "stem": "Gap 1",
+       "options": [
+        "drops",
+        "falls over",
+        "lowers",
+        "lands on"
+       ],
+       "answer": 0,
+       "explain": "A plane “drops to the floor”. You lower something else, and the other two don't fit before “to”.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT1-CLO-2",
+       "gap": 2,
+       "stem": "Gap 2",
+       "options": [
+        "take",
+        "give",
+        "do",
+        "make"
+       ],
+       "answer": 3,
+       "explain": "The fixed phrase is “make all the difference”.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT1-CLO-3",
+       "gap": 3,
+       "stem": "Gap 3",
+       "options": [
+        "agreed",
+        "fitted out",
+        "suited",
+        "matching"
+       ],
+       "answer": 2,
+       "explain": "Something is “better suited to” a job.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT1-CLO-4",
+       "gap": 4,
+       "stem": "Gap 4",
+       "options": [
+        "hold",
+        "send",
+        "bring",
+        "show"
+       ],
+       "answer": 1,
+       "explain": "The phrase is “send something off course”.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT1-CLO-5",
+       "gap": 5,
+       "stem": "Gap 5",
+       "options": [
+        "effective",
+        "successful at",
+        "powerful",
+        "affected"
+       ],
+       "answer": 0,
+       "explain": "An effective throw works well. A gentle push isn't powerful.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT1-CLO-6",
+       "gap": 6,
+       "stem": "Gap 6",
+       "options": [
+        "piece",
+        "amount",
+        "size",
+        "number"
+       ],
+       "answer": 1,
+       "explain": "You bend something “by a tiny amount”.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT1-CLO-7",
+       "gap": 7,
+       "stem": "Gap 7",
+       "options": [
+        "stop",
+        "hold",
+        "break",
+        "give"
+       ],
+       "answer": 3,
+       "explain": "To “give up” is to stop trying.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT1-CLO-8",
+       "gap": 8,
+       "stem": "Gap 8",
+       "options": [
+        "sky",
+        "bin",
+        "museum",
+        "contest"
+       ],
+       "answer": 1,
+       "explain": "Most designs failed, so they were thrown away.",
+       "skill": "R",
+       "targetSeconds": 38
+      }
+     ]
+    },
+    {
+     "id": "TT1-POE",
+     "part": "poem",
+     "tier": "test",
+     "title": "Magpie Morning",
+     "text": "The magpie wakes before the light\nand tips a jug of music out.\nIt fills the gutters, wets the lawn,\nand runs along the garden spout.\n\nThe bin truck coughs. The kettle ticks.\nA door is shut, a dog complains.\nThe magpie pours another jug\nthat trickles down the window panes.\n\nMy brother pulls the pillow close\nand says that some of us need sleep.\nI lie and let the morning rise\nuntil it's more than ankle deep.\n\nBy eight o'clock the street is loud,\nthe buses growl, the children shout,\nand nobody but me can tell\nthe floor is wet, the jug's run out.",
+     "items": [
+      {
+       "id": "TT1-POE-1",
+       "stem": "What is the “jug of music”?",
+       "options": [
+        "a jug on the kitchen table",
+        "the sound of rain in the gutter",
+        "the magpie's song",
+        "the noise of the bin truck"
+       ],
+       "answer": 2,
+       "explain": "The magpie “tips a jug of music out”: the poet writes about its song as if it were water.",
+       "skill": "R",
+       "targetSeconds": 72
+      },
+      {
+       "id": "TT1-POE-2",
+       "stem": "Which words from the poem carry on the idea that the music is like water?",
+       "options": [
+        "“trickles down the window panes”",
+        "“A door is shut, a dog complains”",
+        "“the buses growl, the children shout”",
+        "“says that some of us need sleep”"
+       ],
+       "answer": 0,
+       "explain": "Water trickles. The others are ordinary morning sounds.",
+       "skill": "R",
+       "targetSeconds": 72
+      },
+      {
+       "id": "TT1-POE-3",
+       "stem": "How does the brother feel about the magpie?",
+       "options": [
+        "He doesn't notice it.",
+        "He is afraid of it.",
+        "He enjoys it as much as the speaker does.",
+        "He wishes it would stop."
+       ],
+       "answer": 3,
+       "explain": "He pulls the pillow close and says that some of us need sleep.",
+       "skill": "R",
+       "targetSeconds": 72
+      },
+      {
+       "id": "TT1-POE-4",
+       "stem": "“I lie and let the morning rise / until it's more than ankle deep.” What is the speaker doing?",
+       "options": [
+        "worrying about a flood",
+        "waiting for the brother to wake up",
+        "enjoying the sound as it fills the room",
+        "getting out of bed to mop the floor"
+       ],
+       "answer": 2,
+       "explain": "The music is the water, so the rising water is more and more song.",
+       "skill": "R",
+       "targetSeconds": 72
+      },
+      {
+       "id": "TT1-POE-5",
+       "stem": "What does the last verse tell us?",
+       "options": [
+        "The magpie has flown away for good.",
+        "Only the speaker remembers how the morning began.",
+        "The street is quieter than it was before.",
+        "The house has been flooded overnight."
+       ],
+       "answer": 1,
+       "explain": "“Nobody but me can tell” that there was music there.",
+       "skill": "R",
+       "targetSeconds": 72
+      }
+     ]
+    },
+    {
+     "id": "TT1-GAP",
+     "part": "gapmatch",
+     "tier": "test",
+     "title": "Walking on the Ceiling",
+     "text": "If you have ever watched a gecko stroll across a ceiling, you may have wondered what is holding it up. [[1]] For a long time, scientists wondered too.\n\nOne early idea was that a gecko's feet must be sticky, like tape. But tape leaves a mark behind, and it stops working once it is dusty. [[2]] Another idea was that the toes worked like tiny suction cups. This was tested by putting geckos in a chamber with the air pumped out, where suction cannot work. [[3]]\n\nThe answer turned out to be hidden in the toes themselves. Under a microscope, the pads are covered in hairs, about half a million on each foot, and each hair is far thinner than one of yours. [[4]] These ends are so small that they can get extremely close to the surface of a wall.\n\nWhen two things are that close, a very weak pull appears between them. You never notice it when you lean on a wall, because only a few tiny points of your hand really touch it. [[5]] Added together, all those weak pulls are easily strong enough to hold up a gecko.\n\nThere is one more puzzle. If the feet hold on so well, how does the animal ever take a step? The secret is the angle. [[6]] A gecko can do this many times in a single second, so it runs up a window as easily as you run across a room.\n\nEngineers have copied the idea to make tapes that grip without any glue, and even gloves that let a person climb a sheet of glass.",
+     "sentences": [
+      {
+       "label": "A",
+       "text": "The geckos hung on just as well as before."
+      },
+      {
+       "label": "B",
+       "text": "A gecko's foot, however, touches it in hundreds of millions of places."
+      },
+      {
+       "label": "C",
+       "text": "It has no claws dug in, no ropes and, as far as you can see, no glue."
+      },
+      {
+       "label": "D",
+       "text": "When the toes are peeled up from the tips, the hairs let go one row at a time."
+      },
+      {
+       "label": "E",
+       "text": "Most geckos hunt for insects at night, when the air is cooler."
+      },
+      {
+       "label": "F",
+       "text": "A gecko leaves no sticky mark behind, and its feet work perfectly well on a dirty wall."
+      },
+      {
+       "label": "G",
+       "text": "What is more, every hair splits at its tip into hundreds of even finer ones."
+      }
+     ],
+     "items": [
+      {
+       "id": "TT1-GAP-1",
+       "gap": 1,
+       "stem": "Gap 1",
+       "answer": "C",
+       "explain": "“What is holding it up?” is followed by the things you might expect to see.",
+       "skill": "R",
+       "targetSeconds": 80
+      },
+      {
+       "id": "TT1-GAP-2",
+       "gap": 2,
+       "stem": "Gap 2",
+       "answer": "F",
+       "explain": "The sentence before says what is wrong with tape. This one says the gecko doesn't have those problems.",
+       "skill": "R",
+       "targetSeconds": 80
+      },
+      {
+       "id": "TT1-GAP-3",
+       "gap": 3,
+       "stem": "Gap 3",
+       "answer": "A",
+       "explain": "This gives the result of the test in the chamber.",
+       "skill": "R",
+       "targetSeconds": 80
+      },
+      {
+       "id": "TT1-GAP-4",
+       "gap": 4,
+       "stem": "Gap 4",
+       "answer": "G",
+       "explain": "“These ends” in the next sentence needs something about the tips of the hairs.",
+       "skill": "R",
+       "targetSeconds": 80
+      },
+      {
+       "id": "TT1-GAP-5",
+       "gap": 5,
+       "stem": "Gap 5",
+       "answer": "B",
+       "explain": "“However” compares the gecko's foot with your hand, which touches at only a few points.",
+       "skill": "R",
+       "targetSeconds": 80
+      },
+      {
+       "id": "TT1-GAP-6",
+       "gap": 6,
+       "stem": "Gap 6",
+       "answer": "D",
+       "explain": "This explains “the secret is the angle”, and “do this” comes next.",
+       "skill": "R",
+       "targetSeconds": 80
+      }
+     ]
+    },
+    {
+     "id": "TT1-EXT",
+     "part": "extracts",
+     "tier": "test",
+     "title": "Maps",
+     "intro": "Read the four extracts. For each statement, choose the extract it matches. Each extract may be chosen more than once.",
+     "texts": [
+      {
+       "label": "A",
+       "title": "Lost and Found (from a hiker's diary)",
+       "text": "I had the map, the compass and a great deal of confidence, and it was the confidence that did the damage. At the second creek I decided the map must be wrong. The creek was plainly on the left, and the map said right. For an hour I marched along, explaining to the trees that maps get out of date. Then I came to a hut that should not have existed, turned the sheet the other way up, and discovered that everything had been exactly where it was supposed to be all along. I ate my lunch in the hut. I also apologised to the map. I have carried one on every walk since, but these days I look at the arrow first and give my opinions second."
+      },
+      {
+       "label": "B",
+       "title": "How Early Maps Were Made (from an information book)",
+       "text": "Before aircraft and satellites, mapmakers measured the land on foot. Two people stretched a chain between them, wrote down its length, and moved on. For large areas they used triangles. If you know the length of one side of a triangle and the angles at each end of it, you can work out the other two sides without walking them. By building triangle upon triangle, teams could cross a whole country, measuring only the first side by hand. The work was slow. One survey of India took most of the nineteenth century to finish, and its instruments were so heavy that twelve men were needed to carry a single one."
+      },
+      {
+       "label": "C",
+       "title": "The Drawer (from a novel)",
+       "text": "Grandmother's maps lived in the bottom drawer, and none of them was of anywhere real. There was the Map of Good Hiding Places, which had been wrong ever since the apple tree came down. There was the Map of People Who Will Lend You Sugar. My favourite was drawn on the back of an envelope and was labelled simply Tuesday. It showed a wandering line from the kitchen to the gate, to the bakery, to a bench, to another bench, and home. “That was a very good Tuesday,” she told me, when I asked. She never would say why, though she looked at it for quite some time before she closed the drawer."
+      },
+      {
+       "label": "D",
+       "title": "Do We Still Need Paper Maps? (from a magazine)",
+       "text": "Ask a phone for the way and it will give you a blue dot and a line. What it will not give you is the big picture. In one study, people who followed a phone were slower to learn a new area than people who used a paper map, and they drew worse sketches of it afterwards. That is no surprise. If a voice makes every choice, there is nothing left for the brain to do. Nobody is suggesting that you throw your phone in a river. But if you would like to know a place, and not just get through it, unfold something first."
+      }
+     ],
+     "items": [
+      {
+       "id": "TT1-EXT-1",
+       "stem": "The writer blames something else for a mistake of their own.",
+       "answer": "A",
+       "explain": "The hiker decides that the map must be wrong, when it was upside down.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT1-EXT-2",
+       "stem": "The text describes a way to save a great deal of walking.",
+       "answer": "B",
+       "explain": "With triangles, only the first side has to be measured by hand.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT1-EXT-3",
+       "stem": "The text includes something that is no longer accurate because of a change outdoors.",
+       "answer": "C",
+       "explain": "The Map of Good Hiding Places has been wrong since the apple tree came down.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT1-EXT-4",
+       "stem": "The writer wants readers to change what they do.",
+       "answer": "D",
+       "explain": "“Unfold something first” is advice to the reader.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT1-EXT-5",
+       "stem": "Someone keeps the meaning of a map to herself.",
+       "answer": "C",
+       "explain": "Grandmother never would say why it was a good Tuesday.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT1-EXT-6",
+       "stem": "The text gives the result of an experiment.",
+       "answer": "D",
+       "explain": "The study compared people who used phones with people who used paper maps.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT1-EXT-7",
+       "stem": "The text explains why a task needed so many people.",
+       "answer": "B",
+       "explain": "The instruments were so heavy that it took twelve men to carry one.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT1-EXT-8",
+       "stem": "The writer has learned to check before making a judgement.",
+       "answer": "A",
+       "explain": "“I look at the arrow first and give my opinions second.”",
+       "skill": "R",
+       "targetSeconds": 68
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "TT2",
+   "name": "Reading paper 2",
+   "sets": [
+    {
+     "id": "TT2-FIC",
+     "part": "fiction",
+     "tier": "test",
+     "title": "The Understudy",
+     "intro": "Theo has a very small part in the school play. Bridie has the largest one.",
+     "text": "On the morning of the play, Bridie Holt lost her voice, and Theo Marsh found that he was the most important person in the school.\n\nIt happened in the corridor outside the hall. Mrs Okafor, who was directing, had a pencil behind each ear and another in her hand. \"Theo,\" she said, in the voice of somebody ringing a fire station. \"You're at every rehearsal. You sit and watch from the wings. You move your lips. Tell me the truth. How much of it do you know?\"\n\nTheo was playing Second Sheep. Second Sheep had one line, and the line was \"Baa\".\n\n\"Some,\" said Theo.\n\n\"How much is some?\"\n\nHe looked at his shoes. \"All of it,\" he told them.\n\nHe had never meant to learn it. It had simply gone in, the way songs do. While the other sheep played cards behind the curtain, Theo had sat in the dark and watched Bridie be the Captain, afternoon after afternoon. He knew where she breathed. He knew that she always touched the rail before the storm scene, for luck, and that she hated the line about the biscuits and said it too fast. He had thought nobody noticed him there. That was the good thing about being a sheep.\n\nBy lunchtime he was wearing the Captain's coat. It came down to his ankles. \"We'll pin it,\" said Mrs Okafor, with her mouth full of pins.\n\nEverybody was tremendously kind to him, and it was awful. People he hardly knew slapped him on the back. First Sheep gave him a lucky button. \"You'll be fine,\" they all said, a little too loudly, and then they went round the corner and he heard them stop talking.\n\nAt two o'clock he went to hide in the props cupboard, and somebody was already in there.\n\nBridie was sitting on an upturned bucket, wearing a scarf. Her eyes were red. For a moment they looked at each other. Theo thought of several things to say, and every one of them was stupid. He was wearing her coat.\n\n\"I'm sorry,\" he said. \"I didn't ask for it.\"\n\nBridie shook her head. She had a small whiteboard on her knees, the sort they used for spelling. She wrote on it and turned it round. Do the biscuit line.\n\n\"What, now?\"\n\nShe underlined it.\n\nTheo straightened up as far as the shelves would let him. \"And if there's not a biscuit left between here and Botany Bay,\" he said, \"then we shall eat the maps!\"\n\nBridie winced. She rubbed the board with her sleeve and wrote again. Too fast. Then, after a pause, in smaller letters: I always do that too.\n\n\"I know,\" said Theo, before he could stop himself.\n\nShe stared at him. Then her shoulders began to shake, and it took him a second to understand that she was laughing, without any sound at all. She pointed at the floor beside the bucket. He sat down on a coil of rope, and for the next hour the Captain who could not speak taught the Captain who could not stop shaking. Slower. Look at the back wall. If you forget, look at the sea and wait. They'll think you meant it. She drew him a picture of where to stand when the mast came down.\n\nAt five to seven, Theo stood in the wings. On the other side of the curtain, four hundred people were unwrapping things. His mouth was as dry as chalk. Every word he had ever known had packed its bags and gone.\n\nThen somebody in the dark took hold of his sleeve. Bridie had the whiteboard under her arm. She was wearing a woolly white hood, and two black ears.\n\nShe held up the board. There was one word on it.\n\nBaa, it said.\n\nTheo laughed out loud. And when the curtain went up, he was still smiling, and he walked out across the deck of the ship as if he had been at sea all his life. On the way past, without thinking about it, he touched the rail.",
+     "items": [
+      {
+       "id": "TT2-FIC-1",
+       "stem": "What does the opening sentence suggest about Theo?",
+       "options": [
+        "He is proud of how well he acts.",
+        "He has been given the part as a reward.",
+        "He has been hoping that Bridie would fall ill.",
+        "He is not used to being noticed."
+       ],
+       "answer": 3,
+       "explain": "He “found that he was” the most important person: it is a surprise. Until then he was only Second Sheep.",
+       "skill": "R",
+       "targetSeconds": 110
+      },
+      {
+       "id": "TT2-FIC-2",
+       "stem": "How did Theo come to know the whole play?",
+       "options": [
+        "Mrs Okafor asked him to learn it in case.",
+        "Bridie taught it to him behind the curtain.",
+        "He watched it so often that it stayed in his mind.",
+        "He practised it in secret because he wanted the part."
+       ],
+       "answer": 2,
+       "explain": "“He had never meant to learn it. It had simply gone in, the way songs do.”",
+       "skill": "R",
+       "targetSeconds": 110
+      },
+      {
+       "id": "TT2-FIC-3",
+       "stem": "Why was everybody's kindness “awful”?",
+       "options": [
+        "He wanted to be left alone to learn his lines.",
+        "He could tell that they were worried.",
+        "They were laughing at the coat behind his back.",
+        "They were pretending that Bridie was well."
+       ],
+       "answer": 1,
+       "explain": "They speak a little too loudly, then stop talking when they are round the corner. They aren't sure he can do it.",
+       "skill": "R",
+       "targetSeconds": 110
+      },
+      {
+       "id": "TT2-FIC-4",
+       "stem": "Why does Theo say “I know” before he can stop himself?",
+       "options": [
+        "He wants her to think that he is clever.",
+        "He is tired of being told what to do.",
+        "He has just realised that he spoke too fast.",
+        "He has noticed how Bridie says the line."
+       ],
+       "answer": 3,
+       "explain": "Earlier we read that he knew she said the biscuit line too fast. He gives away how closely he has watched.",
+       "skill": "R",
+       "targetSeconds": 110
+      },
+      {
+       "id": "TT2-FIC-5",
+       "stem": "Why does Bridie write “Baa” on the board?",
+       "options": [
+        "to tell him that he should have stayed a sheep",
+        "to remind him of the first line of the play",
+        "to make him laugh and show that they have swapped parts",
+        "to complain about having to be a sheep"
+       ],
+       "answer": 2,
+       "explain": "She is wearing the sheep's ears. It is a joke between friends, and it works: he laughs out loud.",
+       "skill": "R",
+       "targetSeconds": 110
+      },
+      {
+       "id": "TT2-FIC-6",
+       "stem": "What does it show when Theo touches the rail?",
+       "options": [
+        "He is copying Bridie to make fun of her.",
+        "He has truly become the Captain, just as Bridie was.",
+        "He has forgotten what he has to do next.",
+        "He is afraid that he will fall over."
+       ],
+       "answer": 1,
+       "explain": "Bridie always did it for luck. He does it “without thinking about it”.",
+       "skill": "R",
+       "targetSeconds": 110
+      }
+     ]
+    },
+    {
+     "id": "TT2-CLO",
+     "part": "cloze",
+     "tier": "test",
+     "title": "The Night Market",
+     "text": "At six o'clock the car park behind the station is nothing but painted lines. By seven it has [[1]] into another country. Strings of bulbs are looped from pole to pole, and the smell of frying garlic [[2]] over the fence and into the street.\n\nMy uncle has [[3]] a stall here for eleven years. He sells dumplings, and nothing else, because he says it is better to do one thing well than ten things badly. On a busy night the queue [[4]] right past the ticket machines. He never hurries. If anyone grumbles, he simply [[5]] them a smile and carries on folding.\n\nMy job is to take the money and keep [[6]] of the orders. It sounds easy until thirty people are talking at [[7]]. By closing time my feet ache and my jumper smells of ginger, but I would not [[8]] it for any other job in the world.",
+     "items": [
+      {
+       "id": "TT2-CLO-1",
+       "gap": 1,
+       "stem": "Gap 1",
+       "options": [
+        "arrived",
+        "become",
+        "turned",
+        "made"
+       ],
+       "answer": 2,
+       "explain": "It “turned into” another country. “Become into” is not English.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT2-CLO-2",
+       "gap": 2,
+       "stem": "Gap 2",
+       "options": [
+        "drifts",
+        "climbs down",
+        "walks",
+        "throws"
+       ],
+       "answer": 0,
+       "explain": "A smell drifts over a fence.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT2-CLO-3",
+       "gap": 3,
+       "stem": "Gap 3",
+       "options": [
+        "done",
+        "made",
+        "stood",
+        "run"
+       ],
+       "answer": 3,
+       "explain": "You “run a stall”.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT2-CLO-4",
+       "gap": 4,
+       "stem": "Gap 4",
+       "options": [
+        "grows up",
+        "pulls",
+        "stretches",
+        "widens"
+       ],
+       "answer": 2,
+       "explain": "A queue “stretches past” something.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT2-CLO-5",
+       "gap": 5,
+       "stem": "Gap 5",
+       "options": [
+        "shows",
+        "gives",
+        "puts",
+        "makes"
+       ],
+       "answer": 1,
+       "explain": "You “give someone a smile”. You would show a smile TO them.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT2-CLO-6",
+       "gap": 6,
+       "stem": "Gap 6",
+       "options": [
+        "track",
+        "hand",
+        "count on",
+        "place"
+       ],
+       "answer": 0,
+       "explain": "To “keep track of” something is to know what is happening to it.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT2-CLO-7",
+       "gap": 7,
+       "stem": "Gap 7",
+       "options": [
+        "once",
+        "time",
+        "all",
+        "same"
+       ],
+       "answer": 0,
+       "explain": "“At once” means at the same moment.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT2-CLO-8",
+       "gap": 8,
+       "stem": "Gap 8",
+       "options": [
+        "give",
+        "sell",
+        "swap",
+        "lose"
+       ],
+       "answer": 2,
+       "explain": "“I would not swap it for” anything else.",
+       "skill": "R",
+       "targetSeconds": 38
+      }
+     ]
+    },
+    {
+     "id": "TT2-POE",
+     "part": "poem",
+     "tier": "test",
+     "title": "The Tank",
+     "text": "All summer long the tank has stood\nand rung whenever it was hit,\na hollow drum beside the shed\nwith half an inch of mud in it.\n\nWe count the bucket, count the cup.\nWe wash the plates, then feed the plum.\nMy father taps it, ring by ring,\nand listens for a lower hum.\n\nThen, in the night, a finger-flick,\na handful thrown against the tin,\nand someone running down the hall\nto say it, though we're all lying in\n\nthe dark already, wide awake,\nnot one of us about to speak,\nand listening to the tank begin\nto lose the voice it's had for weeks.",
+     "items": [
+      {
+       "id": "TT2-POE-1",
+       "stem": "Why does the tank ring when it is hit?",
+       "options": [
+        "It is made of thick iron.",
+        "It is full to the top.",
+        "It is almost empty.",
+        "It has been hung up like a bell."
+       ],
+       "answer": 2,
+       "explain": "It is a “hollow drum” with only half an inch in it.",
+       "skill": "R",
+       "targetSeconds": 72
+      },
+      {
+       "id": "TT2-POE-2",
+       "stem": "“We wash the plates, then feed the plum.” What is the family doing?",
+       "options": [
+        "using the same water twice",
+        "washing fruit before they eat it",
+        "giving the plates to a pet",
+        "cooking plums for dinner"
+       ],
+       "answer": 0,
+       "explain": "Washing-up water is saved for the plum tree. They count every bucket and cup.",
+       "skill": "R",
+       "targetSeconds": 72
+      },
+      {
+       "id": "TT2-POE-3",
+       "stem": "Why does the father listen for “a lower hum”?",
+       "options": [
+        "It would mean there was more water inside.",
+        "It would mean the wind was rising.",
+        "It would mean somebody was hiding in it.",
+        "It would mean the tank was about to break."
+       ],
+       "answer": 0,
+       "explain": "He taps ring by ring to find how high the water comes. A fuller tank makes a deeper sound.",
+       "skill": "R",
+       "targetSeconds": 72
+      },
+      {
+       "id": "TT2-POE-4",
+       "stem": "What is the “handful thrown against the tin”?",
+       "options": [
+        "seeds for the chickens",
+        "rust falling off the tank",
+        "stones thrown by a child",
+        "the first drops of rain"
+       ],
+       "answer": 3,
+       "explain": "A “finger-flick”, then a handful: rain is starting on the metal.",
+       "skill": "R",
+       "targetSeconds": 72
+      },
+      {
+       "id": "TT2-POE-5",
+       "stem": "What does the poet mean by saying that the tank begins to lose its voice?",
+       "options": [
+        "It has been damaged by the storm.",
+        "The family is too tired to hear it.",
+        "Someone has told it to be quiet.",
+        "It is filling up, so it no longer rings."
+       ],
+       "answer": 3,
+       "explain": "It rang because it was empty. As water comes in, the hollow sound goes.",
+       "skill": "R",
+       "targetSeconds": 72
+      }
+     ]
+    },
+    {
+     "id": "TT2-GAP",
+     "part": "gapmatch",
+     "tier": "test",
+     "title": "The Horse That Didn't Eat",
+     "text": "In the summer of 1817 a German baron called Karl von Drais went for a ride on something nobody had ever seen before. It had two wooden wheels, one behind the other, with a seat between them. [[1]] The rider pushed himself along with his feet, half running and half rolling.\n\nNobody is certain why he built it. One explanation is the weather. The year before had been so cold and wet that crops failed across Europe. [[2]] A machine that needed no hay must have looked like a very good idea.\n\nPeople laughed at the baron's “running machine”, and some towns banned it from the footpaths. [[3]] It was nearly fifty years before someone in France fixed pedals to the front wheel and gave the rider's feet something better to do.\n\nNow the race was on to go faster. With the pedals fixed straight to the wheel, each turn of the feet gave one turn of the wheel. [[4]] This is how the penny-farthing came to be, with a front wheel as high as a man's chest and a tiny one trailing behind. It was quick, but it was also dangerous. [[5]]\n\nThe answer came in 1885. An English maker, John Kemp Starley, sold a machine with two wheels of nearly the same size and a chain that drove the back one. [[6]] It was called the safety bicycle, and if you saw one today you would know exactly what to do with it. Three years later came tyres filled with air, and the bicycle has hardly changed its shape since.",
+     "sentences": [
+      {
+       "label": "A",
+       "text": "The only way to travel further with every push was to make that wheel bigger."
+      },
+      {
+       "label": "B",
+       "text": "Horses starved, because there was nothing to feed them."
+      },
+      {
+       "label": "C",
+       "text": "Because of the chain, a small wheel could now be made to turn quickly."
+      },
+      {
+       "label": "D",
+       "text": "What it did not have was pedals."
+      },
+      {
+       "label": "E",
+       "text": "If the wheel hit a stone, the rider went over the top, head first."
+      },
+      {
+       "label": "F",
+       "text": "Many cities have now built special paths for people on bicycles."
+      },
+      {
+       "label": "G",
+       "text": "After a few years the craze died, and most of the machines were left to rot in barns."
+      }
+     ],
+     "items": [
+      {
+       "id": "TT2-GAP-1",
+       "gap": 1,
+       "stem": "Gap 1",
+       "answer": "D",
+       "explain": "The next sentence explains how the rider moved without pedals.",
+       "skill": "R",
+       "targetSeconds": 80
+      },
+      {
+       "id": "TT2-GAP-2",
+       "gap": 2,
+       "stem": "Gap 2",
+       "answer": "B",
+       "explain": "“A machine that needed no hay” follows from horses having nothing to eat.",
+       "skill": "R",
+       "targetSeconds": 80
+      },
+      {
+       "id": "TT2-GAP-3",
+       "gap": 3,
+       "stem": "Gap 3",
+       "answer": "G",
+       "explain": "“Nearly fifty years before” something new happened: first we need to hear that it was given up.",
+       "skill": "R",
+       "targetSeconds": 80
+      },
+      {
+       "id": "TT2-GAP-4",
+       "gap": 4,
+       "stem": "Gap 4",
+       "answer": "A",
+       "explain": "“This is how the penny-farthing came to be” needs the reason for the big wheel.",
+       "skill": "R",
+       "targetSeconds": 80
+      },
+      {
+       "id": "TT2-GAP-5",
+       "gap": 5,
+       "stem": "Gap 5",
+       "answer": "E",
+       "explain": "This explains why it was dangerous.",
+       "skill": "R",
+       "targetSeconds": 80
+      },
+      {
+       "id": "TT2-GAP-6",
+       "gap": 6,
+       "stem": "Gap 6",
+       "answer": "C",
+       "explain": "The chain is mentioned just before, and this says why it mattered.",
+       "skill": "R",
+       "targetSeconds": 80
+      }
+     ]
+    },
+    {
+     "id": "TT2-EXT",
+     "part": "extracts",
+     "tier": "test",
+     "title": "Bread",
+     "intro": "Read the four extracts. For each statement, choose the extract it matches. Each extract may be chosen more than once.",
+     "texts": [
+      {
+       "label": "A",
+       "title": "Four in the Morning (an interview with a baker)",
+       "text": "People feel sorry for me when I tell them what time I start. They needn't. At four in the morning the street belongs to me and one very fat cat. I switch on the ovens, I put on the radio, and nobody asks me a single question until six. The dough does not care what mood I am in. It cares about the temperature. My father used to say that bread is the only boss worth having, because it tells you straight away when you have done something wrong. I did try an office once. I lasted until the Thursday."
+      },
+      {
+       "label": "B",
+       "title": "Why Bread Rises (from a science website)",
+       "text": "Yeast is alive. Each grain of it is packed with thousands of tiny, single-celled fungi, and when they are mixed with warm water and flour they begin to feed on the sugars they find there. As they feed, they give off a gas called carbon dioxide. On its own the gas would simply float away. But kneading the dough joins its proteins into long, stretchy threads called gluten, which trap the gas in thousands of bubbles. The heat of the oven makes the bubbles swell and then sets the walls around them. The yeast itself does not survive the baking, though the holes it made do."
+      },
+      {
+       "label": "C",
+       "title": "The Loaf (from a novel set long ago)",
+       "text": "The loaf had to last until Sunday, and it was Wednesday. Ma cut it by the window, where the light was good, and she cut it so thin that Peg could see the shape of her hand through the slice. Nobody said anything about it. Father said that he had eaten at the mill. He said it cheerfully, and he looked at the fire while he said it. Peg had carried his dinner tin to the mill that morning, and nothing had rattled in it then. She had carried it home just as empty in the evening. She looked at the fire too."
+      },
+      {
+       "label": "D",
+       "title": "A Slice of History (from a museum guide)",
+       "text": "In the oldest part of the gallery you will find something that looks like a lump of coal. It is a loaf of bread. It was in the oven at Pompeii, in Italy, when the volcano Vesuvius erupted in the year 79, and it was baked rather longer than its maker had planned. You can still see the lines that divided it into eight pieces, and on some loaves there is even a stamp with the name of the owner. Families without an oven of their own sent their dough to a shared bakery, so it was wise to label your dinner."
+      }
+     ],
+     "items": [
+      {
+       "id": "TT2-EXT-1",
+       "stem": "Someone hides the truth out of kindness.",
+       "answer": "C",
+       "explain": "Father says that he has eaten so that the others can have more. Peg knows that his tin was empty.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT2-EXT-2",
+       "stem": "The writer gave up a different kind of work very quickly.",
+       "answer": "A",
+       "explain": "“I did try an office once. I lasted until the Thursday.”",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT2-EXT-3",
+       "stem": "The text explains why something was marked with a name.",
+       "answer": "D",
+       "explain": "Families shared a bakery, so it was wise to label your loaf.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT2-EXT-4",
+       "stem": "The text tells us that something living is destroyed.",
+       "answer": "B",
+       "explain": "The yeast does not survive the baking.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT2-EXT-5",
+       "stem": "The writer enjoys being alone.",
+       "answer": "A",
+       "explain": "The street belongs to the baker and a cat, and nobody asks a question until six.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT2-EXT-6",
+       "stem": "The text describes something that lasted because of a disaster.",
+       "answer": "D",
+       "explain": "The loaf was in the oven when the volcano erupted.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT2-EXT-7",
+       "stem": "A character understands more than she says.",
+       "answer": "C",
+       "explain": "Peg knows about the tin, but she only looks at the fire.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT2-EXT-8",
+       "stem": "The text describes how something is stopped from escaping.",
+       "answer": "B",
+       "explain": "Gluten threads trap the gas in bubbles.",
+       "skill": "R",
+       "targetSeconds": 68
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "TT3",
+   "name": "Reading paper 3",
+   "sets": [
+    {
+     "id": "TT3-FIC",
+     "part": "fiction",
+     "tier": "test",
+     "title": "The Clockmaker's Bell",
+     "intro": "This story is set two hundred years ago. Anselm is apprenticed to Master Voss, who makes clocks.",
+     "text": "It was the custom in the town of Lindenau that no apprentice should be called a clockmaker until he had made a clock which could not be faulted by his master; and it was the misfortune of Anselm Bauer that his master was Tobias Voss, who had once found fault with the moon.\n\n\"It is late,\" Master Voss had remarked on that occasion, consulting his watch, and he had gone indoors much displeased.\n\nAnselm had been seven years in the shop. Three times he had carried a finished clock to the long table under the window, and three times Master Voss had bent over it with his glass screwed into his eye, and had straightened up again, and had said, \"Hm.\" It was not a loud sound. Apprentices who had heard it were known to take up farming.\n\nThe first clock had lost a minute in a month. The second had kept perfect time, but its tick, said Master Voss, was a nervous tick, and nobody could live with it. As for the third, he had looked at it for so long that Anselm had begun to hope. \"It is an excellent copy of mine,\" said Master Voss at last. \"I have one already.\"\n\nSo Anselm began a fourth. He worked at it all through the autumn, after the shop was shut, with a blanket round his shoulders. He told no one about it, for he had a doubt, and he did not wish to hear it said aloud. The clock was sound in every wheel. It neither gained nor lost. But when he had come to the bell, he had found that he could not make it strike as a bell should. He had cast it from the scraps in the box under the bench, a little brass, a little tin and an old silver button, and it had come out with a voice of its own. It was low, and somewhat cracked, and it did not so much ring the hour as mention it.\n\nA proper apprentice would have melted it down. Anselm struck it once more, to be sure, and the shop cat, which had never been known to come when it was called, got up from the hearth, walked the length of the room and sat down beside him.\n\nHe left the bell as it was.\n\nOn the last day of the year he set the clock upon the long table. Snow had stopped the light at the window, and Master Voss sent for a lamp. He opened the case. He examined the wheels, one after another, and the springs, and the small brass feet. A quarter of an hour went by in this manner, and nobody in the shop picked up a tool.\n\n\"Hm,\" said Master Voss.\n\nThen the hour came round, and the clock struck four.\n\nThe old man did not move. He stayed exactly as he was, bent over, with his hand flat on the table, until long after the last stroke had faded; and when he did take the glass from his eye, he appeared to have some trouble with it, and had to turn away to the window to wipe it.\n\n\"The bell is wrong,\" he said.\n\n\"Yes, Master,\" said Anselm.\n\n\"Any fool could hear it. There is tin in it. There is\" — he stopped — \"there was a button on my mother's winter coat, which I kept in a box. She used to call us in at four o'clock, when the light went. She had a cold every winter of her life.\" He was silent for a little while. \"She did not ring, either,\" said Master Voss. \"She only mentioned it.\"\n\nNobody spoke. The snow ticked at the glass.\n\n\"I could cast another, Master,\" said Anselm. \"It would not take me a week.\"\n\nMaster Voss turned round. He looked at his apprentice as though he had just been told that the moon was late again.\n\n\"You will do nothing of the kind,\" he said. \"Put your name on it. And then, for pity's sake, Herr Bauer, sit down and have some soup; you look like a man who has been up all the autumn.\"",
+     "items": [
+      {
+       "id": "TT3-FIC-1",
+       "stem": "Why does the writer tell us that Master Voss “had once found fault with the moon”?",
+       "options": [
+        "to show that he works late at night",
+        "to show how hard he is to please",
+        "to show that his watch is not accurate",
+        "to show that he knows about the stars"
+       ],
+       "answer": 1,
+       "explain": "Nobody can correct the moon. It is a funny way to say that nothing is ever good enough for him.",
+       "skill": "R",
+       "targetSeconds": 110
+      },
+      {
+       "id": "TT3-FIC-2",
+       "stem": "What was wrong with the third clock?",
+       "options": [
+        "It was not finished in time.",
+        "It had a tick that made people nervous.",
+        "It was too much like the master's own work.",
+        "It lost a minute every month."
+       ],
+       "answer": 2,
+       "explain": "“It is an excellent copy of mine. I have one already.” The nervous tick was the second clock, and the lost minute was the first.",
+       "skill": "R",
+       "targetSeconds": 110
+      },
+      {
+       "id": "TT3-FIC-3",
+       "stem": "Why does Anselm tell nobody about the fourth clock?",
+       "options": [
+        "He is not sure about the bell.",
+        "He is afraid that someone will copy it.",
+        "He has been told not to work at night.",
+        "He wants it to be a present for his master."
+       ],
+       "answer": 0,
+       "explain": "“He had a doubt, and he did not wish to hear it said aloud.” The next lines tell us that it is about the bell.",
+       "skill": "R",
+       "targetSeconds": 110
+      },
+      {
+       "id": "TT3-FIC-4",
+       "stem": "What makes Anselm decide to keep the bell?",
+       "options": [
+        "The clock keeps perfect time without it.",
+        "There is no metal left to make another.",
+        "The bell sounds like his master's mother.",
+        "The cat comes when it hears it."
+       ],
+       "answer": 3,
+       "explain": "He strikes it once more “to be sure”, the cat comes, and “he left the bell as it was”. He doesn't know about the mother.",
+       "skill": "R",
+       "targetSeconds": 110
+      },
+      {
+       "id": "TT3-FIC-5",
+       "stem": "Why does Master Voss turn away to the window?",
+       "options": [
+        "He is too angry to look at Anselm.",
+        "He does not want the others to see that he is moved.",
+        "He needs more light to clean his glass.",
+        "He wants to see whether the snow has stopped."
+       ],
+       "answer": 1,
+       "explain": "He has “some trouble” with the glass and wipes it. The bell has reminded him of his mother.",
+       "skill": "R",
+       "targetSeconds": 110
+      },
+      {
+       "id": "TT3-FIC-6",
+       "stem": "How does the master show that Anselm has passed the test?",
+       "options": [
+        "He asks him to sell the clock in the shop.",
+        "He calls him “Herr Bauer” and tells him to sign the clock.",
+        "He offers him a week to make another bell.",
+        "He says that the bell has no faults."
+       ],
+       "answer": 1,
+       "explain": "An apprentice is not called “Herr” (Mr). Putting his name on the clock makes it his own work.",
+       "skill": "R",
+       "targetSeconds": 110
+      }
+     ]
+    },
+    {
+     "id": "TT3-CLO",
+     "part": "cloze",
+     "tier": "test",
+     "title": "Lightning",
+     "text": "At any moment, somewhere in the world, well over a thousand thunderstorms are taking [[1]]. Between them they produce more than forty flashes of lightning every second.\n\nIt all begins inside a cloud. Strong winds [[2]] tiny pieces of ice up and down, and as they bump together they become charged, rather like a balloon rubbed on a jumper. When the charge has [[3]] up far enough, it leaps to the ground, or to another cloud, in a giant spark.\n\nThe air around the spark is heated so suddenly that it explodes outwards, and that is the thunder. Light [[4]] far faster than sound, so you see the flash first. To [[5]] out how far away a storm is, count the seconds until you hear the bang and divide [[6]] three. The answer is the distance in kilometres.\n\nIt is a [[7]] that lightning never strikes the same place twice. Tall buildings are hit many times a year. If you are caught [[8]] in a storm, go inside or get into a car, and never shelter under a tree.",
+     "items": [
+      {
+       "id": "TT3-CLO-1",
+       "gap": 1,
+       "stem": "Gap 1",
+       "options": [
+        "time",
+        "part",
+        "over",
+        "place"
+       ],
+       "answer": 3,
+       "explain": "To “take place” is to happen.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT3-CLO-2",
+       "gap": 2,
+       "stem": "Gap 2",
+       "options": [
+        "toss",
+        "lift",
+        "drop",
+        "pour"
+       ],
+       "answer": 0,
+       "explain": "Winds toss the ice “up and down”. You can't lift something down.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT3-CLO-3",
+       "gap": 3,
+       "stem": "Gap 3",
+       "options": [
+        "put",
+        "grown",
+        "gone",
+        "built"
+       ],
+       "answer": 3,
+       "explain": "A charge “builds up”.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT3-CLO-4",
+       "gap": 4,
+       "stem": "Gap 4",
+       "options": [
+        "travels",
+        "hurries up",
+        "arrives at",
+        "drives"
+       ],
+       "answer": 0,
+       "explain": "Light “travels faster than” sound.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT3-CLO-5",
+       "gap": 5,
+       "stem": "Gap 5",
+       "options": [
+        "look",
+        "work",
+        "call",
+        "carry"
+       ],
+       "answer": 1,
+       "explain": "“Work out how far” means calculate.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT3-CLO-6",
+       "gap": 6,
+       "stem": "Gap 6",
+       "options": [
+        "with",
+        "from",
+        "by",
+        "into"
+       ],
+       "answer": 2,
+       "explain": "You divide a number BY three.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT3-CLO-7",
+       "gap": 7,
+       "stem": "Gap 7",
+       "options": [
+        "fact",
+        "myth",
+        "secret",
+        "legend about"
+       ],
+       "answer": 1,
+       "explain": "The next sentence shows that it isn't true. A myth is something people wrongly believe.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT3-CLO-8",
+       "gap": 8,
+       "stem": "Gap 8",
+       "options": [
+        "away",
+        "off",
+        "under",
+        "outside"
+       ],
+       "answer": 3,
+       "explain": "You are told to go inside, so you must be outside.",
+       "skill": "R",
+       "targetSeconds": 38
+      }
+     ]
+    },
+    {
+     "id": "TT3-POE",
+     "part": "poem",
+     "tier": "test",
+     "title": "Last Ferry",
+     "text": "The last boat backs away from shore\nand gathers up its yellow light,\nits thirty strangers, one asleep,\nand hauls them out across the night.\n\nA man is holding birthday flowers\nwhose heads are bobbing with the swell.\nHe practises, beneath his breath,\nthe thing he has to say, or tell.\n\nThe city, like a box of beads\nthat someone's spilled and cannot sweep,\ngoes rolling off along the dark\nin greens and golds. The bay is deep.\n\nThe ropes go out. The engine sighs.\nThe flowers are standing very straight.\nA woman on the jetty lifts\none hand. She isn't sure. She waits.",
+     "items": [
+      {
+       "id": "TT3-POE-1",
+       "stem": "What does the ferry “gather up” in the first verse?",
+       "options": [
+        "the flowers and the beads",
+        "the shore and the city",
+        "its lights and its passengers",
+        "its ropes and its anchor"
+       ],
+       "answer": 2,
+       "explain": "It gathers up “its yellow light, its thirty strangers”.",
+       "skill": "R",
+       "targetSeconds": 72
+      },
+      {
+       "id": "TT3-POE-2",
+       "stem": "What is the man doing in the second verse?",
+       "options": [
+        "going over what he wants to say",
+        "talking to the person beside him",
+        "trying not to be seasick",
+        "singing a birthday song to himself"
+       ],
+       "answer": 0,
+       "explain": "He “practises, beneath his breath”, which means very quietly, to himself.",
+       "skill": "R",
+       "targetSeconds": 72
+      },
+      {
+       "id": "TT3-POE-3",
+       "stem": "What is compared to “a box of beads”?",
+       "options": [
+        "the waves in the bay",
+        "the flowers in the man's hand",
+        "the lights of the city",
+        "the passengers on the boat"
+       ],
+       "answer": 2,
+       "explain": "The city rolls off “in greens and golds”, like spilled beads.",
+       "skill": "R",
+       "targetSeconds": 72
+      },
+      {
+       "id": "TT3-POE-4",
+       "stem": "What does “The flowers are standing very straight” suggest?",
+       "options": [
+        "The flowers have been given some water.",
+        "The man has put the flowers down.",
+        "The sea has become much rougher.",
+        "The man is nervous and holding them stiffly."
+       ],
+       "answer": 3,
+       "explain": "Earlier they bobbed with the swell. Now the boat has stopped, and he is holding himself, and them, very still.",
+       "skill": "R",
+       "targetSeconds": 72
+      },
+      {
+       "id": "TT3-POE-5",
+       "stem": "How does the poem end?",
+       "options": [
+        "The man decides to stay on the boat.",
+        "The man and the woman are happy together.",
+        "We are left wondering what will happen.",
+        "The woman turns and walks away."
+       ],
+       "answer": 2,
+       "explain": "The woman “isn't sure. She waits.” The poem stops before they meet.",
+       "skill": "R",
+       "targetSeconds": 72
+      }
+     ]
+    },
+    {
+     "id": "TT3-GAP",
+     "part": "gapmatch",
+     "tier": "test",
+     "title": "The Bird That Does Impressions",
+     "text": "Somewhere in a wet gully in the forests of south-eastern Australia, a kookaburra laughs. A whipbird cracks. A black cockatoo screeches overhead. [[1]] All of them are coming from one brown bird about the size of a chicken.\n\nThe superb lyrebird is perhaps the finest mimic in the world. A male can copy the songs of twenty or more other birds, so well that the birds themselves are sometimes fooled. [[2]] In the wild, though, a male does not sing to trick anybody. He does it to impress a female.\n\nHis stage is a low mound of bare earth, which he scratches together himself. [[3]] When everything is ready, he throws his long, silvery tail forward over his head like a shimmering umbrella, and begins to sing and dance.\n\nIt takes a long time to become a star. Young males learn most of their songs from older lyrebirds and not from the birds they are copying. [[4]] In one part of Tasmania, lyrebirds went on imitating a bird that does not live there at all. [[5]]\n\nLyrebirds matter to the forest for another reason. As they search for worms and insects, they rake through the leaves with their powerful claws. [[6]] The soil is loosened, the dead leaves are buried, and there is less dry litter lying about to burn. The great performer, it turns out, is also the gardener.",
+     "sentences": [
+      {
+       "label": "A",
+       "text": "Lyrebirds in captivity have even copied camera shutters and car alarms."
+      },
+      {
+       "label": "B",
+       "text": "Over a year, a single bird can shift many truckloads of earth and leaves."
+      },
+      {
+       "label": "C",
+       "text": "In this way a tune can be passed down for generations, like a family story."
+      },
+      {
+       "label": "D",
+       "text": "The female lays a single egg in a large, untidy nest of sticks."
+      },
+      {
+       "label": "E",
+       "text": "But if you creep closer, you will not find a kookaburra, a whipbird or a cockatoo."
+      },
+      {
+       "label": "F",
+       "text": "Their ancestors had been brought from the mainland many years before, and had carried the song with them."
+      },
+      {
+       "label": "G",
+       "text": "He may have a dozen or more of these, and he visits them in turn."
+      }
+     ],
+     "items": [
+      {
+       "id": "TT3-GAP-1",
+       "gap": 1,
+       "stem": "Gap 1",
+       "answer": "E",
+       "explain": "“All of them are coming from one brown bird” follows the surprise that the other birds aren't there.",
+       "skill": "R",
+       "targetSeconds": 80
+      },
+      {
+       "id": "TT3-GAP-2",
+       "gap": 2,
+       "stem": "Gap 2",
+       "answer": "A",
+       "explain": "This gives more proof of how well they copy, just before we hear why they do it.",
+       "skill": "R",
+       "targetSeconds": 80
+      },
+      {
+       "id": "TT3-GAP-3",
+       "gap": 3,
+       "stem": "Gap 3",
+       "answer": "G",
+       "explain": "“These” means the mounds in the sentence before.",
+       "skill": "R",
+       "targetSeconds": 80
+      },
+      {
+       "id": "TT3-GAP-4",
+       "gap": 4,
+       "stem": "Gap 4",
+       "answer": "C",
+       "explain": "Learning from older birds is how a tune is passed down.",
+       "skill": "R",
+       "targetSeconds": 80
+      },
+      {
+       "id": "TT3-GAP-5",
+       "gap": 5,
+       "stem": "Gap 5",
+       "answer": "F",
+       "explain": "This explains how they could know the song of a bird that doesn't live there.",
+       "skill": "R",
+       "targetSeconds": 80
+      },
+      {
+       "id": "TT3-GAP-6",
+       "gap": 6,
+       "stem": "Gap 6",
+       "answer": "B",
+       "explain": "This says how much they move by raking, and the next sentence gives the result.",
+       "skill": "R",
+       "targetSeconds": 80
+      }
+     ]
+    },
+    {
+     "id": "TT3-EXT",
+     "part": "extracts",
+     "tier": "test",
+     "title": "Night",
+     "intro": "Read the four extracts. For each statement, choose the extract it matches. Each extract may be chosen more than once.",
+     "texts": [
+      {
+       "label": "A",
+       "title": "The Night Nurse (from a magazine article)",
+       "text": "The hospital is a different place after midnight. In the daytime it is all trolleys and telephones. At night you learn to hear things: a change in someone's breathing, a foot on the floor that ought to be in bed. I used to think that I would hate the hours, and for the first month I did. I ate breakfast at dinner time and cried at a television advertisement about soup. Now I would not go back. People tell you things at three in the morning that they would never say at noon. I do not think it is because they are braver then. I think it is because somebody has the time to listen."
+      },
+      {
+       "label": "B",
+       "title": "Eyes in the Dark (from an animal encyclopedia)",
+       "text": "Many animals that hunt at night have a layer like a mirror at the back of each eye. Light that has already passed through the eye once is bounced back through it, so the animal has a second chance to use it. This is also why a cat's eyes seem to glow in the beam of a torch. The mirror has a cost: the picture it makes is slightly blurred. Animals that hunt by day, and people, do without it and see more sharply. Owls have a different difficulty. Their eyes are long tubes, held so firmly in the skull that they cannot turn, and so the owl turns its head instead."
+      },
+      {
+       "label": "C",
+       "title": "The Dare (from a short story)",
+       "text": "It had sounded like nothing at all in the afternoon. Go to the end of the orchard, touch the gate and come back. Now the orchard had grown. The trees had moved closer together, and they had stopped doing whatever it was that they had been doing just before I looked. I said the nine times table. At nine sixes, something coughed. I have since been told that sheep cough, and that they sound exactly like an elderly man when they do it. Nobody had thought to mention this beforehand. I touched the gate. I am almost certain that I touched the gate."
+      },
+      {
+       "label": "D",
+       "title": "Turn It Down (a letter to a newspaper)",
+       "text": "When I was a boy in this town, I could see the Milky Way from the back step. My grandchildren cannot. They have seen it only in books. We have not lost it to clouds or to smoke but to lamps, hundreds of them, blazing all night on empty streets and shop signs that nobody is awake to read. Turtles lose their way because of them, and so do birds. The cure costs nothing. Point the lamps downwards, use fewer of them, and switch off the rest at midnight. The stars are still up there. They are only waiting for us to stop shouting at them."
+      }
+     ],
+     "items": [
+      {
+       "id": "TT3-EXT-1",
+       "stem": "The writer suggests an answer that would be easy to carry out.",
+       "answer": "D",
+       "explain": "“The cure costs nothing”: point lamps down, use fewer, switch them off.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT3-EXT-2",
+       "stem": "The text explains that something useful also has a disadvantage.",
+       "answer": "B",
+       "explain": "The mirror helps in the dark, but the picture is slightly blurred.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT3-EXT-3",
+       "stem": "The writer has changed their mind about something.",
+       "answer": "A",
+       "explain": "The nurse hated the hours for the first month and now would not go back.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT3-EXT-4",
+       "stem": "The writer may not have told the whole truth.",
+       "answer": "C",
+       "explain": "“I am almost certain that I touched the gate” makes us wonder.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT3-EXT-5",
+       "stem": "Something harmless is frightening because it isn't recognised.",
+       "answer": "C",
+       "explain": "The cough was only a sheep.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT3-EXT-6",
+       "stem": "The writer describes something that younger people have never seen for themselves.",
+       "answer": "D",
+       "explain": "He could see the Milky Way as a boy, and his grandchildren can't.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT3-EXT-7",
+       "stem": "The text explains why an animal has to move in a particular way.",
+       "answer": "B",
+       "explain": "An owl's eyes can't turn, so it turns its head.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT3-EXT-8",
+       "stem": "The writer believes that people speak more openly at a certain time.",
+       "answer": "A",
+       "explain": "People say things at three in the morning that they wouldn't say at noon.",
+       "skill": "R",
+       "targetSeconds": 68
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "TT4",
+   "name": "Reading paper 4",
+   "sets": [
+    {
+     "id": "TT4-FIC",
+     "part": "fiction",
+     "tier": "test",
+     "title": "High Water",
+     "intro": "It has been raining for a week, and the river is rising towards the Dunns' farm.",
+     "text": "By Friday the river had taken the bottom paddock, and by Saturday it had taken the fence as well, post by post, as neatly as a person picking up pencils.\n\nRuby stood on the verandah with her brother Cal and watched a wheelie bin go by. It was travelling upright, with its lid shut, and it looked as if it knew where it was going.\n\n\"That's the Hendersons',\" said Cal. \"It's got their number on it.\"\n\n\"Come away from there, you two,\" said Mum. She had been saying it since breakfast. She had the radio in one hand and the phone in the other, and neither of them was telling her anything she wanted to hear. Dad had driven to town on Thursday to fetch a part for the pump, and now the road had gone as well. There was water on both sides of the bridge, the radio said. The bridge itself was fine. You just couldn't get to it.\n\nThey had already carried everything up. The lounge chairs were on the kitchen table. The photograph albums were on top of the wardrobe. The hens were in the bath. Nobody had wanted that, least of all the hens.\n\nIt was Ruby who thought of Duchess.\n\n\"She's all right,\" said Cal. \"She's on the hill.\"\n\n\"She's not, though,\" said Ruby. \"Look.\"\n\nDuchess was twenty-six, which is very old for a horse, and she had opinions. One of them was that the hill was too steep. She was standing at the far side of the house yard, up to her knees in brown water, on what had been the driveway, looking like somebody waiting for a bus. The water was sliding round her legs. Behind her, where the ground dropped to the creek, it was not sliding but pulling.\n\nMum came out and saw, and for a moment she said nothing. Ruby could tell that she was doing sums. How deep. How far. How heavy.\n\n\"I could take a rope,\" said Cal.\n\n\"Nobody,\" said Mum, \"is taking a rope.\" She said it quite quietly, and Cal shut his mouth. \"That water's stronger than it looks. I'm not swapping one of you for a horse. Not even that horse.\"\n\nThey tried calling. They tried shaking the feed tin. Duchess moved one ear. She had heard the feed tin before, and it had often turned out to be a trick to put a bridle on her.\n\nRuby thought hard. She thought about what Duchess liked. She did not like carrots any more, because of her teeth. She did not like Cal. What she liked, more than anything in the world, was to be wherever she was not supposed to be. Last winter she had got into the laundry and stood there for an entire morning, looking pleased.\n\n\"Open the front door,\" said Ruby.\n\n\"What?\" said Mum.\n\n\"The front door. Wide. And then everybody has to shout at her to stay out.\"\n\nThey looked at her. Then Cal began to grin. He ran and dragged the door back until it banged against the wall, and the three of them lined up along the verandah rail in the rain.\n\n\"Get away!\" yelled Cal, waving his arms. \"Go on! You're not allowed in here!\"\n\n\"Don't you dare, Duchess!\" Ruby shouted. \"Not in the house!\"\n\n\"Shoo,\" called Mum, not very well. She was laughing, or something close to it. \"Bad horse! Out!\"\n\nDuchess turned her head. She looked at the open door, with the yellow light coming out of it, and at the three people who so plainly did not want her to go through it. She thought it over. Then she lifted one great dripping foot, and put it down, and lifted another, and came steadily across the yard with the brown water pushing at her side, up the ramp that Dad had built for Gran's wheelchair, across the verandah and straight in through the front door.\n\nShe stopped in the hall. She dripped. She let out a long, satisfied breath.\n\nIn the bathroom, a hen said something short.\n\nWhen the phone finally rang, an hour later, it was Dad. Ruby could hear his voice, tiny and worried, asking if everybody was all right, if everybody was inside.\n\nMum looked down the hall.\n\n\"Yes,\" she said. \"Everybody's inside.\"",
+     "items": [
+      {
+       "id": "TT4-FIC-1",
+       "stem": "What does “as neatly as a person picking up pencils” tell us about the river?",
+       "options": [
+        "It carried the posts off one at a time.",
+        "It broke every post into small pieces.",
+        "It moved too slowly to do any harm.",
+        "It left the posts in a tidy pile."
+       ],
+       "answer": 0,
+       "explain": "“Post by post”, like someone collecting pencils one by one.",
+       "skill": "R",
+       "targetSeconds": 110
+      },
+      {
+       "id": "TT4-FIC-2",
+       "stem": "Why can Dad not get home?",
+       "options": [
+        "He is still waiting for a part for the pump.",
+        "The road on each side of the bridge is under water.",
+        "His car has been swept off the road.",
+        "The bridge has been washed away."
+       ],
+       "answer": 1,
+       "explain": "“The bridge itself was fine. You just couldn't get to it.”",
+       "skill": "R",
+       "targetSeconds": 110
+      },
+      {
+       "id": "TT4-FIC-3",
+       "stem": "Ruby can tell that Mum is “doing sums”. What is Mum really doing?",
+       "options": [
+        "guessing when the rain will stop",
+        "counting who is in the house",
+        "working out how dangerous the water is",
+        "deciding how much the horse is worth"
+       ],
+       "answer": 2,
+       "explain": "“How deep. How far. How heavy.” She is judging the risk.",
+       "skill": "R",
+       "targetSeconds": 110
+      },
+      {
+       "id": "TT4-FIC-4",
+       "stem": "Why does Duchess take no notice of the feed tin?",
+       "options": [
+        "She has been tricked with it before.",
+        "Her teeth are too sore for her to eat.",
+        "She is too frightened to move.",
+        "She can't hear it over the rain."
+       ],
+       "answer": 0,
+       "explain": "It “had often turned out to be a trick to put a bridle on her”.",
+       "skill": "R",
+       "targetSeconds": 110
+      },
+      {
+       "id": "TT4-FIC-5",
+       "stem": "Why does Ruby want everybody to shout at Duchess to stay out?",
+       "options": [
+        "Shouting will scare her up the hill.",
+        "Duchess likes going where she isn't allowed.",
+        "Ruby doesn't really want a horse in the house.",
+        "Duchess is deaf and needs a loud noise."
+       ],
+       "answer": 1,
+       "explain": "She likes “to be wherever she was not supposed to be”, so being told to stay out will bring her in.",
+       "skill": "R",
+       "targetSeconds": 110
+      },
+      {
+       "id": "TT4-FIC-6",
+       "stem": "Why is Mum's last line amusing?",
+       "options": [
+        "Dad does not know that “everybody” includes a horse.",
+        "Dad has asked the same question twice.",
+        "Mum is hiding the damage to the farm.",
+        "Mum has forgotten about the hens."
+       ],
+       "answer": 0,
+       "explain": "She looks down the hall, at Duchess, before she answers.",
+       "skill": "R",
+       "targetSeconds": 110
+      }
+     ]
+    },
+    {
+     "id": "TT4-CLO",
+     "part": "cloze",
+     "tier": "test",
+     "title": "The Museum of Lost Things",
+     "text": "Every big city has an office for lost property, and every one of them has a story to [[1]]. Umbrellas and gloves arrive by the hundred. So do phones, although these are usually [[2]] within a day. Other objects are harder to explain. One office has been [[3]] a set of false teeth, a stuffed bear and, on one occasion, a park bench.\n\nThe staff write a label for each item and [[4]] it on a shelf. If nobody has come forward after two or three months, it is sold, and the money goes to [[5]]. A few things are never sold. In one office a wedding dress has been hanging behind the door for years, just in [[6]].\n\nWhat surprises the staff most is how [[7]] people ask. Many owners never imagine that a stranger would hand something in. They are wrong. Most people, it [[8]] out, are honest.",
+     "items": [
+      {
+       "id": "TT4-CLO-1",
+       "gap": 1,
+       "stem": "Gap 1",
+       "options": [
+        "talk",
+        "speak",
+        "tell",
+        "say"
+       ],
+       "answer": 2,
+       "explain": "You “tell a story”.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT4-CLO-2",
+       "gap": 2,
+       "stem": "Gap 2",
+       "options": [
+        "invented",
+        "repaired",
+        "borrowed",
+        "claimed"
+       ],
+       "answer": 3,
+       "explain": "To claim something is to say that it is yours and take it back.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT4-CLO-3",
+       "gap": 3,
+       "stem": "Gap 3",
+       "options": [
+        "taken",
+        "handed",
+        "arrived",
+        "passed by"
+       ],
+       "answer": 1,
+       "explain": "The office “has been handed” the objects: people gave them to it.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT4-CLO-4",
+       "gap": 4,
+       "stem": "Gap 4",
+       "options": [
+        "lie",
+        "stay",
+        "place",
+        "fill"
+       ],
+       "answer": 2,
+       "explain": "You “place it on a shelf”.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT4-CLO-5",
+       "gap": 5,
+       "stem": "Gap 5",
+       "options": [
+        "kindness",
+        "charity",
+        "help",
+        "luck"
+       ],
+       "answer": 1,
+       "explain": "Money “goes to charity”.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT4-CLO-6",
+       "gap": 6,
+       "stem": "Gap 6",
+       "options": [
+        "hope",
+        "time",
+        "chance",
+        "case"
+       ],
+       "answer": 3,
+       "explain": "“Just in case” means because it might be needed.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT4-CLO-7",
+       "gap": 7,
+       "stem": "Gap 7",
+       "options": [
+        "rarely",
+        "often",
+        "loudly",
+        "early"
+       ],
+       "answer": 0,
+       "explain": "The next sentence says that many never imagine it was handed in, so they don't ask.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT4-CLO-8",
+       "gap": 8,
+       "stem": "Gap 8",
+       "options": [
+        "finds",
+        "comes",
+        "goes",
+        "turns"
+       ],
+       "answer": 3,
+       "explain": "“It turns out” means we find that this is so.",
+       "skill": "R",
+       "targetSeconds": 38
+      }
+     ]
+    },
+    {
+     "id": "TT4-POE",
+     "part": "poem",
+     "tier": "test",
+     "title": "My Grandfather's Shed",
+     "text": "He kept his nails in coffee tins,\nthe long, the short, the bent, the rest,\nand every tool had, on the wall,\nits shape in paint, so none were guessed.\n\nThe plane went here. The square went there.\nThe hammer had a hammer's ghost.\nYou knew at once if one was gone.\nThe gap was what you noticed most.\n\nI went today to sweep the floor.\nThe sun came in. The bench was clean.\nThe tools were hanging, row on row,\neach one exactly where it's been.\n\nI looked along the whole of it\nand nothing there was out of place,\nand in the middle of the room,\nwhere no one's painted it, a space.",
+     "items": [
+      {
+       "id": "TT4-POE-1",
+       "stem": "What does the poet mean by “The hammer had a hammer's ghost”?",
+       "options": [
+        "It made a strange noise at night.",
+        "It had belonged to someone who had died.",
+        "Its outline was painted on the wall.",
+        "It was so old that it was hardly there."
+       ],
+       "answer": 2,
+       "explain": "Every tool had “its shape in paint” on the wall.",
+       "skill": "R",
+       "targetSeconds": 72
+      },
+      {
+       "id": "TT4-POE-2",
+       "stem": "What were the painted shapes for?",
+       "options": [
+        "to show where each tool belonged",
+        "to teach a child how to draw",
+        "to make the shed look cheerful",
+        "to show which tools were for sale"
+       ],
+       "answer": 0,
+       "explain": "“You knew at once if one was gone.”",
+       "skill": "R",
+       "targetSeconds": 72
+      },
+      {
+       "id": "TT4-POE-3",
+       "stem": "What does the speaker find in the shed today?",
+       "options": [
+        "Someone has been using the bench.",
+        "Everything is in its proper place.",
+        "The nails have been tipped out.",
+        "Several of the tools are missing."
+       ],
+       "answer": 1,
+       "explain": "“Each one exactly where it's been” and “nothing there was out of place”.",
+       "skill": "R",
+       "targetSeconds": 72
+      },
+      {
+       "id": "TT4-POE-4",
+       "stem": "What is the “space” in the last line?",
+       "options": [
+        "where the grandfather would be standing",
+        "room for a new bench",
+        "a part of the floor that hasn't been swept",
+        "a gap where a tool has fallen"
+       ],
+       "answer": 0,
+       "explain": "It is in the middle of the room, not on the wall. The person is missing, not a tool.",
+       "skill": "R",
+       "targetSeconds": 72
+      },
+      {
+       "id": "TT4-POE-5",
+       "stem": "Which line prepares us for the ending?",
+       "options": [
+        "“He kept his nails in coffee tins”",
+        "“The gap was what you noticed most.”",
+        "“The sun came in. The bench was clean.”",
+        "“The plane went here. The square went there.”"
+       ],
+       "answer": 1,
+       "explain": "At first it is about tools. At the end the gap we notice is the grandfather himself.",
+       "skill": "R",
+       "targetSeconds": 72
+      }
+     ]
+    },
+    {
+     "id": "TT4-GAP",
+     "part": "gapmatch",
+     "tier": "test",
+     "title": "Built to Last",
+     "text": "Modern concrete is wonderful stuff, but it does not live for ever. In salt water it often begins to crumble within fifty years. [[1]] Some of their harbour walls have been standing in the waves for two thousand years, and they are still as hard as rock.\n\nHow did they do it? Part of the secret was volcanic ash, which they dug up near the Bay of Naples and mixed with lime. [[2]] When scientists studied pieces of an old Roman pier, they found that new crystals had been growing inside it. Seawater had been seeping in and feeding them. [[3]]\n\nThere was another puzzle. Roman concrete is full of small white lumps. [[4]] A team in America has shown that the lumps may have been put there on purpose. When a crack opens and rain gets in, the water dissolves a little of the white lime. [[5]] The concrete, in other words, can mend itself.\n\nThe most famous Roman concrete of all is in the middle of Rome, on top of a temple called the Pantheon. Its dome is more than forty metres across, with a round hole in the centre that is open to the sky. [[6]] Nineteen centuries later, no one has built a bigger dome of plain concrete without steel to hold it together.\n\nBuilders today are taking notes. Making modern concrete gives off a huge amount of carbon dioxide. A wall that lasts ten times as long only has to be made once.",
+     "sentences": [
+      {
+       "label": "A",
+       "text": "For years these were thought to be a sign of careless mixing."
+      },
+      {
+       "label": "B",
+       "text": "That alone would have made it strong, but something even stranger was going on."
+      },
+      {
+       "label": "C",
+       "text": "To save weight, the builders made it thinner and lighter towards the top."
+      },
+      {
+       "label": "D",
+       "text": "So the very thing that destroys our concrete was making theirs stronger."
+      },
+      {
+       "label": "E",
+       "text": "The city of Rome has more than two million visitors every summer."
+      },
+      {
+       "label": "F",
+       "text": "The ancient Romans did rather better."
+      },
+      {
+       "label": "G",
+       "text": "This then hardens again and fills the gap."
+      }
+     ],
+     "items": [
+      {
+       "id": "TT4-GAP-1",
+       "gap": 1,
+       "stem": "Gap 1",
+       "answer": "F",
+       "explain": "“Their harbour walls” needs somebody to be “they”: the Romans.",
+       "skill": "R",
+       "targetSeconds": 80
+      },
+      {
+       "id": "TT4-GAP-2",
+       "gap": 2,
+       "stem": "Gap 2",
+       "answer": "B",
+       "explain": "It looks back at the ash and ahead to the crystals, the “something stranger”.",
+       "skill": "R",
+       "targetSeconds": 80
+      },
+      {
+       "id": "TT4-GAP-3",
+       "gap": 3,
+       "stem": "Gap 3",
+       "answer": "D",
+       "explain": "Seawater wrecks ours and feeds theirs.",
+       "skill": "R",
+       "targetSeconds": 80
+      },
+      {
+       "id": "TT4-GAP-4",
+       "gap": 4,
+       "stem": "Gap 4",
+       "answer": "A",
+       "explain": "“These” means the white lumps, and the next sentence gives a new idea about them.",
+       "skill": "R",
+       "targetSeconds": 80
+      },
+      {
+       "id": "TT4-GAP-5",
+       "gap": 5,
+       "stem": "Gap 5",
+       "answer": "G",
+       "explain": "“This” means the lime that has dissolved. The next sentence says that the concrete mends itself.",
+       "skill": "R",
+       "targetSeconds": 80
+      },
+      {
+       "id": "TT4-GAP-6",
+       "gap": 6,
+       "stem": "Gap 6",
+       "answer": "C",
+       "explain": "This is about how the dome was built, and it follows the description of the dome.",
+       "skill": "R",
+       "targetSeconds": 80
+      }
+     ]
+    },
+    {
+     "id": "TT4-EXT",
+     "part": "extracts",
+     "tier": "test",
+     "title": "Islands",
+     "intro": "Read the four extracts. For each statement, choose the extract it matches. Each extract may be chosen more than once.",
+     "texts": [
+      {
+       "label": "A",
+       "title": "Notes from Bird Rock (a scientist's blog)",
+       "text": "Day nineteen. The wind has been blowing since day two. There are four of us in the hut and eleven thousand penguins outside it, and the penguins have better manners. I count them each morning from the same rock. You would think that they would mind. In fact one of them has started to stand beside me, facing the same way, as though he had been sent to check my work. The boat was due yesterday, and it did not come. We have plenty of beans. What we do not have is anything else, and Priya has begun to hide the last of the chocolate and leave us clues."
+      },
+      {
+       "label": "B",
+       "title": "How Islands Are Born (from a textbook)",
+       "text": "Some islands were once joined to the land and were cut off when the sea rose. Others were never joined to anything. These are the tops of volcanoes that grew from the sea floor, layer upon layer, until they broke the surface. In 1963 the crew of a fishing boat near Iceland saw smoke on the water and sailed closer, thinking that a ship was on fire. They were watching a new island arrive. It was named Surtsey. Scientists have kept everybody else away ever since, so that they can record what comes to live there. The first plants grew from seeds that had been carried by the sea, the wind and the birds."
+      },
+      {
+       "label": "C",
+       "title": "Offer of the Week (from a travel company)",
+       "text": "Looking for somewhere to get away from it all? Coral Cay has it all to get away to! Choose from three pools, five restaurants and a nightclub that never sleeps. Our friendly team will meet you at the airport, and you need not lift a finger until they wave you off again. Feeling adventurous? Take our glass-bottomed boat to a genuine deserted beach (Mondays to Saturdays, every half hour, lunch included). Children under four stay free. Book before the end of the month and we will add a second week for half the price. Hurry! Paradise will not wait."
+      },
+      {
+       "label": "D",
+       "title": "The Causeway (from a novel)",
+       "text": "Twice a day the sea let go of the island, and twice a day it took it back. We had the times pinned up on the kitchen door, and nobody needed to look at them. You could feel it. An hour before the tide the dogs came in. My mother would look up from whatever she was doing and say, “That's us, then,” and there would be a sort of settling, like a house at night. Visitors always asked if we felt trapped. I never knew what to tell them. It seemed to me that the ones who should have felt trapped were the people on the other side, who never had a day with an end to it."
+      }
+     ],
+     "items": [
+      {
+       "id": "TT4-EXT-1",
+       "stem": "The text describes people who misunderstood what they were seeing.",
+       "answer": "B",
+       "explain": "The crew thought that a ship was on fire.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT4-EXT-2",
+       "stem": "The writer uses humour to describe difficult conditions.",
+       "answer": "A",
+       "explain": "The wind, the beans and the late boat are all described with jokes.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT4-EXT-3",
+       "stem": "The text contradicts itself without seeming to notice.",
+       "answer": "C",
+       "explain": "It promises an escape, with a nightclub, and a “deserted” beach with a boat every half hour.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT4-EXT-4",
+       "stem": "The writer sees an advantage in something that others see as a problem.",
+       "answer": "D",
+       "explain": "Visitors ask if they feel trapped. The writer thinks the people on the other side are worse off.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT4-EXT-5",
+       "stem": "The text explains why visitors are not allowed.",
+       "answer": "B",
+       "explain": "Scientists keep people away so that they can record what comes to live there.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT4-EXT-6",
+       "stem": "People know what is about to happen without checking.",
+       "answer": "D",
+       "explain": "Nobody needed to look at the tide times: “You could feel it.”",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT4-EXT-7",
+       "stem": "The text tries to make the reader act quickly.",
+       "answer": "C",
+       "explain": "“Book before the end of the month… Hurry!”",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT4-EXT-8",
+       "stem": "An animal behaves as if it were a person at work.",
+       "answer": "A",
+       "explain": "The penguin stands beside the scientist as though sent to check the counting.",
+       "skill": "R",
+       "targetSeconds": 68
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "TT5",
+   "name": "Reading paper 5",
+   "sets": [
+    {
+     "id": "TT5-FIC",
+     "part": "fiction",
+     "tier": "test",
+     "title": "The Great Pumpkin",
+     "intro": "Every year the town of Barley holds a show, and every year Mr Pike's pumpkin wins it.",
+     "text": "There were three things that Oscar Lund knew about Mr Pike. He had won the giant pumpkin prize at the Barley Show nine years in a row. He slept in his greenhouse during February. And he had never, in all that time, said anything to anyone about how it was done.\n\n\"Water,\" he would say, if you asked him. \"Sun.\" Then he would look at you until you went away.\n\nSo nobody was more surprised than Oscar when Mr Pike leaned over the fence one evening and said, \"You. Boy. Have you got a strong back?\"\n\nOscar said he thought so.\n\n\"I've got a bad one,\" said Mr Pike, as if it were somebody's fault. \"Six o'clock tomorrow. Don't bring a friend.\"\n\nThat was in November. By January Oscar knew a good deal more than three things. He knew that a giant pumpkin drinks as much in a day as a family does. He knew that you turn it a little every morning, no more than the width of a finger, so that it does not grow flat on one side; and that you put a sheet over it at noon, because it gets sunburnt. He knew that Mr Pike talked to it. He had not been told this. He had arrived early.\n\n\"You didn't hear that,\" said Mr Pike.\n\n\"No,\" Oscar agreed.\n\nThe pumpkin was called Number Ten. It grew the way that a rumour grows. Each time Oscar looked it was bigger, and he never caught it moving. By the middle of February it was the size of an armchair, and then of a sofa, and Mr Pike had stopped sleeping altogether, as far as Oscar could tell. He just sat beside it in a deckchair with a torch.\n\n\"What will you do,\" Oscar asked, \"when you've won ten?\"\n\nMr Pike seemed to find this a peculiar question. \"Grow eleven,\" he said. But he frowned at the pumpkin for some time afterwards.\n\nOn the night before the show, Oscar could not sleep either. At eleven o'clock he looked out of his window and saw the torch moving about in the dark. It was going up and down, up and down, much too quickly. He pulled on his boots.\n\nMr Pike was on his knees. There was a crack in Number Ten, low down, at the back. It was no longer than a ruler, and it was as thin as a hair. But a judge's hand would find it in a second, and a cracked pumpkin cannot be shown.\n\n\"Too much rain on Tuesday,\" said Mr Pike. \"She drank it all at once. I should have covered the roots.\" He did not sound angry. It was worse than that. He sounded polite.\n\nThey sat and looked at it. A frog started up, and thought better of it.\n\n\"Nobody else has got one half as big,\" said Oscar after a while. \"You could still take it. You could just tell them.\"\n\n\"There's no prize for telling them,\" said Mr Pike.\n\n\"No,\" said Oscar. \"But they'd get to see it.\"\n\nThe old man did not answer. Oscar went home at midnight. He supposed that that was the end of it.\n\nIn the morning there was a crowd at the showground gate, and it was not moving, because something was in the way. It was Mr Pike's truck. Number Ten sat on the back of it like a sunrise. Beside it, in his good jacket, stood Mr Pike, and tied round the pumpkin, exactly over the crack, was a wide paper sash. Oscar pushed through until he could read it.\n\nNOT IN THE COMPETITION, it said. CRACKED. PLEASE ASK ME HOW IT WAS DONE.\n\nAnd they were asking. There was a whole line of them. There were two small girls with notebooks. There was Mrs Abbot, who had come second nine times. Mr Pike was explaining about the width of a finger, and he was holding up his own to show them. His ears were rather red. When somebody asked him a question he looked at them, just as he always had, but they did not go away, and after a moment he answered it.\n\n\"You turn it?\" said Mrs Abbot. \"Nine years, Harold, and you never said!\"\n\n\"You never asked twice,\" said Mr Pike.\n\nHe caught sight of Oscar then, across all those hats, and he gave him a short nod, one grower to another.\n\n\"Him,\" he told the line. \"He's the one to ask about sunburn.\"",
+     "items": [
+      {
+       "id": "TT5-FIC-1",
+       "stem": "What do we learn about Mr Pike from the way he answers questions in the first part of the story?",
+       "options": [
+        "He is hard of hearing.",
+        "He does not want to share what he knows.",
+        "He thinks that growing pumpkins is easy.",
+        "He does not know how he wins."
+       ],
+       "answer": 1,
+       "explain": "He says only “Water” and “Sun”, and then looks at you until you go away.",
+       "skill": "R",
+       "targetSeconds": 110
+      },
+      {
+       "id": "TT5-FIC-2",
+       "stem": "Why does Mr Pike ask Oscar to help?",
+       "options": [
+        "He is too busy to look after the pumpkin.",
+        "He has seen that Oscar is good at gardening.",
+        "He wants someone to share the prize with.",
+        "His back is too sore for the heavy work."
+       ],
+       "answer": 3,
+       "explain": "“Have you got a strong back?… I've got a bad one.”",
+       "skill": "R",
+       "targetSeconds": 110
+      },
+      {
+       "id": "TT5-FIC-3",
+       "stem": "“It grew the way that a rumour grows.” What does this tell us?",
+       "options": [
+        "People all over town were talking about it.",
+        "It grew only when it was spoken to.",
+        "It kept getting bigger without anyone seeing it happen.",
+        "Nobody believed how big it was."
+       ],
+       "answer": 2,
+       "explain": "“Each time Oscar looked it was bigger, and he never caught it moving.”",
+       "skill": "R",
+       "targetSeconds": 110
+      },
+      {
+       "id": "TT5-FIC-4",
+       "stem": "Why is it “worse” that Mr Pike sounds polite?",
+       "options": [
+        "It means that he blames Oscar for the crack.",
+        "It means that he has given up being rude.",
+        "It shows how deeply disappointed he is.",
+        "It shows that he is trying not to laugh."
+       ],
+       "answer": 2,
+       "explain": "He is usually gruff. If he is polite, something is very wrong.",
+       "skill": "R",
+       "targetSeconds": 110
+      },
+      {
+       "id": "TT5-FIC-5",
+       "stem": "What makes Mr Pike decide to take the pumpkin to the show?",
+       "options": [
+        "his hope that the judges won't notice the crack",
+        "his wish to win for a tenth time",
+        "Mrs Abbot's question about how it was done",
+        "Oscar's idea that people would get to see it"
+       ],
+       "answer": 3,
+       "explain": "“There's no prize for telling them.” “No. But they'd get to see it.” In the morning he is there, and he is honest about the crack.",
+       "skill": "R",
+       "targetSeconds": 110
+      },
+      {
+       "id": "TT5-FIC-6",
+       "stem": "How has Mr Pike changed by the end?",
+       "options": [
+        "He no longer cares about pumpkins.",
+        "He is willing to teach other people.",
+        "He has become cheerful and chatty with everyone.",
+        "He is ashamed of having won before."
+       ],
+       "answer": 1,
+       "explain": "His sash says “Please ask me how it was done”, and he answers. He is still gruff, with red ears and a short nod, so “cheerful and chatty” goes too far.",
+       "skill": "R",
+       "targetSeconds": 110
+      }
+     ]
+    },
+    {
+     "id": "TT5-CLO",
+     "part": "cloze",
+     "tier": "test",
+     "title": "The Honey Hunters",
+     "text": "In parts of Africa, people who want honey have an unusual partner. It is a small brown bird called the greater honeyguide, and it has a [[1]] for finding bees' nests.\n\nThe bird knows where the honey is, but it cannot [[2]] into the nest by itself. People can open the nest, but they may walk for hours without finding one. So the two work [[3]]. The honeyguide flies from tree to tree with a loud, chattering call, [[4]] sure that its followers can keep up. In some places the hunters have a special call of their own, which has been handed [[5]] from parents to children, to let the bird know that they are ready.\n\nOnce the hunters [[6]] the tree, they calm the bees with smoke and cut out the honeycomb. They are careful to leave some behind for the bird, which feeds [[7]] the wax. Nobody has trained it. The partnership is thought to be thousands of years old, and it still works because both sides [[8]] from it.",
+     "items": [
+      {
+       "id": "TT5-CLO-1",
+       "gap": 1,
+       "stem": "Gap 1",
+       "options": [
+        "gift",
+        "present",
+        "habit",
+        "prize"
+       ],
+       "answer": 0,
+       "explain": "To “have a gift for” something is to be naturally good at it. You have a habit OF doing something.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT5-CLO-2",
+       "gap": 2,
+       "stem": "Gap 2",
+       "options": [
+        "arrive",
+        "open",
+        "lead",
+        "break"
+       ],
+       "answer": 3,
+       "explain": "You “break into” something that is shut.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT5-CLO-3",
+       "gap": 3,
+       "stem": "Gap 3",
+       "options": [
+        "together",
+        "both",
+        "each other",
+        "along"
+       ],
+       "answer": 0,
+       "explain": "They “work together”.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT5-CLO-4",
+       "gap": 4,
+       "stem": "Gap 4",
+       "options": [
+        "making",
+        "being",
+        "doing",
+        "having"
+       ],
+       "answer": 0,
+       "explain": "To “make sure” is to check. “Being sure” would mean it already knows.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT5-CLO-5",
+       "gap": 5,
+       "stem": "Gap 5",
+       "options": [
+        "out",
+        "up",
+        "over",
+        "down"
+       ],
+       "answer": 3,
+       "explain": "Something is “handed down” from parents to children.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT5-CLO-6",
+       "gap": 6,
+       "stem": "Gap 6",
+       "options": [
+        "get",
+        "come",
+        "reach",
+        "arrive"
+       ],
+       "answer": 2,
+       "explain": "You “reach a tree”. The others need “at” or “to”.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT5-CLO-7",
+       "gap": 7,
+       "stem": "Gap 7",
+       "options": [
+        "with",
+        "at",
+        "on",
+        "from"
+       ],
+       "answer": 2,
+       "explain": "An animal “feeds on” something.",
+       "skill": "R",
+       "targetSeconds": 38
+      },
+      {
+       "id": "TT5-CLO-8",
+       "gap": 8,
+       "stem": "Gap 8",
+       "options": [
+        "help",
+        "win",
+        "enjoy",
+        "benefit"
+       ],
+       "answer": 3,
+       "explain": "Both sides “benefit from” it. You don't “win from it” or “enjoy from it”.",
+       "skill": "R",
+       "targetSeconds": 38
+      }
+     ]
+    },
+    {
+     "id": "TT5-POE",
+     "part": "poem",
+     "tier": "test",
+     "title": "Kite",
+     "text": "I hold the wind by one thin string.\nIt leans away. It wants to go.\nIt tugs the way a small dog tugs\nat something only small dogs know.\n\nIt bucks. It dives. I run. It climbs.\nIt writes its name in loops of red.\nI feel it thinking through my hand.\nI feel it shake its narrow head.\n\nAnd if I let it go, I'd see\nit leap, a second, wild and tall,\nand then forget what flying was,\nand tumble. That's the trick of it all:\n\nit needs the hand it pulls against.\nI dig my heels in. Up it flings.\nWe hold each other in the air,\nthe two of us, by just one string.",
+     "items": [
+      {
+       "id": "TT5-POE-1",
+       "stem": "What is the kite compared to in the first verse?",
+       "options": [
+        "a fish on a line",
+        "a small dog pulling at its lead",
+        "a bird trying to land",
+        "a child running away"
+       ],
+       "answer": 1,
+       "explain": "“It tugs the way a small dog tugs.”",
+       "skill": "R",
+       "targetSeconds": 72
+      },
+      {
+       "id": "TT5-POE-2",
+       "stem": "“I feel it thinking through my hand.” What does the speaker mean?",
+       "options": [
+        "The speaker's hand has become numb.",
+        "Every movement of the kite can be felt along the string.",
+        "The speaker is planning what to do next.",
+        "The kite is telling the speaker to let go."
+       ],
+       "answer": 1,
+       "explain": "The pulls on the string feel like the kite's own ideas.",
+       "skill": "R",
+       "targetSeconds": 72
+      },
+      {
+       "id": "TT5-POE-3",
+       "stem": "What would happen if the speaker let go?",
+       "options": [
+        "The kite would fly higher and higher.",
+        "The kite would come back on its own.",
+        "The kite would rise for a moment and then fall.",
+        "The kite would drop straight away."
+       ],
+       "answer": 2,
+       "explain": "It would “leap, a second”, and then “tumble”.",
+       "skill": "R",
+       "targetSeconds": 72
+      },
+      {
+       "id": "TT5-POE-4",
+       "stem": "What is “the trick of it all”?",
+       "options": [
+        "The kite only pretends to want to get away.",
+        "The kite can fly only because it is held.",
+        "The kite is really being moved by the wind.",
+        "The speaker knows how to make loops."
+       ],
+       "answer": 1,
+       "explain": "“It needs the hand it pulls against.”",
+       "skill": "R",
+       "targetSeconds": 72
+      },
+      {
+       "id": "TT5-POE-5",
+       "stem": "Which word best describes how the speaker feels about the kite at the end?",
+       "options": [
+        "connected",
+        "bored",
+        "frustrated",
+        "frightened"
+       ],
+       "answer": 0,
+       "explain": "“We hold each other in the air, the two of us.”",
+       "skill": "R",
+       "targetSeconds": 72
+      }
+     ]
+    },
+    {
+     "id": "TT5-GAP",
+     "part": "gapmatch",
+     "tier": "test",
+     "title": "Black Lead",
+     "text": "Pick up a pencil and you are holding a mistake. We still talk about the “lead” inside it, but there is no lead there, and there never has been.\n\nThe story begins in the 1500s, in the hills of northern England. People there came upon a dark, greasy sort of rock that left a mark on whatever it touched. [[1]] In fact it was graphite, a soft form of carbon, and there was nowhere else in the world with a supply so pure. Local shepherds soon found a use for it. [[2]]\n\nGraphite had one drawback. It was so soft that it snapped, and it made your hands filthy. [[3]] Later someone had the better idea of gluing it between two strips of wood, and the pencil as we know it was born.\n\nEngland guarded its graphite closely. Then, in the 1790s, Britain and France went to war, and French artists and engineers could no longer buy pencils. [[4]] He ground up poor-quality graphite, mixed the powder with clay and baked it in an oven like a biscuit. The results were better than the real thing.\n\nThey were better because he could control them. [[5]] That is why pencils today are stamped with letters: H for hard, B for black.\n\nThere is one more thing to be said for the pencil. An ordinary one can draw a line about fifty kilometres long. [[6]] And if you do not like what you have written, you can always rub it out.",
+     "sentences": [
+      {
+       "label": "A",
+       "text": "At first people wrapped it in string or in sheepskin."
+      },
+      {
+       "label": "B",
+       "text": "It will write upside down, under water and in freezing cold."
+      },
+      {
+       "label": "C",
+       "text": "They took it for a kind of lead, and the name stuck."
+      },
+      {
+       "label": "D",
+       "text": "More clay made a harder, paler pencil, and less clay made a softer, darker one."
+      },
+      {
+       "label": "E",
+       "text": "Most pencils are painted yellow, though nobody has to paint them at all."
+      },
+      {
+       "label": "F",
+       "text": "An inventor called Nicolas-Jacques Conté was ordered to find an answer, and he did it in a matter of days."
+      },
+      {
+       "label": "G",
+       "text": "It was ideal for marking their sheep."
+      }
+     ],
+     "items": [
+      {
+       "id": "TT5-GAP-1",
+       "gap": 1,
+       "stem": "Gap 1",
+       "answer": "C",
+       "explain": "This is the mistake about “lead” from the first paragraph. “In fact it was graphite” corrects it straight after.",
+       "skill": "R",
+       "targetSeconds": 80
+      },
+      {
+       "id": "TT5-GAP-2",
+       "gap": 2,
+       "stem": "Gap 2",
+       "answer": "G",
+       "explain": "This is the use that the shepherds found.",
+       "skill": "R",
+       "targetSeconds": 80
+      },
+      {
+       "id": "TT5-GAP-3",
+       "gap": 3,
+       "stem": "Gap 3",
+       "answer": "A",
+       "explain": "This was the first answer to it being soft and dirty. “Later someone had the better idea” comes next.",
+       "skill": "R",
+       "targetSeconds": 80
+      },
+      {
+       "id": "TT5-GAP-4",
+       "gap": 4,
+       "stem": "Gap 4",
+       "answer": "F",
+       "explain": "“He ground up” needs a man to be introduced.",
+       "skill": "R",
+       "targetSeconds": 80
+      },
+      {
+       "id": "TT5-GAP-5",
+       "gap": 5,
+       "stem": "Gap 5",
+       "answer": "D",
+       "explain": "This explains how he could control them, and why there are H and B pencils.",
+       "skill": "R",
+       "targetSeconds": 80
+      },
+      {
+       "id": "TT5-GAP-6",
+       "gap": 6,
+       "stem": "Gap 6",
+       "answer": "B",
+       "explain": "This is more praise for the pencil, before the last good thing: rubbing out.",
+       "skill": "R",
+       "targetSeconds": 80
+      }
+     ]
+    },
+    {
+     "id": "TT5-EXT",
+     "part": "extracts",
+     "tier": "test",
+     "title": "Trains",
+     "intro": "Read the four extracts. For each statement, choose the extract it matches. Each extract may be chosen more than once.",
+     "texts": [
+      {
+       "label": "A",
+       "title": "The 7:42 (from a newspaper column)",
+       "text": "I have caught the same train, from the same end of the same platform, for sixteen years. There are nine of us. We have never spoken. I know that the tall man changed jobs in March, because he changed his shoes. I know that the woman with the green bag finished her long book, and that she did not like the ending. When the red-haired boy was missing for a fortnight we were all, I think, uneasy, and on the morning when he came back with his arm in plaster, eight people looked up at the same moment and then looked down again. If any of them ever says hello, I shall have to catch a different train."
+      },
+      {
+       "label": "B",
+       "title": "Flying without Wings (from a technology magazine)",
+       "text": "At full speed, the fastest trains in the world never touch the track. Powerful magnets lift them several centimetres into the air and pull them forward, so there are no wheels rubbing on the rails. With only the wind to slow it down, one Japanese test train has gone faster than 600 kilometres an hour. The difficulty is the price. Trains like these cannot use an ordinary railway line, so every metre has to be built from nothing, and much of it has to go through mountains. Supporters say that this is how people will travel in the future. They have been saying so, it must be admitted, since the 1970s."
+      },
+      {
+       "label": "C",
+       "title": "Leaving (from a novel)",
+       "text": "The whistle went, and Father, who had been talking without a stop since breakfast, ran out of words. He shook my hand through the window. We had never shaken hands before, and neither of us was good at it. “Well,” he said. The train gave a jerk. He walked beside it, and then he walked faster, still holding on, and I thought of all the things that I might say, and what I said was, “Mind the pole.” He let go. He was still waving when the platform ran out. I found out much later that he had stood there until the next train came in, in case I had changed my mind."
+      },
+      {
+       "label": "D",
+       "title": "Rules for Passengers, 1840s (from a history book)",
+       "text": "The first railway passengers had a great deal to learn. Some companies had to ask people not to jump out after their hats. Travellers in the cheapest carriages stood up in open wagons, in the rain, and were showered with sparks from the engine. Some people warned that the human body had not been made to go at such a speed, and that passengers might go mad. Before long, however, ordinary families were going to the seaside for the day, which their grandparents had perhaps done once in a lifetime, or never. Towns that had kept their own time by the sun had to agree on the hour, because a timetable cannot work if every clock is different."
+      }
+     ],
+     "items": [
+      {
+       "id": "TT5-EXT-1",
+       "stem": "Someone finds it hard to express what he feels.",
+       "answer": "C",
+       "explain": "Father runs out of words, and all the narrator can say is “Mind the pole.”",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT5-EXT-2",
+       "stem": "The writer knows a lot about people from small signs.",
+       "answer": "A",
+       "explain": "He works out a new job from a pair of shoes.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT5-EXT-3",
+       "stem": "The text describes a fear that turned out to be wrong.",
+       "answer": "D",
+       "explain": "People warned that passengers might go mad.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT5-EXT-4",
+       "stem": "The writer doubts whether a prediction will come true.",
+       "answer": "B",
+       "explain": "Supporters have been saying it “since the 1970s”.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT5-EXT-5",
+       "stem": "The text gives an example of something that had to be made the same everywhere.",
+       "answer": "D",
+       "explain": "Towns had to agree on the hour.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT5-EXT-6",
+       "stem": "The writer would be uncomfortable if something changed.",
+       "answer": "A",
+       "explain": "If anyone says hello, the writer will have to catch a different train.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT5-EXT-7",
+       "stem": "The writer explains why something is not more common.",
+       "answer": "B",
+       "explain": "It costs too much, because every metre has to be built from nothing.",
+       "skill": "R",
+       "targetSeconds": 68
+      },
+      {
+       "id": "TT5-EXT-8",
+       "stem": "Someone learns about an act of love long after it happened.",
+       "answer": "C",
+       "explain": "“I found out much later” that he had waited for the next train.",
+       "skill": "R",
+       "targetSeconds": 68
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

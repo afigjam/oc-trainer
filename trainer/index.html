@@ -81,8 +81,8 @@ select.gap{font-size:16px;padding:2px 6px;min-height:32px;margin:0 2px;border-co
 .sq{background:var(--card);border-radius:12px;padding:10px 14px;margin-bottom:10px}
 .ro{display:flex;gap:8px;align-items:center;padding:4px 6px;border-radius:8px}.ro.right{background:color-mix(in srgb,var(--ok) 15%,transparent)}.ro.wrong{background:color-mix(in srgb,var(--bad) 12%,transparent)}
 /* official-style test */
-.jan{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg)}
-.janbar{display:flex;justify-content:space-between;align-items:center;background:light-dark(#e6e9ee,#23272e);padding:8px 14px;font-weight:600}
+.jan{border:1px solid var(--line);border-radius:6px;overflow:clip;background:var(--bg)}
+.janbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;background:light-dark(#e6e9ee,#23272e);padding:8px 14px;font-weight:600}
 .jq{background:light-dark(#d9dee6,#2e333b);color:var(--ink);border:0;border-radius:4px}
 .janbody{padding:18px 22px;min-height:320px}
 .janfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;background:light-dark(#f1f3f6,#1b1e23);padding:10px 14px}
@@ -93,6 +93,8 @@ select.gap{font-size:16px;padding:2px 6px;min-height:32px;margin:0 2px;border-co
 .jlegend i.ans{background:var(--navy)}.jlegend i.na{background:#bbb;border-color:#bbb}.jlegend i.fl{background:linear-gradient(135deg,#d62839 30%,transparent 30%)}
 .jcells{display:flex;flex-wrap:wrap;gap:6px}.jc{width:40px;min-height:40px;padding:0;justify-content:center;border-radius:4px;background:var(--bg);color:var(--ink);border:2px solid var(--navy)}
 .jc.ans{background:var(--navy);color:#fff}.jc.na{background:#bbb;border-color:#bbb;color:#111}.jc.fl{background-image:linear-gradient(135deg,#d62839 22%,transparent 22%)}.jc.cur{outline:3px solid #f2a516}
+@media (max-width:600px){.ttplan thead{display:none}.ttplan tr{display:grid;grid-template-columns:repeat(3,1fr);column-gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.ttplan td,.ttplan td.n{border:0;text-align:left;padding:3px 0}.ttplan td:first-child,.ttplan td[data-h=Overall]{grid-column:1/-1}.ttplan td[data-h=Overall]:has(b:empty){display:none}table.ttplan input[type=number]{width:40px;padding:4px 1px;text-align:center}.ttplan td[data-h]::before{content:attr(data-h);display:block;font-size:13px;color:var(--mute,#666)}}
+#ttleft.bad{color:var(--bad)}.ttplan td:first-child{min-width:190px}.ttplan input[type=number]{width:3.4em;font-size:15px;padding:4px}.ttplan input[type=date],.ttplan select{font-size:15px;padding:4px;margin:2px 0}.ttin{white-space:nowrap}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;align-items:start}
 .daybars{display:flex;gap:6px;align-items:flex-end;height:120px}.daybars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;align-items:center;font-size:11px;color:var(--mute)}.daybars i{display:block;width:100%;background:var(--maths);border-radius:4px 4px 0 0;min-height:2px}
@@ -141,11 +143,11 @@ input.tbox{width:38px;height:40px;min-height:0;padding:0;text-align:center;font:
 <div id="daybar" hidden></div>
 <main id="app"></main>
 <script>window.CLOUD_APP = 'trainer';</script>
-<script src="../shared/firebase-config.js?v=202612250052"></script>
-<script src="../shared/cloud.js?v=202612250052"></script>
-<script src="gen.js?v=202612250052"></script>
-<script src="gen2.js?v=202612250052"></script>
-<script src="talk.js?v=202612250052"></script>
-<script src="app.js?v=202612250052"></script>
+<script src="../shared/firebase-config.js?v=202612250416"></script>
+<script src="../shared/cloud.js?v=202612250416"></script>
+<script src="gen.js?v=202612250416"></script>
+<script src="gen2.js?v=202612250416"></script>
+<script src="talk.js?v=202612250416"></script>
+<script src="app.js?v=202612250416"></script>
 </body>
 </html>
