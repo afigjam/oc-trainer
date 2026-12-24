@@ -87,7 +87,7 @@ function logSecs(secs) { const d = today(); S.days[d] = (S.days[d] || 0) + Math.
 /* ================= bank ================= */
 const BANK = { skills: {}, sets: [], diag: {} };
 async function getBank(url) { // a dropped connection gets two more tries before that part is left out
-  for (let k = 0; ; k++) { try { const r = await fetch(url); if (!r.ok) throw new Error(r.status); return await r.json(); } catch (e) { if (k > 1) throw e; await new Promise(z => setTimeout(z, 700 * (k + 1))); } }
+  for (let k = 0; ; k++) { try { const r = await fetch(url, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status); return await r.json(); } catch (e) { if (k > 1) throw e; await new Promise(z => setTimeout(z, 700 * (k + 1))); } }
 }
 async function loadBank() {
   const man = await getBank('bank/manifest.json');
