@@ -1016,11 +1016,13 @@ function dayBlocks() {
     // weakest first, but a skill that was in each of this section's last MAX_RUN sessions sits this one out
     const rest = restingSkills(sec), fresh = rank.filter(x => !rest.has(x.id)), sk = fresh.length >= 2 ? fresh : fresh.concat(rank.filter(x => rest.has(x.id)));
     const a = sk[0], b = sk[1] || sk[0];
-    // and a short look back at a skill he is already strong in, the one he has practised least recently
-    const rv = reviewSkill(sec, [a && a.id, b && b.id]), rvMins = rv ? REVIEW_MINS : 0, work = main - rvMins, half = Math.round(work / 2);
+    // and a short mixed review: one question each from up to six other skills he has met, least recently practised first (Alex, 25/12/2026).
+    // With fewer than three to mix, one skill he is already strong in, as before.
+    const mix = reviewMix(sec, [a && a.id, b && b.id]), rv = mix.length >= 3 ? mix[0] : reviewSkill(sec, [a && a.id, b && b.id]), rvMins = rv ? REVIEW_MINS : 0, work = main - rvMins, half = Math.round(work / 2);
     if (a) blocks.push({ kind: 'skill', skill: a.id, mins: half, label: `${SECTIONS[a.section].name}: ${a.kidName || a.name}` });
     if (b) blocks.push({ kind: 'skill', skill: b.id, mins: work - half, label: `${SECTIONS[b.section].name}: ${b.kidName || b.name}` });
-    if (rv) blocks.push({ kind: 'skill', skill: rv.id, mins: rvMins, review: true, label: `Review: ${rv.kidName || rv.name}` });
+    if (rv && mix.length >= 3) blocks.push({ kind: 'skill', skill: rv.id, mins: rvMins, review: true, mix: mix.map(x => x.id), mi: 0, label: 'Mixed review' });
+    else if (rv) blocks.push({ kind: 'skill', skill: rv.id, mins: rvMins, review: true, label: `Review: ${rv.kidName || rv.name}` });
   }
   // Blitz: 4 fast minutes added on top of the session, in a break between sections
   // spelling in the first break, arithmetic in the second (on reading days, which have one break, arithmetic goes at the end)
@@ -1029,13 +1031,18 @@ function dayBlocks() {
   if (blocks.length >= 4) blocks.splice(3, 0, arith); else blocks.push(arith);
   return blocks;
 }
-const MAX_RUN = 2, REVIEW_MINS = 5;
+const MAX_RUN = 2, REVIEW_MINS = 5, REVIEW_MIX = 6;
 function restingSkills(sec) {
   const last = (S.plan || []).filter(p => p.sec === sec).slice(-MAX_RUN);
   if (last.length < MAX_RUN) return new Set();
   return new Set(last[0].skills.filter(id => last.every(p => p.skills.includes(id))));
 }
 function lastPractised() { const m = {}; for (const a of S.attempts) if (!a.mk && (!m[a.sk] || a.d > m[a.sk])) m[a.sk] = a.d; return m; }
+function reviewMix(sec, exclude) {
+  const lp = lastPractised();
+  return skillsIn(sec).filter(hasLadder).filter(x => !exclude.includes(x.id) && (S.skills[x.id]?.n || 0) >= 5 && !isDone(x.id))
+    .sort((a, b) => (lp[a.id] || '').localeCompare(lp[b.id] || '') || mastery(b.id) - mastery(a.id)).slice(0, REVIEW_MIX);
+}
 function reviewSkill(sec, exclude) {
   const lp = lastPractised();
   const c = skillsIn(sec).filter(hasLadder).filter(x => !exclude.includes(x.id) && !isDone(x.id) && (S.skills[x.id]?.n || 0) >= 5 && mastery(x.id) >= 0.5);
@@ -1061,7 +1068,7 @@ function startAt(i) {
 }
 function resumeDay() {
   unpauseDay(); const b = curBlock();
-  if (!b) { day = null; go('home'); } else if (b.kind === 'mental') startMental(Math.max(1, Math.ceil(blockLeft() / 60000))); else if (b.kind === 'skill') startPractice(b.skill, { max: 999, until: b.until }); else if (b.kind === 'reading') nextSetForToday(); else if (b.kind === 'blitz') startBlitz(b.bz, Math.max(1, Math.ceil(blockLeft() / 60000))); else nextBlock();
+  if (!b) { day = null; go('home'); } else if (b.kind === 'mental') startMental(Math.max(1, Math.ceil(blockLeft() / 60000))); else if (b.kind === 'skill') startPractice(b.skill, { max: 999, until: b.until, mix: b.mix }); else if (b.kind === 'reading') nextSetForToday(); else if (b.kind === 'blitz') startBlitz(b.bz, Math.max(1, Math.ceil(blockLeft() / 60000))); else nextBlock();
 }
 function logPlan(d) { S.plan = (S.plan || []).concat([{ d: today(), sec: d.sec || todaySection(), skills: d.blocks.filter(b => b.kind === 'skill' && !b.review).map(b => b.skill) }]).slice(-250); }
 function curBlock() { return day && day.blocks[day.i]; }
@@ -1106,13 +1113,13 @@ function nextBlock() {
   b.until = Date.now() + b.mins * 60000;
   updateDayBar();
   if (b.kind === 'mental') startMental(b.mins);
-  else if (b.kind === 'skill') startPractice(b.skill, { max: 999, until: b.until });
+  else if (b.kind === 'skill') startPractice(b.skill, { max: 999, until: b.until, mix: b.mix });
   else if (b.kind === 'blitz') startBlitz(b.bz, b.mins);
   else nextSetForToday();
 }
 const blockLeft = () => { const b = curBlock(); return b ? Math.max(0, b.until - Date.now()) : 0; };
 function dayNextButton() { if (!day) return ''; const nb = day.blocks[day.i + 1], b = curBlock(); const note = b && b.misses && b.misses.length && (b.kind === 'skill' || b.kind === 'reading') ? `<p class="revisit">I think we should come back to <b>${esc(blockTopic(b))}</b> for another look after you finish the other sections.</p>` : ''; return `${note}<button data-act="day-next">${nb ? 'Next: ' + esc(nb.label) : doneToday().length ? 'Finish this session' : 'Finish today\'s session'}</button>`; }
-function blockTopic(b) { if (b.kind === 'reading') return 'the reading questions'; const sk = BANK.skills[b.skill]; return (sk && (sk.kidName || sk.name)) || 'this topic'; }
+function blockTopic(b) { if (b.kind === 'reading') return 'the reading questions'; if (b.mix) return 'the mixed review'; const sk = BANK.skills[b.skill]; return (sk && (sk.kidName || sk.name)) || 'this topic'; }
 function endDay() {
   const again = doneToday().length;
   const mins = Math.round((Date.now() - day.start) / 60000); const done = day.blocks.length;
@@ -1162,15 +1169,18 @@ function tickDay() { clearTimeout(dayTimer); updateDayBar(); if (day) dayTimer =
 
 /* ---------- practice session ---------- */
 function startPractice(skillId, opts = {}) {
-  session = { kind: 'practice', skill: skillId, n: 0, max: opts.max || 8, ok: 0, start: Date.now(), queue: opts.queue || null, lesson: !!opts.lesson, until: opts.until || 0 };
+  session = { kind: 'practice', skill: skillId, n: 0, max: opts.max || 8, ok: 0, start: Date.now(), queue: opts.queue || null, lesson: !!opts.lesson, until: opts.until || 0, mix: opts.mix || null, tally: [] };
   nextPractice();
+}
+function mixItem(s) { // a different skill each time, in turn; the turn is kept with the session, so a refresh goes on to the next one
+  const b = curBlock(); for (let k = 0; k < s.mix.length; k++) { const id = s.mix[(b.mi || 0) % s.mix.length]; b.mi = (b.mi || 0) + 1; const it = BANK.skills[id] && nextItem(id); if (it) { s.skill = id; return it; } } return null;
 }
 function nextPractice() {
   const s = session;
   if (s.n >= s.max || (s.queue && !s.queue.length) || (s.until && Date.now() >= s.until)) { logSecs((Date.now() - s.start) / 1000); save(); s.done = true; go({ name: 'summary', section: BANK.skills[s.skill]?.section }); return; }
-  const it = s.queue ? itemById(s.queue.shift()) : nextItem(s.skill);
+  const it = s.mix ? mixItem(s) : s.queue ? itemById(s.queue.shift()) : nextItem(s.skill);
   if (!it) {
-    const sec = BANK.skills[s.skill]?.section, nx = !s.queue && sec ? nextSkill(sec, s.skill) : null;
+    const sec = BANK.skills[s.skill]?.section, nx = !s.queue && !s.mix && sec ? nextSkill(sec, s.skill) : null;
     if (nx && s.until && dayOn() && curBlock()) { s.skill = nx.id; const b = curBlock(); b.skill = nx.id; b.label = `${SECTIONS[sec].name}: ${nx.kidName || nx.name}`; updateDayBar(); return nextPractice(); }
     s.doneForNow = !s.queue; s.max = s.n; return nextPractice();
   }
@@ -1244,7 +1254,7 @@ function renderItem() {
   const fb = s.checked ? `<div class="fb ${s.picked === it.answer ? 'fb-good' : 'fb-bad'}"><h3>${s.picked === it.answer ? pick(['Correct!', 'Yes, that\'s it.', 'Spot on.', 'Nailed it.']) : typed ? 'Not this time.' : `Not this time. The answer is ${LETTERS[it.answer]}.`}</h3>
     ${it.why && it.why[s.picked] ? `<p><b>Your answer:</b> ${inl(it.why[s.picked])}${it.fix ? ' ' + inl('The one that can’t: ' + it.fix) : ''}</p>` : ''}${methodsHTML(typed ? deLetterMethods(it.methods) : it.methods)}${it.trap ? `<p class="watch"><b>Trap:</b> ${inl(typed ? deLetter(it.trap) : it.trap)}</p>` : ''}
     <div class="toolbar"><button data-act="next">Next question</button>${sk?.lesson && s.picked !== it.answer ? `<button class="ghost" data-act="lesson" data-skill="${esc(it.skill)}">Learn this</button>` : ''}<button class="link" data-act="report">Think this question is wrong? Tell us</button></div></div>` : '';
-  $('#app').innerHTML = `<div class="qhead"><span class="mute">${esc(sk?.kidName || sk?.name || it.skill)} · ${it.secondLook ? 'Second look' : esc(TIER_NAME[it.tier] || '')}</span><span class="mute">Question ${s.n}${s.max < 99 ? ' of ' + s.max : ''}</span></div>
+  $('#app').innerHTML = `<div class="qhead"><span class="mute">${s.mix && !s.checked ? 'Mixed review' : esc(sk?.kidName || sk?.name || it.skill)} · ${it.secondLook ? 'Second look' : esc(TIER_NAME[it.tier] || '')}</span><span class="mute">Question ${s.n}${s.max < 99 ? ' of ' + s.max : ''}</span></div>
   <div class="q">${stemHTML(it)}${it.figure ? `<div class="fig">${safeSVG(it.figure)}</div>` : ''}${it.needsSketch && !typed ? '<p class="mute note">Tip: sketch this on paper.</p>' : ''}</div>
   ${typed ? typedHTML(s, it) : `<div class="opts${it.options.some(o => typeof o === 'object') ? ' svgopts' : ''}">${it.options.map((o, i) => optHTML(o, i, s)).join('')}</div>`}
   ${s.checked ? fb : `<div class="toolbar"><button data-act="check" ${(typed ? !(s.typed || '').trim() : s.picked == null) ? 'disabled' : ''}>Check</button><button class="ghost" data-act="quit">Stop</button></div>`}`;
@@ -1255,7 +1265,7 @@ function checkItem() {
   const s0 = session; if (!s0 || s0.checked) return;
   if (s0.typedMode) { if (!(s0.typed || '').trim()) return; s0.picked = typedMatch(s0.item, s0.typed); }
   const s = session, it = s.item, ok = s.picked === it.answer, secs = Math.round((Date.now() - s.t0) / 1000);
-  s.checked = true; if (ok) s.ok++;
+  s.checked = true; if (ok) s.ok++; if (s.mix) s.tally.push([it.skill, ok]);
   const st = ensureHistory(it.skill);
   if (!it.generated) { st.seen.push(it.id); if (st.seen.length > 60) st.seen = st.seen.slice(-60); }
   S.attempts.push({ d: today(), sk: it.skill, id: it.id, t: it.tier, ok: ok ? 1 : 0, s: secs, tg: it.targetSeconds || 0, ...(it.secondLook ? { sl: 1 } : {}), ...(it.seed != null ? { sd: it.seed } : {}), ...(it.kind ? { g: it.kind } : {}), ...(s.picked != null ? { p: s.picked } : {}), ...(s.typedMode ? { ty: String(s.typed || '').slice(0, 16) } : {}) }); // sd/p/ty: rebuild the question and his answer
@@ -1274,10 +1284,10 @@ function checkItem() {
 }
 function summaryHTML() {
   const s = session, sk = BANK.skills[s.skill];
-  return `<div class="res"><h2>${s.n ? `${s.ok}/${s.n} correct` : s.doneForNow ? 'Done for now' : 'Time for the next part'}</h2>${s.levelUp ? `<p class="good">You moved up to <b>${TIER_NAME[s.levelUp]}</b>. Great climbing!</p>` : ''}${s.levelDown ? `<p>We've stepped back to <b>${TIER_NAME[s.levelDown]}</b> to build it up again. That's how ladders work.</p>` : ''}
-  <p class="mute">${esc(sk?.kidName || sk?.name || '')}: ${ladderDots(s.skill)}</p>
-  ${s.doneForNow ? `<p><b>${GEN_KINDS[s.skill] ? "That's enough of this for today." : skillState(s.skill).tier === 3 ? "You've finished every top-level question in this skill." : "You've done all the questions here for now."}</b> ${GEN_KINDS[s.skill] ? 'There are more tomorrow.' : "New questions will appear here when they're added."}</p>` : ''}
-  <div class="toolbar">${s.until && dayOn() ? dayNextButton() : (() => { const nx = (s.doneForNow || isDone(s.skill)) ? nextSkill(sk?.section, s.skill) : null; return (s.doneForNow || isDone(s.skill)) ? (nx ? `<button class="go" data-act="practise" data-skill="${esc(nx.id)}">Next skill: ${esc(nx.kidName || nx.name)}</button>` : '') : `<button data-act="practise" data-skill="${esc(s.skill)}">Keep going</button>`; })()}${sk?.lesson ? `<button class="ghost" data-act="lesson" data-skill="${esc(s.skill)}">Lesson</button>` : ''}<button class="ghost" data-act="home">Home</button></div></div>`;
+  return `<div class="res"><h2>${s.n ? `${s.ok}/${s.n} correct` : s.doneForNow ? 'Done for now' : 'Time for the next part'}</h2>${s.levelUp && !s.mix ? `<p class="good">You moved up to <b>${TIER_NAME[s.levelUp]}</b>. Great climbing!</p>` : ''}${s.levelDown && !s.mix ? `<p>We've stepped back to <b>${TIER_NAME[s.levelDown]}</b> to build it up again. That's how ladders work.</p>` : ''}
+  ${s.mix ? s.tally.map(([k, ok]) => `<p class="${ok ? 'good' : 'mute'}">${ok ? '✓' : '✗'} ${esc(BANK.skills[k].kidName || BANK.skills[k].name)}</p>`).join('') : `<p class="mute">${esc(sk?.kidName || sk?.name || '')}: ${ladderDots(s.skill)}</p>`}
+  ${s.doneForNow && !s.mix ? `<p><b>${GEN_KINDS[s.skill] ? "That's enough of this for today." : skillState(s.skill).tier === 3 ? "You've finished every top-level question in this skill." : "You've done all the questions here for now."}</b> ${GEN_KINDS[s.skill] ? 'There are more tomorrow.' : "New questions will appear here when they're added."}</p>` : ''}
+  <div class="toolbar">${s.until && dayOn() ? dayNextButton() : (() => { const nx = (s.doneForNow || isDone(s.skill)) ? nextSkill(sk?.section, s.skill) : null; return (s.doneForNow || isDone(s.skill)) ? (nx ? `<button class="go" data-act="practise" data-skill="${esc(nx.id)}">Next skill: ${esc(nx.kidName || nx.name)}</button>` : '') : `<button data-act="practise" data-skill="${esc(s.skill)}">Keep going</button>`; })()}${sk?.lesson && !s.mix ? `<button class="ghost" data-act="lesson" data-skill="${esc(s.skill)}">Lesson</button>` : ''}<button class="ghost" data-act="home">Home</button></div></div>`;
 }
 
 /* ---------- mental maths sprint ---------- */
