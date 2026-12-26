@@ -54,11 +54,11 @@ function addReport(r) { // problems reach the nightly check from a parent's try-
   const trial = S; S = realS; realS = null; (S.reports || (S.reports = [])).push(Object.assign({ by: 'parent' }, r)); save(); realS = S; S = trial;
 }
 function save() {
-  if (SNAP || realS) return;
+  if (SNAP || realS || window.CLOUD_ROLE === null) return; // null: signed out, so nothing here belongs to anyone
   snapDay();
   S.updatedAt = Date.now();
   if (S.attempts.length > 3000) S.attempts = S.attempts.slice(-3000);
-  try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {}
+  try { localStorage.setItem(LS, JSON.stringify(S)); if (window.claude && claude.mark) claude.mark(LS); } catch (e) {}
   if (dbRef) saving = saving.then(() => dbRef.set(JSON.parse(JSON.stringify(S)))).catch(() => {});
 }
 async function initDb() {
@@ -69,7 +69,8 @@ async function initDb() {
     const ref = db.doc('progress/joseph'), snap = await ref.get(); dbRef = ref;
     const remote = snap.exists ? snap.data() : null;
     if (realS) { S = realS; realS = null; }
-    if (remote && (remote.updatedAt || 0) > (S.updatedAt || 0)) { S = Object.assign(blank(), JSON.parse(JSON.stringify(remote))); try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} render(); }
+    if (claude.pick) { const c = claude.pick(LS, S, snap); S = Object.assign(blank(), JSON.parse(JSON.stringify(c.state))); if (c.save) save(); else { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} } render(); } // the online copy, plus anything of Joe's this browser hadn't sent
+    else if (remote && (remote.updatedAt || 0) > (S.updatedAt || 0)) { S = Object.assign(blank(), JSON.parse(JSON.stringify(remote))); try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} render(); }
     else { if ((S.updatedAt || 0) > ((remote && remote.updatedAt) || 0)) save(); render(); }
     if (window.CLOUD_ROLE === 'kid' && applyResets()) { save(); render(); }
     Promise.all([ttPapersReady, ttLoad()]).then(wkFile);

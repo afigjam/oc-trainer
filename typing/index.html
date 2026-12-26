@@ -92,8 +92,8 @@ textarea{width:100%;min-height:240px;font:20px/1.6 Arial,Helvetica,sans-serif;pa
 </header>
 <main id="app"></main>
 <script>window.CLOUD_APP = 'typing';</script>
-<script src="../shared/firebase-config.js?v=202612260857"></script>
-<script src="../shared/cloud.js?v=202612260857"></script>
+<script src="../shared/firebase-config.js?v=202612262203"></script>
+<script src="../shared/cloud.js?v=202612262203"></script>
 <script>
 // Content for the typing module. Kept separate so it can move into the trainer / Lessons app later.
 const WORDS = `a as ad add ads all fall falls lad lads sad dad dads ask asks flask salad salads glad flag flags gas has had hall halls half shall dash flash lash ash gall glass
@@ -311,9 +311,9 @@ function parentTrial() {
 }
 const dmy = d => String(d || '').split('-').reverse().join('/');
 function save() {
-  if (SNAP || realS) return;
+  if (SNAP || realS || window.CLOUD_ROLE === null) return; // null: signed out, so nothing here belongs to anyone
   S.updatedAt = Date.now();
-  try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {}
+  try { localStorage.setItem(LS, JSON.stringify(S)); if (window.claude && claude.mark) claude.mark(LS); } catch (e) {}
   if (dbRef) saving = saving.then(() => dbRef.set(JSON.parse(JSON.stringify(S)))).catch(() => {});
 }
 (async () => {
@@ -325,7 +325,8 @@ function save() {
     const snap = await ref.get();
     dbRef = ref;
     const remote = snap.exists ? snap.data() : null; if (realS) { S = realS; realS = null; }
-    if (remote && (remote.updatedAt || 0) > (S.updatedAt || 0)) { S = Object.assign(blank(), JSON.parse(JSON.stringify(remote))); try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} render(); }
+    if (claude.pick) { const c = claude.pick(LS, S, snap); S = Object.assign(blank(), JSON.parse(JSON.stringify(c.state))); if (c.save) save(); else { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} } render(); } // the online copy, plus anything of Joe's this browser hadn't sent
+    else if (remote && (remote.updatedAt || 0) > (S.updatedAt || 0)) { S = Object.assign(blank(), JSON.parse(JSON.stringify(remote))); try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} render(); }
     else { if ((S.updatedAt || 0) > ((remote && remote.updatedAt) || 0)) save(); render(); }
   } catch (e) { dbRef = null; }
 })();
