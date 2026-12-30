@@ -58,7 +58,7 @@ const MENTAL = {
   near10: () => { const a = nz(12, 27), t = R(2, 5) * 10, b = t + pick([-1, 1]); return { q: `${a} × ${b}`, a: a * b, technique: 'Near a ten', hint: `${a} × ${t} = ${a * t}, then ${b < t ? 'take away' : 'add'} ${a}.` }; },
   divBig: () => { const d = pick([3, 4, 6, 7, 8, 9]), n = nz(23, 98), t = Math.floor(n / 10) * 10; return { q: `${d * n} ÷ ${d}`, a: n, technique: 'Division past the tables', hint: `${t} × ${d} = ${t * d}, which leaves ${d * n - t * d}.` }; },
   subZeros: () => { const a = R(1, 6) * 1000 + R(0, 6), b = R(23, 88) * 10 + R(a % 10 + 1, 7); return { q: `${a} − ${b}`, a: a - b, technique: 'Take away across zeros', hint: `Count up from ${b} to ${Math.ceil(b / 100) * 100}, then to ${a}.` }; },
-  addThree: () => { const t = pick([100, 150, 200]), x = nz(t - 85, 85), y = t - x, z = nz(46, 289); return { q: `${x} + ${z} + ${y}`, a: t + z, technique: 'Add three numbers', hint: `Look for a pair first: ${x} + ${y} = ${t}.` }; },
+  addThree: () => { const t = pick([100, 150, 200]), v = nz(t / 2 + 3, t / 2 + 36), z = nz(46, 289), [x, y] = shuffle([v, t - v]); return { q: `${x} + ${z} + ${y}`, a: t + z, technique: 'Add three numbers', hint: `Look for a pair first: ${x} + ${y} = ${t}.` }; },
   times25any: () => { let a; do a = nz(13, 59); while (a % 4 === 0); return { q: `${a} × 25`, a: a * 25, technique: '× 25, any number', hint: `${a} × 100 = ${a * 100}. Halve it, then halve again.` }; },
   times15: () => { const a = nz(13, 48); return { q: `${a} × 15`, a: a * 15, technique: '× 15', hint: `${a} × 10 = ${a * 10}, then add half of that.` }; },
   doubleHalve2: () => { let a; do a = R(7, 24) * 2; while (a % 10 === 0); const b = pick([35, 45, 55, 65, 75]); return { q: `${a} × ${b}`, a: a * b, technique: 'Double and halve, bigger', hint: `${a / 2} × ${b * 2}` }; },
@@ -88,13 +88,15 @@ const MENTAL_SETS = {
   stretch: ['twoStep', 'times2d', 'divRem', 'addFour', 'subFour', 'changeTwo', 'fracWhole', 'mixUnits', 'unitCost', 'divThree']
 };
 // Kinds are dealt like a pack of cards: each one comes up once before any comes round again.
+// A whole number just beside a hundred (98, 99, 101, 102, 199...) is a giveaway: never on test-hard or stretch.
+const NEAR100 = /(?:^|[^\d.:$])\d{0,2}(?:9[89]|0[12])(?![\d.:])/;
 const packs = {};
 function deal(level) {
   const p = packs[level] || (packs[level] = { left: [], last: null });
   if (!p.left.length) { p.left = shuffle(MENTAL_SETS[level]); if (p.left[p.left.length - 1] === p.last) p.left.reverse(); }
   return (p.last = p.left.pop());
 }
-function mental(level = 'test', type) { const t = type || deal(MENTAL_SETS[level] ? level : 'test'); const m = MENTAL[t](); m.type = t; return m; }
+function mental(level = 'test', type) { const t = type || deal(MENTAL_SETS[level] ? level : 'test'); let m, k = 0; do m = MENTAL[t](); while (!type && (level === 'hard' || level === 'stretch') && t !== 'subZeros' && NEAR100.test(m.q) && ++k < 50); m.type = t; return m; }
 
 /* ---------------- cube stacks (isometric) ---------------- */
 // heights[r][c], r = 0 is the back row. Heights never decrease towards the back so every column top is visible.
