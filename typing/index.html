@@ -27,6 +27,9 @@ nav button{padding:8px 14px;min-height:40px}
 nav button[aria-current=true]{background:var(--ink);color:var(--bg)}
 nav button:not([aria-current=true]){background:transparent;color:var(--ink);border-color:var(--line)}
 main{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px)}
+/* Call and Messages float at the bottom left (added by the site); without empty margins they sit on a solid strip, so they never cover his work */
+body:has(>#clauncher){--fb:58px}body:has(>#clauncher) main{padding-bottom:120px}#totop{bottom:calc(16px + var(--fb,0px))!important}
+@media screen and (max-width:1759px){body:has(>#clauncher)::after{content:'';position:fixed;left:0;right:0;bottom:0;height:72px;background:var(--bg);border-top:1px solid var(--line);z-index:49}html{scroll-padding-bottom:88px}}
 h2{font-size:32px;line-height:1.05;margin:0 0 10px;text-wrap:balance}
 h3{font-size:20px;margin:0 0 8px}
 .mute{color:var(--mute)}
@@ -92,8 +95,8 @@ textarea{width:100%;min-height:240px;font:20px/1.6 Arial,Helvetica,sans-serif;pa
 </header>
 <main id="app"></main>
 <script>window.CLOUD_APP = 'typing';</script>
-<script src="../shared/firebase-config.js?v=202612301455"></script>
-<script src="../shared/cloud.js?v=202612301455"></script>
+<script src="../shared/firebase-config.js?v=202612301539"></script>
+<script src="../shared/cloud.js?v=202612301539"></script>
 <script>
 // Content for the typing module. Kept separate so it can move into the trainer / Lessons app later.
 const WORDS = `a as ad add ads all fall falls lad lads sad dad dads ask asks flask salad salads glad flag flags gas has had hall halls half shall dash flash lash ash gall glass
@@ -615,7 +618,7 @@ function saveProgressFile(msgId) {
 document.addEventListener('click', e => { if (e.target.closest('[data-save]')) saveProgressFile('savemsg'); });
 /* ---------- back-to-top button ---------- */
 (() => {
-  const b = document.createElement('button'); b.type = 'button'; b.textContent = '↑ Top'; b.setAttribute('aria-label', 'Back to top');
+  const b = document.createElement('button'); b.type = 'button'; b.id = 'totop'; b.textContent = '↑ Top'; b.setAttribute('aria-label', 'Back to top');
   b.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:50;padding:10px 16px;border-radius:22px;border:1px solid #bbb;background:#fff;color:#222;font:600 14px Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer;display:none';
   b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   document.body.appendChild(b);

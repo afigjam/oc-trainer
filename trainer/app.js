@@ -41,7 +41,7 @@ let dbRef = null, saving = Promise.resolve();
 /* A parent's login shares Joe's saved progress. Anything a parent does outside the parents page and Follow-ups is a try-out on a
    copy, thrown away afterwards. Problems a parent flags are still sent. */
 let realS = null;
-const TRIAL_OK = ['parents', 'follow', 'followitem', 'timedres'];
+const TRIAL_OK = ['parents', 'follow', 'followitem', 'timedres', 'log'];
 function parentTrial(name) {
   if (window.CLOUD_ROLE !== 'parent' || SNAP) return;
   const want = name === 'timedres' ? !view.par : !TRIAL_OK.includes(name), n = document.getElementById('trialnote');
@@ -57,7 +57,7 @@ function save() {
   if (SNAP || realS || window.CLOUD_ROLE === null) return; // null: signed out, so nothing here belongs to anyone
   snapDay();
   S.updatedAt = Date.now();
-  if (S.attempts.length > 3000) S.attempts = S.attempts.slice(-3000);
+  if (S.attempts.length > 3000) { S.missed = (S.missed || []).concat(S.attempts.slice(0, -3000).filter(x => !x.ok && x.d >= FU_START && !x.fu)).slice(-4000); S.attempts = S.attempts.slice(-3000); } // the review log keeps what he missed
   try { localStorage.setItem(LS, JSON.stringify(S)); if (window.claude && claude.mark) claude.mark(LS); } catch (e) {}
   if (dbRef) saving = saving.then(() => dbRef.set(JSON.parse(JSON.stringify(S)))).catch(() => {});
 }
@@ -191,7 +191,7 @@ function nextItem(skillId) {
 let view = { name: 'home' }, session = null, homeDay = '';
 setInterval(() => { if (view.name === 'home' && homeDay && homeDay !== today()) render(); }, 30000); // left open overnight: show the new day's plan
 function go(v) { view = typeof v === 'string' ? { name: v } : v; render(); window.scrollTo(0, 0); }
-function setNav() { document.querySelectorAll('#nav button').forEach(b => b.setAttribute('aria-current', String(b.dataset.v === (['home', 'maths', 'thinking', 'reading', 'follow', 'parents'].includes(view.name) ? view.name : view.name === 'followitem' ? 'follow' : view.section || 'home'))));
+function setNav() { document.querySelectorAll('#nav button').forEach(b => b.setAttribute('aria-current', String(b.dataset.v === (['home', 'maths', 'thinking', 'reading', 'follow', 'parents'].includes(view.name) ? view.name : view.name === 'followitem' ? 'follow' : view.name === 'log' ? 'parents' : view.section || 'home'))));
   const f = document.querySelector('#nav [data-v=follow]'); if (f && BANK.loaded) { const n = fuReady(fuAll()).length; f.textContent = 'Follow-ups' + (n ? ` (${n})` : ''); } }
 function render() {
   // keep the reading text where it was when the page redraws (e.g. after choosing an answer)
@@ -216,6 +216,7 @@ function renderInner() {
   else if (v === 'follow') app.innerHTML = followHTML();
   else if (v === 'followitem') app.innerHTML = followItemHTML();
   else if (v === 'parents') { app.innerHTML = parentUnlocked() ? parentsHTML() : pinHTML(); reportStatus(); }
+  else if (v === 'log') app.innerHTML = parentUnlocked() ? logHTML() : pinHTML();
   else if (v === 'item') renderItem();
   else if (v === 'mental') renderMental();
   else if (v === 'set') renderSet();
@@ -1258,7 +1259,7 @@ function renderItem() {
   const typed = s.typedMode = typedItem(it);
   const fb = s.checked ? `<div class="fb ${s.picked === it.answer ? 'fb-good' : 'fb-bad'}"><h3>${s.picked === it.answer ? pick(['Correct!', 'Yes, that\'s it.', 'Spot on.', 'Nailed it.']) : typed ? 'Not this time.' : `Not this time. The answer is ${LETTERS[it.answer]}.`}</h3>
     ${it.why && it.why[s.picked] ? `<p><b>Your answer:</b> ${inl(it.why[s.picked])}${it.fix ? ' ' + inl('The one that can’t: ' + it.fix) : ''}</p>` : ''}${methodsHTML(typed ? deLetterMethods(it.methods) : it.methods)}${it.trap ? `<p class="watch"><b>Trap:</b> ${inl(typed ? deLetter(it.trap) : it.trap)}</p>` : ''}
-    <div class="toolbar"><button data-act="next">Next question</button>${sk?.lesson && s.picked !== it.answer ? `<button class="ghost" data-act="lesson" data-skill="${esc(it.skill)}">Learn this</button>` : ''}<button class="link" data-act="report">Think this question is wrong? Tell us</button></div></div>` : '';
+    <div class="toolbar"><button data-act="next">Next question</button>${sk?.lesson && s.picked !== it.answer ? `<button class="ghost" data-act="lesson" data-skill="${esc(it.skill)}">Learn this</button>` : ''}${reportLink('Think this question is wrong?')}</div></div>` : '';
   $('#app').innerHTML = `<div class="qhead"><span class="mute">${s.mix && !s.checked ? 'Mixed review' : esc(sk?.kidName || sk?.name || it.skill)} · ${it.secondLook ? 'Second look' : esc(TIER_NAME[it.tier] || '')}</span><span class="mute">Question ${s.n}${s.max < 99 ? ' of ' + s.max : ''}</span></div>
   <div class="q">${stemHTML(it)}${it.figure ? `<div class="fig">${safeSVG(it.figure)}</div>` : ''}${it.needsSketch && !typed ? '<p class="mute note">Tip: sketch this on paper.</p>' : ''}</div>
   ${typed ? typedHTML(s, it) : `<div class="opts${it.options.some(o => typeof o === 'object') ? ' svgopts' : ''}">${it.options.map((o, i) => optHTML(o, i, s)).join('')}</div>`}
@@ -1320,6 +1321,7 @@ function answerMental(raw) {
   const ok = same(norm(raw), norm(q.a)) || (q.money && /^\d+$/.test(norm(raw)) && +norm(raw) === Math.round(q.a * 100)) || (typeof q.a !== 'number' && /^\d+[: ]\d+$/.test(q.a) && !/-/.test(raw) && parts(raw) === parts(q.a)); // $3.45 may be typed 345 (cents); 9.52 or 9 52 for 9:52, "4 h 34" for 4 34
   s.n++; if (ok) s.ok++;
   const m = S.mental[q.type] || (S.mental[q.type] = { n: 0, ok: 0, secs: 0 }); m.n++; if (ok) m.ok++; m.secs += secs;
+  if (!ok) (s.miss || (s.miss = [])).push(mentalSay(q).replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'));
   s.lastFb = ok ? (secs < 6 ? 'Correct, and quick!' : 'Correct.') : `Not quite: ${mentalSay(q)}.${q.hint ? ' ' + esc(q.hint) : q.technique ? ' ' + esc(q.technique) + '.' : ''}`;
   s.q = OCGen.mental(s.level); s.t0 = Date.now(); renderMental();
 }
@@ -1329,7 +1331,7 @@ function endMental() {
   let msg = '';
   if (s.n >= (i >= 2 ? 8 : 12) && acc >= (i >= 2 ? 0.85 : 0.9) && i < lv.length - 1) { S.mentalLevel = lv[i + 1]; msg = `Next time you move up to ${TIER_NAME[lv[i + 1]]}.`; }
   else if (s.n >= 6 && acc < (i >= 2 ? 0.5 : 0.6) && i > 0) { S.mentalLevel = lv[i - 1]; msg = `Next time you go back to ${TIER_NAME[lv[i - 1]]} to build it up.`; }
-  S.tests.push({ d: today(), kind: 'mental', level: s.level, n: s.n, ok: s.ok }); save(); session = null;
+  S.tests.push(Object.assign({ d: today(), kind: 'mental', level: s.level, n: s.n, ok: s.ok }, s.miss ? { miss: s.miss.slice(0, 30) } : {})); save(); session = null;
   $('#app').innerHTML = `<div class="res"><h2>${s.ok} out of ${s.n}</h2><p>${Math.round(acc * 100)}% correct in ${Math.max(1, Math.round((Date.now() - s.start) / 60000))} minute${Math.round((Date.now() - s.start) / 60000) > 1 ? 's' : ''}. ${msg}</p><div class="toolbar">${s.inDay && dayOn() ? dayNextButton() : '<button data-act="mental">Go again</button><button class="ghost" data-act="home">Home</button>'}</div></div>`;
   view = { name: 'done' };
 }
@@ -1391,7 +1393,7 @@ function renderSet() {
   const s = session, set = s.set, body = setBody(set, s);
   const score = s.checked ? set.items.filter(it => isRight(set, it, s.ans[it.id])).length : 0;
   $('#app').innerHTML = `<div class="qhead"><span class="mute">${esc(partName(set.part, set))} · ${esc(TIER_NAME[set.tier] || '')}</span><span class="mute">${set.items.length} answers</span></div><h2>${esc(set.title || '')}</h2>${body}
-  ${s.checked ? `<div class="fb ${score / set.items.length >= 0.75 ? 'fb-good' : 'fb-bad'}"><h3>${score} out of ${set.items.length}</h3>${(set.part === 'cloze' || set.part === 'gapmatch') ? set.items.map(it => `<p><b>${it.gap}.</b> ${esc(it.explain || '')}</p>`).join('') : ''}<div class="toolbar">${dayOn() && curBlock()?.kind === 'reading' ? (blockLeft() > 4 * 60000 ? `<button data-act="next-set">${unusedSets().length ? 'Next passage' : 'Next'}</button>` : dayNextButton()) : '<button data-act="home">Home</button>'}<button class="link" data-act="report">Think an answer is wrong? Tell us</button></div></div>` : `<div class="toolbar"><button data-act="check-set">Check my answers</button><button class="ghost" data-act="quit">Stop</button></div>`}`;
+  ${s.checked ? `<div class="fb ${score / set.items.length >= 0.75 ? 'fb-good' : 'fb-bad'}"><h3>${score} out of ${set.items.length}</h3>${(set.part === 'cloze' || set.part === 'gapmatch') ? set.items.map(it => `<p><b>${it.gap}.</b> ${esc(it.explain || '')}</p>`).join('') : ''}<div class="toolbar">${dayOn() && curBlock()?.kind === 'reading' ? (blockLeft() > 4 * 60000 ? `<button data-act="next-set">${unusedSets().length ? 'Next passage' : 'Next'}</button>` : dayNextButton()) : '<button data-act="home">Home</button>'}${reportLink('Think an answer is wrong?')}</div></div>` : `<div class="toolbar"><button data-act="check-set">Check my answers</button><button class="ghost" data-act="quit">Stop</button></div>`}`;
 }
 function blanksLeft() { // a passage is only used once, so warn before it is checked with gaps
   const s = session, n = s.set.items.filter(it => s.ans[it.id] == null || s.ans[it.id] === '').length, b = document.querySelector('[data-act=check-set]'); if (!n || s.sure) return false;
@@ -1448,12 +1450,21 @@ function testResultHTML() {
 }
 
 /* ---------- reports ---------- */
+// Kept well away from the Next button, and it asks before it sends: he had sent some by accident.
+const reportLink = q => `<span class="report"><button class="link" data-act="report">${esc(q)} Tell us</button></span>`;
+function askReport() {
+  const el = document.querySelector('.report'); if (!el || el.dataset.asked) return; el.dataset.asked = Date.now();
+  el.innerHTML = '<b>Is it really wrong?</b> <button class="ghost small" data-act="report-no">No, go back</button><button class="link" data-act="report-yes">Yes, send it</button>';
+  el.querySelector('[data-act=report-no]').focus();
+}
+function closeReport() { const el = document.querySelector('.report'); if (!el) return; delete el.dataset.asked; el.innerHTML = reportLink(session && session.set ? 'Think an answer is wrong?' : 'Think this question is wrong?').replace(/^<span[^>]*>|<\/span>$/g, ''); if (document.activeElement) document.activeElement.blur(); }
 function reportCurrent() {
+  const box = document.querySelector('.report'); if (box && Date.now() - box.dataset.asked < 500) return; // a double click on the link must not send it
   const s = session; const id = s?.item?.id || s?.set?.id; if (!id) return;
   // generated questions exist nowhere else, so keep enough to rebuild exactly what he saw (layout, each option's grid)
   const note = s.item?.generated ? JSON.stringify({ stem: s.item.stem, options: s.item.options.map(o => typeof o === 'string' ? o : '[picture]'), answer: s.item.answer, data: s.item.data || null, seed: s.item.seed, kind: s.item.kind }).slice(0, 3000) : '';
   addReport({ d: today(), t: new Date().toTimeString().slice(0, 5), id, skill: s.item?.skill || null, tier: s.item?.tier || null, picked: s.picked ?? null, typed: s.typedMode ? (s.typed || '') : undefined, note }); save();
-  const b = document.querySelector('[data-act=report]'); if (b) { b.textContent = 'Thanks. Sent for checking tonight.'; b.disabled = true; }
+  if (box) { box.innerHTML = '<span class="mute">Thanks. Sent for checking tonight.</span>'; if (document.activeElement) document.activeElement.blur(); }
 }
 
 /* ---------- "Something's wrong": flag it and move on ----------
@@ -1477,13 +1488,13 @@ function flagTarget() { // what is on screen now
 function updateFlag() {
   let b = $('#flagbtn'); const on = FLAG_VIEWS.includes(view.name) || (day && !day.paused) || pageErrors.fresh;
   if (!b) { b = document.createElement('button'); b.id = 'flagbtn'; b.type = 'button'; b.dataset.flag = 'open'; document.body.appendChild(b); }
-  b.hidden = !on || !!SNAP; b.className = pageErrors.fresh ? 'err' : ''; b.textContent = pageErrors.fresh ? 'Something went wrong here. Tell us and move on' : "⚑ Something's wrong";
+  b.hidden = !on || !!SNAP; b.className = pageErrors.fresh ? 'err' : ''; b.innerHTML = pageErrors.fresh ? 'Something went wrong here. Tell us and move on' : `⚑ <span class="l">Something's wrong</span><span class="s">Wrong?</span>`; b.setAttribute('aria-label', pageErrors.fresh ? 'Something went wrong here. Tell us and move on' : "Something's wrong: tell us and move on");
 }
 function openFlag() {
   if ($('#flagbox')) return; const t = flagTarget(), el = document.createElement('div'); el.id = 'flagbox'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', "Something's wrong");
   el.innerHTML = `<div class="card"><h3>What's wrong with ${esc(t.what)}?</h3><p class="mute">Pick one. It gets checked tonight, and you move straight on. It won't count against you.</p><div class="flagopts">${FLAG_WHY.map(([k, n]) => `<button type="button" class="ghost" data-flag="send" data-why="${k}">${esc(n)}</button>`).join('')}</div>
     <input id="flagnote" maxlength="160" autocomplete="off" placeholder="Add a note if you like" aria-label="Note"><button type="button" class="link" data-flag="close">Go back</button></div>`;
-  document.body.appendChild(el); const f = el.querySelector('[data-why]'); if (f) f.focus();
+  document.body.appendChild(el); el.querySelector('[data-flag=close]').focus(); // not on a reason: he presses Enter to move on, and that must not send one
 }
 function sendFlag(why) {
   const t = flagTarget(), n = $('#flagnote'), text = n ? n.value.trim() : ''; const box = $('#flagbox'); if (box) box.remove();
@@ -1509,7 +1520,7 @@ function moveOn(why) {
   else if (v === 'tutorial') { if (tut && tut.stage === 'practice' && tut.k < tut.qs.length) { tut.qs[tut.k] = tutPick(tut.id, tut.k); tut.res = null; tut.p = tutBuild(tut.id, tut.qs[tut.k]); renderTut(); } else { tut = null; go('maths'); } }
 }
 function toast(msg) { let el = $('#toast'); if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); } el.textContent = msg; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 3500); }
-document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-flag]'); if (!t) return; if (t.dataset.flag === 'open') openFlag(); else if (t.dataset.flag === 'send') sendFlag(t.dataset.why); else { const b = $('#flagbox'); if (b) b.remove(); } });
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-flag]'); if (!t) return; if (t.dataset.flag === 'open') openFlag(); else if (t.dataset.flag === 'send') sendFlag(t.dataset.why); else { const b = $('#flagbox'); if (b) b.remove(); const f = $('#flagbtn'); if (f) f.blur(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#flagbox')) $('#flagbox').remove(); });
 function noteError(m) { m = String(m || '').slice(0, 300); if (!m || /ResizeObserver|Script error/i.test(m)) return; pageErrors.push(new Date().toTimeString().slice(0, 8) + ' ' + m); if (pageErrors.length > 10) pageErrors.shift(); pageErrors.fresh = true; updateFlag(); }
 window.addEventListener('error', e => { if (e.message) noteError(e.message + ' @' + (e.lineno || '')); });
@@ -1549,7 +1560,7 @@ function parentsHTML() {
   const rows = Object.entries(SECTIONS).map(([k, sec]) => { const list = skillsIn(k); return `<h3 style="color:${sec.col}">${esc(sec.long)}</h3><table class="stack"><thead><tr><th>Skill</th><th>Ladder</th><th class="n">Answered</th><th class="n">Correct, first try</th><th class="n">Slow</th></tr></thead><tbody>${list.map(sk => { const b = bySkill[sk.id]; return `<tr><td>${esc(sk.kidName || sk.name)} <span class="mute note">${esc(sk.id)}</span></td><td>${ladderDots(sk.id)} ${S.skills[sk.id] ? esc(TIER_NAME[TIERS[S.skills[sk.id].tier]]) : '<span class="mute">not started</span>'}</td><td class="n">${b ? b.n : 0}</td><td class="n">${b && b.f ? Math.round(b.fok / b.f * 100) + '% of ' + b.f : '–'}</td><td class="n">${b && b.slow ? b.slow : ''}</td></tr>`; }).join('')}</tbody></table>`; }).join('');
   const mental = Object.entries(S.mental).sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n);
   const max = Math.max(10, ...days.map(d => d[1] / 60));
-  return pinSetupHTML() + `<div class="toolbar" style="justify-content:space-between;margin-top:0"><h2 style="margin:0">Parents</h2>${window.CLOUD_ROLE === 'parent' ? '<button class="ghost sm" data-signout>Sign out</button>' : ''}</div>${wkHTML()}<section class="card" style="margin:0 0 22px">${ttParentsHTML()}</section><p class="mute">${SNAP ? 'A copy from Joe\'s PC' : 'Saved ' + (dbRef ? 'online' : 'on this computer only')}. Check-ins: ${Object.entries(S.diag).map(([k, v]) => `${SECTIONS[k].name} ${v.score}/${v.n} (${dmy(v.d)})`).join(', ') || 'none yet'}.</p>
+  return pinSetupHTML() + `<div class="toolbar" style="justify-content:space-between;margin-top:0"><h2 style="margin:0">Parents</h2><span class="toolbar" style="margin:0"><button class="ghost sm" data-log="open">Review log</button>${window.CLOUD_ROLE === 'parent' ? '<button class="ghost sm" data-signout>Sign out</button>' : ''}</span></div>${wkHTML()}<section class="card" style="margin:0 0 22px">${ttParentsHTML()}</section><p class="mute">${SNAP ? 'A copy from Joe\'s PC' : 'Saved ' + (dbRef ? 'online' : 'on this computer only')}. Check-ins: ${Object.entries(S.diag).map(([k, v]) => `${SECTIONS[k].name} ${v.score}/${v.n} (${dmy(v.d)})`).join(', ') || 'none yet'}.</p>
   <div class="grid2"><section><h3>Minutes per day</h3>${days.length ? `<div class="daybars">${days.map(([d, s]) => `<div><i style="height:${s / 60 / max * 100}%"></i><span>${dmy(d).slice(0, 5)}</span></div>`).join('')}</div>` : '<p class="mute">No practice yet.</p>'}
   <h3>Mental maths by type</h3>${mental.length ? `<table><tbody>${mental.map(([k, v]) => `<tr><td>${esc(OCGen.MENTAL[k] ? OCGen.MENTAL[k]().technique : k)}</td><td class="n">${Math.round(v.ok / v.n * 100)}%</td><td class="n">${(v.secs / v.n).toFixed(1)}s avg</td><td class="n">${v.n}</td></tr>`).join('')}</tbody></table>` : '<p class="mute">No sprints yet.</p>'}
   ${tutParentsHTML()}
@@ -1598,9 +1609,9 @@ async function fuLoad() {
 setTimeout(fuLoad, 1000);
 let fuSetOf = null, fuSetN = -1;
 function setOfItem(id) { const P = (BANK.papers || []).flatMap(p => p.sets), n = BANK.sets.length + P.length; if (fuSetN !== n) { fuSetOf = {}; BANK.sets.concat(P).forEach(x => x.items.forEach(i => { fuSetOf[i.id] = x; })); fuSetN = n; } return fuSetOf[id]; }
-function fuAll() { // every follow-up, newest day first; auto = shown without being added by a parent
+function fuGroup(list) { // his missed questions since FU_START, one entry for each question (or passage) and day
   const m = {}, bad = new Set(window.OC_FAULTY || []);
-  for (const a of S.attempts) {
+  for (const a of list) {
     if (a.ok || a.d < FU_START || a.test || a.fu || a.t === 'lesson' || !a.id) continue;
     const gen = String(a.id).startsWith('gen:'), set = gen ? null : setOfItem(a.id);
     if ((gen && a.sd == null) || bad.has(gen ? 'g' + a.sd : a.id)) continue;
@@ -1609,6 +1620,10 @@ function fuAll() { // every follow-up, newest day first; auto = shown without be
     const e = m[key] || (m[key] = { key, base, d: a.d, sk: a.sk, set: set || null, list: [] });
     if (set) e.list.push(a); else e.list = [a];
   }
+  return m;
+}
+function fuAll() { // every follow-up, newest day first; auto = shown without being added by a parent
+  const m = fuGroup(S.attempts);
   const L = Object.values(m), by = {};
   L.forEach(e => {
     const a = e.list[0]; e.mark = fuMark(e.key); e.done = !!(e.mark.joe && e.mark.us); e.due = e.mark.next || addDays(e.d, 1);
@@ -1817,6 +1832,46 @@ function fuPrint(L) {
   el.innerHTML = fuPrintHTML(L); const t = document.title; document.title = 'Follow-ups for Joe ' + auDate(today()).replace(/\//g, '-'); window.print(); document.title = t;
 }
 
+/* ================= Review log =================
+   For the parents only, reached from the Parents page: everything Joe has missed, kept to go back over later. It only reads. Nothing
+   here changes his sessions, the Spelling Blitz or the Follow-ups list, and Joe never sees it. */
+const LOG_PAGE = 40; let logN = LOG_PAGE, logL = [];
+function logWords() { // [word, times missed, last day, days missed], most missed first
+  const w = {}; bzState().log.forEach(b => { if (b.kind === 'spell') (b.miss || []).forEach(x => { const o = w[x] || (w[x] = { n: 0, days: new Set() }); o.n++; o.days.add(b.d); }); });
+  return Object.entries(w).map(([k, o]) => { const D = [...o.days].sort(); return [k, o.n, D[D.length - 1], D]; }).sort((x, y) => y[1] - x[1] || y[2].localeCompare(x[2]) || x[0].localeCompare(y[0]));
+}
+function logSums() { // [day, { round: [sums] }], newest first
+  const by = {}, put = (d, k, l) => { if (l && l.length) { const o = by[d] || (by[d] = {}); o[k] = [...new Set((o[k] || []).concat(l))]; } };
+  S.tests.forEach(t => { if (t.kind === 'mental') put(t.d, 'Mental maths', t.miss); });
+  bzState().log.forEach(b => { if (b.kind === 'arith') put(b.d, 'Arithmetic Blitz', b.miss); });
+  return Object.entries(by).sort((x, y) => y[0].localeCompare(x[0]));
+}
+const logItems = () => Object.values(fuGroup((S.missed || []).concat(S.attempts))).sort((x, y) => y.d.localeCompare(x.d));
+const logQ = e => e.set ? `${e.list.length} missed` : plain(fuItem(e).stem);
+function logHTML() {
+  const W = logWords(), M = logSums(), L = logL = logItems(), dm = d => auDate(d).slice(0, 5);
+  return `<div class="toolbar" style="justify-content:space-between;margin-top:0"><h2 style="margin:0">Review log</h2><span class="toolbar" style="margin:0"><button class="ghost sm" data-log="print">Print or save as PDF</button><button class="ghost sm" data-log="back">Back to Parents</button></span></div>
+  <p class="mute">Everything Joe has missed, kept for you to come back to. It’s only a record: it doesn’t change his sessions, his spelling or the Follow-ups list, and he can’t see it.</p>
+  <h3>Spelling (${W.length})</h3>${W.length ? `<table class="stack logw"><thead><tr><th>Word</th><th class="n">Missed</th><th>On</th></tr></thead><tbody>${W.map(([w, n, , D]) => `<tr><td><b>${esc(w)}</b></td><td class="n">${n}${n === 1 ? ' time' : ' times'}</td><td class="mute">${D.map(dm).join(', ')}</td></tr>`).join('')}</tbody></table>` : '<p class="mute">None yet.</p>'}
+  <h3>Sums</h3>${M.length ? M.map(([d, o]) => `<div class="fuquick"><b>${auDate(d)}</b>${Object.entries(o).map(([k, l]) => `<p><span class="mute">${k}:</span> ${l.map(esc).join(' · ')}</p>`).join('')}</div>`).join('') : '<p class="mute">None yet.</p>'}
+  <h3>Questions (${L.length})</h3><p class="mute note">From ${auDate(FU_START)}, when his answers started being kept. Click one to see it, what he answered and how it works.</p>
+  ${L.slice(0, logN).map((e, i) => { const it = fuItem(e), his = it ? fuHis(it, e.list[0]) : '', q = logQ(e); return `<details class="logq" data-i="${i}"><summary><b style="color:${fuCol(e)}">${esc(fuTitle(e))}</b> <span class="mute note">${auDate(e.d)}${e.list[0].mk ? ' · timed test' : ''}${his ? ` · answered ${his}` : ''}</span><br>${esc(q.length > 130 ? q.slice(0, 127) + '…' : q)}</summary><div class="logbody"></div></details>`; }).join('')}
+  ${L.length > logN ? `<div class="toolbar"><button class="ghost" data-log="more">Show ${Math.min(LOG_PAGE, L.length - logN)} more</button></div>` : ''}`;
+}
+function logBody(e) { // filled in when it is opened
+  if (!e.set) { const it = fuItem(e); return `<div class="fu">${fuFig(it)}${fuOpts(it)}${fuExplain(it, e.list[0], 99)}${fuTalkHTML(it.skill)}</div>`; }
+  const keep = fuV; fuV = { ans: {} }; try { return `<div class="fu">${fuSetHTML(e, true)}${fuTalkHTML(e.set.part)}</div>`; } finally { fuV = keep; }
+}
+function logPrint() {
+  let el = $('#printout'); if (!el) { el = document.createElement('div'); el.id = 'printout'; document.body.appendChild(el); }
+  el.innerHTML = `<h1>Joe’s review log, ${auDate(today())}</h1><h2>Spelling</h2><p>${logWords().map(([w, n]) => `${esc(w)} (${n})`).join(', ') || 'None yet.'}</p><h2>Sums</h2>${logSums().map(([d, o]) => `<p><b>${auDate(d)}</b> ${Object.values(o).flat().map(esc).join(' · ')}</p>`).join('') || '<p>None yet.</p>'}
+  <h2>Questions</h2>${logItems().slice(0, logN).map(e => { const it = fuItem(e), a = e.list[0]; return `<article><h3>${auDate(e.d)} · ${esc(fuTitle(e))}</h3>${it ? `<div class="keep">${fuFig(it)}${fuOpts(it)}<p>Joe answered: ${fuHis(it, a) || 'not saved'}. The answer: ${optShow(it.options[it.answer], it.answer)}</p></div>` : e.list.map(x => { const q = e.set.items.find(z => z.id === x.id); return `<p><b>${setQ(q)}</b> Joe answered: ${setLabel(e.set, q, x.p) || 'not saved'}. ${esc(q.explain || '')}</p>`; }).join('')}</article>`; }).join('')}`;
+  const t = document.title; document.title = 'Review log ' + auDate(today()).replace(/\//g, '-'); window.print(); document.title = t;
+}
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-log]'); if (!t || !parentUnlocked()) return; const k = t.dataset.log;
+  if (k === 'open') { logN = LOG_PAGE; go('log'); } else if (k === 'back') go('parents'); else if (k === 'print') logPrint(); else if (k === 'more') { const y = scrollY, open = [...document.querySelectorAll('.logq[open]')].map(d => d.dataset.i); logN += LOG_PAGE; render(); open.forEach(i => { const d = document.querySelector(`.logq[data-i="${i}"]`); if (d) d.open = true; }); scrollTo(0, y); } });
+document.addEventListener('toggle', e => { const d = e.target; if (!d.matches || !d.matches('.logq') || !d.open) return; const b = d.querySelector('.logbody'), x = logL[+d.dataset.i]; if (b && !b.innerHTML && x) b.innerHTML = logBody(x); }, true);
+
 /* ================= events ================= */
 function confirmLeave(t) { if (t.dataset.sure) return true; t.dataset.sure = '1'; const old = t.textContent; t.textContent = 'Pause session?'; setTimeout(() => { t.textContent = old; delete t.dataset.sure; }, 3000); return false; }
 document.addEventListener('click', e => {
@@ -1834,7 +1889,9 @@ document.addEventListener('click', e => {
     case 'check': checkItem(); break;
     case 'next': nextPractice(); break;
     case 'quit': if (s?.kind === 'practice') { if (!s.checked) s.n--; s.max = s.n; s.queue = null; if (s.n <= 0 && !(s.until && dayOn())) { leaveActivity(); go('home'); } else nextPractice(); } else { leaveActivity(); go('home'); } break;
-    case 'report': reportCurrent(); break;
+    case 'report': askReport(); break;
+    case 'report-yes': reportCurrent(); break;
+    case 'report-no': closeReport(); break;
     case 'mental': startMental(5); break;
     case 'day-start': startDay(); break;
     case 'blitz-arith': startBlitz('arith'); break;
@@ -1908,8 +1965,8 @@ document.addEventListener('keydown', e => {
 });
 
 function snapBanner(when) { const d = document.createElement('div'); d.id = 'snapnote'; d.style.cssText = 'background:#fff4cc;color:#3a2e00;padding:10px max(4vw,16px);font-size:15px;border-bottom:1px solid #e6d48a'; d.textContent = "Joe's progress" + (when ? ', copied from his PC on ' + when : '') + '. View only: nothing you do here is saved.'; const m = document.getElementById('app'); m.parentNode.insertBefore(d, m); }
-if (location.hash === '#parents' || SNAP) view = { name: 'parents' };
-addEventListener('hashchange', () => { if (location.hash === '#parents') go('parents'); });
+if (location.hash === '#parents' || SNAP) view = { name: 'parents' }; else if (location.hash === '#log') view = { name: 'log' };
+addEventListener('hashchange', () => { if (location.hash === '#parents') go('parents'); else if (location.hash === '#log') go('log'); });
 (async () => { if (SNAP) { try { const d = await (await fetch(SNAP, { cache: 'no-store' })).json(); S = Object.assign(blank(), d.trainer || {}); snapBanner(d.copied); } catch (e) { snapBanner(''); } } render(); try { await loadBank(); } catch (e) { $('#app').innerHTML = '<p>Could not load the questions. Please reload the page.</p>'; return; } ttSkills(); BANK.loaded = true; render(); if (BANK.missing) toast('Some questions didn’t load. Refresh the page when the internet is back.'); initDb(); })();
 /* ---------- save progress file (child or parent) ---------- */
 function saveProgressFile(msgId) {
@@ -1925,7 +1982,7 @@ function saveProgressFile(msgId) {
 document.addEventListener('click', e => { if (e.target.closest('[data-save]')) saveProgressFile('savemsg'); });
 /* ---------- back-to-top button ---------- */
 (() => {
-  const b = document.createElement('button'); b.type = 'button'; b.textContent = '↑ Top'; b.setAttribute('aria-label', 'Back to top');
+  const b = document.createElement('button'); b.type = 'button'; b.id = 'totop'; b.textContent = '↑ Top'; b.setAttribute('aria-label', 'Back to top');
   b.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:50;padding:10px 16px;border-radius:22px;border:1px solid #bbb;background:#fff;color:#222;font:600 14px Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer;display:none';
   b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   document.body.appendChild(b);
