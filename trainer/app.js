@@ -506,32 +506,36 @@ const BZ_LEVELS = 8, SP_LEVELS = 7;
 
 /* ---------- arithmetic ---------- */
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const rnz = (a, b) => { let n; do n = rnd(a, b); while (n % 10 === 0); return n; }; // never ends in 0
+const BZ_TABLES = [3, 4, 6, 7, 8, 9, 12]; // from level 3 the tables leave out the giveaways (1, 2, 5, 10, 11)
 function bzQuestion(level) {
   const op = pick(['+', '−', '×', '÷']);
   let a, b, ans;
   const L = Math.max(1, Math.min(BZ_LEVELS, level));
+  // levels 3 to 7: adding always carries and taking away always borrows, so nothing can be read straight off
+  const until = (f, good) => { let r; do r = f(); while (L >= 3 && L <= 7 && !good(...r)); return r; };
   if (op === '+') {
-    [a, b] = ({ 1: () => [rnd(1, 10), rnd(1, 10)], 2: () => [rnd(11, 89), rnd(2, 9)], 3: () => { const x = rnd(11, 60); return [x, rnd(11, 99 - x)]; },
+    [a, b] = until(({ 1: () => [rnd(1, 10), rnd(1, 10)], 2: () => [rnd(11, 89), rnd(2, 9)], 3: () => { const x = rnd(11, 60); return [x, rnd(11, 99 - x)]; },
       4: () => [rnd(15, 99), rnd(15, 99)], 5: () => [rnd(120, 899), rnd(25, 499)], 6: () => [rnd(1200, 8999), rnd(150, 4999)],
-      7: () => [rnd(12000, 89999), rnd(1500, 49999)], 8: () => [rnd(12, 99) / 10, rnd(105, 999) / 100] })[L]();
+      7: () => [rnd(12000, 89999), rnd(1500, 49999)], 8: () => [rnd(12, 99) / 10, rnd(105, 999) / 100] })[L], (x, y) => x % 10 + y % 10 >= 10);
     ans = a + b;
   } else if (op === '−') {
-    [a, b] = ({ 1: () => { const x = rnd(5, 20); return [x, rnd(1, x - 1)]; }, 2: () => [rnd(21, 99), rnd(2, 9)], 3: () => { const x = rnd(40, 99); return [x, rnd(11, x - 10)]; },
+    [a, b] = until(({ 1: () => { const x = rnd(5, 20); return [x, rnd(1, x - 1)]; }, 2: () => [rnd(21, 99), rnd(2, 9)], 3: () => { const x = rnd(40, 99); return [x, rnd(11, x - 10)]; },
       4: () => { const x = rnd(50, 99); return [x, rnd(12, x - 8)]; }, 5: () => { const x = rnd(300, 999); return [x, rnd(45, x - 50)]; },
       6: () => { const x = rnd(2000, 9999); return [x, rnd(250, x - 200)]; }, 7: () => { const x = rnd(20000, 99999); return [x, rnd(2500, x - 1000)]; },
-      8: () => { const x = rnd(300, 999) / 100; return [x, rnd(105, Math.round(x * 100) - 50) / 100]; } })[L]();
+      8: () => { const x = rnd(300, 999) / 100; return [x, rnd(105, Math.round(x * 100) - 50) / 100]; } })[L], (x, y) => x % 10 < y % 10);
     ans = a - b;
   } else if (op === '×') {
-    [a, b] = ({ 1: () => [pick([2, 5, 10]), rnd(1, 10)], 2: () => [rnd(2, 10), rnd(2, 10)], 3: () => [rnd(2, 12), rnd(2, 12)], 4: () => [rnd(12, 50), rnd(2, 9)],
-      5: () => Math.random() < 0.3 ? [rnd(12, 99), pick([10, 100])] : [rnd(12, 99), rnd(3, 9)], 6: () => [rnd(11, 25), rnd(11, 19)],
-      7: () => Math.random() < 0.5 ? [rnd(101, 499), rnd(3, 9)] : [rnd(21, 50), rnd(12, 30)], 8: () => [rnd(12, 99) / 10, rnd(3, 9)] })[L]();
+    [a, b] = ({ 1: () => [pick([2, 5, 10]), rnd(1, 10)], 2: () => [rnd(2, 10), rnd(2, 10)], 3: () => [pick(BZ_TABLES), pick(BZ_TABLES)], 4: () => [rnz(13, 49), rnd(3, 9)],
+      5: () => [rnz(23, 98), rnd(3, 9)], 6: () => [rnz(12, 25), rnz(12, 19)],
+      7: () => Math.random() < 0.5 ? [rnz(112, 498), rnd(3, 9)] : [rnz(21, 49), rnz(12, 29)], 8: () => [rnd(12, 99) / 10, rnd(3, 9)] })[L]();
     if (Math.random() < 0.5 && L < 8) [a, b] = [b, a];
     ans = a * b;
   } else {
     let q;
-    ({ 1: () => { b = pick([2, 5, 10]); q = rnd(1, 10); }, 2: () => { b = rnd(2, 10); q = rnd(2, 10); }, 3: () => { b = rnd(2, 12); q = rnd(2, 12); },
-      4: () => { b = rnd(3, 9); q = rnd(11, 20); }, 5: () => { b = rnd(3, 9); q = rnd(21, 99); }, 6: () => { b = rnd(11, 25); q = rnd(2, 20); },
-      7: () => { b = rnd(3, 9); q = rnd(150, 999); }, 8: () => { b = pick([10, 100]); q = rnd(12, 999) / (b === 10 ? 1 : 10); } })[L]();
+    ({ 1: () => { b = pick([2, 5, 10]); q = rnd(1, 10); }, 2: () => { b = rnd(2, 10); q = rnd(2, 10); }, 3: () => { b = pick(BZ_TABLES); q = pick(BZ_TABLES); },
+      4: () => { b = rnd(3, 9); q = rnz(12, 23); }, 5: () => { b = rnd(3, 9); q = rnz(24, 99); }, 6: () => { b = rnz(12, 25); q = rnz(3, 19); },
+      7: () => { b = rnd(3, 9); q = rnz(151, 999); }, 8: () => { b = rnd(3, 9); q = rnz(12, 99) / 10; } })[L]();
     a = +(b * q).toFixed(2); ans = q;
   }
   const fix = n => +(+n).toFixed(2);
@@ -747,7 +751,7 @@ function answerArith(v, byVoice) {
   bz.recent.push({ ok, secs });
   if (!ok) bz.misses.push(`${q.text} = ${bzFmt(q.ans)}`);
   bz.lastFb = ok ? (secs < 4 ? 'Correct, and quick!' : 'Correct.') : `${esc(q.text)} = <b>${esc(bzFmt(q.ans))}</b>${byVoice ? ` (heard ${esc(bzFmt(v))})` : ''}`;
-  adapt(BZ_LEVELS, 6, [0, 4, 5, 6, 8, 10, 12, 14, 16][bz.level] || 10);
+  adapt(BZ_LEVELS, 6, [0, 4, 5, 9, 11, 13, 16, 18, 20][bz.level] || 10); // seconds each, typing included; 6 on level 3 held him there at 93% right
   bz.q = bzQuestion(bz.level); bz.t0 = Date.now();
   const qel = $('#bzq'); if (qel) { qel.textContent = bz.q.text + ' ='; $('#bzscore').textContent = bz.ok; $('#bzfb').innerHTML = bz.lastFb; const i = $('#bzans'); i.value = ''; i.focus(); const h = $('#bzheard'); if (h) h.textContent = ''; }
   else renderBlitz();
@@ -1298,25 +1302,33 @@ function renderMental() {
   const s = session;
   $('#app').innerHTML = `<div class="mental"><div class="qhead"><span class="mute">Mental maths · ${esc(TIER_NAME[s.level])}</span><span><b id="mleft">${Math.floor(s.dur / 60000)}:00</b> left · ${s.ok}/${s.n}</span></div>
   <form id="mform"><div class="mq">${esc(s.q.q)}</div><input id="mans" autocomplete="off" inputmode="${typeof s.q.a === 'number' ? 'decimal' : 'text'}" aria-label="Your answer"><button>Enter</button></form>
-  <div id="mfb" class="flash">${s.lastFb || ''}</div><p class="mute note">${s.q.technique ? 'Strategy: ' + esc(s.q.technique) : ''}</p><div class="toolbar"><button class="ghost" data-act="mental-stop">Stop</button></div></div>`;
+  <div id="mfb" class="flash">${s.lastFb || ''}</div><div class="toolbar"><button class="ghost" data-act="mental-stop">Stop</button></div></div>`;
   $('#mans').focus();
+}
+// the question with its answer filled in, for after a wrong answer (the way to do it is never shown before he answers)
+function mentalSay(q) {
+  const t = String(q.q).replace(/ \([^()]*type like[^)]*\)/, ''), ans = `<b>${q.money ? '$' : ''}${esc(q.a)}</b>`;
+  if (q.say) return `<b>${esc(q.say)}</b>`;
+  if (/^Change/.test(t)) return `${esc(t)} is ${ans}`;
+  if (/\?/.test(t) && !/=/.test(t)) return `${esc(t)} ${ans}`; // a question in words
+  return t.includes('?') ? esc(t).replace('?', ans) : `${esc(t)} = ${ans}`;
 }
 function answerMental(raw) {
   const s = session, q = s.q, secs = (Date.now() - s.t0) / 1000;
   const norm = v => String(v).trim().replace(/\s+/g, ' ').replace(/[,$c]/g, '').replace(/^0+(?=\d)/, '');
   const same = (x, y) => x === y || (x !== '' && !isNaN(+x) && +x === +y), parts = v => (String(v).match(/\d+/g) || []).map(Number).join(' '); // 7.50 is 7.5
-  const ok = same(norm(raw), norm(q.a)) || (typeof q.a !== 'number' && /^\d+[: ]\d+$/.test(q.a) && !/-/.test(raw) && parts(raw) === parts(q.a)); // 9.52 or 9 52 for 9:52, "4 h 34" for 4 34
+  const ok = same(norm(raw), norm(q.a)) || (q.money && /^\d+$/.test(norm(raw)) && +norm(raw) === Math.round(q.a * 100)) || (typeof q.a !== 'number' && /^\d+[: ]\d+$/.test(q.a) && !/-/.test(raw) && parts(raw) === parts(q.a)); // $3.45 may be typed 345 (cents); 9.52 or 9 52 for 9:52, "4 h 34" for 4 34
   s.n++; if (ok) s.ok++;
   const m = S.mental[q.type] || (S.mental[q.type] = { n: 0, ok: 0, secs: 0 }); m.n++; if (ok) m.ok++; m.secs += secs;
-  s.lastFb = ok ? (secs < 6 ? 'Correct, and quick!' : 'Correct.') : `Not quite: ${/\?/.test(q.q) ? esc(q.q).replace('?', `<b>${esc(q.a)}</b>`) : `${esc(q.q)} = <b>${esc(q.a)}</b>`}.${q.hint ? ' ' + esc(q.hint) : ''}`;
+  s.lastFb = ok ? (secs < 6 ? 'Correct, and quick!' : 'Correct.') : `Not quite: ${mentalSay(q)}.${q.hint ? ' ' + esc(q.hint) : q.technique ? ' ' + esc(q.technique) + '.' : ''}`;
   s.q = OCGen.mental(s.level); s.t0 = Date.now(); renderMental();
 }
 function endMental() {
   const s = session; logSecs((Date.now() - s.start) / 1000);
   const acc = s.n ? s.ok / s.n : 0, lv = Object.keys(OCGen.MENTAL_SETS), i = lv.indexOf(s.level);
   let msg = '';
-  if (s.n >= 12 && acc >= 0.9 && i < lv.length - 1) { S.mentalLevel = lv[i + 1]; msg = `Next time you move up to ${TIER_NAME[lv[i + 1]]}.`; }
-  else if (s.n >= 6 && acc < 0.6 && i > 0) { S.mentalLevel = lv[i - 1]; msg = 'Next time we\'ll practise the basics a bit more.'; }
+  if (s.n >= (i >= 2 ? 8 : 12) && acc >= (i >= 2 ? 0.85 : 0.9) && i < lv.length - 1) { S.mentalLevel = lv[i + 1]; msg = `Next time you move up to ${TIER_NAME[lv[i + 1]]}.`; }
+  else if (s.n >= 6 && acc < (i >= 2 ? 0.5 : 0.6) && i > 0) { S.mentalLevel = lv[i - 1]; msg = `Next time you go back to ${TIER_NAME[lv[i - 1]]} to build it up.`; }
   S.tests.push({ d: today(), kind: 'mental', level: s.level, n: s.n, ok: s.ok }); save(); session = null;
   $('#app').innerHTML = `<div class="res"><h2>${s.ok} out of ${s.n}</h2><p>${Math.round(acc * 100)}% correct in ${Math.max(1, Math.round((Date.now() - s.start) / 60000))} minute${Math.round((Date.now() - s.start) / 60000) > 1 ? 's' : ''}. ${msg}</p><div class="toolbar">${s.inDay && dayOn() ? dayNextButton() : '<button data-act="mental">Go again</button><button class="ghost" data-act="home">Home</button>'}</div></div>`;
   view = { name: 'done' };
@@ -2185,6 +2197,7 @@ function wkData(mon) {
     arith: ar.length ? { rate, level: ar[ar.length - 1].level } : null, spell: sp.length ? [sum(sp, 'ok'), sum(sp, 'n'), sp[sp.length - 1].level] : null, mental: mt.length ? [sum(mt, 'ok'), sum(mt, 'n')] : null, flags: (S.reports || []).filter(r => (r.flag || !r.auto) && inW(r.d)).length, tests };
 }
 const wkHM = m => m >= 60 ? `${Math.floor(m / 60)} hour${m >= 120 ? 's' : ''}${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`, wkPc = ([a, b]) => Math.round(a / b * 100), wkWas = (x, y, f) => y == null ? '' : (([a, b]) => a === b ? ' (the same as the week before)' : ` (${x > y ? 'up' : 'down'} from ${b})`)([f(x), f(y)]);
+const HARDER = '2026-12-30'; // mental maths and Arithmetic Blitz questions made harder
 function wkLines(w, p) { // [heading, sentence] in the order a parent would want them; plain text
   const O = [], names = (l, f) => l.map(f).join('; ');
   if (w.good.length) O.push(['Going well', names(w.good, x => `${x.name}, ${x.ok} right out of ${x.n}`) + '.']);
@@ -2192,7 +2205,7 @@ function wkLines(w, p) { // [heading, sentence] in the order a parent would want
   if (w.up.length) O.push(['New level', ['stretch', 'hard', 'test'].map(t => [t, w.up.filter(x => x.t === t).map(x => x.name)]).filter(x => x[1].length).map(([t, l]) => `first ${{ test: 'test-level', hard: 'test-hard', stretch: 'stretch' }[t]} question right in ${l.join('; ')}`).join('. ').replace(/(^|\. )f/g, '$1F') + '.']);
   for (const t of w.tests) O.push([`Timed test ${t.no}`, TT_ORDER.filter(s => t.r[s]).map(s => `${SECTIONS[s].name} ${t.r[s][0]} out of ${t.r[s][1]}`).join(', ') + (t.avg != null ? `. Overall ${t.avg}%.` : '. Not finished yet.')]);
   const sp = []; if (w.arith) { const l = w.arith.level; sp.push(`arithmetic Blitz ${w.arith.rate[l].toFixed(1)} right a minute on level ${l}${p && p.arith ? wkWas(w.arith.rate[l], p.arith.rate[l], x => x.toFixed(1)) : ''}`); } if (w.mental) sp.push(`mental maths ${wkPc(w.mental)}% right${p && p.mental ? wkWas(wkPc(w.mental), wkPc(p.mental), x => x + '%') : ''}`); if (w.spell) sp.push(`spelling ${w.spell[0]} right out of ${w.spell[1]}, now on level ${w.spell[2]}`);
-  if (sp.length) O.push(['Speed and spelling', sp.join('; ').replace(/^./, x => x.toUpperCase()) + '.']);
+  if (sp.length) O.push(['Speed and spelling', sp.join('; ').replace(/^./, x => x.toUpperCase()) + '.' + ((w.arith || w.mental) && w.mon <= addDays(HARDER, 6) && w.end >= HARDER ? ` The arithmetic got harder on ${dmy(HARDER)}, so lower numbers are expected.` : '')]);
   if (w.flags) O.push(['Reported', `Joe flagged ${w.flags} ${w.flags === 1 ? 'problem' : 'problems'}. Each one is checked the same night.`]);
   return O;
 }

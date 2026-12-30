@@ -24,7 +24,11 @@ function svgOptions(correctSvg, otherSvgs) {
 }
 
 /* ---------------- mental arithmetic (typed answers) ---------------- */
-// returns {q, a, hint, technique}
+// returns {q, a, hint, technique}; money: an answer in dollars; say: the full sentence shown after a wrong answer
+const nz = (a, b) => { let n; do n = R(a, b); while (n % 10 === 0); return n; }; // never ends in 0
+const n5 = (a, b) => { let n; do n = R(a, b); while (n % 5 === 0); return n; }; // not a multiple of 5
+const gcd = (a, b) => b ? gcd(b, a % b) : a, p2 = n => String(n).padStart(2, '0'), clock = t => `${(Math.floor(t / 60) + 11) % 12 + 1}:${p2(t % 60)}`;
+const mins = n => `${n} minute${n === 1 ? '' : 's'}`, ORD = { 4: 'quarter', 5: 'fifth', 6: 'sixth', 7: 'seventh', 8: 'eighth', 9: 'ninth', 12: 'twelfth' };
 const MENTAL = {
   bonds100: () => { const a = R(11, 89); return { q: `${a} + ? = 100`, a: 100 - a, technique: 'Bonds to 100', hint: `Count up to the next ten, then to 100.` }; },
   bonds1000: () => { const a = R(11, 99) * 10 + pick([0, 5]); return { q: `${a} + ? = 1000`, a: 1000 - a, technique: 'Bonds to 1000', hint: 'Make the next hundred, then 1000.' }; },
@@ -32,30 +36,65 @@ const MENTAL = {
   division: () => { const a = R(2, 12), b = R(2, 12); return { q: `${a * b} ÷ ${a}`, a: b, technique: 'Division facts', hint: `Which number times ${a} makes ${a * b}?` }; },
   double: () => { const a = R(13, 249); return { q: `Double ${a}`, a: 2 * a, technique: 'Doubling', hint: 'Double the hundreds, tens and ones, then add.' }; },
   halve: () => { const a = R(12, 249) * 2; return { q: `Half of ${a}`, a: a / 2, technique: 'Halving', hint: 'Split it into parts that halve easily.' }; },
-  compAdd: () => { const a = R(120, 780), b = pick([19, 29, 39, 49, 59, 99, 199, 98, 48]); return { q: `${a} + ${b}`, a: a + b, technique: 'Compensation', hint: `Add ${b + (10 - b % 10) % 10 || b + 1} then take away the extra.` }; },
-  compSub: () => { const a = R(200, 950), b = pick([19, 29, 39, 49, 99, 199, 98, 48]); return { q: `${a} − ${b}`, a: a - b, technique: 'Compensation', hint: `Take away the round number, then add back the extra.` }; },
-  countUp: () => { const b = R(101, 499), a = b + R(150, 480); return { q: `${a} − ${b}`, a: a - b, technique: 'Count up (difference)', hint: `Count up from ${b} to ${a}: to the next hundred first.` }; },
-  constDiff: () => { const b = pick([199, 299, 249, 349, 99, 149, 198]), a = R(b + 50, b + 600); return { q: `${a} − ${b}`, a: a - b, technique: 'Same difference', hint: `Add 1 (or 2) to both numbers so the second is round: the gap stays the same.` }; },
+  compAdd: () => { const a = nz(123, 780), b = R(2, 29) * 10 - R(1, 3); return { q: `${a} + ${b}`, a: a + b, technique: 'Compensation', hint: `Add ${Math.ceil(b / 10) * 10}, then take away the extra ${Math.ceil(b / 10) * 10 - b}.` }; },
+  compSub: () => { const a = nz(321, 950), b = R(2, 29) * 10 - R(1, 3); return { q: `${a} − ${b}`, a: a - b, technique: 'Compensation', hint: `Take away the round number, then add back the extra.` }; },
+  countUp: () => { const b = nz(123, 499), a = b + nz(151, 480); return { q: `${a} − ${b}`, a: a - b, technique: 'Count up (difference)', hint: `Count up from ${b} to ${a}: to the next hundred first.` }; },
+  constDiff: () => { const b = R(4, 39) * 10 - R(1, 2), a = nz(b + 50, b + 600); return { q: `${a} − ${b}`, a: a - b, technique: 'Same difference', hint: `Add 1 (or 2) to both numbers so the second is round: the gap stays the same.` }; },
   times10: () => { const a = R(3, 950), m = pick([10, 100]); return Math.random() < 0.5 ? { q: `${a} × ${m}`, a: a * m, technique: '× 10, × 100' } : { q: `${a * m} ÷ ${m}`, a, technique: '÷ 10, ÷ 100' }; },
   split: () => { const a = R(12, 98), b = R(3, 9); return { q: `${a} × ${b}`, a: a * b, technique: 'Split a factor', hint: `${Math.floor(a / 10) * 10} × ${b} + ${a % 10} × ${b}` }; },
-  near100: () => { const a = pick([99, 98, 101, 102, 199, 201]), b = R(3, 9); return { q: `${a} × ${b}`, a: a * b, technique: 'Split a factor', hint: `Use ${Math.round(a / 100) * 100} × ${b}, then adjust.` }; },
+  near100: () => { const a = R(1, 6) * 100 + pick([-3, -2, -1, 1, 2, 3]), b = R(3, 9); return { q: `${a} × ${b}`, a: a * b, technique: 'Split a factor', hint: `Use ${Math.round(a / 100) * 100} × ${b}, then adjust.` }; },
   times5: () => { const a = R(14, 188) * 2; return { q: `${a} × 5`, a: a * 5, technique: '× 5 = × 10 then halve' }; },
-  times25: () => { const a = R(2, 36) * 4; return { q: `${a} × 25`, a: a * 25, technique: '× 25 = × 100 then ÷ 4' }; },
+  times25: () => { const a = R(4, 36) * 4; return { q: `${a} × 25`, a: a * 25, technique: '× 25 = × 100 then ÷ 4' }; },
   doubleHalve: () => { const a = pick([12, 14, 16, 18, 22, 24, 28, 32]), b = pick([15, 25, 35, 45, 50]); return { q: `${a} × ${b}`, a: a * b, technique: 'Double one, halve the other', hint: `${a / 2} × ${b * 2}` }; },
-  change: () => { const note = pick([5, 10, 20, 50]), c = R(105, note * 100 - 5); const cost = (Math.round(c / 5) * 5) / 100; return { q: `Change from $${note} for $${cost.toFixed(2)} (in cents)`, a: Math.round((note - cost) * 100), technique: 'Count up for change', hint: 'Count up to the next dollar, then to the note.', unit: 'c' }; },
-  timeBridge: () => { const h = R(1, 11), m = pick([5, 10, 15, 20, 25, 35, 40, 45, 50, 55]), add = R(25, 170); const t = h * 60 + m + add; const hh = ((Math.floor(t / 60) - 1) % 12) + 1, mm = t % 60; return { q: `${h}:${String(m).padStart(2, '0')} plus ${add} minutes. What is the time? (type like 3:45)`, a: `${hh}:${String(mm).padStart(2, '0')}`, technique: 'Bridge through the hour', hint: `${60 - m} minutes gets you to ${h % 12 + 1}:00.` }; },
-  minsToHours: () => { const m = R(65, 590); return { q: `${m} minutes = ? hours and ? minutes (type like 2 15)`, a: `${Math.floor(m / 60)} ${m % 60}`, technique: 'Minutes to hours' }; },
-  fracOf: () => { const d = pick([2, 3, 4, 5, 6, 8, 10]), n = R(1, d - 1), k = R(2, 12) * d; return { q: `${n}/${d} of ${k}`, a: k / d * n, technique: 'Fraction of a number', hint: `Divide by ${d}, then multiply by ${n}.` }; },
+  change: () => { const note = pick([5, 10, 20, 50]), c = R(105, note * 100 - 5); const cost = (Math.round(c / 5) * 5) / 100; return { q: `Change from $${note} for $${cost.toFixed(2)}`, a: (note - cost).toFixed(2), money: true, technique: 'Count up for change', hint: 'Count up to the next dollar, then to the note.' }; },
+  timeBridge: () => { const h = R(1, 11), m = pick([5, 10, 15, 20, 25, 35, 40, 45, 50, 55]), add = R(Math.max(25, 61 - m), 170); const t = h * 60 + m + add; const hh = ((Math.floor(t / 60) - 1) % 12) + 1, mm = t % 60; return { q: `${h}:${String(m).padStart(2, '0')} plus ${add} minutes. What is the time? (type like 3:45)`, a: `${hh}:${String(mm).padStart(2, '0')}`, technique: 'Bridge through the hour', hint: `${60 - m} minutes gets you to ${h % 12 + 1}:00.` }; },
+  minsToHours: () => { const m = R(65, 590); return { q: `${m} minutes = ? hours and ? minutes (type like 2 15)`, a: `${Math.floor(m / 60)} ${m % 60}`, say: `${m} minutes = ${Math.floor(m / 60)} h ${m % 60} min`, technique: 'Minutes to hours', hint: 'Take out the 60s first.' }; },
+  fracOf: () => { const d = pick([2, 3, 4, 5, 6, 8, 10]), n = R(1, d - 1), k = R(4, 15) * d; return { q: `${n}/${d} of ${k}`, a: k / d * n, technique: 'Fraction of a number', hint: `Divide by ${d}, then multiply by ${n}.` }; },
   convert: () => { const t = pick([['kg', 'g', 1000], ['L', 'mL', 1000], ['m', 'cm', 100], ['cm', 'mm', 10], ['km', 'm', 1000]]); const v = pick([0.5, 1.5, 2.5, 3, 0.25, 0.75, 1.2, 2.4, 4]); return { q: `${v} ${t[0]} = ? ${t[1]}`, a: +(v * t[2]).toFixed(3), technique: 'Unit conversion' }; },
   missing: () => { const a = R(12, 95), b = R(5, 60), op = pick(['+', '−']); return op === '+' ? { q: `? + ${b} = ${a + b}`, a, technique: 'Inverse operations' } : { q: `${a + b} − ? = ${a}`, a: b, technique: 'Inverse operations' }; },
   countFrac: () => { const d = pick([2, 3, 4]), w = R(1, 4), n = R(1, d - 1); return { q: `How many ${d === 2 ? 'halves' : d === 3 ? 'thirds' : 'quarters'} are in ${w} and ${n}/${d}?`, a: w * d + n, technique: 'Mixed numbers' }; },
+  /* test-hard (30/12/2026): no giveaway numbers, nothing ending in 0 */
+  splitBig: () => { let a; do a = nz(112, 489); while (a % 100 < 4 || a % 100 > 96); const b = pick([3, 4, 6, 7, 8, 9]); return { q: `${a} × ${b}`, a: a * b, technique: 'Three digits × one digit', hint: `${Math.floor(a / 100) * 100} × ${b}, then ${a % 100} × ${b}, and add.` }; },
+  near10: () => { const a = nz(12, 27), t = R(2, 5) * 10, b = t + pick([-1, 1]); return { q: `${a} × ${b}`, a: a * b, technique: 'Near a ten', hint: `${a} × ${t} = ${a * t}, then ${b < t ? 'take away' : 'add'} ${a}.` }; },
+  divBig: () => { const d = pick([3, 4, 6, 7, 8, 9]), n = nz(23, 98), t = Math.floor(n / 10) * 10; return { q: `${d * n} ÷ ${d}`, a: n, technique: 'Division past the tables', hint: `${t} × ${d} = ${t * d}, which leaves ${d * n - t * d}.` }; },
+  subZeros: () => { const a = R(1, 6) * 1000 + R(0, 6), b = R(23, 88) * 10 + R(a % 10 + 1, 7); return { q: `${a} − ${b}`, a: a - b, technique: 'Take away across zeros', hint: `Count up from ${b} to ${Math.ceil(b / 100) * 100}, then to ${a}.` }; },
+  addThree: () => { const t = pick([100, 150, 200]), x = nz(t - 85, 85), y = t - x, z = nz(46, 289); return { q: `${x} + ${z} + ${y}`, a: t + z, technique: 'Add three numbers', hint: `Look for a pair first: ${x} + ${y} = ${t}.` }; },
+  times25any: () => { let a; do a = nz(13, 59); while (a % 4 === 0); return { q: `${a} × 25`, a: a * 25, technique: '× 25, any number', hint: `${a} × 100 = ${a * 100}. Halve it, then halve again.` }; },
+  times15: () => { const a = nz(13, 48); return { q: `${a} × 15`, a: a * 15, technique: '× 15', hint: `${a} × 10 = ${a * 10}, then add half of that.` }; },
+  doubleHalve2: () => { let a; do a = R(7, 24) * 2; while (a % 10 === 0); const b = pick([35, 45, 55, 65, 75]); return { q: `${a} × ${b}`, a: a * b, technique: 'Double and halve, bigger', hint: `${a / 2} × ${b * 2}` }; },
+  changeBig: () => { const note = pick([20, 50, 100]); let c; do c = R(note * 6, note * 19) * 5; while (c % 50 === 0); return { q: `Change from $${note} for $${(c / 100).toFixed(2)}`, a: (note - c / 100).toFixed(2), money: true, technique: 'Change from big notes', hint: 'Count up to the next dollar, then to the note.' }; },
+  timeAny: () => { const h = R(1, 11), m = n5(14, 59), add = n5(62 - m > 36 ? 62 - m : 36, 190), t = h * 60 + m + add; return { q: `${h}:${p2(m)} plus ${add} minutes. What is the time? (type like 3:45)`, a: clock(t), technique: 'Time, any minutes', hint: `${mins(60 - m)} gets you to ${h % 12 + 1}:00.` }; },
+  timeGap: () => { let s, g; do { s = R(7 * 60, 12 * 60 - 1); g = R(75, 330); } while (g % 60 === 0 || s % 60 === 0 || (s + g) % 60 >= s % 60); const e = s + g, w = t => `${clock(t)} ${t < 720 ? 'am' : 'pm'}`; return { q: `How long from ${w(s)} to ${w(e)}? (hours and minutes, type like 2 15)`, a: `${Math.floor(g / 60)} ${g % 60}`, say: `${w(s)} to ${w(e)} is ${Math.floor(g / 60)} h ${g % 60} min`, technique: 'How long between times', hint: `${mins(60 - s % 60)} gets you to the next hour. Count on from there.` }; },
+  fracBig: () => { const d = pick([5, 6, 7, 8, 9, 12]); let n; do n = R(2, d - 1); while (gcd(n, d) > 1); const u = nz(12, 24); return { q: `${n}/${d} of ${d * u}`, a: n * u, technique: 'Fraction of a bigger number', hint: `One ${ORD[d]} is ${u}. Then × ${n}.` }; },
+  missingBig: () => { const k = R(1, 4), d = pick([3, 4, 6, 7, 8, 9]), t = 'Missing number'; if (k === 1) { const n = nz(23, 89); return { q: `? × ${d} = ${n * d}`, a: n, technique: t, hint: `${n * d} ÷ ${d}` }; } if (k === 2) { const n = nz(23, 89); return { q: `? ÷ ${d} = ${n}`, a: n * d, technique: t, hint: `${n} × ${d}` }; } let x, y; do { x = nz(143, 489); y = nz(156, 489); } while (x % 10 + y % 10 < 11); return k === 3 ? { q: `? − ${x} = ${y}`, a: x + y, technique: t, hint: `${y} + ${x}` } : { q: `${x + y} − ? = ${y}`, a: x, technique: t, hint: `${x + y} − ${y}` }; },
+  countFrac2: () => { const d = pick([5, 6, 7, 8, 9, 12]), w = R(4, 12), n = R(1, d - 1); return { q: `How many ${ORD[d]}s are in ${w} and ${n}/${d}?`, a: w * d + n, technique: 'Mixed numbers, bigger', hint: `${w} × ${d}, then add ${n}.` }; },
+  convertBig: () => { const [U, u, k] = pick([['kg', 'g', 1000], ['L', 'mL', 1000], ['km', 'm', 1000], ['m', 'cm', 100]]); let s; do s = k === 100 ? R(103, 1299) : pick([nz(21, 97), R(201, 989) * 5, R(103, 989) * 10]); while (s % 10 === 0 && s % 100 === 0); const v = +(s / k).toFixed(3); return Math.random() < 0.5 ? { q: `${v} ${U} = ? ${u}`, a: s, technique: 'Units with decimals', hint: `1 ${U} = ${k} ${u}, so multiply by ${k}.` } : { q: `${s} ${u} = ? ${U}`, a: v, technique: 'Units with decimals', hint: `${k} ${u} = 1 ${U}, so divide by ${k}.` }; },
+  /* stretch (30/12/2026): two steps, or bigger numbers */
+  twoStep: () => { const k = R(1, 3), c = pick([3, 4, 6, 7, 8, 9]), t = 'Two steps'; if (k === 1) { const x = nz(23, 78), y = nz(14, 59); return { q: `(${x} + ${y}) × ${c}`, a: (x + y) * c, technique: t, hint: `${x} + ${y} = ${x + y} first.` }; } if (k === 2) { const y = nz(14, 58), x = y + nz(13, 48); return { q: `(${x} − ${y}) × ${c}`, a: (x - y) * c, technique: t, hint: `${x} − ${y} = ${x - y} first.` }; } const x = nz(13, 48), z = nz(17, 89), up = x * c <= z || Math.random() < 0.5; return { q: `(${x} × ${c}) ${up ? '+' : '−'} ${z}`, a: up ? x * c + z : x * c - z, technique: t, hint: `${x} × ${c} = ${x * c} first.` }; },
+  times2d: () => { const x = nz(13, 38), y = nz(12, 28), t = Math.floor(y / 10) * 10; return { q: `${x} × ${y}`, a: x * y, technique: 'Two digits × two digits', hint: `${x} × ${t} = ${x * t}, then ${x} × ${y % 10} = ${x * (y % 10)}, and add.` }; },
+  divRem: () => { const d = pick([3, 4, 6, 7, 8, 9]), n = nz(17, 89), r = R(1, d - 1); return { q: `${d * n + r} ÷ ${d} = ? remainder ? (type like 23 5)`, a: `${n} ${r}`, say: `${d * n + r} ÷ ${d} = ${n} remainder ${r}`, technique: 'Division with a remainder', hint: `${n} × ${d} = ${n * d}.` }; },
+  addFour: () => { let x, y; do { x = nz(1236, 6879); y = nz(1147, 2989); } while (x % 10 + y % 10 < 11 || Math.floor(x / 10) % 10 + Math.floor(y / 10) % 10 < 9); return { q: `${x} + ${y}`, a: x + y, technique: 'Four-digit adding', hint: 'Add the thousands and hundreds first, then the rest.' }; },
+  subFour: () => { let x, y; do { x = nz(4112, 9489); y = nz(1236, 3989); } while (x % 10 >= y % 10 || Math.floor(x / 10) % 10 >= Math.floor(y / 10) % 10); return { q: `${x} − ${y}`, a: x - y, technique: 'Four-digit taking away', hint: `Count up from ${y} to ${Math.ceil(y / 1000) * 1000}, then to ${x}.` }; },
+  changeTwo: () => { const note = pick([20, 50]), lim = note * 9; let x, y; do { x = R(note * 3, lim) * 5; y = R(note * 3, lim) * 5; } while (x % 50 === 0 || y % 50 === 0); const m = c => '$' + (c / 100).toFixed(2); return { q: `Two things cost ${m(x)} and ${m(y)}. Change from $${note}?`, a: (note - (x + y) / 100).toFixed(2), money: true, technique: 'Change for two things', hint: `They cost ${m(x + y)} together.` }; },
+  fracWhole: () => { const d = pick([4, 5, 6, 7, 8, 9]); let n; do n = R(2, d - 1); while (gcd(n, d) > 1); const u = R(6, 19); return { q: `${n}/${d} of a number is ${n * u}. What is the number?`, a: d * u, technique: 'Find the whole', hint: `${n * u} ÷ ${n} = ${u} is one ${ORD[d]}. Then × ${d}.` }; },
+  mixUnits: () => { const [U, u] = pick([['kg', 'g'], ['L', 'mL'], ['km', 'm']]), x = nz(12, 49) * 100 + pick([0, 0, 50]), y = n5(27, 97) * 5, up = Math.random() < 0.5; return { q: `${x / 1000} ${U} ${up ? '+' : '−'} ${y} ${u} = ? ${u}`, a: up ? x + y : x - y, technique: 'Mixed units', hint: `${x / 1000} ${U} = ${x} ${u}.` }; },
+  unitCost: () => { const n = R(3, 8), c = n5(7, 39) * 5; let m; do m = R(2, 11); while (m === n || m === 10); const f = v => '$' + (v / 100).toFixed(2); return { q: `${n} pens cost ${f(n * c)}. What do ${m} pens cost?`, a: (m * c / 100).toFixed(2), money: true, technique: 'Cost of one first', hint: `One pen costs ${f(c)}.` }; },
+  divThree: () => { const d = pick([3, 4, 6, 7, 8, 9]), n = nz(112, 389); return { q: `${d * n} ÷ ${d}`, a: n, technique: 'Three-digit answers', hint: `Start with ${Math.floor(n / 100) * 100} × ${d} = ${Math.floor(n / 100) * 100 * d}.` }; },
 };
 const MENTAL_SETS = {
   warm: ['bonds100', 'tables', 'division', 'double', 'halve', 'times10', 'missing'],
-  test: ['bonds1000', 'compAdd', 'compSub', 'countUp', 'split', 'times5', 'change', 'fracOf', 'convert', 'timeBridge'],
-  hard: ['constDiff', 'near100', 'times25', 'doubleHalve', 'minsToHours', 'countFrac', 'change', 'timeBridge', 'fracOf']
+  test: ['bonds1000', 'compAdd', 'compSub', 'countUp', 'constDiff', 'split', 'near100', 'times5', 'times25', 'doubleHalve', 'change', 'fracOf', 'countFrac', 'convert', 'timeBridge', 'minsToHours'],
+  hard: ['splitBig', 'near10', 'divBig', 'subZeros', 'addThree', 'times25any', 'times15', 'doubleHalve2', 'changeBig', 'timeAny', 'timeGap', 'fracBig', 'missingBig', 'countFrac2', 'convertBig'],
+  stretch: ['twoStep', 'times2d', 'divRem', 'addFour', 'subFour', 'changeTwo', 'fracWhole', 'mixUnits', 'unitCost', 'divThree']
 };
-function mental(level = 'test', type) { const t = type || pick(MENTAL_SETS[level] || MENTAL_SETS.test); const m = MENTAL[t](); m.type = t; return m; }
+// Kinds are dealt like a pack of cards: each one comes up once before any comes round again.
+const packs = {};
+function deal(level) {
+  const p = packs[level] || (packs[level] = { left: [], last: null });
+  if (!p.left.length) { p.left = shuffle(MENTAL_SETS[level]); if (p.left[p.left.length - 1] === p.last) p.left.reverse(); }
+  return (p.last = p.left.pop());
+}
+function mental(level = 'test', type) { const t = type || deal(MENTAL_SETS[level] ? level : 'test'); const m = MENTAL[t](); m.type = t; return m; }
 
 /* ---------------- cube stacks (isometric) ---------------- */
 // heights[r][c], r = 0 is the back row. Heights never decrease towards the back so every column top is visible.
